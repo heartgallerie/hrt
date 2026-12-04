@@ -431,31 +431,6 @@ html,body{background:var(--bg);color:var(--text)}
 .explore-card h2{margin:0 0 7px;font-size:21px;letter-spacing:-.04em}
 .explore-card p{margin:0;color:var(--muted);font-size:11px;line-height:1.6}
 .explore-card .tool-card-bottom{margin-top:20px}
-[data-theme="light"]{color-scheme:light;--bg:#f6f2f1;--panel:#fff;--panel-2:#eee6e5;--line:#e3d4d3;--text:#251b1d;--muted:#76676a;--soft:#55484b;--red:#d92e43;--red-bright:#c92239;--red-dark:#8f1c2c}
-[data-theme="light"] .site-header{border-bottom-color:#e5d9d8}
-[data-theme="light"] .site-footer{border-top-color:#e5d9d8;color:#8a777b}
-[data-theme="light"] .tool-card,[data-theme="light"] .explore-card{background:linear-gradient(145deg,#fff,#f3ebea)}
-[data-theme="light"] .tool-card:hover,[data-theme="light"] .explore-card:hover{background:#fff}
-[data-theme="light"] .converter-page{background:radial-gradient(ellipse at 50% 10%,#f6dfe2 0,#f8f3f2 45%,var(--bg) 80%)}
-[data-theme="light"] .converter-card,[data-theme="light"] .go-card{background:linear-gradient(145deg,#fff,#f8eeee);border-color:#e5c9cd;box-shadow:0 20px 65px #7e263412}
-[data-theme="light"] .url-input-wrap,[data-theme="light"] .go-input-wrap,[data-theme="light"] .go-slug-wrap,[data-theme="light"] .go-share-input{background:#fff;border-color:#e3d4d3;color:#251b1d}
-[data-theme="light"] .go-label,[data-theme="light"] .card-label{color:#55484b}
-[data-theme="light"] .go-result,[data-theme="light"] .search-results{background:#fff;border-color:#e5c9cd}
-[data-theme="light"] .go-info,[data-theme="light"] .mini-feature{background:#fff;border-color:#e3d4d3}
-[data-theme="light"] .go-result-icon,[data-theme="light"] .download-screen-icon{background:#fce8eb;border-color:#efc2c9;color:#c92239}
-[data-theme="light"] .spotify-preview{background:#fff}
-[data-theme="light"] .download-screen{background:linear-gradient(145deg,#fff,#f8eeee);border-color:#e5c9cd}
-[data-theme="light"] .download-back-button{color:#251b1d;background:#fff;border-color:#e3d4d3}
-[data-theme="light"] .download-options{background:#fff;border-color:#e3d4d3}
-[data-theme="light"] .download-options button{color:#251b1d}
-[data-theme="light"] .download-options button:hover{background:#fce8eb}
-[data-theme="light"] .search-result{background:#f1e8e8;color:#251b1d}
-[data-theme="light"] .pagination button{background:#fff;color:#251b1d;border-color:#e3d4d3}
-[data-theme="light"] .theme-switch{background:#fff}
-[data-theme="light"] .theme-switch button.is-active{color:#fff}
-[data-theme="light"] .heart-wrap-animation{background:#fff;border-color:#e5c9cd}
-[data-theme="light"] .heart-wrap-stage span{color:#251b1d}
-[data-theme="light"] .heart-wrap-animation p{color:#76676a}
 [data-theme="red"]{color-scheme:dark;--bg:#dc2626;--panel:#191415;--panel-2:#21191b;--line:#38292d;--text:#fff8f7;--muted:#d9bfc1;--soft:#fff0ef;--red:#ffb8c0;--red-bright:#ffd2d7;--red-dark:#7f111b}
 [data-theme="red"] body{background:var(--bg)}
 [data-theme="red"] .converter-page{background:radial-gradient(ellipse at 50% 10%,#f05a5a 0,#dc2626 65%,#c91f27 100%)}
@@ -520,8 +495,6 @@ html, body, body *, body *::before, body *::after {
 .social-card-copy small { overflow:hidden; color:var(--muted); font:10px var(--mono); text-overflow:ellipsis; white-space:nowrap; }
 .social-card-arrow { color:var(--red-bright); font-size:19px; transition:transform .2s; }
 .social-card:hover .social-card-arrow { transform:translate(2px,-2px); }
-[data-theme="light"] .social-card { background:linear-gradient(145deg,#fff,#f3ebea); }
-[data-theme="light"] .social-card:hover { background:#fff; }
 [data-theme="red"] .social-card { background:linear-gradient(145deg,#1c1517,#151112); border-color:#56313a; }
 @media(max-width:600px) { .socials-main { min-height:calc(100svh - 133px); padding:58px 0 68px; } .social-grid { grid-template-columns:1fr; gap:10px; } .social-card { min-height:82px; padding:14px 15px; } .social-card-icon { width:42px; height:42px; } }
 
@@ -553,7 +526,7 @@ html, body, body *, body *::before, body *::after {
 .tiktok-logo { fill:currentColor; stroke:none; filter:drop-shadow(-2px 1px 0 #25f4ee) drop-shadow(2px -1px 0 #fe2c55); }
 .x-card { background:#000; border-color:#292929; }
 .x-logo { fill:currentColor; stroke:none; }
-[data-theme="light"] .social-card, [data-theme="red"] .social-card { color:#fff; }
+[data-theme="red"] .social-card { color:#fff; }
 @media(max-width:650px) { .social-grid { grid-template-columns:1fr; gap:12px; } .social-card { min-height:175px; padding:22px; } .social-logo { width:52px; height:52px; } .social-card-copy strong { font-size:20px; } }
 
 
@@ -586,7 +559,6 @@ html, body, body *, body *::before, body *::after {
 .socials-main .youtube-card { background:#ff0033 !important; }
 .socials-main .tiktok-card { background:#080808 !important; border-color:#333 !important; }
 .socials-main .x-card { background:#000 !important; border-color:#292929 !important; }
-[data-theme="light"] .socials-main .social-card,
 [data-theme="red"] .socials-main .social-card { color:#fff !important; }
 @media(max-width:650px) {
   .socials-main .social-grid { grid-template-columns:1fr; gap:12px; }
@@ -751,3 +723,32 @@ html, body, body *, body *::before, body *::after {
   color:#fff;
 }
 [data-theme="red"] .converter-header .breadcrumb a:hover { color:#fff; opacity:.82; }
+
+
+/* Two-theme switch: dark mode and the red heart theme. */
+.theme-switch { gap:3px; }
+.theme-switch button[data-theme-choice="red"] svg { fill:currentColor; }
+
+/* Restore the converter's red accent icons; the YouTube mark keeps its native colours. */
+[data-theme="red"] .converter-page .mini-feature-icon,
+[data-theme="red"] .converter-page .url-symbol,
+[data-theme="red"] .converter-page .convert-note span,
+[data-theme="red"] .converter-page .download-eyebrow {
+  color:#c92239;
+}
+[data-theme="red"] .converter-page .mini-feature-icon {
+  background:transparent;
+}
+[data-theme="red"] .converter-page .download-screen-icon {
+  color:#c92239;
+  background:#fce8eb;
+  border-color:#efc2c9;
+}
+[data-theme="red"] .converter-page .loading-spinner {
+  border-color:#e4d9da;
+  border-top-color:#c92239;
+}
+[data-theme="red"] .converter-page .url-input-wrap {
+  background:#e8e1e1;
+  border-color:#d6c9ca;
+}
