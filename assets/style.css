@@ -1090,7 +1090,7 @@ html, body, body *, body *::before, body *::after {
 .converter-page .selected-video-author .channel-label { display:block; line-height:14px; }
 
 /* Match the inline heart's baseline placement and strengthen the header navigation. */
-.wordmark-heart { width:12px; height:12px; margin-left:5px; vertical-align:-1px; }
+.wordmark-heart { width:12px; height:12px; margin-left:5px; vertical-align:4px; }
 .header-breadcrumb { font-weight:700; }
 
 /* Keep the converter workspace centered between the header and footer. */
