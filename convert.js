@@ -96,6 +96,8 @@ form.addEventListener("submit", async (event) => {
   event.preventDefault();
   clearError();
   hideLoading();
+  clearInterval(downloadDemoTimer);
+  downloadScreen.hidden = true;
   resultCard.classList.remove("is-visible");
   resultsSection.hidden = true;
   videoPlayer.hidden = true;
