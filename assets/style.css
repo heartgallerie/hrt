@@ -1017,3 +1017,22 @@ html, body, body *, body *::before, body *::after {
   flex-shrink:0;
   margin-top:0;
 }
+
+
+/* Icons for the audio/video format choices. */
+.converter-page .download-options button {
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.converter-page .format-icon {
+  width:15px;
+  height:15px;
+  flex:none;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.7;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  opacity:.85;
+}
