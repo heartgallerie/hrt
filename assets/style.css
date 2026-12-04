@@ -645,3 +645,85 @@ html, body, body *, body *::before, body *::after {
 /* Social card polish */
 .socials-main .spotify-card { background:#079f46 !important; }
 .socials-main .social-card-copy strong { flex-direction:row-reverse; justify-content:flex-end; }
+
+
+/* heart stream — dedicated green identity for Spotify deep links */
+body.stream-page {
+  --bg:#08130d;
+  --panel:#101d15;
+  --panel-2:#17271c;
+  --line:#254a32;
+  --text:#effaf2;
+  --muted:#9ab5a1;
+  --soft:#c9dfcf;
+  --red:#079f46;
+  --red-bright:#20c96b;
+  --red-dark:#056b31;
+  background:radial-gradient(ellipse at 50% 8%,#123c25 0,#0b1a10 42%,#08130d 78%);
+  color:var(--text);
+}
+body.stream-page .site-header { border-bottom-color:#ffffff14; }
+body.stream-page .site-footer { border-top-color:#ffffff14; color:#789482; }
+body.stream-page .wordmark-heart,
+body.stream-page .go-heading h1 span { color:#20c96b; }
+body.stream-page .breadcrumb a:hover,
+body.stream-page .go-link-icon,
+body.stream-page .go-info-icon,
+body.stream-page .go-label span,
+body.stream-page .go-result .eyebrow { color:#20c96b; }
+body.stream-page .go-card {
+  border-color:#245b39;
+  background:linear-gradient(145deg,rgba(16,35,22,.98),rgba(10,23,14,.98));
+  box-shadow:0 25px 90px #0007,0 0 70px #079f4615;
+}
+body.stream-page .go-input-wrap,
+body.stream-page .go-slug-wrap,
+body.stream-page .go-share-input {
+  border-color:#31583c;
+  background:#08130d;
+  color:#effaf2;
+}
+body.stream-page .go-paste { color:#c9dfcf; background:#1b3021; }
+body.stream-page .go-paste:hover { background:#254a32; }
+body.stream-page .go-submit,
+body.stream-page .go-retry { background:#079f46; color:#fff; }
+body.stream-page .go-submit:hover,
+body.stream-page .go-retry:hover { background:#0bb956; }
+body.stream-page .go-result {
+  border-color:#245b39;
+  background:#0b170f;
+}
+body.stream-page .go-result-icon {
+  border-color:#247b45;
+  color:#20c96b;
+  background:#123c25;
+}
+body.stream-page .go-copy {
+  border-color:#247b45;
+  background:#123c25;
+  color:#effaf2;
+}
+body.stream-page .go-copy:hover { background:#195231; }
+body.stream-page .go-web-fallback:hover,
+body.stream-page .go-another:hover,
+body.stream-page .go-info a { color:#20c96b; }
+body.stream-page .go-info {
+  border-color:#254a32;
+  background:#101d15cc;
+}
+body.stream-page .go-customise { border-top-color:#254a32; }
+body.stream-page .go-customise-toggle { color:#c9dfcf; }
+body.stream-page .go-customise-toggle input { accent-color:#079f46; }
+body.stream-page .go-slug-wrap { color:#20c96b; }
+body.stream-page .go-availability[data-state="available"] { color:#86e6a8; }
+body.stream-page .heart-wrap-animation {
+  border-color:#247b45;
+  background:#0b170f;
+}
+body.stream-page .heart-wrap-stage path {
+  stroke:#20c96b;
+  filter:drop-shadow(0 0 9px #079f4670);
+}
+body.stream-page .heart-wrap-animation p { color:#9ab5a1; }
+body.stream-page .theme-switch button.is-active { background:#079f46; }
+body.stream-page ::selection { background:#079f46; color:#fff; }
