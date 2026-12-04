@@ -190,7 +190,7 @@ button, input, select { font: inherit; }
 /* Converter header, search and result refinements */
 .converter-nav-left { display:flex; align-items:center; gap:30px; min-width:0; }
 .header-breadcrumb { white-space:nowrap; }
-.header-breadcrumb .home-heart { color:var(--red); }
+.header-breadcrumb .home-heart { color:var(--text); }
 .converter-heading { padding:58px 0 34px; }
 .converter-heading .eyebrow { display:none; }
 .converter-heading p { margin-top:16px; }
