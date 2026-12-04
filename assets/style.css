@@ -473,3 +473,18 @@ html,body{background:var(--bg);color:var(--text)}
 @media(max-width:700px){.header-tools{gap:8px}.header-tools .header-note{display:none}.theme-switch button{width:26px;height:25px}.explore-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:460px){.site-header.converter-header{height:66px}.header-breadcrumb{font-size:7px;gap:5px}.converter-nav-left{gap:9px}.explore-grid{grid-template-columns:1fr}.spotify-preview img{width:68px;height:68px}}
 @media(prefers-reduced-motion:reduce){.heart-wrap-stage path,.heart-wrap-stage span{animation-duration:.01ms;animation-iteration-count:1}}
+
+
+/* Theme controls and smooth colour changes */
+.theme-switch button { font-size:17px; line-height:1; }
+.theme-switch button[data-theme-choice="dark"] { font-size:19px; }
+.url-symbol { display:grid; place-items:center; flex:none; }
+.url-symbol svg { width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+html, body, body *, body *::before, body *::after {
+  transition-property: color, background-color, border-color, box-shadow, fill, stroke;
+  transition-duration: .32s;
+  transition-timing-function: ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  html, body, body *, body *::before, body *::after { transition-duration: .01ms !important; }
+}
