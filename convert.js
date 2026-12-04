@@ -4,6 +4,8 @@ const searchButton = document.querySelector("#convert-button");
 const pasteButton = document.querySelector("#paste-button");
 const resultCard = document.querySelector("#result-card");
 const errorBox = document.querySelector("#convert-error");
+const loadingBox = document.querySelector("#search-loading");
+const loadingMessage = document.querySelector("#loading-message");
 const titleNode = document.querySelector("#video-title");
 const authorNode = document.querySelector("#video-author");
 const thumbnail = document.querySelector("#video-thumbnail");
@@ -37,6 +39,12 @@ function getYouTubeId(value) {
   if (["shorts", "embed", "live", "v"].includes(parts[0])) return parts[1] || null;
   return null;
 }
+
+function setLoading(message) {
+  loadingMessage.textContent = message;
+  loadingBox.hidden = false;
+}
+function hideLoading() { loadingBox.hidden = true; }
 
 function showError(message) {
   errorBox.textContent = message;
@@ -75,18 +83,20 @@ function selectVideo(video) {
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   clearError();
+  hideLoading();
   resultCard.classList.remove("is-visible");
   resultsSection.hidden = true;
   videoPlayer.hidden = true;
   const value = input.value.trim();
   if (!value) { showError("Paste a YouTube link or type something to search."); return; }
   const id = getYouTubeId(value);
+  setLoading(id ? "Loading video details…" : "Searching YouTube…");
   if (id) {
     searchButton.disabled = true;
     searchButton.textContent = "Loading…";
     try { selectVideo(await fetchVideo(id)); }
     catch (error) { showError(error.message || "Couldn't load that YouTube video."); }
-    finally { searchButton.disabled = false; searchButton.textContent = "Search"; }
+    finally { hideLoading(); searchButton.disabled = false; searchButton.textContent = "Search"; }
     return;
   }
   await searchYouTube(value);
@@ -106,6 +116,7 @@ pasteButton.addEventListener("click", async () => {
 // Search the currently maintained public Invidious instances. Results are normalized
 // defensively because some instances omit the optional "type" field.
 async function searchYouTube(query) {
+  setLoading("Searching YouTube…");
   searchButton.disabled = true;
   searchButton.textContent = "Searching…";
   const instances = [
@@ -157,6 +168,7 @@ async function searchYouTube(query) {
   } catch (error) {
     showError(error.message || "Search failed. Please try again.");
   } finally {
+    hideLoading();
     searchButton.disabled = false;
     searchButton.textContent = "Search";
   }
@@ -170,11 +182,11 @@ function renderPage() {
     const card = document.createElement("button");
     card.type = "button";
     card.className = "search-result";
-    card.innerHTML = '<span class="search-result-image"><img alt=""><span class="play-overlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 10 6-10 6z"/></svg></span></span><span class="search-result-title"></span><span class="search-result-author"></span>';
+    card.innerHTML = '<span class="search-result-image"><img alt=""><span class="play-overlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 10 6-10 6z"/></svg></span></span><span class="search-result-title"></span><span class="search-result-author"><svg class="youtube-channel-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8Z"/><path class="youtube-play" d="m9.6 15.5 6.2-3.5-6.2-3.5z"/></svg><span class="channel-label"></span></span>';
     card.querySelector("img").src = video.thumbnail;
     card.querySelector("img").alt = `Thumbnail for ${video.title}`;
     card.querySelector(".search-result-title").textContent = video.title;
-    card.querySelector(".search-result-author").textContent = video.author;
+    card.querySelector(".channel-label").textContent = video.author;
     card.addEventListener("click", () => selectVideo(video));
     resultsGrid.append(card);
   });
