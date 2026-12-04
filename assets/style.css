@@ -1116,12 +1116,10 @@ html, body, body *, body *::before, body *::after {
   border-color:#493037;
 }
 
-/* Keep HOME and its heart in sync, including the hover highlight. */
-.home-page .header-breadcrumb {
-  transition:color .2s;
-}
+/* HOME breadcrumb: match the muted navigation colour and hover as one word. */
+.home-page .header-breadcrumb,
 .home-page .header-breadcrumb .home-heart {
-  color:inherit;
+  color:#796b70;
   transition:color .2s;
 }
 .home-page .header-breadcrumb:hover,
