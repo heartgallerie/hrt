@@ -851,3 +851,22 @@ html, body, body *, body *::before, body *::after {
 [data-theme="red"] .converter-page .option-box select {
   color:#fff;
 }
+
+
+/* Restore the softer dark text on the search input and the two feature cards. */
+[data-theme="red"] .converter-page .url-input-wrap input::placeholder {
+  color:#9b858a;
+  opacity:1;
+}
+[data-theme="red"] .converter-page .paste-hint {
+  color:#826d73;
+}
+[data-theme="red"] .converter-page .icon-button {
+  color:#76676a;
+}
+[data-theme="red"] .converter-page .icon-button:hover {
+  color:#251b1d;
+}
+[data-theme="red"] .converter-page .mini-feature p {
+  color:#76676a;
+}
