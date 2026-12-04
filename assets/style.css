@@ -1029,10 +1029,7 @@ html, body, body *, body *::before, body *::after {
   width:15px;
   height:15px;
   flex:none;
-  fill:none;
-  stroke:currentColor;
-  stroke-width:1.7;
-  stroke-linecap:round;
-  stroke-linejoin:round;
-  opacity:.85;
+  fill:currentColor;
+  stroke:none;
+  opacity:.95;
 }
