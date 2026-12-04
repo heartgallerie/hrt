@@ -9,6 +9,7 @@ const authorNode = document.querySelector("#video-author");
 const thumbnail = document.querySelector("#video-thumbnail");
 const downloadButton = document.querySelector("#download-button");
 const downloadOptions = document.querySelector("#download-options");
+const downloadToggle = document.querySelector("#download-toggle");
 const videoPlayer = document.querySelector("#video-player-wrap");
 const resultsSection = document.querySelector("#search-results");
 const resultsGrid = document.querySelector("#results-grid");
@@ -20,6 +21,7 @@ const resultsCount = document.querySelector("#results-count");
 let selectedVideoId = null;
 let searchItems = [];
 let currentPage = 1;
+let selectedFormat = "mp3";
 const PAGE_SIZE = 6;
 
 function getYouTubeId(value) {
@@ -59,9 +61,14 @@ function selectVideo(video) {
   videoPlayer.hidden = true;
   videoPlayer.replaceChildren();
   resultCard.classList.add("is-visible");
-  downloadButton.firstChild.textContent = "Download MP3 ";
+  selectedFormat = "mp3";
+  downloadButton.textContent = "Download MP3";
   downloadOptions.hidden = true;
-  downloadButton.setAttribute("aria-expanded", "false");
+  downloadToggle.setAttribute("aria-expanded", "false");
+  const playButton = document.querySelector("#play-video");
+  playButton.setAttribute("aria-label", "Play video preview");
+  playButton.dataset.playing = "false";
+  playButton.querySelector(".play-overlay").innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 10 6-10 6z"/></svg>';
   resultCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
@@ -96,35 +103,63 @@ pasteButton.addEventListener("click", async () => {
   } catch (error) { showError(error.message || "Couldn't read the clipboard. Use Ctrl+V to paste."); }
 });
 
-// Search uses a public Invidious-compatible API endpoint. Availability/CORS can vary by instance.
+// Search the currently maintained public Invidious instances. Results are normalized
+// defensively because some instances omit the optional "type" field.
 async function searchYouTube(query) {
   searchButton.disabled = true;
   searchButton.textContent = "Searching…";
+  const instances = [
+    "https://inv.nadeko.net",
+    "https://invidious.nerdvpn.de",
+    "https://yt.chocolatemoo53.com",
+    "https://invidious.tiekoetter.com"
+  ];
   try {
-    const endpoints = ["https://inv.nadeko.net/api/v1/search", "https://invidious.nerdvpn.de/api/v1/search", "https://invidious.privacyredirect.com/api/v1/search"];
     let data = null;
-    for (const endpoint of endpoints) {
+    const failures = [];
+    for (const instance of instances) {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 7000);
       try {
-        const response = await fetch(`${endpoint}?q=${encodeURIComponent(query)}&type=video`);
-        if (!response.ok) continue;
-        data = await response.json();
+        const url = new URL("/api/v1/search", instance);
+        url.searchParams.set("q", query);
+        url.searchParams.set("type", "video");
+        url.searchParams.set("page", "1");
+        const response = await fetch(url, { signal: controller.signal, headers: { Accept: "application/json" } });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const payload = await response.json();
+        const list = Array.isArray(payload) ? payload : payload?.results;
+        if (!Array.isArray(list)) throw new Error("Unexpected search response");
+        data = list;
         break;
-      } catch { /* try the next public instance */ }
+      } catch (error) {
+        failures.push(error.message || "Request failed");
+      } finally {
+        clearTimeout(timeout);
+      }
     }
-    if (!Array.isArray(data)) throw new Error("YouTube search is temporarily unavailable. You can still paste a direct video link.");
-    searchItems = data.filter(item => item.type === "video" && item.videoId).map(item => ({
+    if (!Array.isArray(data)) {
+      throw new Error("YouTube search services aren't responding right now. Try again, or paste a direct YouTube video link.");
+    }
+    searchItems = data.filter(item => item && item.videoId && (item.type === "video" || !item.type)).map(item => ({
       id: item.videoId,
       title: item.title || "YouTube video",
-      author: item.author || "YouTube",
-      thumbnail: (item.videoThumbnails || []).find(image => image.quality === "medium")?.url || item.videoThumbnails?.[0]?.url || `https://i.ytimg.com/vi/${item.videoId}/hqdefault.jpg`
+      author: item.author || item.authorName || "YouTube",
+      thumbnail: (item.videoThumbnails || []).find(image => image.quality === "medium")?.url ||
+        item.videoThumbnails?.[0]?.url || `https://i.ytimg.com/vi/${item.videoId}/hqdefault.jpg`
     }));
     if (!searchItems.length) throw new Error("No videos found for that search.");
     currentPage = 1;
     resultCard.classList.remove("is-visible");
     resultsSection.hidden = false;
     renderPage();
-  } catch (error) { showError(error.message || "Search failed. Try again in a moment."); }
-  finally { searchButton.disabled = false; searchButton.textContent = "Search"; }
+    resultsSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  } catch (error) {
+    showError(error.message || "Search failed. Please try again.");
+  } finally {
+    searchButton.disabled = false;
+    searchButton.textContent = "Search";
+  }
 }
 
 function renderPage() {
@@ -152,8 +187,18 @@ function renderPage() {
 previousPage.addEventListener("click", () => { if (currentPage > 1) { currentPage--; renderPage(); } });
 nextPage.addEventListener("click", () => { if (currentPage * PAGE_SIZE < searchItems.length) { currentPage++; renderPage(); } });
 
-document.querySelector("#play-video").addEventListener("click", () => {
+const playButton = document.querySelector("#play-video");
+playButton.addEventListener("click", () => {
   if (!selectedVideoId) return;
+  const isPlaying = playButton.dataset.playing === "true";
+  if (isPlaying) {
+    videoPlayer.replaceChildren();
+    videoPlayer.hidden = true;
+    playButton.dataset.playing = "false";
+    playButton.setAttribute("aria-label", "Play video preview");
+    playButton.querySelector(".play-overlay").innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 10 6-10 6z"/></svg>';
+    return;
+  }
   const frame = document.createElement("iframe");
   frame.src = `https://www.youtube-nocookie.com/embed/${selectedVideoId}?autoplay=1&rel=0`;
   frame.title = "YouTube video player";
@@ -161,21 +206,33 @@ document.querySelector("#play-video").addEventListener("click", () => {
   frame.allowFullscreen = true;
   videoPlayer.replaceChildren(frame);
   videoPlayer.hidden = false;
+  playButton.dataset.playing = "true";
+  playButton.setAttribute("aria-label", "Close video preview");
+  playButton.querySelector(".play-overlay").innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
 });
 
 downloadButton.addEventListener("click", () => {
+  showError(`The ${selectedFormat.toUpperCase()} download service isn't connected yet.`);
+});
+downloadToggle.addEventListener("click", () => {
   const open = downloadOptions.hidden;
   downloadOptions.hidden = !open;
-  downloadButton.setAttribute("aria-expanded", String(open));
+  downloadToggle.setAttribute("aria-expanded", String(open));
 });
 downloadOptions.addEventListener("click", event => {
   const option = event.target.closest("[data-format]");
   if (!option) return;
-  const format = option.dataset.format.toUpperCase();
-  downloadButton.firstChild.textContent = `Download ${format} `;
+  selectedFormat = option.dataset.format;
+  downloadButton.textContent = `Download ${selectedFormat.toUpperCase()}`;
   downloadOptions.hidden = true;
-  downloadButton.setAttribute("aria-expanded", "false");
-  showError(`The ${format} download service isn't connected yet. Your selected format is saved in the interface.`);
+  downloadToggle.setAttribute("aria-expanded", "false");
+  clearError();
+});
+document.addEventListener("click", event => {
+  if (!event.target.closest("#download-menu")) {
+    downloadOptions.hidden = true;
+    downloadToggle.setAttribute("aria-expanded", "false");
+  }
 });
 document.addEventListener("click", event => {
   if (!event.target.closest("#download-menu")) {
