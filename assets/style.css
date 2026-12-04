@@ -1037,12 +1037,15 @@ html, body, body *, body *::before, body *::after {
 }
 
 
-/* Key and BPM action beneath the download control. */
+/* Key and BPM action above the download control. */
 .converter-page .key-bpm-button {
-  display:block;
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:10px;
   width:100%;
   min-height:40px;
-  margin-top:8px;
+  margin:0 0 8px;
   padding:0 14px;
   border:1px solid #493030;
   border-radius:11px;
@@ -1065,4 +1068,15 @@ html, body, body *, body *::before, body *::after {
   color:var(--muted);
   font-size:10px;
   line-height:1.45;
+}
+
+.converter-page .key-bpm-icon {
+  width:17px;
+  height:17px;
+  flex:none;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
 }
