@@ -963,3 +963,57 @@ html, body, body *, body *::before, body *::after {
 [data-theme="red"] .converter-page .download-options button:hover {
   background:rgba(255,255,255,.12);
 }
+
+
+/* Final heart.mp3 refinements: dark download control, frosted duration tags, bottom footer. */
+[data-theme="red"] .converter-page .download-control {
+  background:#211819;
+  border:1px solid #493030;
+  box-shadow:0 5px 16px #0002;
+}
+[data-theme="red"] .converter-page .download-control .download-button {
+  color:#f5eeee;
+  background:transparent;
+}
+[data-theme="red"] .converter-page .download-toggle {
+  color:#f5eeee;
+  border-left-color:#493030;
+  background:transparent;
+}
+[data-theme="red"] .converter-page .download-toggle:hover {
+  background:rgba(255,255,255,.09);
+}
+.converter-page .search-result-image,
+.converter-page .video-thumb-button {
+  position:relative;
+}
+.video-duration {
+  position:absolute;
+  right:7px;
+  bottom:7px;
+  z-index:2;
+  padding:4px 6px;
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:6px;
+  color:#fff;
+  background:rgba(12,10,11,.62);
+  -webkit-backdrop-filter:blur(9px);
+  backdrop-filter:blur(9px);
+  font:9px/1.1 var(--mono);
+  letter-spacing:.02em;
+  text-shadow:0 1px 2px #0008;
+  pointer-events:none;
+}
+.video-duration[hidden] { display:none; }
+.converter-page {
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+.converter-page .converter-main {
+  flex:1 0 auto;
+}
+.converter-page .converter-footer {
+  flex-shrink:0;
+  margin-top:0;
+}
