@@ -779,3 +779,28 @@ html, body, body *, body *::before, body *::after {
 [data-theme="red"] .converter-page .mini-feature p { font-size:11px; }
 [data-theme="red"] .converter-page .search-result-title { font-size:12px; }
 [data-theme="red"] .converter-page .mini-feature strong { font-size:12px; }
+
+/* Keep the converter's outer panel hidden until there is something to show. */
+[data-theme="red"] .converter-page .converter-card {
+  padding:0;
+  border-color:transparent;
+  background:transparent;
+  box-shadow:none;
+}
+[data-theme="red"] .converter-page .converter-card:has(.search-loading:not([hidden])),
+[data-theme="red"] .converter-page .converter-card:has(.search-results:not([hidden])),
+[data-theme="red"] .converter-page .converter-card:has(.result-card.is-visible),
+[data-theme="red"] .converter-page .converter-card:has(.download-screen:not([hidden])) {
+  padding:22px;
+  border-color:#e5c9cd;
+  background:linear-gradient(145deg,#fff,#f8eeee);
+  box-shadow:0 20px 65px #7e263412;
+}
+@media(max-width:700px) {
+  [data-theme="red"] .converter-page .converter-card:has(.search-loading:not([hidden])),
+  [data-theme="red"] .converter-page .converter-card:has(.search-results:not([hidden])),
+  [data-theme="red"] .converter-page .converter-card:has(.result-card.is-visible),
+  [data-theme="red"] .converter-page .converter-card:has(.download-screen:not([hidden])) {
+    padding:15px;
+  }
+}
