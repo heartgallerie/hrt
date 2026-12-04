@@ -30,7 +30,7 @@
         <div class="url-input-wrap">
           <input id="youtube-url" type="text" inputmode="url" aria-label="YouTube URL or search" placeholder="Paste a YouTube link or search videos…" autocomplete="off">
           <button class="icon-button" id="paste-button" type="button" aria-label="Paste from clipboard" title="Paste from clipboard">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="4" width="12" height="16" rx="2"/><path d="M8 8H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-1M10 4h8M10 2h4v4h-4z"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5h8.5A2.5 2.5 0 0 1 19 8v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V8a2.5 2.5 0 0 1 2.5-2.5"/><path d="M9 5.5V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M9 11h6M9 15h6"/></svg>
           </button>
           <button class="search-button" id="convert-button" type="submit">Search</button>
         </div>
@@ -48,7 +48,12 @@
             <span id="video-author">Channel name</span>
           </div>
           <div class="download-menu" id="download-menu">
-            <button class="download-button" id="download-button" type="button" aria-haspopup="true" aria-expanded="false">Download MP3 <span class="download-chevron">⌄</span></button>
+            <div class="download-control">
+              <button class="download-button" id="download-button" type="button">Download MP3</button>
+              <button class="download-toggle" id="download-toggle" type="button" aria-label="Choose download format" aria-haspopup="true" aria-expanded="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+              </button>
+            </div>
             <div class="download-options" id="download-options" hidden>
               <button type="button" data-format="mp3">MP3 · audio</button>
               <button type="button" data-format="wav">WAV · audio</button>
