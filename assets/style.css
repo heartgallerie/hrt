@@ -1088,4 +1088,21 @@ html, body, body *, body *::before, body *::after {
 .converter-page .selected-video-author { align-items:center; line-height:14px; }
 .converter-page .selected-video-author .youtube-channel-icon { display:block; align-self:center; }
 .converter-page .selected-video-author .channel-label { display:block; line-height:14px; }
-.wordmark-heart { width:11px; height:11px; }
+
+/* Match the inline heart's baseline placement and strengthen the header navigation. */
+.wordmark-heart { width:12px; height:12px; margin-left:5px; vertical-align:-1px; }
+.header-breadcrumb { font-weight:700; }
+
+/* Keep the converter workspace centered between the header and footer. */
+.converter-page .converter-main {
+  flex:1 0 auto;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:24px 0 48px;
+}
+.converter-page .converter-heading { width:100%; padding:0 0 30px; }
+@media(max-width:650px) {
+  .converter-page .converter-main { padding:30px 0 42px; }
+  .converter-page .converter-heading { padding-bottom:25px; }
+}
