@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d0e">
+  <meta name="description" content="A Spotify link, shared with hrt.">
+  <title>heart go — hrt</title>
+  <link rel="icon" href="/assets/heart.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/go.js" defer></script>
+</head>
+<body class="go-page">
+  <header class="site-header">
+    <a class="wordmark" href="/" aria-label="hrt home">hrt<span class="wordmark-heart">♥</span></a>
+    <span class="header-note">a little link from hrt</span>
+  </header>
+  <main class="page-shell go-main">
+    <section class="go-heading">
+      <p class="eyebrow">A LITTLE SPOTIFY LINK</p>
+      <h1>heart <span>go.</span></h1>
+      <p>one link, straight to the music.</p>
+    </section>
+    <section class="go-card">
+      <form id="go-form" hidden></form>
+      <section class="go-result go-shared-result" id="go-result" aria-live="polite">
+        <div class="go-result-icon" aria-hidden="true">♡</div>
+        <p class="eyebrow">SHARED WITH HRT</p>
+        <h2 id="go-result-title">Opening Spotify…</h2>
+        <p class="go-result-copy" id="go-result-copy">Getting your Spotify link…</p>
+        <label class="go-label go-generated-label" for="go-share-link">THIS LINK</label>
+        <div class="go-share-row">
+          <input class="go-share-input" id="go-share-link" type="text" readonly aria-label="This hrt link">
+          <button class="go-copy" id="go-copy" type="button">copy link</button>
+        </div>
+        <div class="go-open-actions">
+          <button class="go-retry" id="go-retry" type="button">open Spotify app ↗</button>
+          <a class="go-web-fallback" id="go-web-fallback" href="#" target="_blank" rel="noopener">open Spotify website instead</a>
+        </div>
+        <p class="go-tip" id="go-tip">If the app doesn't open, use the Spotify website fallback.</p>
+      </section>
+    </section>
+    <div class="go-info"><div class="go-info-icon">♡</div><div><strong>made with hrt go</strong><p>Want a link of your own? <a href="/go/">create one here</a>.</p></div></div>
+  </main>
+  <footer class="site-footer"><span>hrt.us.mw</span><span>♡</span></footer>
+</body>
+</html>
