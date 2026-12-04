@@ -30,11 +30,15 @@
         <div class="url-input-wrap">
           <input id="youtube-url" type="text" inputmode="url" aria-label="YouTube URL or search" placeholder="Paste a YouTube link or search videos…" autocomplete="off">
           <button class="icon-button" id="paste-button" type="button" aria-label="Paste from clipboard" title="Paste from clipboard">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5h8.5A2.5 2.5 0 0 1 19 8v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V8a2.5 2.5 0 0 1 2.5-2.5"/><path d="M9 5.5V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M9 11h6M9 15h6"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2"/><path d="M12 12v5m-2-2 2 2 2-2"/></svg>
           </button>
           <button class="search-button" id="convert-button" type="submit">Search</button>
         </div>
       </form>
+      <div class="search-loading" id="search-loading" role="status" aria-live="polite" aria-atomic="true" hidden>
+        <span class="loading-spinner" aria-hidden="true"></span>
+        <span id="loading-message">Searching YouTube…</span>
+      </div>
       <p class="convert-error" id="convert-error" role="alert"></p>
       <section class="result-card" id="result-card" aria-live="polite" aria-label="Selected video">
         <div class="card-label"><span>02 / selected video</span><span id="video-source">YOUTUBE</span></div>
