@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#100d0e">
-  <meta name="description" content="Open Spotify links directly in the Spotify app.">
+  <meta name="description" content="Create short, shareable Spotify links with hrt.">
   <title>heart go — hrt</title>
   <link rel="icon" href="/assets/heart.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/style.css">
@@ -18,9 +18,9 @@
   <main class="page-shell go-main">
     <nav class="breadcrumb"><a href="/">home</a><span class="slash">/</span><a href="/tools/">tools</a><span class="slash">/</span><span>go</span></nav>
     <section class="go-heading">
-      <p class="eyebrow">TOOL_002 — SPOTIFY LINK OPENER</p>
+      <p class="eyebrow">TOOL_002 — SPOTIFY LINK MAKER</p>
       <h1>heart <span>go.</span></h1>
-      <p>got a Spotify link that keeps opening in a browser? drop it here and try opening it straight in the app.</p>
+      <p>make short, shareable links that try to open Spotify directly in the app.</p>
     </section>
 
     <section class="go-card" aria-label="Open Spotify link">
@@ -32,33 +32,41 @@
             <input id="spotify-url" name="spotify-url" type="url" inputmode="url" autocomplete="url" placeholder="https://open.spotify.com/track/..." required>
             <button class="go-paste" id="go-paste" type="button" aria-label="Paste link" title="Paste link">paste</button>
           </div>
-          <button class="go-submit" type="submit">open <span>↗</span></button>
+          <button class="go-submit" id="go-submit" type="submit">create link <span>↗</span></button>
+        </div>
+        <div class="go-customise">
+          <label class="go-customise-toggle"><input id="customise-link" type="checkbox"> <span>customise link</span></label>
+          <div class="go-slug-field" id="go-slug-field" hidden>
+            <label class="go-label" for="go-slug">CUSTOM SLUG <span>3–40 CHARACTERS</span></label>
+            <div class="go-slug-wrap"><span>hrt.us.mw/g/</span><input id="go-slug" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="40" placeholder="your-song-name"></div>
+            <p class="go-availability" id="go-availability" aria-live="polite">Use lowercase letters, numbers and hyphens.</p>
+          </div>
         </div>
         <p class="go-error" id="go-error" role="alert" hidden></p>
       </form>
 
       <section class="go-result" id="go-result" hidden aria-live="polite">
         <div class="go-result-icon" aria-hidden="true">♡</div>
-        <p class="eyebrow">LINK READY</p>
-        <h2 id="go-result-title">Ready to open Spotify</h2>
-        <p class="go-result-copy" id="go-result-copy">Trying to open the Spotify app…</p>
+        <p class="eyebrow">LINK CREATED</p>
+        <h2 id="go-result-title">Your link is ready</h2>
+        <p class="go-result-copy" id="go-result-copy">Copy your hrt link and share it anywhere.</p>
         <label class="go-label go-generated-label" for="go-share-link">YOUR SHAREABLE LINK</label>
         <div class="go-share-row">
           <input class="go-share-input" id="go-share-link" type="text" readonly aria-label="Generated heart go link">
           <button class="go-copy" id="go-copy" type="button">copy link</button>
         </div>
         <div class="go-open-actions">
-          <button class="go-retry" id="go-retry" type="button">try opening Spotify <span>↗</span></button>
+          <button class="go-retry" id="go-retry" type="button">open Spotify now <span>↗</span></button>
           <a class="go-web-fallback" id="go-web-fallback" href="#" target="_blank" rel="noopener">open Spotify website instead</a>
         </div>
         <button class="go-another" id="go-another" type="button">make another link</button>
-        <p class="go-tip" id="go-tip">Share this hrt link anywhere. It will try the Spotify app first, then send visitors to Spotify on the web if the app doesn't open.</p>
+        <p class="go-tip" id="go-tip">Your link will try the Spotify app first, then open Spotify on the web if needed.</p>
       </section>
     </section>
 
     <div class="go-info">
       <div class="go-info-icon">♡</div>
-      <div><strong>made for in-app browsers</strong><p>Instagram and other apps sometimes keep Spotify links inside their own browser. heart go gives your device a direct app link to try instead.</p></div>
+      <div><strong>short by default, yours if you want</strong><p>Every link gets a random short code. You can also choose a custom ending, as long as it hasn't already been taken.</p></div>
     </div>
     <a class="text-link go-back" href="/tools/"><span>back to tools</span><span class="link-arrow">↗</span></a>
   </main>
