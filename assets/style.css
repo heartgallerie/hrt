@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root {
   color-scheme: dark;
@@ -12,8 +12,8 @@
   --red: #f04458;
   --red-bright: #ff6677;
   --red-dark: #7e2634;
-  --mono: 'DM Mono', monospace;
-  --sans: 'Space Grotesk', sans-serif;
+  --mono: 'Inter', sans-serif;
+  --sans: 'Inter', sans-serif;
 }
 * { box-sizing: border-box; }
 html { min-height: 100%; background: var(--bg); }
