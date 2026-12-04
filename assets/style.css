@@ -580,7 +580,7 @@ html, body, body *, body *::before, body *::after {
 .socials-main .social-card-copy strong { color:#fff; font-size:21px; font-weight:600; letter-spacing:-.04em; }
 .socials-main .social-card-copy b { color:#ffffff; font-family:var(--sans); font-size:17px; font-weight:700; letter-spacing:-.025em; }
 .socials-main .instagram-card { background:linear-gradient(135deg,#833ab4 0%,#c13584 35%,#e1306c 62%,#f77737 100%) !important; }
-.socials-main .spotify-card { background:#1ed760 !important; }
+.socials-main .spotify-card { background:#145c32 !important; }
 .socials-main .soundcloud-card { background:#ff5500 !important; }
 .socials-main .apple-card { background:linear-gradient(135deg,#fa233b,#fb5c74 52%,#a72de3) !important; }
 .socials-main .youtube-card { background:#ff0033 !important; }
