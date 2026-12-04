@@ -5,16 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#100d0e">
   <meta name="description" content="A Spotify link, shared with hrt.">
-  <title>heart go — hrt</title>
+  <title>heart go — hrt ♡</title>
   <link rel="icon" href="/assets/heart.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/style.css">
   <script src="/g.js" defer></script>
 </head>
 <body class="go-page">
-  <header class="site-header">
-    <a class="wordmark" href="/" aria-label="hrt home">hrt<span class="wordmark-heart">♥</span></a>
-    <span class="header-note">a little link from hrt</span>
-  </header>
+  <header class="site-header converter-header"><div class="converter-nav-left"><a class="wordmark" href="/" aria-label="hrt home">hrt<span class="wordmark-heart">♡</span></a><nav class="breadcrumb header-breadcrumb" aria-label="Breadcrumb"><a href="/">home</a><span class="slash">/</span><span>stream</span></nav></div><div class="header-tools"><span class="header-note">a little corner of the internet</span><div class="theme-switch" role="group" aria-label="Colour theme"><button type="button" data-theme-choice="dark" aria-label="Dark theme" title="Dark">◐</button><button type="button" data-theme-choice="light" aria-label="Light theme" title="Light">☼</button><button type="button" data-theme-choice="red" aria-label="Red theme" title="Red">♥</button></div></div></header>
   <main class="page-shell go-main">
     <section class="go-heading">
       <p class="eyebrow">A LITTLE SPOTIFY LINK</p>
@@ -24,7 +21,7 @@
     <section class="go-card">
       <form id="go-form" hidden></form>
       <section class="go-result go-shared-result" id="go-result" aria-live="polite">
-        <div class="go-result-icon" aria-hidden="true">♡</div>
+        <div class="go-result-icon" aria-hidden="true">♡</div><div class="spotify-preview" id="spotify-preview" hidden><img id="spotify-cover" alt="Spotify cover artwork"><div><strong id="spotify-title"></strong><span id="spotify-creator"></span></div></div>
         <p class="eyebrow">SHARED WITH HRT</p>
         <h2 id="go-result-title">Opening Spotify…</h2>
         <p class="go-result-copy" id="go-result-copy">Getting your Spotify link…</p>
