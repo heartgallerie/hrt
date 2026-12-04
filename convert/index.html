@@ -45,6 +45,11 @@
             <span class="selected-video-author" id="video-author"><svg class="youtube-channel-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8Z"/><path class="youtube-play" d="m9.6 15.5 6.2-3.5-6.2-3.5z"/></svg><span class="channel-label">Channel name</span></span>
           </div>
           <div class="download-menu" id="download-menu">
+            <button class="key-bpm-button" id="key-bpm-button" type="button">
+              <svg class="key-bpm-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h2l2.2-6 3.2 12 3.2-12 3.2 12 2.2-6H22"/></svg>
+              <span>Key &amp; BPM</span>
+            </button>
+            <p class="key-bpm-message" id="key-bpm-message" role="status" hidden>Key &amp; BPM analysis isn't connected yet.</p>
             <div class="download-control">
               <button class="download-button" id="download-button" type="button">Download MP3</button>
               <button class="download-toggle" id="download-toggle" type="button" aria-label="Choose download format" aria-haspopup="true" aria-expanded="false">
@@ -58,8 +63,6 @@
               <button type="button" data-format="webm"><svg class="format-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11a2 2 0 0 1 2 2v1.2l3.4-2.27A1 1 0 0 1 22 6.76v10.48a1 1 0 0 1-1.6.8L17 15.8V17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm5 3.5v7l6-3.5-6-3.5Z"/></svg><span>WEBM · video/audio</span></button>
               <button type="button" data-format="mp4"><svg class="format-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11a2 2 0 0 1 2 2v1.2l3.4-2.27A1 1 0 0 1 22 6.76v10.48a1 1 0 0 1-1.6.8L17 15.8V17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm5 3.5v7l6-3.5-6-3.5Z"/></svg><span>MP4 · video</span></button>
             </div>
-            <button class="key-bpm-button" id="key-bpm-button" type="button">Key &amp; BPM</button>
-            <p class="key-bpm-message" id="key-bpm-message" role="status" hidden>Key &amp; BPM analysis isn't connected yet.</p>
           </div>
         </div>
         <div class="video-player-wrap" id="video-player-wrap" hidden></div>
@@ -84,10 +87,6 @@
           <button type="button" id="next-page" disabled>Next →</button>
         </div>
       </section>
-    </section>
-    <section class="converter-lower" aria-label="Planned features">
-      <div class="mini-feature"><span class="mini-feature-icon">〰</span><div><strong>waveform player</strong><p>preview your audio and seek through it.</p></div></div>
-      <div class="mini-feature"><span class="mini-feature-icon">⌁</span><div><strong>music details</strong><p>BPM, key and file information in one place.</p></div></div>
     </section>
   </main>
   <footer class="site-footer converter-footer"><span>heart.mp3</span><span>made with ♡ by heartgallerie</span></footer>
