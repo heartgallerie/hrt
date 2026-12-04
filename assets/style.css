@@ -555,3 +555,43 @@ html, body, body *, body *::before, body *::after {
 .x-logo { fill:currentColor; stroke:none; }
 [data-theme="light"] .social-card, [data-theme="red"] .social-card { color:#fff; }
 @media(max-width:650px) { .social-grid { grid-template-columns:1fr; gap:12px; } .social-card { min-height:175px; padding:22px; } .social-logo { width:52px; height:52px; } .social-card-copy strong { font-size:20px; } }
+
+
+/* Social cards: fixed platform branding, independent of site theme */
+.socials-main .social-grid { max-width:900px; }
+.socials-main .social-card {
+  min-height:205px;
+  padding:24px 26px;
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  justify-content:space-between;
+  gap:20px;
+  color:#fff !important;
+  border:1px solid transparent !important;
+  border-radius:20px;
+  box-shadow:0 10px 30px #0002;
+}
+.socials-main .social-card:hover { color:#fff !important; filter:brightness(1.08); }
+.social-brand-row { display:flex; align-items:flex-start; justify-content:space-between; width:100%; }
+.socials-main .social-logo { display:block; width:56px; height:56px; object-fit:contain; filter:none; }
+.socials-main .social-card-arrow { position:static; color:#fff; font-size:24px; }
+.socials-main .social-card-copy { display:flex; flex-direction:column; gap:5px; }
+.socials-main .social-card-copy strong { color:#fff; font-size:21px; font-weight:600; letter-spacing:-.04em; }
+.socials-main .social-card-copy b { color:#ffffff; font-family:var(--sans); font-size:17px; font-weight:700; letter-spacing:-.025em; }
+.socials-main .instagram-card { background:linear-gradient(135deg,#833ab4 0%,#c13584 35%,#e1306c 62%,#f77737 100%) !important; }
+.socials-main .spotify-card { background:#1ed760 !important; }
+.socials-main .soundcloud-card { background:#ff5500 !important; }
+.socials-main .apple-card { background:linear-gradient(135deg,#fa233b,#fb5c74 52%,#a72de3) !important; }
+.socials-main .youtube-card { background:#ff0033 !important; }
+.socials-main .tiktok-card { background:#080808 !important; border-color:#333 !important; }
+.socials-main .x-card { background:#000 !important; border-color:#292929 !important; }
+[data-theme="light"] .socials-main .social-card,
+[data-theme="red"] .socials-main .social-card { color:#fff !important; }
+@media(max-width:650px) {
+  .socials-main .social-grid { grid-template-columns:1fr; gap:12px; }
+  .socials-main .social-card { min-height:175px; padding:22px; }
+  .socials-main .social-logo { width:50px; height:50px; }
+  .socials-main .social-card-copy strong { font-size:20px; }
+  .socials-main .social-card-copy b { font-size:16px; }
+}
