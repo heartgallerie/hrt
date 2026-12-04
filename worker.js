@@ -28,7 +28,7 @@ function randomCode(length = 5) {
 async function asset(request, env, path) {
   const url = new URL(request.url);
   url.pathname = path;
-  return env.ASSETS.fetch(new Request(url, request));
+  return env.ASSETS.fetch(new Request(url, { headers: request.headers }));
 }
 
 export default {
