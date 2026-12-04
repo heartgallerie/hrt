@@ -270,3 +270,18 @@ button, input, select { font: inherit; }
  .download-control .download-button { flex:1; width:auto; justify-content:center; }
  .download-toggle { flex:none; }
 }
+
+/* Search polish */
+.url-input-wrap { border-radius:999px; }
+.url-input-wrap input { padding-left:3px; }
+.icon-button { width:38px; height:38px; border-radius:50%; }
+.icon-button svg { width:21px; height:21px; stroke-width:1.65; }
+.search-loading { display:flex; align-items:center; justify-content:center; gap:12px; min-height:92px; margin-top:16px; border:1px solid #493030; border-radius:16px; background:#130f10; color:#d9c8cc; font:11px var(--mono); }
+.search-loading[hidden] { display:none; }
+.loading-spinner { width:19px; height:19px; flex:none; border:2px solid #603037; border-top-color:#ef4444; border-radius:50%; animation:hrt-spin .75s linear infinite; }
+@keyframes hrt-spin { to { transform:rotate(360deg); } }
+.search-result-author { display:flex; align-items:center; gap:6px; }
+.youtube-channel-icon { width:13px; height:13px; flex:none; fill:#ef4444; }
+.youtube-channel-icon .youtube-play { fill:#fff; }
+.channel-label { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+@media(prefers-reduced-motion:reduce) { .loading-spinner { animation-duration:2s; } }
