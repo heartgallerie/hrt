@@ -369,3 +369,19 @@ button, input, select { font: inherit; }
   .go-label { font-size:9px; }
   .go-label span { font-size:8px; }
 }
+
+
+/* Shareable Spotify link output */
+.go-generated-label { margin-top:18px; }
+.go-share-row { display:flex; gap:8px; margin:10px 0 16px; }
+.go-share-input { flex:1; min-width:0; padding:13px 14px; border:1px solid #493037; border-radius:12px; outline:none; color:#f0dfe3; background:#100d0e; font:11px var(--mono); }
+.go-copy { padding:0 17px; border:1px solid #71313b; border-radius:12px; color:#fff; background:#35191f; font:11px var(--mono); cursor:pointer; }
+.go-copy:hover { background:#492029; }
+.go-open-actions { display:flex; flex-direction:column; align-items:center; gap:12px; }
+.go-web-fallback { color:#bdaab0; font-size:11px; text-decoration:underline; text-underline-offset:3px; }
+.go-web-fallback:hover { color:#fff; }
+@media(max-width:480px) {
+  .go-share-row { flex-direction:column; }
+  .go-share-input { width:100%; }
+  .go-copy { min-height:40px; }
+}
