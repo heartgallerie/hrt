@@ -86,9 +86,9 @@ export default {
         if (!saved) return json({ error: "Couldn't generate a link right now. Please try again." }, 503);
       }
 
-      const rawLinkBase = env.LINK_HOST || url.origin;
+      const rawLinkBase = env.LINK_HOST || "https://stream.hrt.us.mw";
       const linkBase = rawLinkBase.endsWith("/") ? rawLinkBase.slice(0, -1) : rawLinkBase;
-      const linkPath = env.LINK_HOST ? "/" + slug : "/g/" + slug;
+      const linkPath = "/" + slug;
       return json({ slug, url: linkBase + linkPath, custom: customSlug }, 201);
     }
 
