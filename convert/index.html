@@ -25,7 +25,6 @@
       <p>paste a YouTube link or search for a video.</p>
     </section>
     <section class="converter-card" aria-label="YouTube converter">
-      <div class="card-label"><span>01 / find a video</span><span>YouTube</span></div>
       <form id="youtube-form" class="search-form">
         <div class="url-input-wrap">
           <input id="youtube-url" type="text" inputmode="url" aria-label="YouTube URL or search" placeholder="Paste a YouTube link or search videos…" autocomplete="off">
@@ -69,6 +68,16 @@
         </div>
         <div class="video-player-wrap" id="video-player-wrap" hidden></div>
         <p class="result-message">Choose a format from the download menu. Download processing will be connected separately.</p>
+      </section>
+      <section class="download-screen" id="download-screen" hidden aria-live="polite">
+        <div class="download-screen-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M5 17v3h14v-3"/></svg></div>
+        <p class="download-eyebrow" id="download-status">DOWNLOADING · DEMO</p>
+        <h2 id="download-title">Your video title</h2>
+        <p class="download-format" id="download-format">Preparing MP3 file</p>
+        <div class="download-progress-track" role="progressbar" aria-label="Simulated download progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="download-progress"><span id="download-progress-fill"></span></div>
+        <div class="download-progress-meta"><span id="download-progress-label">Starting…</span><span id="download-progress-value">0%</span></div>
+        <p class="download-demo-note">This is a visual demo — no file is being downloaded yet.</p>
+        <button class="download-back-button" id="download-back" type="button">Back to video</button>
       </section>
       <section class="search-results" id="search-results" hidden>
         <div class="card-label"><span>SEARCH RESULTS</span><span id="results-count"></span></div>
