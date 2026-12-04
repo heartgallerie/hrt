@@ -1126,3 +1126,16 @@ html, body, body *, body *::before, body *::after {
 .home-page .header-breadcrumb:hover .home-heart {
   color:var(--red-bright);
 }
+
+/* HOME breadcrumb: force the label and heart to share one colour in every state. */
+.home-page .site-header .header-breadcrumb,
+.home-page .site-header .header-breadcrumb > span,
+.home-page .site-header .header-breadcrumb .home-heart {
+  color:#796b70 !important;
+  transition:color .2s;
+}
+.home-page .site-header .header-breadcrumb:hover,
+.home-page .site-header .header-breadcrumb:hover > span,
+.home-page .site-header .header-breadcrumb:hover .home-heart {
+  color:var(--red-bright) !important;
+}
