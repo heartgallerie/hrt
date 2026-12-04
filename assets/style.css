@@ -650,3 +650,33 @@ html, body, body *, body *::before, body *::after {
 /* Green accent is limited to the generated short-link preview. */
 .go-slug-wrap > span { color:#079f46; }
 .go-share-input { color:#079f46; }
+
+
+/* Gradient treatment for the converter's Search action only. */
+.converter-card .search-button {
+  position:relative;
+  overflow:hidden;
+  color:#fff;
+  background:linear-gradient(110deg,#e12d45 0%,#f04478 48%,#ff8a5b 100%);
+  box-shadow:0 7px 22px #e12d4540, inset 0 1px 0 #ffffff35;
+  transition:transform .2s ease, box-shadow .2s ease, filter .2s ease;
+}
+.converter-card .search-button::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(110deg,transparent 20%,#ffffff30 48%,transparent 76%);
+  transform:translateX(-120%);
+  transition:transform .55s ease;
+  pointer-events:none;
+}
+.converter-card .search-button:hover:not(:disabled) {
+  transform:translateY(-2px);
+  filter:saturate(1.12) brightness(1.06);
+  box-shadow:0 10px 28px #e12d4555, inset 0 1px 0 #ffffff45;
+}
+.converter-card .search-button:hover:not(:disabled)::before { transform:translateX(120%); }
+.converter-card .search-button:active:not(:disabled) { transform:translateY(0); }
+@media(prefers-reduced-motion:reduce) {
+  .converter-card .search-button, .converter-card .search-button::before { transition:none; }
+}
