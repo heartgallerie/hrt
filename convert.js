@@ -68,7 +68,41 @@ async function fetchVideo(id) {
   const response = await fetch(`https://www.youtube.com/oembed?url=${encodeURIComponent(canonical)}&format=json`);
   if (!response.ok) throw new Error("YouTube couldn't return details for this video. It may be unavailable or private.");
   const data = await response.json();
-  return { id, title: data.title || "YouTube video", author: data.author_name || "YouTube", thumbnail: data.thumbnail_url || `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, duration: "" };
+
+  // oEmbed doesn't include duration, so ask a public Invidious instance for it.
+  let duration = "";
+  const instances = [
+    "https://inv.nadeko.net",
+    "https://invidious.nerdvpn.de",
+    "https://yt.chocolatemoo53.com",
+    "https://invidious.tiekoetter.com"
+  ];
+  for (const instance of instances) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 4500);
+    try {
+      const details = await fetch(`${instance}/api/v1/videos/${encodeURIComponent(id)}`, {
+        signal: controller.signal,
+        headers: { Accept: "application/json" }
+      });
+      if (!details.ok) continue;
+      const video = await details.json();
+      duration = formatDuration(video.lengthSeconds);
+      if (duration) break;
+    } catch {
+      // Try the next public instance; the oEmbed details are still usable.
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+
+  return {
+    id,
+    title: data.title || "YouTube video",
+    author: data.author_name || "YouTube",
+    thumbnail: data.thumbnail_url || `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
+    duration
+  };
 }
 
 function selectVideo(video) {
