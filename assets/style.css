@@ -1109,3 +1109,18 @@ html, body, body *, body *::before, body *::after {
 /* Homepage footer credit stays bright like the creator line. */
 .home-page .site-footer,
 .home-page .site-footer span:last-child { color:#fff; }
+
+/* Dark theme: keep the converter search row clean and let the page show through. */
+[data-theme="dark"] .converter-page .url-input-wrap {
+  background:transparent;
+  border-color:transparent;
+}
+[data-theme="dark"] .converter-page .icon-button,
+[data-theme="dark"] .converter-page .icon-button:hover {
+  background:transparent;
+}
+
+/* Match the home heart to the surrounding breadcrumb lettering. */
+.home-page .header-breadcrumb .home-heart {
+  color:inherit;
+}
