@@ -640,3 +640,8 @@ html, body, body *, body *::before, body *::after {
 .socials-main .social-card-copy strong { display:flex; align-items:center; gap:8px; }
 .socials-main .social-card-copy strong .social-inline-logo { width:19px; height:19px; flex:none; object-fit:contain; }
 .socials-main .social-card-copy > .social-handle { display:block; margin-top:5px; }
+
+
+/* Social card polish */
+.socials-main .spotify-card { background:#079f46 !important; }
+.socials-main .social-card-copy strong { flex-direction:row-reverse; justify-content:flex-end; }
