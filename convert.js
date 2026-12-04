@@ -19,6 +19,16 @@ const pageIndicator = document.querySelector("#page-indicator");
 const previousPage = document.querySelector("#previous-page");
 const nextPage = document.querySelector("#next-page");
 const resultsCount = document.querySelector("#results-count");
+const downloadScreen = document.querySelector("#download-screen");
+const downloadScreenTitle = document.querySelector("#download-title");
+const downloadScreenFormat = document.querySelector("#download-format");
+const downloadStatus = document.querySelector("#download-status");
+const downloadProgress = document.querySelector("#download-progress");
+const downloadProgressFill = document.querySelector("#download-progress-fill");
+const downloadProgressLabel = document.querySelector("#download-progress-label");
+const downloadProgressValue = document.querySelector("#download-progress-value");
+const downloadBack = document.querySelector("#download-back");
+let downloadDemoTimer = null;
 
 let selectedVideoId = null;
 let searchItems = [];
@@ -61,6 +71,8 @@ async function fetchVideo(id) {
 }
 
 function selectVideo(video) {
+  clearInterval(downloadDemoTimer);
+  downloadScreen.hidden = true;
   selectedVideoId = video.id;
   titleNode.textContent = video.title;
   authorNode.textContent = video.author;
@@ -223,8 +235,42 @@ playButton.addEventListener("click", () => {
   playButton.querySelector(".play-overlay").innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
 });
 
-downloadButton.addEventListener("click", () => {
-  showError(`The ${selectedFormat.toUpperCase()} download service isn't connected yet.`);
+function startDownloadDemo() {
+  if (!selectedVideoId) return;
+  clearInterval(downloadDemoTimer);
+  clearError();
+  downloadOptions.hidden = true;
+  downloadToggle.setAttribute("aria-expanded", "false");
+  resultCard.classList.remove("is-visible");
+  resultsSection.hidden = true;
+  downloadScreenTitle.textContent = titleNode.textContent || "Untitled video";
+  downloadScreenFormat.textContent = "Preparing " + selectedFormat.toUpperCase() + " file";
+  downloadStatus.textContent = "DOWNLOADING · DEMO";
+  downloadProgressFill.style.width = "0%";
+  downloadProgress.setAttribute("aria-valuenow", "0");
+  downloadProgressLabel.textContent = "Starting…";
+  downloadProgressValue.textContent = "0%";
+  downloadScreen.hidden = false;
+  downloadScreen.scrollIntoView({ behavior: "smooth", block: "center" });
+  let progress = 0;
+  downloadDemoTimer = setInterval(() => {
+    progress = Math.min(100, progress + Math.floor(Math.random() * 8) + 3);
+    downloadProgressFill.style.width = progress + "%";
+    downloadProgress.setAttribute("aria-valuenow", String(progress));
+    downloadProgressLabel.textContent = progress < 100 ? "Downloading…" : "Complete";
+    downloadProgressValue.textContent = progress + "%";
+    if (progress >= 100) {
+      clearInterval(downloadDemoTimer);
+      downloadStatus.textContent = "DOWNLOAD COMPLETE · DEMO";
+      downloadScreenFormat.textContent = selectedFormat.toUpperCase() + " simulation finished";
+    }
+  }, 260);
+}
+downloadButton.addEventListener("click", startDownloadDemo);
+downloadBack.addEventListener("click", () => {
+  clearInterval(downloadDemoTimer);
+  downloadScreen.hidden = true;
+  resultCard.classList.add("is-visible");
 });
 downloadToggle.addEventListener("click", () => {
   const open = downloadOptions.hidden;
