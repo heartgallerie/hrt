@@ -613,3 +613,18 @@ html, body, body *, body *::before, body *::after {
 .socials-main .social-card.has-avatar .social-brand-row > .social-logo { display:none; }
 .socials-main .social-card.has-avatar .social-profile-line { display:flex; }
 @media(max-width:650px) { .socials-main .social-profile-line .social-avatar { width:34px; height:34px; } }
+
+
+/* Social card avatar replaces the platform logo when available */
+.socials-main .social-brand-row { position:relative; align-items:flex-start; }
+.socials-main .social-brand-row > .social-avatar { display:none; width:56px; height:56px; flex:none; object-fit:cover; border:2px solid #ffffffd9; border-radius:50%; background:#ffffff22; box-shadow:0 3px 12px #0003; }
+.socials-main .social-card.has-avatar .social-brand-row > .social-logo { display:none; }
+.socials-main .social-card.has-avatar .social-brand-row > .social-avatar { display:block; }
+.socials-main .social-card.has-avatar .social-profile-line { display:flex; }
+.socials-main .social-profile-line .social-avatar { display:none !important; }
+.socials-main .social-card-arrow { position:absolute; top:0; right:0; display:grid; place-items:center; width:28px; height:28px; color:#fff; }
+.socials-main .social-card-arrow svg { display:block; width:23px; height:23px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.socials-main .social-card:hover .social-card-arrow { transform:none; }
+@media(max-width:650px) {
+  .socials-main .social-brand-row > .social-avatar { width:50px; height:50px; }
+}
