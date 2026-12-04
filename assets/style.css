@@ -628,3 +628,9 @@ html, body, body *, body *::before, body *::after {
 @media(max-width:650px) {
   .socials-main .social-brand-row > .social-avatar { width:50px; height:50px; }
 }
+
+
+/* Social display names and Discord */
+.socials-main .social-profile-line { display:flex; }
+.socials-main .social-card.has-avatar .social-profile-line { display:flex; }
+.socials-main .discord-card { background:#5865f2 !important; }
