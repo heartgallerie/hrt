@@ -804,3 +804,50 @@ html, body, body *, body *::before, body *::after {
     padding:15px;
   }
 }
+
+
+/* Final converter contrast pass: keep the white outline exclusive to Search. */
+[data-theme="red"] .converter-page .search-button {
+  border:1px solid #fff;
+}
+[data-theme="red"] .converter-page .result-card,
+[data-theme="red"] .converter-page .search-results,
+[data-theme="red"] .converter-page .search-loading,
+[data-theme="red"] .converter-page .url-input-wrap,
+[data-theme="red"] .converter-page .option-box,
+[data-theme="red"] .converter-page .mini-feature,
+[data-theme="red"] .converter-page .search-result,
+[data-theme="red"] .converter-page .pagination button,
+[data-theme="red"] .converter-page .format-select,
+[data-theme="red"] .converter-page .download-back-button {
+  outline:none;
+}
+
+/* Small supporting labels should stay bright against the pink surfaces. */
+[data-theme="red"] .converter-page .card-label,
+[data-theme="red"] .converter-page .card-label span:last-child,
+[data-theme="red"] .converter-page .paste-hint,
+[data-theme="red"] .converter-page .option-box label,
+[data-theme="red"] .converter-page .result-meta span,
+[data-theme="red"] .converter-page .selected-video-author,
+[data-theme="red"] .converter-page .search-result-author,
+[data-theme="red"] .converter-page .pagination,
+[data-theme="red"] .converter-page .result-message,
+[data-theme="red"] .converter-page .mini-feature p,
+[data-theme="red"] .converter-page .convert-note,
+[data-theme="red"] .converter-page .download-format,
+[data-theme="red"] .converter-page .download-demo-note,
+[data-theme="red"] .converter-page .download-progress-meta,
+[data-theme="red"] .converter-page .download-eyebrow {
+  color:#fff;
+}
+[data-theme="red"] .converter-page .url-input-wrap input::placeholder {
+  color:#fff;
+  opacity:.82;
+}
+[data-theme="red"] .converter-page .icon-button {
+  color:#fff;
+}
+[data-theme="red"] .converter-page .option-box select {
+  color:#fff;
+}
