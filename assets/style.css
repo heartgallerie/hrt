@@ -1081,3 +1081,11 @@ html, body, body *, body *::before, body *::after {
   stroke-linecap:round;
   stroke-linejoin:round;
 }
+
+
+/* Final alignment and wordmark polish. */
+.converter-page .download-control .download-toggle { border-left:0; }
+.converter-page .selected-video-author { align-items:center; line-height:14px; }
+.converter-page .selected-video-author .youtube-channel-icon { display:block; align-self:center; }
+.converter-page .selected-video-author .channel-label { display:block; line-height:14px; }
+.wordmark-heart { font-size:13px; }
