@@ -965,23 +965,25 @@ html, body, body *, body *::before, body *::after {
 }
 
 
-/* Final heart.mp3 refinements: dark download control, frosted duration tags, bottom footer. */
-[data-theme="red"] .converter-page .download-control {
-  background:#211819;
-  border:1px solid #493030;
-  box-shadow:0 5px 16px #0002;
+/* Download control: exact heart-red fill with white text in every theme. */
+.converter-page .download-control {
+  background:#f04458;
+  border:0;
+  box-shadow:none;
 }
-[data-theme="red"] .converter-page .download-control .download-button {
-  color:#f5eeee;
+.converter-page .download-control .download-button,
+.converter-page .download-control .download-toggle {
+  color:#fff;
+}
+.converter-page .download-control .download-button {
   background:transparent;
 }
-[data-theme="red"] .converter-page .download-toggle {
-  color:#f5eeee;
-  border-left-color:#493030;
+.converter-page .download-control .download-toggle {
+  border-left-color:#ffffff65;
   background:transparent;
 }
-[data-theme="red"] .converter-page .download-toggle:hover {
-  background:rgba(255,255,255,.09);
+.converter-page .download-control .download-toggle:hover {
+  background:#00000018;
 }
 .converter-page .search-result-image,
 .converter-page .video-thumb-button {
