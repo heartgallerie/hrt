@@ -734,3 +734,47 @@ html, body, body *, body *::before, body *::after {
   border-color:#e3d4d3;
 }
 [data-theme="red"] .converter-page .mini-feature p { color:#76676a; }
+
+
+/* Refine the light converter surfaces in the default red theme. */
+[data-theme="red"] .converter-page .url-input-wrap {
+  background:#f0ebeb;
+  border-color:#ded2d3;
+}
+[data-theme="red"] .converter-page .url-symbol {
+  display:grid;
+  place-items:center;
+  width:30px;
+  height:30px;
+  margin-left:5px;
+  border-radius:9px;
+  color:#fff;
+  background:#9a737b;
+}
+[data-theme="red"] .converter-page .converter-heading h1 span,
+[data-theme="red"] .converter-page .convert-note span,
+[data-theme="red"] .converter-page .mini-feature-icon,
+[data-theme="red"] .converter-page .download-eyebrow {
+  color:#fff;
+}
+[data-theme="red"] .converter-page .mini-feature-icon {
+  display:grid;
+  place-items:center;
+  width:30px;
+  height:30px;
+  flex:none;
+  border-radius:9px;
+  background:#a34c5b;
+}
+[data-theme="red"] .converter-page .download-screen-icon {
+  color:#fff;
+  background:#a34c5b;
+  border-color:#a34c5b;
+}
+[data-theme="red"] .converter-page .loading-spinner {
+  border-color:#e4d9da;
+  border-top-color:#a34c5b;
+}
+[data-theme="red"] .converter-page .youtube-channel-icon {
+  fill:#fff;
+}
