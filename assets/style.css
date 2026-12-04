@@ -870,3 +870,34 @@ html, body, body *, body *::before, body *::after {
 [data-theme="red"] .converter-page .mini-feature p {
   color:#76676a;
 }
+
+
+/* Search and YouTube results: remove the pale outer panel and use dark result cards. */
+[data-theme="red"] .converter-page .converter-card:has(.search-loading:not([hidden])),
+[data-theme="red"] .converter-page .converter-card:has(.search-results:not([hidden])),
+[data-theme="red"] .converter-page .converter-card:has(.result-card.is-visible),
+[data-theme="red"] .converter-page .converter-card:has(.download-screen:not([hidden])) {
+  padding:0;
+  border-color:transparent;
+  background:transparent;
+  box-shadow:none;
+}
+[data-theme="red"] .converter-page .search-loading,
+[data-theme="red"] .converter-page .search-results {
+  color:var(--text);
+  background:#130f10;
+  border-color:#493030;
+}
+[data-theme="red"] .converter-page .search-result {
+  color:#f5eeee;
+  background:#211819;
+}
+[data-theme="red"] .converter-page .search-result-title { color:#f5eeee; }
+[data-theme="red"] .converter-page .search-result-author { color:#a39196; }
+[data-theme="red"] .converter-page .search-result-image { background:#100d0e; }
+[data-theme="red"] .converter-page .pagination { color:#a39196; }
+[data-theme="red"] .converter-page .pagination button {
+  color:#f5eeee;
+  background:#211819;
+  border-color:#493030;
+}
