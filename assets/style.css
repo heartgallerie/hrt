@@ -385,3 +385,17 @@ button, input, select { font: inherit; }
   .go-share-input { width:100%; }
   .go-copy { min-height:40px; }
 }
+
+/* heart go — short-code and custom-slug controls */
+.go-customise{margin-top:17px;padding-top:15px;border-top:1px solid #38292d}
+.go-customise-toggle{display:inline-flex;align-items:center;gap:9px;color:#c9b8bb;font:11px var(--mono);cursor:pointer}
+.go-customise-toggle input{width:15px;height:15px;margin:0;accent-color:var(--red)}
+.go-slug-field{margin-top:15px}.go-slug-field[hidden]{display:none}
+.go-slug-wrap{display:flex;align-items:center;min-height:49px;gap:0;padding:0 14px;border:1px solid #493037;border-radius:12px;background:#100d0e;color:#ef777f;font:11px var(--mono)}
+.go-slug-wrap input{flex:1;min-width:0;padding:0 0 0 2px;border:0;outline:0;color:var(--text);background:transparent;font:11px var(--mono)}
+.go-slug-wrap input::placeholder{color:#6e5d62}
+.go-availability{min-height:16px;margin:8px 2px 0;color:#806e73;font:10px var(--mono)}
+.go-availability[data-state="available"]{color:#86d6a0}.go-availability[data-state="taken"],.go-availability[data-state="error"]{color:#fca5a5}.go-availability[data-state="checking"]{color:#d9c8cc}
+.go-submit:disabled{opacity:.6;cursor:wait}.go-info a{color:#f28b96;text-decoration:underline;text-underline-offset:3px}
+.go-shared-result{margin:0}.go-shared-result .go-share-input{text-align:center}
+@media(max-width:600px){.go-slug-wrap,.go-slug-wrap input{font-size:10px}}
