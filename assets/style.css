@@ -39,9 +39,9 @@ button, input, select { font: inherit; }
 .text-link { display: inline-flex; align-items: center; gap: 26px; color: var(--text); font-size: 13px; padding: 13px 0; border-bottom: 1px solid var(--red); transition: color .2s, gap .2s; }
 .text-link:hover { color: var(--red-bright); gap: 34px; }
 .link-arrow { color: var(--red-bright); font-size: 18px; }
-.home-foot { margin-top: 85px; color: #827278; font: 10px var(--mono); }
-.home-foot a { color: var(--soft); }
-.home-foot span { color: var(--red); }
+.home-foot { margin-top: 85px; color: #fff; font: 10px var(--mono); }
+.home-foot a { color: #fff; }
+.home-foot span { color: #fff; }
 .home-orbit { position: absolute; right: 10%; top: 23%; width: 210px; height: 210px; border: 1px solid #3c292e; border-radius: 50%; color: var(--red); opacity: .75; display: grid; place-items: center; font-size: 78px; transform: rotate(-12deg); }
 .home-orbit:before, .home-orbit:after { content: ''; position: absolute; inset: 17px; border: 1px dashed #55343c; border-radius: 50%; }
 .home-orbit:after { inset: -17px; border-style: solid; border-color: #2c2023; }
