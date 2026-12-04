@@ -1110,17 +1110,21 @@ html, body, body *, body *::before, body *::after {
 .home-page .site-footer,
 .home-page .site-footer span:last-child { color:#fff; }
 
-/* Dark theme: keep the converter search row clean and let the page show through. */
+/* Restore the dark converter search field surface. */
 [data-theme="dark"] .converter-page .url-input-wrap {
-  background:transparent;
-  border-color:transparent;
-}
-[data-theme="dark"] .converter-page .icon-button,
-[data-theme="dark"] .converter-page .icon-button:hover {
-  background:transparent;
+  background:#100d0e;
+  border-color:#493037;
 }
 
-/* Match the home heart to the surrounding breadcrumb lettering. */
+/* Keep HOME and its heart in sync, including the hover highlight. */
+.home-page .header-breadcrumb {
+  transition:color .2s;
+}
 .home-page .header-breadcrumb .home-heart {
   color:inherit;
+  transition:color .2s;
+}
+.home-page .header-breadcrumb:hover,
+.home-page .header-breadcrumb:hover .home-heart {
+  color:var(--red-bright);
 }
