@@ -170,6 +170,7 @@ retryButton.addEventListener("click", launchSpotify);
 anotherButton.addEventListener("click", () => {
   stopFallback();
   currentLink = null;
+  form.hidden = false;
   result.hidden = true;
   clearError();
   input.value = "";
