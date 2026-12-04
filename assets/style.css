@@ -680,3 +680,57 @@ html, body, body *, body *::before, body *::after {
 @media(prefers-reduced-motion:reduce) {
   .converter-card .search-button, .converter-card .search-button::before { transition:none; }
 }
+
+
+/* Keep the default red site theme, but give the converter workspace a light surface. */
+[data-theme="red"] .converter-page .converter-card {
+  color:#251b1d;
+  background:linear-gradient(145deg,#fff,#f8eeee);
+  border-color:#e5c9cd;
+  box-shadow:0 20px 65px #7e263412;
+}
+[data-theme="red"] .converter-page .card-label { color:#55484b; }
+[data-theme="red"] .converter-page .card-label span:last-child { color:#8b7378; }
+[data-theme="red"] .converter-page .url-input-wrap {
+  background:#fff;
+  border-color:#e3d4d3;
+}
+[data-theme="red"] .converter-page .url-input-wrap input { color:#251b1d; }
+[data-theme="red"] .converter-page .url-input-wrap input::placeholder { color:#9b858a; }
+[data-theme="red"] .converter-page .icon-button { color:#76676a; }
+[data-theme="red"] .converter-page .icon-button:hover { color:#251b1d; background:#f2e6e6; }
+[data-theme="red"] .converter-page .search-loading,
+[data-theme="red"] .converter-page .search-results,
+[data-theme="red"] .converter-page .result-card,
+[data-theme="red"] .converter-page .download-screen {
+  color:#251b1d;
+  background:linear-gradient(145deg,#fff,#f8eeee);
+  border-color:#e5c9cd;
+}
+[data-theme="red"] .converter-page .search-result {
+  color:#251b1d;
+  background:#f1e8e8;
+}
+[data-theme="red"] .converter-page .search-result-image { background:#e9dddd; }
+[data-theme="red"] .converter-page .search-result-author,
+[data-theme="red"] .converter-page .result-message { color:#76676a; }
+[data-theme="red"] .converter-page .pagination { color:#76676a; }
+[data-theme="red"] .converter-page .pagination button,
+[data-theme="red"] .converter-page .download-back-button {
+  color:#251b1d;
+  background:#fff;
+  border-color:#e3d4d3;
+}
+[data-theme="red"] .converter-page .download-options {
+  background:#fff;
+  border-color:#e3d4d3;
+  box-shadow:0 12px 35px #39232620;
+}
+[data-theme="red"] .converter-page .download-options button { color:#251b1d; }
+[data-theme="red"] .converter-page .download-options button:hover { background:#fce8eb; }
+[data-theme="red"] .converter-page .mini-feature {
+  color:#251b1d;
+  background:#fff;
+  border-color:#e3d4d3;
+}
+[data-theme="red"] .converter-page .mini-feature p { color:#76676a; }
