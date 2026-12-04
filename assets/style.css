@@ -923,3 +923,11 @@ html, body, body *, body *::before, body *::after {
   background:#fff;
   border-color:#e3d4d3;
 }
+
+
+/* Remove the pale background behind the results grid, not the video tiles. */
+[data-theme="red"] .converter-page .search-results {
+  background:transparent;
+  border-color:transparent;
+  padding:15px 0;
+}
