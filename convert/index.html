@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#100d0e">
-  <meta name="description" content="heart converter — audio links, made usable.">
+  <meta name="description" content="heart converter — preview YouTube video details.">
   <title>heart converter — hrt</title>
   <link rel="icon" href="/assets/heart.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/style.css">
@@ -17,32 +17,46 @@
   <main class="converter-main">
     <div class="converter-topline">
       <nav class="breadcrumb"><a href="/">home</a><span class="slash">/</span><a href="/tools/">tools</a><span class="slash">/</span><span>convert</span></nav>
-      <span class="preview-tag">visual preview</span>
+      <span class="preview-tag">youtube preview</span>
     </div>
     <section class="converter-heading">
       <p class="eyebrow"><span class="status-dot"></span> heartgallerie presents</p>
       <h1>heart <span>converter.</span></h1>
-      <p>drop in a link. take out a sound.<br>a little bridge between the internet and your DAW.</p>
+      <p>drop in a YouTube link. preview the video, then choose your format.</p>
     </section>
-    <section class="converter-card" aria-label="Converter interface preview">
-      <div class="card-label"><span>01 / source link</span><span>paste a URL to begin</span></div>
-      <div class="url-input-wrap">
-        <span class="url-symbol">↳</span>
-        <input type="url" aria-label="Audio source URL" placeholder="https://www.youtube.com/watch?v=..." readonly>
-        <span class="paste-hint">PASTE</span>
-      </div>
-      <div class="convert-options">
-        <div class="option-box">
-          <label>output format</label>
-          <div class="select-row"><select aria-label="Output format" disabled><option>MP3 · audio</option></select><span class="chevron">⌄</span></div>
+    <section class="converter-card" aria-label="YouTube converter">
+      <div class="card-label"><span>01 / source link</span><span>YouTube videos only</span></div>
+      <form id="youtube-form">
+        <div class="url-input-wrap">
+          <span class="url-symbol">↳</span>
+          <input id="youtube-url" type="url" aria-label="YouTube video URL" placeholder="https://www.youtube.com/watch?v=..." autocomplete="url" required>
+          <span class="paste-hint">YOUTUBE</span>
         </div>
-        <div class="option-box">
-          <label>quality</label>
-          <div class="select-row"><select aria-label="Audio quality" disabled><option>High quality</option></select><span class="chevron">⌄</span></div>
+        <button class="convert-button" id="convert-button" type="submit"><span class="button-heart">♡</span> Convert <span>↗</span></button>
+      </form>
+      <p class="convert-error" id="convert-error" role="alert"></p>
+      <section class="result-card" id="result-card" aria-live="polite" aria-label="Video details">
+        <div class="card-label"><span>02 / video found</span><span id="video-source">YOUTUBE</span></div>
+        <div class="result-heading">
+          <img class="result-thumb" id="video-thumbnail" alt="YouTube video thumbnail">
+          <div class="result-meta">
+            <strong id="video-title">Video title</strong>
+            <span id="video-author">Channel name</span>
+          </div>
         </div>
-      </div>
-      <button class="convert-button" type="button" disabled><span class="button-heart">♡</span> convert to audio <span>↗</span></button>
-      <p class="convert-note"><span>✳</span> interface preview — conversion isn't connected yet</p>
+        <div class="result-actions">
+          <select class="format-select" id="output-format" aria-label="Download format">
+            <option value="mp3" selected>MP3 · audio</option>
+            <option value="wav">WAV · audio</option>
+            <option value="m4a">M4A · audio</option>
+            <option value="webm">WEBM · video/audio</option>
+            <option value="mp4">MP4 · video</option>
+          </select>
+          <button class="download-button" id="download-button" type="button" disabled>Download MP3</button>
+        </div>
+        <p class="result-message">Video detection is working. Download processing will be connected separately.</p>
+      </section>
+      <p class="convert-note"><span>✳</span> paste a YouTube video URL and press Convert</p>
     </section>
     <section class="converter-lower" aria-label="Planned features">
       <div class="mini-feature"><span class="mini-feature-icon">〰</span><div><strong>waveform player</strong><p>preview your audio and seek through it.</p></div></div>
@@ -50,5 +64,6 @@
     </section>
   </main>
   <footer class="site-footer converter-footer"><span>heart converter / 001</span><span>made with ♡ by heartgallerie</span></footer>
+  <script src="/convert.js"></script>
 </body>
 </html>
