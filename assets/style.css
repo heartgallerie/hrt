@@ -524,3 +524,34 @@ html, body, body *, body *::before, body *::after {
 [data-theme="light"] .social-card:hover { background:#fff; }
 [data-theme="red"] .social-card { background:linear-gradient(145deg,#1c1517,#151112); border-color:#56313a; }
 @media(max-width:600px) { .socials-main { min-height:calc(100svh - 133px); padding:58px 0 68px; } .social-grid { grid-template-columns:1fr; gap:10px; } .social-card { min-height:82px; padding:14px 15px; } .social-card-icon { width:42px; height:42px; } }
+
+
+/* Brand-coloured social tiles */
+.socials-main { padding-top:68px; padding-bottom:90px; }
+.social-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; max-width:900px; }
+.social-card { position:relative; min-height:205px; padding:24px 26px; display:flex; flex-direction:column; align-items:flex-start; justify-content:space-between; gap:16px; overflow:hidden; border:1px solid transparent; border-radius:20px; color:#fff; box-shadow:0 10px 30px #0002; transition:transform .22s,filter .22s,box-shadow .22s; }
+.social-card:hover { transform:translateY(-5px); filter:brightness(1.08); box-shadow:0 18px 38px #0003; }
+.social-logo { width:58px; height:58px; flex:none; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.social-card-copy { display:flex; flex-direction:column; gap:5px; }
+.social-card-copy strong { font-size:22px; font-weight:600; letter-spacing:-.04em; }
+.social-card-copy small { color:#ffffffc9; font:10px var(--mono); }
+.social-card-arrow { position:absolute; top:23px; right:25px; font-size:23px; color:#ffffffd9; transition:transform .2s; }
+.social-card:hover .social-card-arrow { transform:translate(3px,-3px); }
+.instagram-card { background:linear-gradient(135deg,#833ab4 0%,#c13584 35%,#e1306c 62%,#f77737 100%); }
+.instagram-card .social-logo { stroke-width:1.9; }
+.instagram-card .logo-dot { fill:currentColor; stroke:none; }
+.spotify-card { background:#1ed760; color:#071b0d; }
+.spotify-logo { fill:none; stroke:currentColor; stroke-width:1.6; }
+.soundcloud-card { background:#ff5500; }
+.soundcloud-logo { fill:currentColor; stroke:none; }
+.apple-card { background:linear-gradient(135deg,#fa233b,#fb5c74 52%,#a72de3); }
+.apple-logo { fill:currentColor; stroke:none; }
+.youtube-card { background:#ff0033; }
+.youtube-logo { fill:currentColor; stroke:none; }
+.youtube-logo .youtube-play { fill:#ff0033; }
+.tiktok-card { background:#080808; border-color:#333; }
+.tiktok-logo { fill:currentColor; stroke:none; filter:drop-shadow(-2px 1px 0 #25f4ee) drop-shadow(2px -1px 0 #fe2c55); }
+.x-card { background:#000; border-color:#292929; }
+.x-logo { fill:currentColor; stroke:none; }
+[data-theme="light"] .social-card, [data-theme="red"] .social-card { color:#fff; }
+@media(max-width:650px) { .social-grid { grid-template-columns:1fr; gap:12px; } .social-card { min-height:175px; padding:22px; } .social-logo { width:52px; height:52px; } .social-card-copy strong { font-size:20px; } }
