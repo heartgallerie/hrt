@@ -634,3 +634,9 @@ html, body, body *, body *::before, body *::after {
 .socials-main .social-profile-line { display:flex; }
 .socials-main .social-card.has-avatar .social-profile-line { display:flex; }
 .socials-main .discord-card { background:#5865f2 !important; }
+
+
+/* Keep platform marks beside display names, not account handles */
+.socials-main .social-card-copy strong { display:flex; align-items:center; gap:8px; }
+.socials-main .social-card-copy strong .social-inline-logo { width:19px; height:19px; flex:none; object-fit:contain; }
+.socials-main .social-card-copy > .social-handle { display:block; margin-top:5px; }
