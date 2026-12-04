@@ -1106,3 +1106,6 @@ html, body, body *, body *::before, body *::after {
   .converter-page .converter-main { padding:30px 0 42px; }
   .converter-page .converter-heading { padding-bottom:25px; }
 }
+/* Homepage footer credit stays bright like the creator line. */
+.home-page .site-footer,
+.home-page .site-footer span:last-child { color:#fff; }
