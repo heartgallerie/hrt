@@ -13,6 +13,8 @@ const selectedDuration = document.querySelector("#selected-video-duration");
 const downloadButton = document.querySelector("#download-button");
 const downloadOptions = document.querySelector("#download-options");
 const downloadToggle = document.querySelector("#download-toggle");
+const keyBpmButton = document.querySelector("#key-bpm-button");
+const keyBpmMessage = document.querySelector("#key-bpm-message");
 const videoPlayer = document.querySelector("#video-player-wrap");
 const resultsSection = document.querySelector("#search-results");
 const resultsGrid = document.querySelector("#results-grid");
@@ -109,6 +111,7 @@ function selectVideo(video) {
   clearInterval(downloadDemoTimer);
   downloadScreen.hidden = true;
   selectedVideoId = video.id;
+  keyBpmMessage.hidden = true;
   titleNode.textContent = video.title;
   authorNode.textContent = video.author;
   thumbnail.src = video.thumbnail;
@@ -122,7 +125,12 @@ function selectVideo(video) {
   downloadButton.textContent = "Download MP3";
   downloadOptions.hidden = true;
   downloadToggle.setAttribute("aria-expanded", "false");
-  const playButton = document.querySelector("#play-video");
+  keyBpmButton.addEventListener("click", () => {
+  if (!selectedVideoId) return;
+  keyBpmMessage.hidden = false;
+});
+
+const playButton = document.querySelector("#play-video");
   playButton.setAttribute("aria-label", "Play video preview");
   playButton.dataset.playing = "false";
   playButton.querySelector(".play-overlay").innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 10 6-10 6z"/></svg>';
