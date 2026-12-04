@@ -488,3 +488,11 @@ html, body, body *, body *::before, body *::after {
 @media (prefers-reduced-motion: reduce) {
   html, body, body *, body *::before, body *::after { transition-duration: .01ms !important; }
 }
+
+/* Softer, illustrated theme icons and converter search glyph */
+.theme-switch button { display:grid; place-items:center; width:31px; height:29px; padding:0; }
+.theme-switch button svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round; }
+.theme-switch button[data-theme-choice="red"] svg { fill:currentColor; stroke-width:1.15; }
+.theme-switch button[data-theme-choice="red"] svg path:last-child { fill:none; stroke:var(--panel); stroke-width:1.1; }
+.theme-switch button:hover { transform:translateY(-1px); }
+.url-symbol svg { width:19px; height:19px; }
