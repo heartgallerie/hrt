@@ -24,7 +24,7 @@ button, input, select { font: inherit; }
 .site-header, .site-footer { width: min(1120px, calc(100% - 56px)); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
 .site-header { height: 82px; border-bottom: 1px solid rgba(255,255,255,.07); }
 .wordmark { font-size: 25px; font-weight: 700; letter-spacing: -.09em; }
-.wordmark-heart { color: var(--red); font-size: 13px; vertical-align: top; margin-left: 5px; }
+.wordmark-heart { display:inline-block; width:12px; height:12px; margin-left:5px; vertical-align:1px; color:var(--red); fill:currentColor; }
 .header-note, .site-footer, .eyebrow, .mono { font-family: var(--mono); }
 .header-note { color: var(--muted); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
 .site-footer { min-height: 64px; color: #796b6f; font-size: 10px; letter-spacing: .06em; border-top: 1px solid rgba(255,255,255,.07); }
@@ -1088,4 +1088,4 @@ html, body, body *, body *::before, body *::after {
 .converter-page .selected-video-author { align-items:center; line-height:14px; }
 .converter-page .selected-video-author .youtube-channel-icon { display:block; align-self:center; }
 .converter-page .selected-video-author .channel-label { display:block; line-height:14px; }
-.wordmark-heart { font-size:13px; }
+.wordmark-heart { width:11px; height:11px; }
