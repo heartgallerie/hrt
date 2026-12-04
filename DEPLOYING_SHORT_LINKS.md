@@ -27,13 +27,13 @@ The short-link creator uses a Cloudflare Worker and D1 database. The static site
 
 ## Domain
 
-The first deployment will provide a `workers.dev` address for testing. To use `https://hrt.us.mw/g/...`, the domain must be connected to Cloudflare Workers and its DNS must route requests for the site through the Worker. Do not change the domain's nameservers until confirming that the DNS zone can be managed in your Cloudflare account and that any existing records have been copied.
+The first deployment will provide a `workers.dev` address for testing. To use `https://stream.hrt.us.mw/...`, the domain must be connected to Cloudflare Workers and its DNS must route requests for the site through the Worker. Do not change the domain's nameservers until confirming that the DNS zone can be managed in your Cloudflare account and that any existing records have been copied.
 
 ## API
 
 - `GET /api/availability?slug=...` checks a custom slug.
 - `POST /api/links` creates a random short code or a custom slug.
 - `GET /api/links/:slug` resolves a saved link.
-- `/g/:slug` serves the share page.
+- `https://stream.hrt.us.mw/:slug` serves the share page. Legacy `/g/:slug` links continue to work.
 
 Short codes are five characters. Custom slugs are 3–40 lowercase letters, numbers and hyphen-separated words. Slugs are unique and case-insensitive.
