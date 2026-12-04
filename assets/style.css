@@ -595,3 +595,11 @@ html, body, body *, body *::before, body *::after {
   .socials-main .social-card-copy strong { font-size:20px; }
   .socials-main .social-card-copy b { font-size:16px; }
 }
+
+
+/* Live profile pictures on social cards */
+.social-avatar-wrap { position:relative; display:block; width:64px; height:64px; flex:none; }
+.socials-main .social-avatar { display:block; width:64px; height:64px; object-fit:cover; border-radius:50%; border:2px solid #ffffffd9; background:#ffffff22; box-shadow:0 3px 12px #0003; }
+.socials-main .social-avatar-wrap .social-logo { position:absolute; right:-5px; bottom:-4px; width:23px; height:23px; padding:4px; border:1px solid #ffffff80; border-radius:50%; background:#171112; }
+.socials-main .social-avatar-wrap.has-avatar .social-logo { display:none; }
+@media(max-width:650px) { .social-avatar-wrap,.socials-main .social-avatar { width:58px; height:58px; } }
