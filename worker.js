@@ -86,22 +86,32 @@ export default {
         if (!saved) return json({ error: "Couldn't generate a link right now. Please try again." }, 503);
       }
 
-      return json({ slug, url: `${url.origin}/g/${slug}`, custom: customSlug }, 201);
+      const linkBase = (env.LINK_HOST || url.origin).replace(/\\/$/, "");
+      const linkPath = env.LINK_HOST ? "/" + slug : "/g/" + slug;
+      return json({ slug, url: linkBase + linkPath, custom: customSlug }, 201);
     }
 
     if (path.startsWith("/api/links/") && request.method === "GET") {
       const slug = decodeURIComponent(path.slice("/api/links/".length)).toLowerCase();
       const link = await env.DB.prepare("SELECT spotify_type, spotify_id FROM links WHERE slug = ?").bind(slug).first();
       if (!link) return json({ error: "This hrt link doesn't exist." }, 404);
-      return json({
-        type: link.spotify_type,
-        id: link.spotify_id,
-        webUrl: `https://open.spotify.com/${link.spotify_type}/${link.spotify_id}`,
-        appUrl: `spotify:${link.spotify_type}:${link.spotify_id}`
-      });
+      const webUrl = "https://open.spotify.com/" + link.spotify_type + "/" + link.spotify_id;
+      let metadata = null;
+      try {
+        const response = await fetch("https://open.spotify.com/oembed?url=" + encodeURIComponent(webUrl));
+        if (response.ok) {
+          const data = await response.json();
+          metadata = { title: data.title || "", creator: data.author_name || "", cover: data.thumbnail_url || "" };
+        }
+      } catch {}
+      return json({ type: link.spotify_type, id: link.spotify_id, webUrl, appUrl: "spotify:" + link.spotify_type + ":" + link.spotify_id, metadata });
     }
 
     if (path.startsWith("/g/") && path.split("/").filter(Boolean).length === 2) {
+      return asset(request, env, "/g/index.html");
+    }
+
+    if (url.hostname.startsWith("stream.") && path.split("/").filter(Boolean).length === 1 && path !== "/") {
       return asset(request, env, "/g/index.html");
     }
 
