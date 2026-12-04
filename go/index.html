@@ -42,10 +42,17 @@
         <p class="eyebrow">LINK READY</p>
         <h2 id="go-result-title">Ready to open Spotify</h2>
         <p class="go-result-copy" id="go-result-copy">Trying to open the Spotify app…</p>
-        <div class="go-destination" id="go-destination"></div>
-        <button class="go-retry" id="go-retry" type="button">try opening again <span>↗</span></button>
-        <button class="go-another" id="go-another" type="button">use another link</button>
-        <p class="go-tip" id="go-tip">If nothing happens, use your browser menu to open this page in your default browser, then try again.</p>
+        <label class="go-label go-generated-label" for="go-share-link">YOUR SHAREABLE LINK</label>
+        <div class="go-share-row">
+          <input class="go-share-input" id="go-share-link" type="text" readonly aria-label="Generated heart go link">
+          <button class="go-copy" id="go-copy" type="button">copy link</button>
+        </div>
+        <div class="go-open-actions">
+          <button class="go-retry" id="go-retry" type="button">try opening Spotify <span>↗</span></button>
+          <a class="go-web-fallback" id="go-web-fallback" href="#" target="_blank" rel="noopener">open Spotify website instead</a>
+        </div>
+        <button class="go-another" id="go-another" type="button">make another link</button>
+        <p class="go-tip" id="go-tip">Share this hrt link anywhere. It will try the Spotify app first, then send visitors to Spotify on the web if the app doesn't open.</p>
       </section>
     </section>
 
