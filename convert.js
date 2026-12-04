@@ -9,6 +9,7 @@ const loadingMessage = document.querySelector("#loading-message");
 const titleNode = document.querySelector("#video-title");
 const authorNode = document.querySelector("#video-author .channel-label");
 const thumbnail = document.querySelector("#video-thumbnail");
+const selectedDuration = document.querySelector("#selected-video-duration");
 const downloadButton = document.querySelector("#download-button");
 const downloadOptions = document.querySelector("#download-options");
 const downloadToggle = document.querySelector("#download-toggle");
@@ -67,7 +68,7 @@ async function fetchVideo(id) {
   const response = await fetch(`https://www.youtube.com/oembed?url=${encodeURIComponent(canonical)}&format=json`);
   if (!response.ok) throw new Error("YouTube couldn't return details for this video. It may be unavailable or private.");
   const data = await response.json();
-  return { id, title: data.title || "YouTube video", author: data.author_name || "YouTube", thumbnail: data.thumbnail_url || `https://i.ytimg.com/vi/${id}/hqdefault.jpg` };
+  return { id, title: data.title || "YouTube video", author: data.author_name || "YouTube", thumbnail: data.thumbnail_url || `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, duration: "" };
 }
 
 function selectVideo(video) {
@@ -78,6 +79,8 @@ function selectVideo(video) {
   authorNode.textContent = video.author;
   thumbnail.src = video.thumbnail;
   thumbnail.alt = `Thumbnail for ${video.title}`;
+  selectedDuration.textContent = video.duration || "";
+  selectedDuration.hidden = !video.duration;
   videoPlayer.hidden = true;
   videoPlayer.replaceChildren();
   resultCard.classList.add("is-visible");
@@ -171,7 +174,8 @@ async function searchYouTube(query) {
       title: item.title || "YouTube video",
       author: item.author || item.authorName || "YouTube",
       thumbnail: (item.videoThumbnails || []).find(image => image.quality === "medium")?.url ||
-        item.videoThumbnails?.[0]?.url || `https://i.ytimg.com/vi/${item.videoId}/hqdefault.jpg`
+        item.videoThumbnails?.[0]?.url || `https://i.ytimg.com/vi/${item.videoId}/hqdefault.jpg`,
+      duration: formatDuration(item.lengthSeconds)
     }));
     if (!searchItems.length) throw new Error("No videos found for that search.");
     currentPage = 1;
@@ -188,6 +192,16 @@ async function searchYouTube(query) {
   }
 }
 
+function formatDuration(seconds) {
+  const value = Number(seconds);
+  if (!Number.isFinite(value) || value <= 0) return "";
+  const total = Math.floor(value);
+  const hours = Math.floor(total / 3600);
+  const minutes = Math.floor((total % 3600) / 60);
+  const secs = total % 60;
+  return hours ? `${hours}:${String(minutes).padStart(2, "0")}:${String(secs).padStart(2, "0")}` : `${minutes}:${String(secs).padStart(2, "0")}`;
+}
+
 function renderPage() {
   const start = (currentPage - 1) * PAGE_SIZE;
   const pageItems = searchItems.slice(start, start + PAGE_SIZE);
@@ -196,9 +210,12 @@ function renderPage() {
     const card = document.createElement("button");
     card.type = "button";
     card.className = "search-result";
-    card.innerHTML = '<span class="search-result-image"><img alt=""><span class="play-overlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 10 6-10 6z"/></svg></span></span><span class="search-result-title"></span><span class="search-result-author"><svg class="youtube-channel-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8Z"/><path class="youtube-play" d="m9.6 15.5 6.2-3.5-6.2-3.5z"/></svg><span class="channel-label"></span></span>';
+    card.innerHTML = '<span class="search-result-image"><img alt=""><span class="play-overlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 10 6-10 6z"/></svg></span><span class="video-duration" hidden></span></span><span class="search-result-title"></span><span class="search-result-author"><svg class="youtube-channel-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8Z"/><path class="youtube-play" d="m9.6 15.5 6.2-3.5-6.2-3.5z"/></svg><span class="channel-label"></span></span>';
     card.querySelector("img").src = video.thumbnail;
     card.querySelector("img").alt = `Thumbnail for ${video.title}`;
+    const durationBadge = card.querySelector(".video-duration");
+    durationBadge.textContent = video.duration || "";
+    durationBadge.hidden = !video.duration;
     card.querySelector(".search-result-title").textContent = video.title;
     card.querySelector(".channel-label").textContent = video.author;
     card.addEventListener("click", () => selectVideo(video));
