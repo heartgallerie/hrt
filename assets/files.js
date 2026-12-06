@@ -47,6 +47,6 @@
   });
   $("copy-link").addEventListener("click",async()=>{const url=location.origin+SHARE_PATH;try{await navigator.clipboard.writeText(url);$("share-feedback").textContent="Link copied to clipboard."}catch{$("share-feedback").textContent=url+" — select and copy this link."}});
   $("revoke-share").addEventListener("click",async()=>{if(!confirm("Revoke this link and delete the stored file?"))return;await deleteShare();$("share-feedback").textContent="Link revoked and file deleted.";addActivity("Share revoked","The demo file was removed from this browser.");await refresh();clearSelection()});
-  window.addEventListener("storage",refresh);window.addEventListener("pageshow",refresh);
+  window.addEventListener("storage",refresh);window.addEventListener("pageshow",refresh);window.addEventListener("focus",refresh);
   refresh();
 })();
