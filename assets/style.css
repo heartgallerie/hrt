@@ -1056,20 +1056,6 @@ html, body, body *, body *::before, body *::after {
   cursor:pointer;
   transition:background .15s,border-color .15s;
 }
-.converter-page .key-bpm-button:hover {
-  background:#2b2021;
-  border-color:#694044;
-}
-.converter-page .key-bpm-button:focus-visible {
-  outline:2px solid #f04458;
-  outline-offset:2px;
-}
-.converter-page .key-bpm-message {
-  margin:7px 0 0;
-  color:var(--muted);
-  font-size:10px;
-  line-height:1.45;
-}
 
 .converter-page .key-bpm-icon {
   width:17px;
@@ -1164,4 +1150,22 @@ html, body, body *, body *::before, body *::after {
   [data-theme="dark"] .converter-page .converter-card:has(.download-screen:not([hidden])) {
     padding:15px;
   }
+}
+
+/* Upcoming Key & BPM feature — intentionally unavailable. */
+.converter-page .key-bpm-button:disabled {
+  color:#817b7c;
+  background:#211f20;
+  border-color:#393536;
+  cursor:not-allowed;
+  opacity:.72;
+}
+.converter-page .key-bpm-button:disabled .key-bpm-icon {
+  color:#817b7c;
+}
+.converter-page .key-bpm-coming {
+  margin-left:auto;
+  color:#817b7c;
+  font:500 10px var(--sans);
+  letter-spacing:.02em;
 }
