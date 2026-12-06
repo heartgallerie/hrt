@@ -24,7 +24,7 @@
     const url=URL.createObjectURL(current.file);const a=document.createElement("a");a.href=url;a.download=current.file.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
     current.downloads=(current.downloads||0)+1;current.lastDownloadAt=Date.now();
     const deleteAfter=current.deleteAfter,notify=!!current.notifyEmail;
-    if(deleteAfter){await deleteShare();unavailable("download started.","This one-time link has now been used and revoked.");}
+    if(deleteAfter){current.file=null;current.revoked=true;await putShare(current);unavailable("download started.","This one-time link has now been used and revoked.");}
     else{await putShare(current);$("receiver-subtitle").textContent="download started — enjoy your file.";$("receiver-expiry").textContent="Downloads recorded: "+current.downloads;}
     if(notify){$("receiver-expiry").textContent+=" · download notification simulated for the sender."}
   });
