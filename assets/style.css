@@ -1039,14 +1039,21 @@ html, body, body *, body *::before, body *::after {
 
 
 /* Key and BPM action above the download control. */
+.converter-page .key-bpm-row {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:0 0 8px;
+}
 .converter-page .key-bpm-button {
   display:flex;
   align-items:center;
   justify-content:flex-start;
   gap:10px;
-  width:100%;
+  flex:1;
+  min-width:0;
   min-height:40px;
-  margin:0 0 8px;
+  margin:0;
   padding:0 14px;
   border:1px solid #493030;
   border-radius:11px;
@@ -1164,7 +1171,7 @@ html, body, body *, body *::before, body *::after {
   color:#817b7c;
 }
 .converter-page .key-bpm-coming {
-  margin-left:auto;
+  flex:none;
   color:#817b7c;
   font:500 10px var(--sans);
   letter-spacing:.02em;
