@@ -1384,3 +1384,17 @@ html, body, body *, body *::before, body *::after {
 .search-result small { color:var(--muted); font-size:10px; }
 .video-player-wrap iframe { display:block; width:100%; aspect-ratio:16/9; border:0; border-radius:12px; }
 @media(max-width:560px) { .search-result img { width:88px; } }
+
+
+/* Route entrance transition */
+.route-page-enter { animation:hrt-route-fade-in .32s ease both; }
+@keyframes hrt-route-fade-in { from { opacity:0; } to { opacity:1; } }
+@media(prefers-reduced-motion:reduce) { .route-page-enter { animation:none; } }
+
+/* Logged-out account avatar */
+.profile-menu-default-icon { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+
+/* Compact icon-first profile section tabs */
+.memento-profile-page .profile-tabs button { gap:8px; transition:color .18s,border-color .18s; }
+.memento-profile-page .profile-tabs button>svg { width:16px; height:16px; flex:none; }
+.memento-profile-page .profile-tabs .profile-tab-label { white-space:nowrap; }
