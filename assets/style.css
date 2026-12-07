@@ -1179,9 +1179,16 @@ html, body, body *, body *::before, body *::after {
   letter-spacing:.02em;
 }
 
-/* Dark theme: search results should not bring back the outer search panel. */
+/* Dark theme: keep loading and search results free of outer panels. */
+[data-theme="dark"] .converter-page .converter-card:has(.search-loading:not([hidden])),
 [data-theme="dark"] .converter-page .converter-card:has(.search-results:not([hidden])) {
   padding:0;
+  border:0;
+  background:transparent;
+  box-shadow:none;
+}
+[data-theme="dark"] .converter-page .search-loading,
+[data-theme="dark"] .converter-page .search-results {
   border:0;
   background:transparent;
   box-shadow:none;
