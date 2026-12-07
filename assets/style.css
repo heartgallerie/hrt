@@ -1178,3 +1178,11 @@ html, body, body *, body *::before, body *::after {
   font:500 10px var(--sans);
   letter-spacing:.02em;
 }
+
+/* Dark theme: search results should not bring back the outer search panel. */
+[data-theme="dark"] .converter-page .converter-card:has(.search-results:not([hidden])) {
+  padding:0;
+  border:0;
+  background:transparent;
+  box-shadow:none;
+}
