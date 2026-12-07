@@ -101,16 +101,15 @@ export default {
         return json({ type: link.spotify_type, id: link.spotify_id, webUrl, appUrl: "spotify:" + link.spotify_type + ":" + link.spotify_id, metadata });
       }
 
-      if (path === "/@heartgallerie" || path === "/@heartgallerie/") return asset(request, env, "/profile/index.html");
-      if (path === "/login" || path === "/login/") return asset(request, env, "/login/index.html");
-      if (path === "/settings/profile" || path === "/settings/profile/") return asset(request, env, "/settings/profile/index.html");
-
       if (path.startsWith("/g/") && path.split("/").filter(Boolean).length === 2) return asset(request, env, "/g/index.html");
       if (url.hostname.startsWith("stream.") && path.split("/").filter(Boolean).length === 1 && path !== "/") return asset(request, env, "/g/index.html");
 
       const response = await env.ASSETS.fetch(request);
-      if (response.status === 404) return errorPage(request, env, 404);
-      return response;
+      if (response.status !== 404) return response;
+      if (request.method === "GET" && request.headers.get("accept")?.includes("text/html")) {
+        return asset(request, env, "/index.html");
+      }
+      return errorPage(request, env, 404);
     } catch (error) {
       try { return await errorPage(request, env, 500); }
       catch { return new Response("hrt is having a little trouble right now. Please try again shortly.", { status: 500, headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" } }); }
