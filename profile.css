@@ -195,3 +195,6 @@
  .memento-profile-page .profile-socials-grid { grid-template-columns:1fr; }
 }
 @media(prefers-reduced-motion:reduce) { .memento-profile-page .profile-status-bubble,.memento-profile-page .profile-tab-transition { animation:none; } }
+
+.memento-profile-page .profile-view.profile-layout-wide { max-width:900px; }
+.memento-profile-page .profile-view.profile-layout-minimal .profile-tabs { border-bottom-color:transparent; }
