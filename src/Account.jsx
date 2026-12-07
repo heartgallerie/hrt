@@ -43,28 +43,58 @@ export function LoginPage(){
  function submit(e){e.preventDefault();setBusy(true);setMessage("checking…");const user=username.trim().replace(/^@/,"");if(user==="heartgallerie"&&password==="admin123"){localStorage.setItem(SESSION_KEY,"true");const next=params.get("next");navigate(next&&next.startsWith("/")&&!next.startsWith("//")?next:"/settings/profile/",{replace:true})}else{setMessage("Incorrect username or password.");setBusy(false)}}
  return <div className="profile-page auth-page"><AccountHeader label="account"><Link className="profile-header-link" to="/@heartgallerie">back to profile</Link></AccountHeader><main className="auth-shell"><div className="auth-card"><p className="profile-eyebrow">private area</p><h1>log in<span>♡</span></h1><p className="auth-description">Sign in to manage your hrt profile.</p><form onSubmit={submit}><label htmlFor="login-username">username</label><input id="login-username" autoComplete="username" value={username} onChange={e=>setUsername(e.target.value)} required/><label htmlFor="login-password">password</label><div className="password-field"><input id="login-password" type={visible?"text":"password"} autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} required/><button className="password-toggle" type="button" aria-label={visible?"Hide password":"Show password"} aria-pressed={visible} onClick={()=>setVisible(v=>!v)}>{visible?"hide":"show"}</button></div><button className="profile-primary-button" type="submit" disabled={busy}>log in <span>↗</span></button><p className={"form-message "+(message.startsWith("Incorrect")?"is-error":"")} role="status">{message}</p></form></div></main></div>
 }
+function gifPlaybackDuration(buffer){
+ const bytes=new Uint8Array(buffer);let i=13,total=0,frames=0;
+ const packed=bytes[10]||0;
+ if(packed&128)i+=3*(1<<((packed&7)+1));
+ while(i<bytes.length){
+  const marker=bytes[i++];
+  if(marker===0x3b)break;
+  if(marker===0x21){
+   const label=bytes[i++];
+   if(label===0xf9&&bytes[i]===4){const delay=bytes[i+2]|(bytes[i+3]<<8);total+=delay||10;i+=6;}
+   else {while(i<bytes.length){const n=bytes[i++];if(!n)break;i+=n;}}
+  }else if(marker===0x2c){
+   const flags=bytes[i+8];i+=9;
+   if(flags&128)i+=3*(1<<((flags&7)+1));
+   i++;
+   while(i<bytes.length){const n=bytes[i++];if(!n)break;i+=n;}
+   frames++;
+  }else break;
+ }
+ return Math.max(700,total*10||frames*100);
+}
 function AnimatedAvatarFrame({src}){
  const imageRef=useRef(null),canvasRef=useRef(null);
- const [playing,setPlaying]=useState(true),[hovered,setHovered]=useState(false),[replay,setReplay]=useState(0),[loaded,setLoaded]=useState(false);
+ const [playing,setPlaying]=useState(false),[hovered,setHovered]=useState(false),[replay,setReplay]=useState(0),[loaded,setLoaded]=useState(false),[duration,setDuration]=useState(1800);
  useEffect(()=>{
-  if(hovered){setPlaying(true);return}
-  if(playing){
-   if(!loaded)return;
-   const timer=setTimeout(()=>{
-    const image=imageRef.current,canvas=canvasRef.current;
-    if(image&&canvas&&image.complete&&image.naturalWidth){
-     canvas.width=image.naturalWidth;canvas.height=image.naturalHeight;
-     try{canvas.getContext("2d")?.drawImage(image,0,0);setPlaying(false)}catch{}
-    }
-   },1400);
-   return ()=>clearTimeout(timer);
-  }
+  let cancelled=false;
+  fetch(src).then(r=>r.arrayBuffer()).then(data=>{if(!cancelled)setDuration(gifPlaybackDuration(data))}).catch(()=>{});
+  return ()=>{cancelled=true};
+ },[src]);
+ useEffect(()=>{
+  if(!playing||!loaded||hovered)return;
+  const timer=setTimeout(()=>setPlaying(false),duration+100);
+  return ()=>clearTimeout(timer);
+ },[playing,loaded,hovered,duration,replay]);
+ useEffect(()=>{
+  if(hovered||playing)return;
   const timer=setTimeout(()=>{setLoaded(false);setReplay(v=>v+1);setPlaying(true)},14000+Math.random()*21000);
   return ()=>clearTimeout(timer);
- },[src,playing,hovered,replay,loaded]);
- return <span className="profile-avatar-frame" data-playing={playing?"true":"false"} onMouseEnter={()=>{setHovered(true);setPlaying(true)}} onMouseLeave={()=>setHovered(false)}>
+ },[hovered,playing,src]);
+ function handleLoad(){
+  const image=imageRef.current,canvas=canvasRef.current;
+  if(image&&canvas&&image.naturalWidth){
+   canvas.width=image.naturalWidth;canvas.height=image.naturalHeight;
+   try{canvas.getContext("2d")?.drawImage(image,0,0)}catch{}
+  }
+  setLoaded(true);
+ }
+ function enter(){setHovered(true);setLoaded(false);setReplay(v=>v+1);setPlaying(true)}
+ function leave(){setHovered(false);setPlaying(false)}
+ return <span className="profile-avatar-frame" data-playing={playing?"true":"false"} onMouseEnter={enter} onMouseLeave={leave}>
   <canvas ref={canvasRef} aria-hidden="true"/>
-  <img key={replay} ref={imageRef} src={src} crossOrigin="anonymous" onLoad={()=>setLoaded(true)} alt="" draggable="false"/>
+  <img key={replay} ref={imageRef} src={src} crossOrigin="anonymous" onLoad={handleLoad} alt="" draggable="false"/>
  </span>
 }
 function ProfileGlyph({type}){
