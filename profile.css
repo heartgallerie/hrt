@@ -104,3 +104,10 @@
 #public-profile.layout-minimal .public-profile-main { background:transparent; border-color:transparent; }
 #public-profile.layout-minimal .public-section { border-top-color:transparent; }
 #public-profile.layout-minimal .public-pill,.layout-minimal .public-social-link { background:transparent; }
+
+
+/* Login password visibility control */
+.password-field { position:relative; width:100%; }
+.auth-card .password-field input { padding-right:64px; }
+.password-toggle { position:absolute; top:50%; right:10px; transform:translateY(-50%); padding:6px 5px; border:0; background:transparent; color:var(--muted); font:10px var(--mono); cursor:pointer; }
+.password-toggle:hover,.password-toggle:focus-visible { color:var(--text); }
