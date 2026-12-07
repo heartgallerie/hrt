@@ -203,3 +203,8 @@
 
 .memento-profile-page .profile-view.profile-layout-wide { max-width:900px; }
 .memento-profile-page .profile-view.profile-layout-minimal .profile-tabs { border-bottom-color:transparent; }
+
+/* Profile metadata chips */
+.memento-profile-page .profile-details { display:flex; align-items:center; flex-wrap:wrap; gap:9px; margin:12px 0 8px; }
+.memento-profile-page .profile-details .profile-meta-chip { display:inline-flex; align-items:center; gap:7px; min-height:30px; padding:6px 10px; border:1px solid var(--line); border-radius:8px; background:color-mix(in srgb,var(--panel) 88%,var(--red)); color:var(--soft); font:11px/1.3 var(--sans); }
+.memento-profile-page .profile-meta-chip svg { width:13px; height:13px; flex:none; color:var(--red-bright); }
