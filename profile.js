@@ -106,6 +106,15 @@
 
   function initLogin() {
     const form = $("login-form");
+    const passwordInput = $("login-password");
+    const passwordToggle = $("toggle-password");
+    passwordToggle.addEventListener("click", () => {
+      const reveal = passwordInput.type === "password";
+      passwordInput.type = reveal ? "text" : "password";
+      passwordToggle.textContent = reveal ? "hide" : "show";
+      passwordToggle.setAttribute("aria-label", reveal ? "Hide password" : "Show password");
+      passwordToggle.setAttribute("aria-pressed", String(reveal));
+    });
     form.addEventListener("submit", (event) => {
       event.preventDefault();
       const button = form.querySelector("button[type=submit]");
