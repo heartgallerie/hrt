@@ -132,7 +132,9 @@
 .memento-profile-page .profile-status-bubble:after { width:6px; height:6px; bottom:-16px; left:13px; }
 .memento-profile-page .profile-status-bubble img { display:block; width:100%; max-width:100%; max-height:180px; object-fit:contain; border-radius:9px; background:var(--panel-2); }
 @keyframes profile-status-pop { from {opacity:0;transform:translateX(-50%) scale(.84)} to {opacity:1;transform:translateX(-50%) scale(1)} }
-.memento-profile-page .profile-heading-actions { display:flex; align-items:flex-start; gap:8px; }
+.memento-profile-page .profile-heading-actions { position:absolute; top:66px; right:24px; z-index:5; display:flex; align-items:flex-start; gap:8px; }
+.memento-profile-page .profile-heading-actions .profile-edit-button { margin-top:0; }
+.memento-profile-page .profile-fields { padding-right:92px; }
 .memento-profile-page .profile-heading-actions .profile-edit-button,.memento-profile-page .profile-socials-button { display:flex; align-items:center; gap:6px; margin-top:12px; padding:8px 13px; border:1px solid var(--line); border-radius:999px; background:var(--panel); color:var(--text); font:600 10px var(--sans); text-decoration:none; cursor:pointer; }
 .memento-profile-page .profile-heading-actions .profile-edit-button:hover,.memento-profile-page .profile-socials-button:hover { border-color:var(--red); color:var(--red-bright); }
 .memento-profile-page .profile-fields { display:grid; gap:0; min-width:0; }
@@ -175,7 +177,8 @@
 .memento-profile-page .profile-no-banner .profile-presence-dot { bottom:5px; }
 .memento-profile-page .profile-no-banner .profile-status-bubble { bottom:calc(100% + 13px); }
 .memento-profile-page .profile-no-banner .profile-fields { grid-column:2; grid-row:1; min-width:0; padding-top:0; }
-.memento-profile-page .profile-no-banner .profile-heading-actions { grid-column:2; grid-row:2; justify-self:end; align-self:start; display:flex; gap:8px; position:relative; z-index:2; }
+.memento-profile-page .profile-no-banner .profile-heading-actions { grid-column:2; grid-row:2; justify-self:end; align-self:start; display:flex; gap:8px; position:relative; top:auto; right:auto; z-index:2; }
+.memento-profile-page .profile-no-banner .profile-fields { padding-right:0; }
 .memento-profile-page .profile-no-banner .profile-heading-actions .profile-edit-button,.memento-profile-page .profile-no-banner .profile-heading-actions .profile-socials-button { margin-top:0; }
 .memento-profile-page .profile-no-banner>.profile-tabs,.memento-profile-page .profile-no-banner>.profile-tab-transition { grid-column:1/-1; width:100%; min-width:0; }
 @media(max-width:650px) {
@@ -187,6 +190,8 @@
  .memento-profile-page .profile-no-banner .profile-heading-row .profile-avatar { width:76px; height:76px; }
  .memento-profile-page .profile-no-banner .profile-avatar-frame { inset:-6px; width:88px; height:88px; }
  .memento-profile-page .profile-no-banner .profile-heading-actions { gap:5px; }
+ .memento-profile-page .profile-heading-actions { right:8px; }
+ .memento-profile-page .profile-fields { padding-right:82px; }
  .memento-profile-page .profile-heading-actions .profile-edit-button,.memento-profile-page .profile-socials-button { padding:7px 9px; font-size:9px; }
  .memento-profile-page .profile-no-banner .profile-fields { padding-top:0; }
  .memento-profile-page .profile-name-display { font-size:19px; }
