@@ -1374,3 +1374,13 @@ html, body, body *, body *::before, body *::after {
   .wordmark { font-size:22px; }
   .site-header .theme-switch button { width:25px; height:25px; }
 }
+
+/* React search result cards and embedded previews */
+.search-result { display:flex; align-items:center; gap:13px; width:100%; padding:10px; border:1px solid var(--line); border-radius:12px; background:#171113; color:var(--text); text-align:left; cursor:pointer; }
+.search-result:hover { border-color:var(--red); background:#211719; }
+.search-result img { width:112px; aspect-ratio:16/9; object-fit:cover; border-radius:7px; background:#211719; }
+.search-result span { display:flex; flex-direction:column; gap:6px; min-width:0; }
+.search-result strong { font-size:12px; line-height:1.45; }
+.search-result small { color:var(--muted); font-size:10px; }
+.video-player-wrap iframe { display:block; width:100%; aspect-ratio:16/9; border:0; border-radius:12px; }
+@media(max-width:560px) { .search-result img { width:88px; } }
