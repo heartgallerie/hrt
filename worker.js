@@ -151,7 +151,7 @@ export default {
     if (path.startsWith("/media/") && request.method === "GET") {
       if (!env.MEDIA) return new Response("Media storage unavailable.", { status: 503 });
       const key = path.slice("/media/".length);
-      if (!key.startsWith("profiles/${PROFILE_USERNAME}/") || key.includes("..")) return new Response("Not found.", { status: 404 });
+      if (!key.startsWith("profiles/" + PROFILE_USERNAME + "/") || key.includes("..")) return new Response("Not found.", { status: 404 });
       const object = await env.MEDIA.get(key);
       if (!object) return new Response("Not found.", { status: 404 });
       const headers = new Headers();
