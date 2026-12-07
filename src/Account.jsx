@@ -45,10 +45,11 @@ export function LoginPage(){
 }
 function AnimatedAvatarFrame({src}){
  const imageRef=useRef(null),canvasRef=useRef(null);
- const [playing,setPlaying]=useState(true),[hovered,setHovered]=useState(false),[replay,setReplay]=useState(0);
+ const [playing,setPlaying]=useState(true),[hovered,setHovered]=useState(false),[replay,setReplay]=useState(0),[loaded,setLoaded]=useState(false);
  useEffect(()=>{
   if(hovered){setPlaying(true);return}
   if(playing){
+   if(!loaded)return;
    const timer=setTimeout(()=>{
     const image=imageRef.current,canvas=canvasRef.current;
     if(image&&canvas&&image.complete&&image.naturalWidth){
@@ -58,12 +59,12 @@ function AnimatedAvatarFrame({src}){
    },1400);
    return ()=>clearTimeout(timer);
   }
-  const timer=setTimeout(()=>{setReplay(v=>v+1);setPlaying(true)},14000+Math.random()*21000);
+  const timer=setTimeout(()=>{setLoaded(false);setReplay(v=>v+1);setPlaying(true)},14000+Math.random()*21000);
   return ()=>clearTimeout(timer);
- },[src,playing,hovered,replay]);
- return <span className="profile-avatar-frame" onMouseEnter={()=>{setHovered(true);setPlaying(true)}} onMouseLeave={()=>setHovered(false)}>
+ },[src,playing,hovered,replay,loaded]);
+ return <span className="profile-avatar-frame" data-playing={playing?"true":"false"} onMouseEnter={()=>{setHovered(true);setPlaying(true)}} onMouseLeave={()=>setHovered(false)}>
   <canvas ref={canvasRef} aria-hidden="true"/>
-  <img key={replay} ref={imageRef} src={src} crossOrigin="anonymous" alt="" draggable="false"/>
+  <img key={replay} ref={imageRef} src={src} crossOrigin="anonymous" onLoad={()=>setLoaded(true)} alt="" draggable="false"/>
  </span>
 }
 function ProfileGlyph({type}){
