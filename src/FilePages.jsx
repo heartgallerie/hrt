@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import ThemeSwitch from "./ThemeSwitch.jsx";
 
 const DB_NAME="hrt-file-share-demo",STORE="shares",SHARE_ID="hrt-demo",LIMIT=100*1024*1024,STORAGE_LIMIT=1024*1024*1024;
 function openDb(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB_NAME,1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains(STORE))r.result.createObjectStore(STORE,{keyPath:"id"})};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
@@ -8,7 +9,7 @@ async function putShare(value){const db=await openDb();return new Promise((resol
 async function deleteShare(){const db=await openDb();return new Promise((resolve,reject)=>{const r=db.transaction(STORE,"readwrite").objectStore(STORE).delete(SHARE_ID);r.onsuccess=()=>{db.close();resolve()};r.onerror=()=>reject(r.error)})}
 function size(n=0){if(!n)return"0 B";const u=["B","KB","MB","GB"];let i=0,v=n;while(v>=1024&&i<u.length-1){v/=1024;i++}return(v>=10||!i?v.toFixed(i?1:0):v.toFixed(2))+" "+u[i]}
 function expiryLabel(s){return new Date(s.expiresAt).toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short"})}
-function Header(){return <header className="site-header converter-header"><div className="converter-nav-left"><Link className="wordmark" to="/">hrt<span className="wordmark-heart">♡</span></Link><nav className="breadcrumb header-breadcrumb"><Link to="/">home</Link><span className="slash">/</span><Link to="/explore/">explore</Link><span className="slash">/</span><span>file share</span></nav></div><div className="header-tools"><Link className="header-note" to="/tools/">tools ↗</Link></div></header>}
+function Header(){return <header className="site-header converter-header"><div className="converter-nav-left"><Link className="wordmark" to="/">hrt<span className="wordmark-heart">♡</span></Link><nav className="breadcrumb header-breadcrumb"><Link to="/">home</Link><span className="slash">/</span><Link to="/explore/">explore</Link><span className="slash">/</span><span>file share</span></nav></div><div className="header-tools"><Link className="header-note" to="/tools/">tools ↗</Link><ThemeSwitch/></div></header>}
 function Footer(){return <footer className="site-footer"><span>hrt.us.mw / file</span><span>♡</span></footer>}
 export function FilePage(){
  const [file,setFile]=useState(null),[expiry,setExpiry]=useState(3),[deleteAfter,setDeleteAfter]=useState(false),[passwordOn,setPasswordOn]=useState(false),[password,setPassword]=useState(""),[emailOn,setEmailOn]=useState(false),[email,setEmail]=useState(""),[share,setShare]=useState(null),[feedback,setFeedback]=useState("Choose a file to get started."),[shareFeedback,setShareFeedback]=useState(""),[activity,setActivity]=useState([]);
