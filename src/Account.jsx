@@ -8,7 +8,7 @@ const STORE = "images";
 const FIELDS = ["display_name","bio","note","note_color","note_media","avatar","banner","avatar_frame","pronouns","location","occupation","layout","socials","pills"];
 const defaults = {display_name:"heartgallerie",bio:"a little corner of the internet ♡",note:"",note_color:"#000000",note_media:"",banner_fade:false,avatar:"",banner:"",avatar_frame:"",pronouns:"",location:"",occupation:"",layout:"classic",socials:"",pills:"",updated_at:""};
 export const isLoggedIn = () => localStorage.getItem(SESSION_KEY) === "true";
-function loadProfile(){try{return {...defaults,...JSON.parse(localStorage.getItem(PROFILE_KEY)||"{}")}}catch{return {...defaults}}}
+function loadProfile(){try{const saved=JSON.parse(localStorage.getItem(PROFILE_KEY)||"{}");if(saved.note_color==="#ffffff")saved.note_color="#000000";return {...defaults,...saved}}catch{return {...defaults}}}
 function saveProfile(p){localStorage.setItem(PROFILE_KEY,JSON.stringify(p))}
 function openImageDb(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(STORE))req.result.createObjectStore(STORE)};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
 async function imageRequest(mode,key,value){const db=await openImageDb();return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,mode),store=tx.objectStore(STORE),req=mode==="readonly"?store.get(key):value===null?store.delete(key):store.put(value,key);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);tx.oncomplete=()=>db.close();tx.onerror=()=>reject(tx.error)})}
