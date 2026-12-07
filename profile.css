@@ -356,10 +356,14 @@
 
 
 /* Selectable profile picture shapes */
-.memento-profile-page.profile-avatar-shape-square .profile-avatar,
-.memento-profile-page.profile-avatar-shape-square .profile-avatar img { border-radius:0 !important; }
-.memento-profile-page.profile-avatar-shape-rounded .profile-avatar,
-.memento-profile-page.profile-avatar-shape-rounded .profile-avatar img { border-radius:22% !important; }
+.memento-profile-page .profile-view.profile-avatar-shape-square .profile-avatar,
+.memento-profile-page .profile-view.profile-avatar-shape-square .profile-avatar img,
+.profile-view.profile-avatar-shape-square .profile-avatar,
+.profile-view.profile-avatar-shape-square .profile-avatar img { border-radius:0 !important; }
+.memento-profile-page .profile-view.profile-avatar-shape-rounded .profile-avatar,
+.memento-profile-page .profile-view.profile-avatar-shape-rounded .profile-avatar img,
+.profile-view.profile-avatar-shape-rounded .profile-avatar,
+.profile-view.profile-avatar-shape-rounded .profile-avatar img { border-radius:22% !important; }
 .avatar-shape-control { display:grid; gap:9px; margin:16px 0 18px; }
 .avatar-shape-label { color:var(--text); font:600 11px var(--sans); }
 .avatar-shape-options { display:flex; flex-wrap:wrap; gap:8px; }
