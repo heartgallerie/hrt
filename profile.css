@@ -224,4 +224,4 @@
 
 /* Verified profile identity */
 .memento-profile-page .profile-name-display { display:flex; align-items:center; flex-wrap:wrap; gap:7px; }
-.memento-profile-page .profile-verified-badge { display:inline-block; flex:none; width:17px; height:17px; color:#3897f0; vertical-align:middle; }
+.memento-profile-page .profile-verified-badge { display:inline-block; flex:none; width:18px; height:18px; vertical-align:middle; filter:drop-shadow(0 1px 3px rgba(220,38,38,.28)); }
