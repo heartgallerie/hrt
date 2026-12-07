@@ -278,9 +278,9 @@
  .settings-modal-layer .profile-editor { grid-template-columns:1fr; }
  .settings-modal-layer .editor-section:nth-of-type(n) { grid-column:auto; grid-row:auto; }
  .settings-modal-layer .editor-section { padding:19px 16px; }
- .settings-modal-layer .editor-save-row { bottom:19px; width:calc(100% - 42px); min-height:64px; padding:9px 10px 9px 13px; gap:10px; }
+ .settings-modal-layer .editor-save-row { bottom:19px; width:max-content; min-height:0; padding:0; gap:0; }
  .settings-modal-layer .editor-save-row .profile-primary-button { min-width:145px; width:auto; }
- .settings-modal-layer .editor-save-row .form-message { max-width:48%; font-size:10px; }
+ .settings-modal-layer .editor-save-row .form-message { display:none; }
 }
 @media(max-width:420px) {
  .settings-modal-layer .editor-save-row { flex-direction:row; align-items:center; }
