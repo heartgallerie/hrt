@@ -1,0 +1,6 @@
+import { useEffect, useState } from "react";
+export default function ThemeSwitch(){
+ const [theme,setTheme]=useState(()=>localStorage.getItem("hrt-theme")||"red");
+ useEffect(()=>{document.documentElement.dataset.theme=theme;localStorage.setItem("hrt-theme",theme);const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=theme==="red"?"#dc2626":"#100d0e"},[theme]);
+ return <div className="theme-switch" role="group" aria-label="Colour theme"><button type="button" data-theme-choice="dark" className={theme==="dark"?"is-active":""} aria-label="Dark theme" aria-pressed={theme==="dark"} onClick={()=>setTheme("dark")}><svg viewBox="0 0 24 24"><path d="M19.2 15.1A8.2 8.2 0 0 1 8.9 4.8 8.4 8.4 0 1 0 19.2 15.1Z"/><path d="m17.5 4 .5 1.4 1.4.5-1.4.5-.5 1.4-.5-1.4-1.4-.5 1.4-.5.5-1.4Z"/></svg></button><button type="button" data-theme-choice="red" className={theme==="red"?"is-active":""} aria-label="Default theme" aria-pressed={theme==="red"} onClick={()=>setTheme("red")}><svg viewBox="0 0 24 24"><path d="M20.3 5.9a5 5 0 0 0-7.1 0L12 7.1l-1.2-1.2a5 5 0 0 0-7.1 7.1l1.2 1.2L12 21l7.1-6.8 1.2-1.2a5 5 0 0 0 0-7.1Z"/></svg></button></div>
+}
