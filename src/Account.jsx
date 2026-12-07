@@ -43,43 +43,86 @@ export function LoginPage(){
  function submit(e){e.preventDefault();setBusy(true);setMessage("checking…");const user=username.trim().replace(/^@/,"");if(user==="heartgallerie"&&password==="admin123"){localStorage.setItem(SESSION_KEY,"true");const next=params.get("next");navigate(next&&next.startsWith("/")&&!next.startsWith("//")?next:"/settings/profile/",{replace:true})}else{setMessage("Incorrect username or password.");setBusy(false)}}
  return <div className="profile-page auth-page"><AccountHeader label="account"><Link className="profile-header-link" to="/@heartgallerie">back to profile</Link></AccountHeader><main className="auth-shell"><div className="auth-card"><p className="profile-eyebrow">private area</p><h1>log in<span>♡</span></h1><p className="auth-description">Sign in to manage your hrt profile.</p><form onSubmit={submit}><label htmlFor="login-username">username</label><input id="login-username" autoComplete="username" value={username} onChange={e=>setUsername(e.target.value)} required/><label htmlFor="login-password">password</label><div className="password-field"><input id="login-password" type={visible?"text":"password"} autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} required/><button className="password-toggle" type="button" aria-label={visible?"Hide password":"Show password"} aria-pressed={visible} onClick={()=>setVisible(v=>!v)}>{visible?"hide":"show"}</button></div><button className="profile-primary-button" type="submit" disabled={busy}>log in <span>↗</span></button><p className={"form-message "+(message.startsWith("Incorrect")?"is-error":"")} role="status">{message}</p></form></div></main></div>
 }
-function gifPlaybackDuration(buffer){
- const bytes=new Uint8Array(buffer);let i=13,total=0,frames=0;
- const packed=bytes[10]||0;
- if(packed&128)i+=3*(1<<((packed&7)+1));
- while(i<bytes.length){
-  const marker=bytes[i++];
-  if(marker===0x3b)break;
-  if(marker===0x21){
-   const label=bytes[i++];
-   if(label===0xf9&&bytes[i]===4){const delay=bytes[i+2]|(bytes[i+3]<<8);total+=delay||10;i+=6;}
-   else {while(i<bytes.length){const n=bytes[i++];if(!n)break;i+=n;}}
-  }else if(marker===0x2c){
-   const flags=bytes[i+8];i+=9;
-   if(flags&128)i+=3*(1<<((flags&7)+1));
-   i++;
-   while(i<bytes.length){const n=bytes[i++];if(!n)break;i+=n;}
-   frames++;
-  }else break;
+function animatedImageDuration(buffer){
+ const bytes=new Uint8Array(buffer);
+ const isPng=bytes.length>8&&bytes[0]===137&&bytes[1]===80&&bytes[2]===78&&bytes[3]===71;
+ if(isPng){
+  let offset=8,total=0,frames=0;
+  while(offset+12<=bytes.length){
+   const length=((bytes[offset]<<24)|(bytes[offset+1]<<16)|(bytes[offset+2]<<8)|bytes[offset+3])>>>0;
+   const type=String.fromCharCode(...bytes.subarray(offset+4,offset+8));
+   const data=offset+8;
+   if(type==="fcTL"&&length>=26){
+    const numerator=(bytes[data+20]<<8)|bytes[data+21];
+    const denominator=((bytes[data+22]<<8)|bytes[data+23])||100;
+    total+=(numerator/denominator)*1000;
+    frames++;
+   }
+   offset+=length+12;
+   if(type==="IEND")break;
+  }
+  return total>0?Math.max(100,total):frames?1800:1800;
  }
- return Math.max(700,total*10||frames*100);
+ const isGif=bytes.length>6&&String.fromCharCode(...bytes.subarray(0,6)).startsWith("GIF");
+ if(isGif){
+  let i=13,total=0,frames=0;
+  const packed=bytes[10]||0;
+  if(packed&128)i+=3*(1<<((packed&7)+1));
+  while(i<bytes.length){
+   const marker=bytes[i++];
+   if(marker===0x3b)break;
+   if(marker===0x21){
+    const label=bytes[i++];
+    if(label===0xf9&&bytes[i]===4){const delay=bytes[i+2]|(bytes[i+3]<<8);total+=(delay||10)*10;i+=6;}
+    else{while(i<bytes.length){const n=bytes[i++];if(!n)break;i+=n;}}
+   }else if(marker===0x2c){
+    const flags=bytes[i+8];i+=9;
+    if(flags&128)i+=3*(1<<((flags&7)+1));
+    i++;
+    while(i<bytes.length){const n=bytes[i++];if(!n)break;i+=n;}
+    frames++;
+   }else break;
+  }
+  return total>0?Math.max(100,total):frames?frames*100:1800;
+ }
+ if(bytes.length>16&&String.fromCharCode(...bytes.subarray(0,4))==="RIFF"&&String.fromCharCode(...bytes.subarray(8,12))==="WEBP"){
+  let offset=12,total=0;
+  while(offset+8<=bytes.length){
+   const type=String.fromCharCode(...bytes.subarray(offset,offset+4));
+   const length=(bytes[offset+4]|(bytes[offset+5]<<8)|(bytes[offset+6]<<16)|(bytes[offset+7]<<24))>>>0;
+   if(type==="ANMF"&&length>=16)total+=bytes[offset+8+12]|(bytes[offset+8+13]<<8)|(bytes[offset+8+14]<<16);
+   offset+=8+length+(length&1);
+  }
+  if(total>0)return Math.max(100,total);
+ }
+ return 1800;
 }
 function AnimatedAvatarFrame({src,continuous=false}){
  const canvasRef=useRef(null),queuedRef=useRef(false);
- const [playing,setPlaying]=useState(!continuous),[replay,setReplay]=useState(0),[loaded,setLoaded]=useState(false),[duration,setDuration]=useState(1800);
+ const [asset,setAsset]=useState(null),[playSrc,setPlaySrc]=useState(""),[playing,setPlaying]=useState(!continuous),[replay,setReplay]=useState(0),[loaded,setLoaded]=useState(false),[duration,setDuration]=useState(1800);
  useEffect(()=>{
   let cancelled=false;
-  fetch(src).then(r=>r.arrayBuffer()).then(data=>{if(!cancelled)setDuration(gifPlaybackDuration(data))}).catch(()=>{});
-  return ()=>{cancelled=true};
- },[src]);
+  setAsset(null);setPlaySrc("");setLoaded(false);setPlaying(!continuous);setReplay(0);queuedRef.current=false;
+  fetch(src).then(response=>{if(!response.ok)throw new Error("Could not load avatar frame");return response.blob()}).then(async blob=>{
+   const data=await blob.arrayBuffer();
+   if(!cancelled){setDuration(animatedImageDuration(data));setAsset(blob)}
+  }).catch(()=>{});
+  return()=>{cancelled=true};
+ },[src,continuous]);
  useEffect(()=>{
-  if(!playing||!loaded)return;
+  if(!asset||!playing||continuous)return;
+  const url=URL.createObjectURL(asset);
+  setPlaySrc(url);
+  return()=>URL.revokeObjectURL(url);
+ },[asset,playing,replay,continuous]);
+ useEffect(()=>{
+  if(!playing||!loaded||continuous)return;
   const timer=setTimeout(()=>{
    if(queuedRef.current){queuedRef.current=false;setLoaded(false);setReplay(v=>v+1)}
    else{setPlaying(false);setLoaded(false)}
-  },duration+150);
-  return ()=>clearTimeout(timer);
- },[playing,loaded,duration,replay]);
+  },duration+200);
+  return()=>clearTimeout(timer);
+ },[playing,loaded,duration,replay,continuous]);
  function handleLoad(image){
   const canvas=canvasRef.current;
   if(image&&canvas&&image.naturalWidth){
@@ -96,7 +139,7 @@ function AnimatedAvatarFrame({src,continuous=false}){
  if(continuous)return <span className="profile-avatar-frame profile-avatar-frame-continuous"><img src={src} alt="" draggable="false"/></span>;
  return <span className="profile-avatar-frame" data-playing={playing?"true":"false"} onMouseEnter={enter}>
   <canvas ref={canvasRef} aria-hidden="true"/>
-  {playing&&<img key={replay} src={src} crossOrigin="anonymous" onLoad={e=>handleLoad(e.currentTarget)} alt="" draggable="false"/>}
+  {playing&&playSrc&&<img key={replay} src={playSrc} onLoad={e=>handleLoad(e.currentTarget)} alt="" draggable="false"/>}
  </span>
 }
 function ProfileGlyph({type}){
