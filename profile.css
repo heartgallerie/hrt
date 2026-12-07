@@ -126,8 +126,8 @@
 .memento-profile-page .profile-presence-dot { position:absolute; z-index:12; right:5px; bottom:5px; width:17px; height:17px; border:3px solid var(--bg); border-radius:50%; box-sizing:border-box; }
 .memento-profile-page .profile-presence-dot.online { background:#43b581; }
 .memento-profile-page .profile-presence-dot.idle { background:#e3a923; }
-.memento-profile-page .profile-status-bubble { position:absolute; z-index:30; bottom:calc(100% + 13px); left:calc(50% + 52px); transform:translateX(-50%); display:flex; flex-direction:column; align-items:flex-start; gap:7px; width:max-content; max-width:min(230px,70vw); padding:10px 13px; border:1px solid color-mix(in srgb,var(--text) 12%,transparent); border-radius:15px; background:color-mix(in srgb,var(--note-bubble-color) 24%,var(--panel)); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); color:var(--text); font-size:12px; font-weight:500; line-height:1.45; text-align:left; overflow-wrap:anywhere; box-shadow:0 5px 20px #0003; animation:profile-status-pop .24s cubic-bezier(.175,.885,.32,1.275); }
-.memento-profile-page .profile-status-bubble:before,.memento-profile-page .profile-status-bubble:after { content:""; position:absolute; border-radius:50%; background:var(--panel); border:1px solid color-mix(in srgb,var(--text) 10%,transparent); }
+.memento-profile-page .profile-status-bubble { position:absolute; z-index:30; bottom:calc(100% + 13px); left:calc(50% + 52px); transform:translateX(-50%); display:flex; flex-direction:column; align-items:flex-start; gap:7px; width:max-content; max-width:min(230px,70vw); padding:10px 13px; border:1px solid color-mix(in srgb,var(--note-bubble-color) 55%,transparent); border-radius:15px; background:color-mix(in srgb,var(--note-bubble-color) 78%,transparent); backdrop-filter:blur(20px) saturate(145%); -webkit-backdrop-filter:blur(20px) saturate(145%); color:#fff; font-size:12px; font-weight:500; line-height:1.45; text-align:left; overflow-wrap:anywhere; box-shadow:inset 0 0 18px #ffffff12, inset 0 1px 0 #ffffff20, 0 5px 20px #0005; animation:profile-status-pop .24s cubic-bezier(.175,.885,.32,1.275); }
+.memento-profile-page .profile-status-bubble:before,.memento-profile-page .profile-status-bubble:after { content:""; position:absolute; border-radius:50%; background:color-mix(in srgb,var(--note-bubble-color) 78%,transparent); border:1px solid color-mix(in srgb,var(--note-bubble-color) 55%,transparent); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); }
 .memento-profile-page .profile-status-bubble:before { width:10px; height:10px; bottom:-8px; left:22px; }
 .memento-profile-page .profile-status-bubble:after { width:6px; height:6px; bottom:-16px; left:13px; }
 .memento-profile-page .profile-status-bubble img { display:block; width:100%; max-width:100%; max-height:180px; object-fit:contain; border-radius:9px; background:var(--panel-2); }
@@ -211,6 +211,7 @@
 
 /* Optional profile banner fade */
 .memento-profile-page .profile-banner { overflow:hidden; }
+.memento-profile-page .profile-banner.profile-banner-fade { border-radius:14px 14px 0 0; }
 .memento-profile-page .profile-banner.profile-banner-fade::after {
   content:"";
   position:absolute;
@@ -219,3 +220,8 @@
   pointer-events:none;
   background:linear-gradient(to bottom, transparent 0%, color-mix(in srgb,var(--bg) 24%,transparent) 42%, var(--bg) 100%);
 }
+
+
+/* Verified profile identity */
+.memento-profile-page .profile-name-display { display:flex; align-items:center; flex-wrap:wrap; gap:7px; }
+.memento-profile-page .profile-verified-badge { display:inline-block; flex:none; width:17px; height:17px; color:#3897f0; vertical-align:middle; }
