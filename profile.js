@@ -19,6 +19,7 @@
     try {
       const [{ profile }, session] = await Promise.all([api("/api/profile/heartgallerie"), api("/api/session")]);
       const p = profile;
+      $("public-profile").classList.add("layout-" + (["classic","wide","minimal"].includes(p.layout) ? p.layout : "classic"));
       $("public-name").textContent = p.display_name || "heartgallerie";
       $("public-bio").textContent = p.bio || "";
       $("public-pronouns").textContent = p.pronouns || "";
