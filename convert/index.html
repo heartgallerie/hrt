@@ -116,28 +116,20 @@
       const trigger = document.getElementById("account-menu-trigger");
       const panel = document.getElementById("account-menu-panel");
       if (!menu || !trigger || !panel) return;
-      const overlay = document.createElement("div");
-      overlay.className = "account-menu-overlay";
-      overlay.hidden = true;
-      overlay.setAttribute("aria-hidden", "true");
-      document.body.append(overlay);
       const close = () => {
         panel.hidden = true;
-        overlay.hidden = true;
         trigger.setAttribute("aria-expanded", "false");
       };
       const open = () => {
         panel.hidden = false;
-        overlay.hidden = false;
         trigger.setAttribute("aria-expanded", "true");
       };
       trigger.addEventListener("click", () => panel.hidden ? open() : close());
-      overlay.addEventListener("click", close);
       document.addEventListener("keydown", event => {
         if (event.key === "Escape") { close(); trigger.focus(); }
       });
       document.addEventListener("click", event => {
-        if (!menu.contains(event.target) && !overlay.contains(event.target)) close();
+        if (!menu.contains(event.target)) close();
       });
     })();
   </script>
