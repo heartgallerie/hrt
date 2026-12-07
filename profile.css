@@ -301,7 +301,7 @@
 .editor-profile-preview .profile-heading-row { height:58px; }
 .editor-profile-preview .profile-avatar-stack { top:-42px; width:96px; height:58px; }
 .editor-profile-preview .profile-heading-row .profile-avatar-stack .profile-avatar { width:96px; height:96px; font-size:30px; }
-.editor-profile-preview .profile-avatar-frame { top:-7px; left:-7px; width:110px; height:110px; transform:none; }
+.editor-profile-preview .profile-avatar-frame { top:48px; left:48px; width:110px; height:110px; transform:translate(-50%,-50%); }
 .editor-profile-preview img.profile-avatar-frame { object-fit:contain; }
 .editor-profile-preview .profile-heading-actions { top:57px; right:0; }
 .editor-profile-preview .profile-fields { padding:0; }
@@ -310,7 +310,7 @@
 .editor-profile-preview .profile-main.profile-no-banner { grid-template-columns:96px minmax(0,1fr); column-gap:15px; }
 .editor-profile-preview .profile-no-banner .profile-avatar-stack { width:96px; height:96px; }
 .editor-profile-preview .profile-no-banner .profile-heading-row .profile-avatar { width:96px; height:96px; }
-.editor-profile-preview .profile-no-banner .profile-avatar-frame { inset:-7px; width:110px; height:110px; transform:none; }
+.editor-profile-preview .profile-no-banner .profile-avatar-frame { top:48px; left:48px; width:110px; height:110px; transform:translate(-50%,-50%); }
 .editor-preview-label { padding:6px 9px; border:1px solid rgba(255,255,255,.13); border-radius:999px; background:rgba(10,8,9,.62); color:#e7dadd; font:600 9px var(--sans); letter-spacing:.06em; text-transform:uppercase; }
 .editor-profile-preview .profile-banner.profile-banner-fade::after { height:78%; }
 @media(max-width:650px) {
@@ -319,12 +319,12 @@
  .editor-profile-preview .profile-main { padding:0 12px 10px; }
  .editor-profile-preview .profile-avatar-stack { top:-37px; width:82px; height:52px; }
  .editor-profile-preview .profile-heading-row .profile-avatar-stack .profile-avatar { width:82px; height:82px; }
- .editor-profile-preview .profile-avatar-frame { top:-6px; left:-6px; width:94px; height:94px; transform:none; }
+ .editor-profile-preview .profile-avatar-frame { top:41px; left:41px; width:94px; height:94px; transform:translate(-50%,-50%); }
  .editor-profile-preview .profile-heading-actions { top:51px; }
  .editor-profile-preview .profile-main.profile-no-banner { grid-template-columns:76px minmax(0,1fr); column-gap:12px; }
  .editor-profile-preview .profile-no-banner .profile-avatar-stack { width:76px; height:76px; }
  .editor-profile-preview .profile-no-banner .profile-heading-row .profile-avatar { width:76px; height:76px; }
- .editor-profile-preview .profile-no-banner .profile-avatar-frame { inset:-6px; width:88px; height:88px; transform:none; }
+ .editor-profile-preview .profile-no-banner .profile-avatar-frame { top:38px; left:38px; width:88px; height:88px; transform:translate(-50%,-50%); }
 }
 
 /* Memento avatar frame browser */
