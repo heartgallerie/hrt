@@ -84,9 +84,19 @@ export default {
       const expectedUser = env.ADMIN_USERNAME || PROFILE_USERNAME;
       const expectedPassword = env.ADMIN_PASSWORD;
       if (!expectedPassword) return json({ error: "Login is not configured on the server yet." }, 503);
+      const ipHash = await sha256(request.headers.get("cf-connecting-ip") || "unknown");
+      const windowStart = new Date(Date.now() - 15 * 60 * 1000).toISOString();
+      const attempts = await env.DB.prepare("SELECT COUNT(*) AS total FROM profile_login_attempts WHERE ip_hash = ? AND attempted_at > ?")
+        .bind(ipHash, windowStart).first();
+      if ((attempts?.total || 0) >= 6) return json({ error: "Too many attempts. Please wait 15 minutes before trying again." }, 429);
       const username = String(body.username || "").trim().replace(/^@/, "");
       const password = String(body.password || "");
-      if (username !== expectedUser || password !== expectedPassword) return json({ error: "Incorrect username or password." }, 401);
+      if (username !== expectedUser || password !== expectedPassword) {
+        await env.DB.prepare("INSERT INTO profile_login_attempts (ip_hash, attempted_at) VALUES (?, ?)")
+          .bind(ipHash, new Date().toISOString()).run();
+        return json({ error: "Incorrect username or password." }, 401);
+      }
+      await env.DB.prepare("DELETE FROM profile_login_attempts WHERE ip_hash = ?").bind(ipHash).run();
       const token = randomToken();
       const tokenHash = await sha256(token);
       const expiresAt = new Date(Date.now() + SESSION_SECONDS * 1000).toISOString();
