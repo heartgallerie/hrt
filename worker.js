@@ -29,7 +29,7 @@ async function asset(request, env, path) {
   return env.ASSETS.fetch(new Request(url, request));
 }
 async function errorPage(request, env, status) {
-  const page = status === 404 ? "/404.html" : "/500.html";
+  const page = "/index.html";
   const response = await asset(request, env, page);
   return new Response(response.body, {
     status,
