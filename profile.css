@@ -111,3 +111,87 @@
 .auth-card .password-field input { padding-right:64px; }
 .password-toggle { position:absolute; top:50%; right:10px; transform:translateY(-50%); padding:6px 5px; border:0; background:transparent; color:var(--muted); font:10px var(--mono); cursor:pointer; }
 .password-toggle:hover,.password-toggle:focus-visible { color:var(--text); }
+
+/* Public profile — port of Memento's profile layout */
+.memento-profile-page { --surface:var(--panel); --accent:var(--red); }
+.memento-profile-shell { width:100%; max-width:none; margin:0 auto 55px; padding:0 20px; flex:1; }
+.memento-profile-page .profile-view { width:100%; max-width:760px; margin:35px auto 70px; padding:0 28px; overflow:visible; }
+.memento-profile-page .profile-banner { position:relative; height:190px; border:0; border-radius:14px; background:linear-gradient(120deg,color-mix(in srgb,var(--red) 35%,var(--soft)),var(--panel)); background-size:cover; background-position:center; }
+.memento-profile-page .profile-main { position:relative; z-index:2; padding:0 24px; border:0; border-radius:0; background:transparent; overflow:visible; }
+.memento-profile-page .profile-heading-row { position:relative; z-index:4; height:66px; min-height:0; display:flex; align-items:flex-start; justify-content:space-between; overflow:visible; }
+.memento-profile-page .profile-avatar-stack { position:relative; top:-48px; z-index:5; flex:none; width:112px; height:64px; overflow:visible; }
+.memento-profile-page .profile-heading-row .profile-avatar-stack .profile-avatar { position:relative; top:-48px; width:112px; height:112px; flex:none; display:grid; place-items:center; overflow:hidden; border:5px solid var(--bg); border-radius:50%; background:var(--panel-2); color:var(--red-bright); font:600 36px var(--sans); box-shadow:none; }
+.memento-profile-page .profile-avatar img { display:block; width:100%; height:100%; object-fit:cover; border-radius:50%; }
+.memento-profile-page .profile-avatar-frame { position:absolute; z-index:3; left:-8px; top:-56px; width:128px; height:128px; object-fit:contain; pointer-events:none; }
+.memento-profile-page .profile-presence-dot { position:absolute; z-index:12; right:5px; bottom:-42px; width:17px; height:17px; border:3px solid var(--bg); border-radius:50%; box-sizing:border-box; }
+.memento-profile-page .profile-presence-dot.online { background:#43b581; }
+.memento-profile-page .profile-presence-dot.idle { background:#e3a923; }
+.memento-profile-page .profile-status-bubble { position:absolute; z-index:30; bottom:calc(100% + 13px); left:calc(50% + 52px); transform:translateX(-50%); display:flex; flex-direction:column; align-items:flex-start; gap:7px; width:max-content; max-width:min(230px,70vw); padding:10px 13px; border:1px solid color-mix(in srgb,var(--text) 12%,transparent); border-radius:15px; background:color-mix(in srgb,var(--note-bubble-color) 24%,var(--panel)); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); color:var(--text); font-size:12px; font-weight:500; line-height:1.45; text-align:left; overflow-wrap:anywhere; box-shadow:0 5px 20px #0003; animation:profile-status-pop .24s cubic-bezier(.175,.885,.32,1.275); }
+.memento-profile-page .profile-status-bubble:before,.memento-profile-page .profile-status-bubble:after { content:""; position:absolute; border-radius:50%; background:var(--panel); border:1px solid color-mix(in srgb,var(--text) 10%,transparent); }
+.memento-profile-page .profile-status-bubble:before { width:10px; height:10px; bottom:-8px; left:22px; }
+.memento-profile-page .profile-status-bubble:after { width:6px; height:6px; bottom:-16px; left:13px; }
+.memento-profile-page .profile-status-bubble img { display:block; width:100%; max-width:100%; max-height:180px; object-fit:contain; border-radius:9px; background:var(--panel-2); }
+@keyframes profile-status-pop { from {opacity:0;transform:translateX(-50%) scale(.84)} to {opacity:1;transform:translateX(-50%) scale(1)} }
+.memento-profile-page .profile-heading-actions { display:flex; align-items:flex-start; gap:8px; }
+.memento-profile-page .profile-heading-actions .profile-edit-button,.memento-profile-page .profile-socials-button { display:flex; align-items:center; gap:6px; margin-top:12px; padding:8px 13px; border:1px solid var(--line); border-radius:999px; background:var(--panel); color:var(--text); font:600 10px var(--sans); text-decoration:none; cursor:pointer; }
+.memento-profile-page .profile-heading-actions .profile-edit-button:hover,.memento-profile-page .profile-socials-button:hover { border-color:var(--red); color:var(--red-bright); }
+.memento-profile-page .profile-fields { display:grid; gap:0; min-width:0; }
+.memento-profile-page .profile-name-display { display:flex; align-items:center; gap:7px; margin:0; color:var(--text); font:600 22px var(--sans); letter-spacing:-.035em; overflow-wrap:anywhere; }
+.memento-profile-page .profile-handle-display { display:block; margin-top:1px; color:var(--muted); font:11px var(--mono); overflow-wrap:anywhere; }
+.memento-profile-page .profile-pronouns { color:var(--muted); font-size:10px; }
+.memento-profile-page .profile-bio { max-width:100%; margin:7px 0 4px; color:var(--text); font:12px/1.55 var(--sans); white-space:pre-wrap; overflow-wrap:anywhere; }
+.memento-profile-page .profile-details { display:flex; gap:14px; flex-wrap:wrap; margin:3px 0 5px; color:var(--muted); font:10px var(--sans); }
+.memento-profile-page .profile-activity-pills { margin-top:3px; }
+.memento-profile-page .profile-interest-pills { display:flex; align-items:stretch; gap:8px; flex-wrap:wrap; max-width:100%; margin:13px 0 2px; }
+.memento-profile-page .profile-interest-pill { display:flex; align-items:flex-start; gap:8px; min-width:0; max-width:100%; padding:8px 11px; border:1px solid color-mix(in srgb,var(--red) 24%,var(--line)); border-radius:999px; background:color-mix(in srgb,var(--red) 6%,var(--panel)); color:var(--text); font:11px/1.5 var(--sans); overflow-wrap:anywhere; }
+.memento-profile-page .profile-interest-pill>svg { flex:none; margin-top:2px; color:var(--red-bright); }
+.memento-profile-page .profile-interest-pill strong { color:var(--text); font-weight:700; }
+.memento-profile-page .profile-stats { display:flex; gap:17px; margin:5px 0 12px; color:var(--text); font:600 11px var(--sans); }
+.memento-profile-page .profile-stats span { color:var(--muted); font-weight:400; }
+.memento-profile-page .profile-tabs { display:flex; gap:0; padding:0; border-bottom:1px solid var(--line); }
+.memento-profile-page .profile-tabs button { flex:1; display:flex; justify-content:center; align-items:center; gap:7px; min-width:0; padding:14px 8px; border:0; border-bottom:2px solid transparent; border-radius:0; background:transparent; color:var(--muted); font:600 11px var(--sans); cursor:pointer; }
+.memento-profile-page .profile-tabs button.active { border-bottom-color:var(--red); color:var(--red-bright); }
+.memento-profile-page .profile-tab-transition { min-height:80px; padding:17px 0 0; animation:pageFadeIn .24s ease both; }
+.memento-profile-page .profile-about-panel>p { margin:0 0 8px; color:var(--text); font:12px/1.65 var(--sans); }
+.memento-profile-page .profile-about-panel .profile-interest-pills { margin-top:0; }
+.memento-profile-page .profile-updated { margin:22px 0 0; color:var(--muted); font:10px var(--mono); }
+.memento-profile-page .profile-socials-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+.memento-profile-page .profile-social-link { display:flex; align-items:center; justify-content:space-between; gap:10px; min-width:0; padding:12px 14px; border:1px solid var(--line); border-radius:9px; background:var(--panel); color:var(--text); font:11px var(--sans); text-decoration:none; overflow-wrap:anywhere; }
+.memento-profile-page .profile-social-link:hover { border-color:var(--red); color:var(--red-bright); }
+.memento-profile-page .profile-media-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+.memento-profile-page .profile-media-grid figure { min-width:0; margin:0; overflow:hidden; border:1px solid var(--line); border-radius:10px; background:var(--panel); }
+.memento-profile-page .profile-media-grid img { display:block; width:100%; aspect-ratio:1; object-fit:cover; }
+.memento-profile-page .profile-media-grid figcaption { padding:8px 9px; color:var(--muted); font:10px var(--sans); }
+.memento-profile-page .profile-detail-list { display:grid; gap:0; }
+.memento-profile-page .profile-detail-list>div { display:flex; justify-content:space-between; gap:15px; padding:11px 0; border-bottom:1px solid var(--line); font:11px var(--sans); }
+.memento-profile-page .profile-detail-list span { color:var(--muted); }
+.memento-profile-page .profile-detail-list strong { color:var(--text); text-align:right; font-weight:500; }
+.memento-profile-page .profile-empty-state { margin:0; padding:18px 0; color:var(--muted); font:11px var(--sans); }
+.memento-profile-page .profile-main.profile-no-banner { display:grid; grid-template-columns:112px minmax(0,1fr); column-gap:22px; row-gap:14px; padding-top:0; align-items:start; }
+.memento-profile-page .profile-no-banner .profile-heading-row { display:contents; }
+.memento-profile-page .profile-no-banner .profile-avatar-stack { grid-column:1; grid-row:1; top:0; width:112px; height:112px; margin:0; align-self:start; }
+.memento-profile-page .profile-no-banner .profile-heading-row .profile-avatar { position:relative; top:0; width:112px; height:112px; }
+.memento-profile-page .profile-no-banner .profile-avatar-frame { top:-8px; left:-8px; }
+.memento-profile-page .profile-no-banner .profile-presence-dot { bottom:5px; }
+.memento-profile-page .profile-no-banner .profile-status-bubble { bottom:calc(100% + 13px); }
+.memento-profile-page .profile-no-banner .profile-fields { grid-column:2; grid-row:1; min-width:0; padding-top:0; }
+.memento-profile-page .profile-no-banner .profile-heading-actions { grid-column:2; grid-row:2; justify-self:end; align-self:start; display:flex; gap:8px; position:relative; z-index:2; }
+.memento-profile-page .profile-no-banner .profile-heading-actions .profile-edit-button,.memento-profile-page .profile-no-banner .profile-heading-actions .profile-socials-button { margin-top:0; }
+.memento-profile-page .profile-no-banner>.profile-tabs,.memento-profile-page .profile-no-banner>.profile-tab-transition { grid-column:1/-1; width:100%; min-width:0; }
+@media(max-width:650px) {
+ .memento-profile-page .profile-view { margin:20px auto 45px; padding:0 16px; }
+ .memento-profile-page .profile-banner { height:145px; }
+ .memento-profile-page .profile-main { padding:0 8px; }
+ .memento-profile-page .profile-main.profile-no-banner { grid-template-columns:76px minmax(0,1fr); column-gap:13px; row-gap:12px; }
+ .memento-profile-page .profile-no-banner .profile-avatar-stack { width:76px; height:76px; }
+ .memento-profile-page .profile-no-banner .profile-heading-row .profile-avatar { width:76px; height:76px; }
+ .memento-profile-page .profile-no-banner .profile-avatar-frame { inset:-6px; width:88px; height:88px; }
+ .memento-profile-page .profile-no-banner .profile-heading-actions { gap:5px; }
+ .memento-profile-page .profile-heading-actions .profile-edit-button,.memento-profile-page .profile-socials-button { padding:7px 9px; font-size:9px; }
+ .memento-profile-page .profile-no-banner .profile-fields { padding-top:0; }
+ .memento-profile-page .profile-name-display { font-size:19px; }
+ .memento-profile-page .profile-tabs button { gap:5px; padding:12px 3px; font-size:10px; }
+ .memento-profile-page .profile-tab-label { font-size:10px; }
+ .memento-profile-page .profile-socials-grid { grid-template-columns:1fr; }
+}
+@media(prefers-reduced-motion:reduce) { .memento-profile-page .profile-status-bubble,.memento-profile-page .profile-tab-transition { animation:none; } }
