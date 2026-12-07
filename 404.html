@@ -18,10 +18,18 @@
     .detail{max-width:360px;margin:18px auto 30px;color:var(--muted);font-size:13px;line-height:1.8}
     a.action{display:inline-flex;align-items:center;gap:24px;padding:12px 16px;border:1px solid #6d303d;border-radius:7px;background:#351820;color:#fff;font-size:12px;text-decoration:none}
     a.action:hover{border-color:var(--red);background:#48202a}
+    .error-header{position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(1120px,calc(100% - 56px));height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}
+    .error-header .brand{color:var(--text);font-size:25px;font-weight:800;letter-spacing:-.09em;text-decoration:none}
+    .error-header .brand span{color:var(--red)}
+    .error-header nav{display:flex;align-items:center;gap:10px;color:var(--muted);font:10px ui-monospace,monospace}
+    .error-header nav a{color:var(--text);text-decoration:none}
+    .error-header nav a:hover{color:var(--red)}
+    @media(max-width:600px){.error-header{width:calc(100% - 32px);height:66px}.error-header .brand{font-size:22px}.error-header nav{font-size:9px}}
     footer{position:fixed;bottom:22px;color:#716367;font:10px ui-monospace,monospace;letter-spacing:.04em}
   </style>
 </head>
 <body>
+  <header class="error-header"><a class="brand" href="/">hrt <span>♡</span></a><nav><a href="/">home</a><span>/</span><span>error</span></nav></header>
   <main>
     <a class="wordmark" href="/">hrt <span class="heart">♡</span></a>
     <p class="code">404 · NOT FOUND</p>
