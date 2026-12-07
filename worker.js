@@ -101,9 +101,6 @@ export default {
         return json({ type: link.spotify_type, id: link.spotify_id, webUrl, appUrl: "spotify:" + link.spotify_type + ":" + link.spotify_id, metadata });
       }
 
-      if (path.startsWith("/g/") && path.split("/").filter(Boolean).length === 2) return asset(request, env, "/g/index.html");
-      if (url.hostname.startsWith("stream.") && path.split("/").filter(Boolean).length === 1 && path !== "/") return asset(request, env, "/g/index.html");
-
       const response = await env.ASSETS.fetch(request);
       if (response.status !== 404) return response;
       if (request.method === "GET" && request.headers.get("accept")?.includes("text/html")) {
