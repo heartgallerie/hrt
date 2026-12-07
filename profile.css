@@ -99,3 +99,8 @@
   .editor-save-row .profile-primary-button { width:100%; }
   .auth-card { padding:28px 22px; }
 }
+
+#public-profile.layout-wide .public-profile-main { padding-left:56px; padding-right:56px; }
+#public-profile.layout-minimal .public-profile-main { background:transparent; border-color:transparent; }
+#public-profile.layout-minimal .public-section { border-top-color:transparent; }
+#public-profile.layout-minimal .public-pill,.layout-minimal .public-social-link { background:transparent; }
