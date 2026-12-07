@@ -22,7 +22,7 @@ function cookieHeader(value, maxAge = SESSION_SECONDS) {
 function base64url(bytes) {
   let binary = "";
   for (const byte of bytes) binary += String.fromCharCode(byte);
-  return btoa(binary).replace(/=/g, "").replace(/\\+/g, "-").replace(/\\//g, "_");
+  return btoa(binary).replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
 }
 function randomToken() { return base64url(crypto.getRandomValues(new Uint8Array(32))); }
 async function sha256(value) {
