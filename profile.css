@@ -353,3 +353,20 @@
 .bubble-color-picker [data-slot="color-area"],.bubble-color-picker .color-area { width:100%; height:145px; border-radius:9px; }
 .bubble-color-picker [data-slot="color-slider"],.bubble-color-picker .color-slider { width:100%; height:16px; border-radius:999px; }
 .bubble-color-picker [data-slot="color-area-thumb"],.bubble-color-picker .color-area__thumb,.bubble-color-picker [data-slot="color-slider-thumb"] { border:2px solid #fff; box-shadow:0 1px 5px #0008; }
+
+
+/* Selectable profile picture shapes */
+.memento-profile-page.profile-avatar-shape-square .profile-avatar,
+.memento-profile-page.profile-avatar-shape-square .profile-avatar img { border-radius:0 !important; }
+.memento-profile-page.profile-avatar-shape-rounded .profile-avatar,
+.memento-profile-page.profile-avatar-shape-rounded .profile-avatar img { border-radius:22% !important; }
+.avatar-shape-control { display:grid; gap:9px; margin:16px 0 18px; }
+.avatar-shape-label { color:var(--text); font:600 11px var(--sans); }
+.avatar-shape-options { display:flex; flex-wrap:wrap; gap:8px; }
+.avatar-shape-options button { min-height:54px; display:flex; align-items:center; gap:9px; padding:8px 11px; border:1px solid var(--line); border-radius:10px; background:var(--panel); color:var(--soft); font:11px var(--sans); cursor:pointer; }
+.avatar-shape-options button.selected { border-color:var(--red); background:color-mix(in srgb,var(--red) 9%,var(--panel)); color:var(--text); }
+.avatar-shape-swatch { display:block; width:24px; height:24px; border:2px solid var(--red-bright); background:color-mix(in srgb,var(--red) 24%,var(--panel-2)); }
+.avatar-shape-swatch-circle { border-radius:50%; }
+.avatar-shape-swatch-square { border-radius:0; }
+.avatar-shape-swatch-rounded { border-radius:6px; }
+.avatar-shape-control>small { color:var(--muted); font:10px/1.5 var(--sans); }
