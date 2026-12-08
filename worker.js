@@ -131,7 +131,7 @@ async function handleAccountApi(request, env, path) {
     if (!admin || admin.role !== "owner") return json({ error: "Administrator access required." }, 403);
     const body = await readJson(request);
     const accountId = String(body?.account_id || "");
-    const account = await env.DB.prepare("SELECT id, username, role FROM accounts WHERE id=? AND status='active'").bind(accountId).first();
+    const account = await env.DB.prepare("SELECT id, username, role FROM accounts WHERE id=? AND status='active' AND claim_status='claimed'").bind(accountId).first();
     if (!account) return json({ error: "Active account not found." }, 404);
     if (account.role === "owner") return json({ error: "The owner password cannot be reset from this screen." }, 403);
     const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$";
