@@ -77,6 +77,36 @@ async function createSession(account, env) {
   return token;
 }
 async function handleAccountApi(request, env, path) {
+
+  if (path === "/api/media" && request.method === "POST") {
+    const account = await currentAccount(request, env);
+    if (!account) return json({ error: "Please log in again." }, 401);
+    const form = await request.formData();
+    const file = form.get("file");
+    const kind = String(form.get("kind") || "");
+    if (!["avatar","banner","note_media"].includes(kind) || !(file instanceof File)) return json({ error: "Choose a valid profile image." }, 400);
+    if (!["image/jpeg","image/png","image/webp","image/gif"].includes(file.type) || file.size < 1 || file.size > 5 * 1024 * 1024) return json({ error: "Use a JPG, PNG, WebP or GIF image up to 5 MB." }, 400);
+    if (!env.PROFILE_MEDIA) return json({ error: "Profile image storage is not configured yet." }, 503);
+    const extension = ({ "image/jpeg":"jpg", "image/png":"png", "image/webp":"webp", "image/gif":"gif" })[file.type];
+    const key = account.id + "/" + kind + "-" + crypto.randomUUID() + "." + extension;
+    await env.PROFILE_MEDIA.put(key, file.stream(), { httpMetadata: { contentType: file.type, cacheControl: "public, max-age=31536000, immutable" } });
+    return json({ url: "/media/" + key }, 201);
+  }
+
+  if (path.startsWith("/media/") && request.method === "GET") {
+    if (!env.PROFILE_MEDIA) return new Response("Media storage unavailable.", { status: 503 });
+    const key = path.slice("/media/".length);
+    if (!/^[a-f0-9-]{36}\/(avatar|banner|note_media)-[a-f0-9-]{36}\.(jpg|png|webp|gif)$/i.test(key)) return new Response("Not found.", { status: 404 });
+    const object = await env.PROFILE_MEDIA.get(key);
+    if (!object) return new Response("Not found.", { status: 404 });
+    const headers = new Headers();
+    object.writeHttpMetadata(headers);
+    headers.set("etag", object.httpEtag);
+    headers.set("cache-control", "public, max-age=31536000, immutable");
+    headers.set("x-content-type-options", "nosniff");
+    return new Response(object.body, { headers });
+  }
+
   if (path === "/api/auth/bootstrap" && request.method === "POST") {
     if (!env.BOOTSTRAP_SECRET) return json({ error: "Account setup is not configured. Add the BOOTSTRAP_SECRET Worker secret first." }, 503);
     if (request.headers.get("Authorization") !== "Bearer " + env.BOOTSTRAP_SECRET) return json({ error: "Not authorised." }, 403);
