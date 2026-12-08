@@ -48,7 +48,7 @@ function publicAccount(row) {
   return {
     id: row.id, username: row.username, display_name: row.display_name,
     role: row.role, username_change_allowed: !!row.username_change_allowed,
-    status: row.status, must_change_password: !!row.must_change_password, profile: { ...PROFILE_DEFAULTS, ...profile },
+    status: row.status === "suspended" ? "suspended" : (row.claim_status || "claimed"), must_change_password: !!row.must_change_password, profile: { ...PROFILE_DEFAULTS, ...profile },
     created_at: row.created_at, updated_at: row.updated_at
   };
 }
@@ -57,7 +57,7 @@ async function currentAccount(request, env) {
   if (!token) return null;
   const tokenHash = await digest(token);
   const row = await env.DB.prepare(
-    "SELECT a.*, s.id AS session_id FROM account_sessions s JOIN accounts a ON a.id=s.account_id WHERE s.token_hash=? AND s.expires_at>? AND a.status='active'"
+    "SELECT a.*, s.id AS session_id FROM account_sessions s JOIN accounts a ON a.id=s.account_id WHERE s.token_hash=? AND s.expires_at>? AND a.status='active' AND a.claim_status='claimed' AND a.claim_status='claimed'"
   ).bind(tokenHash, new Date().toISOString()).first();
   return row || null;
 }
@@ -100,7 +100,7 @@ async function handleAccountApi(request, env, path) {
     const salt = b64url(crypto.getRandomValues(new Uint8Array(16)));
     const placeholder = b64url(crypto.getRandomValues(new Uint8Array(32)));
     try {
-      await env.DB.prepare("INSERT INTO accounts (id, username, display_name, password_hash, password_salt, role, status, profile_json, created_at, updated_at) VALUES (?, ?, ?, ?, ?, 'member', 'unclaimed', ?, ?, ?)")
+      await env.DB.prepare("INSERT INTO accounts (id, username, display_name, password_hash, password_salt, role, status, claim_status, profile_json, created_at, updated_at) VALUES (?, ?, ?, ?, ?, 'member', 'active', 'unclaimed', ?, ?, ?)")
         .bind(id, username, username, placeholder, salt, JSON.stringify({ ...PROFILE_DEFAULTS, display_name: username, show_owner_badge: false }), now, now).run();
     } catch {
       return json({ error: "That username is already taken." }, 409);
@@ -148,7 +148,7 @@ async function handleAccountApi(request, env, path) {
   if (path === "/api/invitations/validate" && request.method === "GET") {
     const token = new URL(request.url).searchParams.get("token") || "";
     if (!token || token.length > 100) return json({ error: "This invitation link is invalid." }, 400);
-    const row = await env.DB.prepare("SELECT a.username, i.expires_at FROM account_invitations i JOIN accounts a ON a.id=i.account_id WHERE i.token_hash=? AND i.used_at IS NULL AND i.expires_at>? AND a.status='unclaimed'")
+    const row = await env.DB.prepare("SELECT a.username, i.expires_at FROM account_invitations i JOIN accounts a ON a.id=i.account_id WHERE i.token_hash=? AND i.used_at IS NULL AND i.expires_at>? AND a.claim_status='unclaimed'")
       .bind(await digest(token), new Date().toISOString()).first();
     return row ? json({ username: row.username, expires_at: row.expires_at }) : json({ error: "This invitation has expired, already been used, or is invalid." }, 404);
   }
@@ -165,7 +165,7 @@ async function handleAccountApi(request, env, path) {
     const salt = b64url(crypto.getRandomValues(new Uint8Array(16)));
     const hash = await passwordHash(password, salt);
     const now = new Date().toISOString();
-    const changed = await env.DB.prepare("UPDATE accounts SET password_hash=?, password_salt=?, status='active', must_change_password=0, updated_at=? WHERE id=? AND status='unclaimed'")
+    const changed = await env.DB.prepare("UPDATE accounts SET password_hash=?, password_salt=?, status='active', claim_status='claimed', must_change_password=0, updated_at=? WHERE id=? AND status='active' AND claim_status='unclaimed'")
       .bind(hash, salt, now, invitation.account_id).run();
     if (!changed.meta?.changes) return json({ error: "This account has already been claimed." }, 409);
     await env.DB.prepare("UPDATE account_invitations SET used_at=? WHERE token_hash=? AND used_at IS NULL").bind(now, tokenHash).run();
