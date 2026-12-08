@@ -166,53 +166,26 @@ pasteButton.addEventListener("click", async () => {
   } catch (error) { showError(error.message || "Couldn't read the clipboard. Use Ctrl+V to paste."); }
 });
 
-// Search the currently maintained public Invidious instances. Results are normalized
-// defensively because some instances omit the optional "type" field.
+// Search through the hrt Worker using the official YouTube Data API.
+// The API key stays server-side and is never exposed to the browser.
 async function searchYouTube(query) {
   setLoading("Searching YouTube…");
   searchButton.disabled = true;
   searchButton.textContent = "Searching…";
-  const instances = [
-    "https://inv.nadeko.net",
-    "https://invidious.nerdvpn.de",
-    "https://yt.chocolatemoo53.com",
-    "https://invidious.tiekoetter.com"
-  ];
   try {
-    let data = null;
-    const failures = [];
-    for (const instance of instances) {
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 7000);
-      try {
-        const url = new URL("/api/v1/search", instance);
-        url.searchParams.set("q", query);
-        url.searchParams.set("type", "video");
-        url.searchParams.set("page", "1");
-        const response = await fetch(url, { signal: controller.signal, headers: { Accept: "application/json" } });
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        const payload = await response.json();
-        const list = Array.isArray(payload) ? payload : payload?.results;
-        if (!Array.isArray(list)) throw new Error("Unexpected search response");
-        data = list;
-        break;
-      } catch (error) {
-        failures.push(error.message || "Request failed");
-      } finally {
-        clearTimeout(timeout);
-      }
-    }
-    if (!Array.isArray(data)) {
-      throw new Error("YouTube search services aren't responding right now. Try again, or paste a direct YouTube video link.");
-    }
-    searchItems = data.filter(item => item && item.videoId && (item.type === "video" || !item.type)).map(item => ({
-      id: item.videoId,
+    const url = new URL("https://hrt.anziolangeveldtiscool.workers.dev/api/youtube/search");
+    url.searchParams.set("q", query);
+    const response = await fetch(url, { headers: { Accept: "application/json" } });
+    const payload = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(payload.error || "YouTube search failed. Please try again.");
+    const list = Array.isArray(payload.results) ? payload.results : [];
+    searchItems = list.map(item => ({
+      id: item.id,
       title: item.title || "YouTube video",
-      author: item.author || item.authorName || "YouTube",
-      thumbnail: (item.videoThumbnails || []).find(image => image.quality === "medium")?.url ||
-        item.videoThumbnails?.[0]?.url || `https://i.ytimg.com/vi/${item.videoId}/hqdefault.jpg`,
-      duration: formatDuration(item.lengthSeconds)
-    }));
+      author: item.author || "YouTube",
+      thumbnail: item.thumbnail || `https://i.ytimg.com/vi/${item.id}/hqdefault.jpg`,
+      duration: formatDuration(item.durationSeconds)
+    })).filter(item => item.id);
     if (!searchItems.length) throw new Error("No videos found for that search.");
     currentPage = 1;
     resultCard.classList.remove("is-visible");
