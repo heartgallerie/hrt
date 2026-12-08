@@ -1,6 +1,6 @@
 const form = document.querySelector("#youtube-form");
 const input = document.querySelector("#youtube-url");
-const searchButton = document.querySelector("#convert-button");
+const convertButton = document.querySelector("#convert-button");
 const pasteButton = document.querySelector("#paste-button");
 const resultCard = document.querySelector("#result-card");
 const errorBox = document.querySelector("#convert-error");
@@ -137,11 +137,11 @@ form.addEventListener("submit", async (event) => {
   if (!id) { showError("That is not a valid YouTube link. Paste a YouTube URL and try again."); return; }
   setLoading("Loading video details…");
   if (id) {
-    searchButton.disabled = true;
-    searchButton.textContent = "Converting…";
+    convertButton.disabled = true;
+    convertButton.textContent = "Converting…";
     try { selectVideo(await fetchVideo(id)); }
     catch (error) { showError(error.message || "Couldn't load that YouTube video."); }
-    finally { hideLoading(); searchButton.disabled = false; searchButton.textContent = "Convert"; }
+    finally { hideLoading(); convertButton.disabled = false; convertButton.textContent = "Convert"; }
     return;
   }
 });
@@ -198,7 +198,6 @@ function startDownloadDemo() {
   downloadOptions.hidden = true;
   downloadToggle.setAttribute("aria-expanded", "false");
   resultCard.classList.remove("is-visible");
-  resultsSection.hidden = true;
   downloadScreenTitle.textContent = titleNode.textContent || "Untitled video";
   downloadScreenFormat.textContent = "Preparing " + selectedFormat.toUpperCase() + " file";
   downloadStatus.textContent = "DOWNLOADING · DEMO";
