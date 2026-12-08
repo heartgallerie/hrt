@@ -374,3 +374,21 @@
 .avatar-shape-swatch-square { border-radius:0; }
 .avatar-shape-swatch-rounded { border-radius:6px; }
 .avatar-shape-control>small { color:var(--muted); font:10px/1.5 var(--sans); }
+
+
+/* Mobile public profile: use the available screen width */
+@media (max-width: 800px) {
+  .memento-profile-page .memento-profile-shell {
+    width: 100% !important;
+    max-width: none !important;
+    padding-left: 6px !important;
+    padding-right: 6px !important;
+  }
+  .memento-profile-page .profile-view {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 16px auto 42px !important;
+    padding-left: 4px !important;
+    padding-right: 4px !important;
+  }
+}
