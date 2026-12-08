@@ -32,6 +32,7 @@ function MenuIcon({name}) {
 }
 function ProfileDropdown(){
  const [open,setOpen]=useState(false),[profile,setProfile]=useState(defaults);
+ const { username: currentUsername = "heartgallerie" } = useParams();
  const loggedIn=isLoggedIn(),avatar=useImage(profile.avatar),navigate=useNavigate();
  useEffect(()=>{setProfile(loadProfile())},[]);
  useEffect(()=>{if(!open)return;function close(e){if(e.key==="Escape")setOpen(false)}window.addEventListener("keydown",close);return()=>window.removeEventListener("keydown",close)},[open]);
@@ -39,7 +40,7 @@ function ProfileDropdown(){
  return <div className="profile-menu">
   <button type="button" className="profile-menu-trigger" aria-label="Account menu" aria-expanded={open} onClick={()=>setOpen(v=>!v)}>{loggedIn&&avatar?<img src={avatar} alt=""/>:<MenuIcon name="profile"/>}</button>
   {open&&<><button className="profile-menu-backdrop" aria-label="Close menu" onClick={()=>setOpen(false)}/><nav className="profile-menu-panel" aria-label="Account menu">
-   <Link to="/@heartgallerie" onClick={()=>setOpen(false)}><MenuIcon name="profile"/><span>Go to profile</span></Link>
+   <Link to={"/@"+currentUsername} onClick={()=>setOpen(false)}><MenuIcon name="profile"/><span>Go to profile</span></Link>
    <Link to="/settings/profile/" onClick={()=>setOpen(false)}><MenuIcon name="edit"/><span>Edit profile</span></Link>
    <Link to="/settings/" onClick={()=>setOpen(false)}><MenuIcon name="settings"/><span>Settings</span></Link>
    <div className="profile-menu-divider"/>
