@@ -4,8 +4,8 @@ import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom"
 const API_BASE = "https://hrt.anziolangeveldtiscool.workers.dev";
 const SESSION_KEY = "hrt_profile_session";
 
-function AccessShell({eyebrow,title,description,children}) {
-  return <div className="profile-page auth-page"><header className="site-header converter-header profile-header"><div className="converter-nav-left"><Link className="wordmark" to="/">hrt<span className="wordmark-heart">♡</span></Link><span className="header-note">account access</span></div></header><main className="auth-shell"><div className="auth-card"><p className="profile-eyebrow">{eyebrow}</p><h1>{title}<span>♡</span></h1><p className="auth-description">{description}</p>{children}</div></main></div>;
+function AccessShell({eyebrow,title,description,children,className=""}) {
+  return <div className={`profile-page auth-page ${className}`}><header className="site-header converter-header profile-header"><div className="converter-nav-left"><Link className="wordmark" to="/" aria-label="hrt home">hrt<svg className="wordmark-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></Link><span className="header-note">account access</span></div></header><main className="auth-shell"><div className="auth-card"><p className="profile-eyebrow">{eyebrow}</p><h1>{title}<span>♡</span></h1><p className="auth-description">{description}</p>{children}</div></main></div>;
 }
 
 export function InvitationPage() {
@@ -21,7 +21,7 @@ export function InvitationPage() {
     // Design preview only: no account or password is stored.
     navigate("/",{replace:true});
   }
-  return <AccessShell eyebrow={valid?"a little corner of the internet":"invitation unavailable"} title={valid?"you've been invited":"this invite isn't valid"} description={valid?"There's a place waiting for you on hrt. Claim your account by choosing a password.":"This is a test invitation link and it doesn't look valid."}>
+  return <AccessShell className="invite-access" eyebrow={valid?"a little corner of the internet":"invitation unavailable"} title={valid?<><svg className="invite-title-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span className="invite-title-text">you've been invited</span></>:"this invite isn't valid"} description={valid?"There's a place waiting for you on hrt. Claim your account by choosing a password.":"This is a test invitation link and it doesn't look valid."}>
     {valid?<form className="invite-claim-form" onSubmit={submit}>
       <div className="invite-recipient"><span>YOUR INVITATION IS FOR</span><strong>@{invitedUsername}</strong><small>your username is already set</small></div>
       <label htmlFor="invite-password">create a password</label>
