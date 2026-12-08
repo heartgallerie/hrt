@@ -9,13 +9,29 @@ function AccessShell({eyebrow,title,description,children}) {
 }
 
 export function InvitationPage() {
-  const {token=""}=useParams(),navigate=useNavigate();
-  const [username,setUsername]=useState(""),[password,setPassword]=useState(""),[confirm,setConfirm]=useState("");
-  const [message,setMessage]=useState("checking invitation…"),[valid,setValid]=useState(false),[busy,setBusy]=useState(false);
-  useEffect(()=>{let active=true;fetch(API_BASE+"/api/invitations/validate?token="+encodeURIComponent(token),{credentials:"include",cache:"no-store"}).then(async r=>{const d=await r.json();if(!r.ok)throw new Error(d.error||"This invitation isn't available.");if(active){setUsername(d.username);setValid(true);setMessage("")}}).catch(e=>{if(active)setMessage(e.message)});return()=>{active=false}},[token]);
-  async function submit(e){e.preventDefault();if(password!==confirm){setMessage("Your passwords don't match.");return}setBusy(true);setMessage("claiming account…");try{const r=await fetch(API_BASE+"/api/invitations/claim",{method:"POST",headers:{"content-type":"application/json"},credentials:"include",body:JSON.stringify({token,password})});const d=await r.json();if(!r.ok)throw new Error(d.error||"Couldn't claim this account.");localStorage.setItem(SESSION_KEY,"true");navigate("/settings/profile/",{replace:true})}catch(e){setMessage(e.message||"Couldn't claim this account.");setBusy(false)}}
-  return <AccessShell eyebrow="you've been invited" title="claim your account" description={valid?"Choose a password to claim your hrt profile.":"We'll check whether this invitation is still valid."}>
-    {valid?<form onSubmit={submit}><label>username</label><input value={username} readOnly/><label htmlFor="invite-password">create password</label><input id="invite-password" type="password" autoComplete="new-password" minLength={12} maxLength={128} value={password} onChange={e=>setPassword(e.target.value)} required/><label htmlFor="invite-confirm">confirm password</label><input id="invite-confirm" type="password" autoComplete="new-password" minLength={12} maxLength={128} value={confirm} onChange={e=>setConfirm(e.target.value)} required/><button className="profile-primary-button" type="submit" disabled={busy}>claim account <span>↗</span></button><p className="form-message" role="status">{message}</p></form>:<p className="form-message is-error" role="status">{message}</p>}
+  const {token=""}=useParams(),navigate=useNavigate(),[searchParams]=useSearchParams();
+  const invitedUsername=(searchParams.get("username")||"someone").trim().replace(/^@/,"").slice(0,24);
+  const valid=token==="a8f29c" && /^[a-zA-Z0-9_]{1,24}$/.test(invitedUsername);
+  const [password,setPassword]=useState(""),[confirm,setConfirm]=useState(""),[message,setMessage]=useState(""),[busy,setBusy]=useState(false);
+  function submit(e){
+    e.preventDefault();
+    if(password.length<8){setMessage("Your password needs at least 8 characters.");return}
+    if(password!==confirm){setMessage("Those passwords don't match. Try again.");return}
+    setBusy(true);
+    // Design preview only: no account or password is stored.
+    navigate("/",{replace:true});
+  }
+  return <AccessShell eyebrow={valid?"a little corner of the internet":"invitation unavailable"} title={valid?"you've been invited":"this invite isn't valid"} description={valid?"There's a place waiting for you on hrt. Claim your account by choosing a password.":"This is a test invitation link and it doesn't look valid."}>
+    {valid?<form className="invite-claim-form" onSubmit={submit}>
+      <div className="invite-recipient"><span>YOUR INVITATION IS FOR</span><strong>@{invitedUsername}</strong><small>your username is already set</small></div>
+      <label htmlFor="invite-password">create a password</label>
+      <input id="invite-password" type="password" autoComplete="new-password" minLength={8} maxLength={128} value={password} onChange={e=>setPassword(e.target.value)} placeholder="at least 8 characters" required/>
+      <label htmlFor="invite-confirm">confirm your password</label>
+      <input id="invite-confirm" type="password" autoComplete="new-password" minLength={8} maxLength={128} value={confirm} onChange={e=>setConfirm(e.target.value)} placeholder="type it again" required/>
+      <button className="profile-primary-button" type="submit" disabled={busy}>accept invitation <span>↗</span></button>
+      {message&&<p className="form-message is-error" role="status">{message}</p>}
+      <p className="invite-footnote">This is a preview of the invitation process. No account or password will be saved.</p>
+    </form>:<div className="invite-invalid"><p>This test invitation is only available at <strong>/invite/a8f29c</strong>.</p><Link className="profile-primary-button" to="/">back to hrt <span>↗</span></Link></div>}
   </AccessShell>;
 }
 
