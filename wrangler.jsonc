@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "hrt-site",
+  "name": "hrt",
   "main": "worker.js",
   "compatibility_date": "2026-12-04",
   "assets": {
@@ -14,7 +14,7 @@
     {
       "binding": "DB",
       "database_name": "hrt-links",
-      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+      "database_id": "0725fd61-a17f-4f5e-9eb7-305d77151c29",
       "migrations_dir": "migrations"
     }
   ]
