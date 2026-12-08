@@ -61,13 +61,14 @@ async function currentAccount(request, env) {
   ).bind(tokenHash, new Date().toISOString()).first();
   return row || null;
 }
+const ALLOWED_ORIGINS = new Set([FRONTEND_ORIGIN, "https://www.hrt.us.mw"]);
 function sameOrigin(request) {
   const origin = request.headers.get("Origin");
-  return !origin || origin === new URL(request.url).origin || origin === FRONTEND_ORIGIN;
+  return !origin || origin === new URL(request.url).origin || ALLOWED_ORIGINS.has(origin);
 }
-function corsHeaders() {
+function corsHeaders(origin = FRONTEND_ORIGIN) {
   return {
-    "access-control-allow-origin": FRONTEND_ORIGIN,
+    "access-control-allow-origin": ALLOWED_ORIGINS.has(origin) ? origin : FRONTEND_ORIGIN,
     "access-control-allow-credentials": "true",
     "access-control-allow-methods": "GET, POST, PATCH, OPTIONS",
     "access-control-allow-headers": "Content-Type",
@@ -115,7 +116,7 @@ async function handleAccountApi(request, env, path) {
     headers.set("etag", object.httpEtag);
     headers.set("cache-control", "public, max-age=31536000, immutable");
     headers.set("x-content-type-options", "nosniff");
-    Object.entries(corsHeaders()).forEach(([name, value]) => headers.set(name, value));
+    Object.entries(corsHeaders(request.headers.get("Origin") || FRONTEND_ORIGIN)).forEach(([name, value]) => headers.set(name, value));
     return new Response(object.body, { headers });
   }
 
@@ -241,13 +242,17 @@ export default {
 
       if ((path.startsWith("/api/") || path.startsWith("/media/")) && request.method === "OPTIONS") {
         if (!sameOrigin(request)) return json({ error: "Invalid request origin." }, 403);
-        return new Response(null, { status: 204, headers: corsHeaders() });
+        return new Response(null, { status: 204, headers: corsHeaders(request.headers.get("Origin") || FRONTEND_ORIGIN) });
       }
 
       if (path.startsWith("/api/auth/") || path === "/api/profile" || path === "/api/media" || path.startsWith("/media/")) {
         if (request.method !== "GET" && !sameOrigin(request)) return json({ error: "Invalid request origin." }, 403);
         const accountResponse = await handleAccountApi(request, env, path);
-        if (accountResponse) return accountResponse;
+        if (accountResponse) {
+          const headers = new Headers(accountResponse.headers);
+          Object.entries(corsHeaders(request.headers.get("Origin") || FRONTEND_ORIGIN)).forEach(([name, value]) => headers.set(name, value));
+          return new Response(accountResponse.body, { status: accountResponse.status, statusText: accountResponse.statusText, headers });
+        }
       }
 
       if (path === "/api/availability" && request.method === "GET") {
