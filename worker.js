@@ -89,6 +89,21 @@ async function createSession(account, env) {
   return token;
 }
 async function handleAccountApi(request, env, path) {
+  if (path === "/api/admin/overview" && request.method === "GET") {
+    const admin = await currentAccount(request, env);
+    if (!admin || admin.role !== "owner") return json({ error: "Administrator access required." }, 403);
+    const result = await env.DB.prepare("SELECT * FROM accounts ORDER BY created_at DESC").all();
+    const accounts = (result.results || []).map(publicAccount);
+    return json({
+      stats: {
+        users: accounts.length,
+        active: accounts.filter(account => account.status === "active").length,
+        profiles: accounts.filter(account => account.status === "active").length
+      },
+      accounts
+    });
+  }
+
 
   if (path === "/api/media" && request.method === "POST") {
     const account = await currentAccount(request, env);
@@ -245,7 +260,7 @@ export default {
         return new Response(null, { status: 204, headers: corsHeaders(request.headers.get("Origin") || FRONTEND_ORIGIN) });
       }
 
-      if (path.startsWith("/api/auth/") || path === "/api/profile" || path === "/api/media" || path.startsWith("/media/")) {
+      if (path.startsWith("/api/auth/") || path.startsWith("/api/admin/") || path === "/api/profile" || path === "/api/media" || path.startsWith("/media/")) {
         if (request.method !== "GET" && !sameOrigin(request)) return json({ error: "Invalid request origin." }, 403);
         const accountResponse = await handleAccountApi(request, env, path);
         if (accountResponse) {
