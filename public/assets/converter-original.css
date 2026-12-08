@@ -1374,3 +1374,80 @@ html, body, body *, body *::before, body *::after {
   .wordmark { font-size:22px; }
   .site-header .theme-switch button { width:25px; height:25px; }
 }
+
+
+/* Full-window drag target for local audio files. */
+.converter-page .file-drop-overlay {
+  position:fixed;
+  inset:0;
+  z-index:200;
+  display:grid;
+  place-items:center;
+  padding:24px;
+  background:rgba(12,9,10,.62);
+  -webkit-backdrop-filter:blur(12px) saturate(125%);
+  backdrop-filter:blur(12px) saturate(125%);
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transition:opacity .16s ease,visibility .16s ease;
+}
+.converter-page .file-drop-overlay.is-visible {
+  opacity:1;
+  visibility:visible;
+}
+.converter-page .file-drop-panel {
+  width:min(460px,100%);
+  min-height:230px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  padding:32px;
+  border:1px dashed #f04458;
+  border-radius:22px;
+  color:#f5eeee;
+  background:rgba(31,22,24,.94);
+  box-shadow:0 24px 80px #0008,0 0 55px #f0445820;
+  text-align:center;
+}
+.converter-page .file-drop-icon {
+  width:58px;
+  height:58px;
+  display:grid;
+  place-items:center;
+  border:1px solid #f0445866;
+  border-radius:18px;
+  color:#ff7180;
+  background:#f0445818;
+  font:36px/1 var(--sans);
+}
+.converter-page .file-drop-panel strong {
+  font:600 16px var(--sans);
+}
+.converter-page .file-drop-panel > span:last-child {
+  color:#a9959a;
+  font:11px var(--sans);
+}
+.converter-page .video-thumb-button img[hidden],
+.converter-page .video-thumb-button[hidden] {
+  display:none;
+}
+.converter-page .local-audio-preview {
+  display:block;
+  width:100%;
+  min-height:48px;
+  margin:14px 0 0;
+  border-radius:12px;
+}
+.converter-page .result-card:has(.result-meta) .video-thumb-button:has(img[hidden]) {
+  background:linear-gradient(145deg,#302326,#171214);
+}
+@media(max-width:600px) {
+  .converter-page .file-drop-panel {
+    min-height:205px;
+    padding:24px 18px;
+  }
+  .converter-page .file-drop-panel strong { font-size:14px; }
+}
