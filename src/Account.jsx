@@ -243,7 +243,7 @@ export function SettingsPage(){
                       {profile.show_verified_badge!==false&&<svg className="profile-verified-badge" viewBox="0 0 24 24" aria-label="Verified profile"><path d="M12 21s-8.5-5.2-8.5-11.3A4.7 4.7 0 0 1 12 6.8a4.7 4.7 0 0 1 8.5 2.9C20.5 15.8 12 21 12 21Z" fill="#ef334f"/><path d="m8.4 12.2 2.2 2.2 5-5" fill="none" stroke="#fff" strokeWidth="1.9"/></svg>}
                       {profile.show_hellokitty_badge!==false&&<img className="profile-hellokitty-badge" src="https://raw.githubusercontent.com/heartgallerie/memento/web-prototype/custom-emojis/hello-kitty-fbnujaer33.png" alt="Hello Kitty"/>}
                     </strong>
-                    <label className="preview-pencil preview-name-pencil" title="Change display name" aria-label="Change display name"><ProfileGlyph type="edit"/><input type="text" value={profile.display_name||""} maxLength={100} onChange={e=>change("display_name",e.target.value)}/></label>
+                    <button type="button" className="preview-pencil preview-name-pencil" title="Edit display name" aria-label="Edit display name" onClick={()=>document.getElementById("profile-display-name-input")?.focus()}><ProfileGlyph type="edit"/></button>
                     <span className="profile-handle-display">@heartgallerie</span>
                   </div>
                 </div>
@@ -253,7 +253,7 @@ export function SettingsPage(){
 
           <section className="editor-section">
             <div className="editor-section-heading"><span>01</span><div><h2>the basics</h2><p>Your name and the details people see first.</p></div></div>
-            {textFields.slice(0,5).map(([field,label,type,placeholder])=><label key={field}>{label}{type==="textarea"?<textarea rows="3" maxLength={field==="bio"?1200:undefined} value={profile[field]||""} placeholder={placeholder} onChange={e=>change(field,e.target.value)}/>:<input value={profile[field]||""} maxLength={100} placeholder={placeholder} onChange={e=>change(field,e.target.value)}/>}</label>)}
+            {textFields.slice(0,5).map(([field,label,type,placeholder])=><label key={field}>{label}{type==="textarea"?<textarea rows="3" maxLength={field==="bio"?1200:undefined} value={profile[field]||""} placeholder={placeholder} onChange={e=>change(field,e.target.value)}/>:<input id={field==="display_name"?"profile-display-name-input":undefined} value={profile[field]||""} maxLength={100} placeholder={placeholder} onChange={e=>change(field,e.target.value)}/>}</label>)}
           </section>
 
           <section className="editor-section">
