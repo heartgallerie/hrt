@@ -3,6 +3,160 @@ const TYPES = new Set(["track", "album", "playlist", "artist", "episode", "show"
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const PROFILE_USERNAME = "heartgallerie";
 
+const USERNAME_RE = /^[a-z0-9_]{3,24}$/;
+const SESSION_DAYS = 30;
+const PROFILE_DEFAULTS = {
+  display_name: "heartgallerie", bio: "a little corner of the internet ♡",
+  note: "", note_color: "#000000", note_style: "classic", note_media: "",
+  banner_fade: false, avatar: "", banner: "", avatar_frame: "",
+  pronouns: "", location: "", occupation: "", layout: "classic",
+  avatar_shape: "circle", show_owner_badge: true, show_verified_badge: true,
+  show_hellokitty_badge: true, socials: "", pills: "", updated_at: ""
+};
+function b64url(bytes) {
+  let binary = "";
+  for (const byte of bytes) binary += String.fromCharCode(byte);
+  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+}
+function fromB64url(value) {
+  const normal = value.replace(/-/g, "+").replace(/_/g, "/");
+  return Uint8Array.from(atob(normal.padEnd(Math.ceil(normal.length / 4) * 4, "=")), c => c.charCodeAt(0));
+}
+async function digest(value) {
+  return b64url(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value))));
+}
+async function passwordHash(password, salt) {
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveBits"]);
+  const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", salt: fromB64url(salt), iterations: 310000, hash: "SHA-256" }, key, 256);
+  return b64url(new Uint8Array(bits));
+}
+function cookieValue(request, name) {
+  const header = request.headers.get("Cookie") || "";
+  const match = header.split(";").map(v => v.trim()).find(v => v.startsWith(name + "="));
+  return match ? decodeURIComponent(match.slice(name.length + 1)) : "";
+}
+function sessionCookie(token, maxAge = SESSION_DAYS * 86400) {
+  return "hrt_session=" + encodeURIComponent(token) + "; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=" + maxAge;
+}
+function clearSessionCookie() {
+  return "hrt_session=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0";
+}
+function publicAccount(row) {
+  let profile = {};
+  try { profile = JSON.parse(row.profile_json || "{}"); } catch {}
+  return {
+    id: row.id, username: row.username, display_name: row.display_name,
+    role: row.role, username_change_allowed: !!row.username_change_allowed,
+    status: row.status, profile: { ...PROFILE_DEFAULTS, ...profile },
+    created_at: row.created_at, updated_at: row.updated_at
+  };
+}
+async function currentAccount(request, env) {
+  const token = cookieValue(request, "hrt_session");
+  if (!token) return null;
+  const tokenHash = await digest(token);
+  const row = await env.DB.prepare(
+    "SELECT a.*, s.id AS session_id FROM account_sessions s JOIN accounts a ON a.id=s.account_id WHERE s.token_hash=? AND s.expires_at>? AND a.status='active'"
+  ).bind(tokenHash, new Date().toISOString()).first();
+  return row || null;
+}
+function sameOrigin(request) {
+  const origin = request.headers.get("Origin");
+  return !origin || origin === new URL(request.url).origin;
+}
+async function readJson(request) {
+  try { return await request.json(); } catch { return null; }
+}
+async function createSession(account, env) {
+  const token = b64url(crypto.getRandomValues(new Uint8Array(32)));
+  const now = new Date();
+  const expires = new Date(now.getTime() + SESSION_DAYS * 86400000);
+  await env.DB.prepare("INSERT INTO account_sessions (id, account_id, token_hash, created_at, expires_at, last_seen_at) VALUES (?, ?, ?, ?, ?, ?)")
+    .bind(crypto.randomUUID(), account.id, await digest(token), now.toISOString(), expires.toISOString(), now.toISOString()).run();
+  await env.DB.prepare("UPDATE accounts SET last_login_at=? WHERE id=?").bind(now.toISOString(), account.id).run();
+  return token;
+}
+async function handleAccountApi(request, env, path) {
+  if (path === "/api/auth/bootstrap" && request.method === "POST") {
+    if (!env.BOOTSTRAP_SECRET) return json({ error: "Account setup is not configured. Add the BOOTSTRAP_SECRET Worker secret first." }, 503);
+    if (request.headers.get("Authorization") !== "Bearer " + env.BOOTSTRAP_SECRET) return json({ error: "Not authorised." }, 403);
+    const count = await env.DB.prepare("SELECT COUNT(*) AS count FROM accounts").first();
+    if (Number(count?.count || 0) !== 0) return json({ error: "Initial setup has already been completed." }, 409);
+    const body = await readJson(request);
+    const username = String(body?.username || "").trim().toLowerCase();
+    const password = String(body?.password || "");
+    const displayName = String(body?.display_name || username).trim().slice(0, 80);
+    if (!USERNAME_RE.test(username) || !displayName || password.length < 12 || password.length > 128) {
+      return json({ error: "Use a 3–24 character username (letters, numbers, underscores), a display name, and a password of 12–128 characters." }, 400);
+    }
+    const salt = b64url(crypto.getRandomValues(new Uint8Array(16)));
+    const now = new Date().toISOString();
+    const id = crypto.randomUUID();
+    await env.DB.prepare("INSERT INTO accounts (id, username, display_name, password_hash, password_salt, role, profile_json, created_at, updated_at) VALUES (?, ?, ?, ?, ?, 'owner', ?, ?, ?)")
+      .bind(id, username, displayName, await passwordHash(password, salt), salt, JSON.stringify({ ...PROFILE_DEFAULTS, display_name: displayName }), now, now).run();
+    const token = await createSession({ id }, env);
+    return json({ account: { id, username, display_name: displayName, role: "owner" } }, 201, { "set-cookie": sessionCookie(token) });
+  }
+
+  if (path === "/api/auth/login" && request.method === "POST") {
+    const body = await readJson(request);
+    if (!body) return json({ error: "Send a valid JSON body." }, 400);
+    const username = String(body.username || "").trim().replace(/^@/, "").toLowerCase();
+    const password = String(body.password || "");
+    if (!username || !password || password.length > 128) return json({ error: "Enter your username and password." }, 400);
+    const account = await env.DB.prepare("SELECT * FROM accounts WHERE username=? COLLATE NOCASE").bind(username).first();
+    if (!account || account.status !== "active" || await passwordHash(password, account.password_salt) !== account.password_hash) {
+      return json({ error: "Incorrect username or password." }, 401);
+    }
+    const token = await createSession(account, env);
+    return json({ account: publicAccount(account) }, 200, { "set-cookie": sessionCookie(token) });
+  }
+
+  if (path === "/api/auth/logout" && request.method === "POST") {
+    const token = cookieValue(request, "hrt_session");
+    if (token) await env.DB.prepare("DELETE FROM account_sessions WHERE token_hash=?").bind(await digest(token)).run();
+    return json({ ok: true }, 200, { "set-cookie": clearSessionCookie() });
+  }
+
+  if (path === "/api/auth/me" && request.method === "GET") {
+    const account = await currentAccount(request, env);
+    return account ? json({ account: publicAccount(account) }) : json({ account: null }, 401);
+  }
+
+  if (path === "/api/profile" && request.method === "GET") {
+    const username = (new URL(request.url).searchParams.get("username") || "").toLowerCase();
+    if (!USERNAME_RE.test(username)) return json({ error: "Invalid username." }, 400);
+    const account = await env.DB.prepare("SELECT * FROM accounts WHERE username=? COLLATE NOCASE AND status='active'").bind(username).first();
+    return account ? json({ profile: publicAccount(account) }) : json({ error: "Profile not found." }, 404);
+  }
+
+  if (path === "/api/profile" && request.method === "PATCH") {
+    if (!sameOrigin(request)) return json({ error: "Invalid request origin." }, 403);
+    const account = await currentAccount(request, env);
+    if (!account) return json({ error: "Please log in again." }, 401);
+    const body = await readJson(request);
+    if (!body || typeof body.profile !== "object" || Array.isArray(body.profile)) return json({ error: "Invalid profile data." }, 400);
+    const incoming = body.profile;
+    const allowed = ["display_name","bio","note","note_color","note_style","note_media","banner_fade","avatar","banner","avatar_frame","pronouns","location","occupation","layout","avatar_shape","show_owner_badge","show_verified_badge","show_hellokitty_badge","socials","pills"];
+    const previous = publicAccount(account).profile;
+    const next = { ...previous };
+    for (const field of allowed) if (Object.hasOwn(incoming, field)) next[field] = incoming[field];
+    if (typeof next.display_name !== "string" || !next.display_name.trim() || next.display_name.length > 80) return json({ error: "Display name must be 1–80 characters." }, 400);
+    for (const field of ["bio","note","pronouns","location","occupation","socials","pills"]) {
+      if (typeof next[field] !== "string" || next[field].length > (field === "bio" ? 1200 : field === "socials" || field === "pills" ? 4000 : 500)) return json({ error: "One or more profile fields are invalid." }, 400);
+    }
+    next.updated_at = new Date().toISOString();
+    await env.DB.prepare("UPDATE accounts SET display_name=?, profile_json=?, updated_at=? WHERE id=?")
+      .bind(next.display_name.trim(), JSON.stringify(next), next.updated_at, account.id).run();
+    const refreshed = await env.DB.prepare("SELECT * FROM accounts WHERE id=?").bind(account.id).first();
+    return json({ account: publicAccount(refreshed) });
+  }
+
+  if (path.startsWith("/api/")) return json({ error: "Not found." }, 404);
+  return null;
+}
+
+
 function json(data, status = 200, headers = {}) {
   return new Response(JSON.stringify(data), {
     status,
@@ -42,6 +196,12 @@ export default {
     try {
       const url = new URL(request.url);
       const path = decodeURIComponent(url.pathname);
+
+      if (path.startsWith("/api/auth/") || path === "/api/profile") {
+        if (request.method !== "GET" && !sameOrigin(request)) return json({ error: "Invalid request origin." }, 403);
+        const accountResponse = await handleAccountApi(request, env, path);
+        if (accountResponse) return accountResponse;
+      }
 
       if (path === "/api/availability" && request.method === "GET") {
         const slug = (url.searchParams.get("slug") || "").toLowerCase();
