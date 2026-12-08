@@ -255,6 +255,85 @@ export default {
         }
       }
 
+      if (path === "/api/youtube/search" && request.method === "GET") {
+        const origin = request.headers.get("Origin") || FRONTEND_ORIGIN;
+        const respond = (data, status = 200) => new Response(JSON.stringify(data), {
+          status,
+          headers: {
+            "content-type": "application/json; charset=utf-8",
+            "cache-control": "no-store",
+            ...corsHeaders(origin)
+          }
+        });
+        if (!sameOrigin(request)) return respond({ error: "Invalid request origin." }, 403);
+        const query = (url.searchParams.get("q") || "").trim().slice(0, 100);
+        if (!query) return respond({ error: "Enter something to search for." }, 400);
+        if (!env.YOUTUBE_API_KEY) {
+          return respond({ error: "YouTube text search needs an API key. Add YOUTUBE_API_KEY to the hrt Worker secrets to enable it." }, 503);
+        }
+
+        try {
+          const searchUrl = new URL("https://www.googleapis.com/youtube/v3/search");
+          searchUrl.searchParams.set("part", "snippet");
+          searchUrl.searchParams.set("type", "video");
+          searchUrl.searchParams.set("maxResults", "50");
+          searchUrl.searchParams.set("safeSearch", "moderate");
+          searchUrl.searchParams.set("regionCode", "ZA");
+          searchUrl.searchParams.set("q", query);
+          searchUrl.searchParams.set("key", env.YOUTUBE_API_KEY);
+
+          const searchResponse = await fetch(searchUrl);
+          const searchData = await searchResponse.json().catch(() => ({}));
+          if (!searchResponse.ok) {
+            const reason = searchData?.error?.errors?.[0]?.reason || "";
+            if (reason === "quotaExceeded" || reason === "dailyLimitExceeded") {
+              return respond({ error: "YouTube search has reached its daily API limit. Try again tomorrow." }, 429);
+            }
+            console.error("YouTube search API error:", searchResponse.status, reason || searchData?.error?.message || "Unknown error");
+            return respond({ error: "YouTube search couldn't complete the request. Check the API key and YouTube Data API settings." }, 502);
+          }
+
+          const items = Array.isArray(searchData.items) ? searchData.items.filter(item => item?.id?.videoId && item?.snippet) : [];
+          if (!items.length) return respond({ results: [] });
+
+          const ids = items.map(item => item.id.videoId);
+          const detailsUrl = new URL("https://www.googleapis.com/youtube/v3/videos");
+          detailsUrl.searchParams.set("part", "contentDetails");
+          detailsUrl.searchParams.set("id", ids.join(","));
+          detailsUrl.searchParams.set("key", env.YOUTUBE_API_KEY);
+
+          let durations = {};
+          try {
+            const detailsResponse = await fetch(detailsUrl);
+            if (detailsResponse.ok) {
+              const detailsData = await detailsResponse.json();
+              for (const video of detailsData.items || []) {
+                const match = String(video.contentDetails?.duration || "").match(/^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/);
+                if (match) durations[video.id] = Number(match[1] || 0) * 3600 + Number(match[2] || 0) * 60 + Number(match[3] || 0);
+              }
+            }
+          } catch (error) {
+            console.warn("YouTube duration lookup failed:", error?.message || error);
+          }
+
+          const results = items.map(item => {
+            const snippet = item.snippet;
+            const thumbs = snippet.thumbnails || {};
+            return {
+              id: item.id.videoId,
+              title: snippet.title || "YouTube video",
+              author: snippet.channelTitle || "YouTube",
+              thumbnail: thumbs.medium?.url || thumbs.high?.url || thumbs.default?.url || `https://i.ytimg.com/vi/${item.id.videoId}/hqdefault.jpg`,
+              durationSeconds: durations[item.id.videoId] || 0
+            };
+          });
+          return respond({ results });
+        } catch (error) {
+          console.error("YouTube search request failed:", error?.message || error);
+          return respond({ error: "YouTube search is temporarily unavailable. Please try again shortly." }, 502);
+        }
+      }
+
       if (path === "/api/availability" && request.method === "GET") {
         const slug = (url.searchParams.get("slug") || "").toLowerCase();
         if (!SLUG_RE.test(slug) || slug.length < 3 || slug.length > 40 || RESERVED.has(slug)) {
