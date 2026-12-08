@@ -1542,3 +1542,57 @@ html, body, body *, body *::before, body *::after {
 .invite-invalid p{color:var(--muted);font-size:12px;line-height:1.7}
 .invite-invalid strong{color:var(--text)}
 .admin-create-account>div strong{font-size:14px}
+
+
+/* Keep invitation controls consistent with the dark admin dashboard */
+.admin-page .admin-create-account {
+  border-color:var(--ad-border);
+  background:var(--ad-card);
+  color:var(--ad-text);
+}
+.admin-page .admin-create-account>div strong,
+.admin-page .admin-issued-secret>strong {
+  color:var(--ad-text);
+}
+.admin-page .admin-create-account small,
+.admin-page .admin-issued-secret small {
+  color:var(--ad-muted);
+}
+.admin-page .admin-create-account input,
+.admin-page .admin-issued-secret input {
+  border-color:var(--ad-border);
+  background:#0f0c0e;
+  color:var(--ad-text);
+  color-scheme:dark;
+}
+.admin-page .admin-create-account input::placeholder {
+  color:var(--ad-dim);
+}
+.admin-page .admin-create-account input:focus,
+.admin-page .admin-issued-secret input:focus {
+  outline:2px solid #f0445866;
+  outline-offset:1px;
+  border-color:var(--ad-red);
+}
+.admin-page .admin-create-account button,
+.admin-page .admin-issued-secret button,
+.admin-page .admin-account-actions button {
+  background:var(--ad-red);
+  color:#fff;
+}
+.admin-page .admin-create-account button:hover,
+.admin-page .admin-issued-secret button:hover,
+.admin-page .admin-account-actions button:hover {
+  background:#d9364b;
+}
+.admin-page .admin-action-message {
+  color:var(--ad-muted);
+}
+.admin-page .admin-issued-secret {
+  border-color:#f0445845;
+  background:#f044580d;
+  color:var(--ad-text);
+}
+.admin-page .admin-issued-secret input {
+  min-width:0;
+}
