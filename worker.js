@@ -2,6 +2,7 @@ const RESERVED = new Set(["api", "g", "go", "tools", "convert", "assets", "admin
 const TYPES = new Set(["track", "album", "playlist", "artist", "episode", "show", "audiobook"]);
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const PROFILE_USERNAME = "heartgallerie";
+const FRONTEND_ORIGIN = "https://hrt.us.mw";
 
 const USERNAME_RE = /^[a-z0-9_]{3,24}$/;
 const SESSION_DAYS = 30;
@@ -36,10 +37,10 @@ function cookieValue(request, name) {
   return match ? decodeURIComponent(match.slice(name.length + 1)) : "";
 }
 function sessionCookie(token, maxAge = SESSION_DAYS * 86400) {
-  return "hrt_session=" + encodeURIComponent(token) + "; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=" + maxAge;
+  return "hrt_session=" + encodeURIComponent(token) + "; Path=/; HttpOnly; Secure; SameSite=None; Max-Age=" + maxAge;
 }
 function clearSessionCookie() {
-  return "hrt_session=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0";
+  return "hrt_session=; Path=/; HttpOnly; Secure; SameSite=None; Max-Age=0";
 }
 function publicAccount(row) {
   let profile = {};
@@ -62,7 +63,17 @@ async function currentAccount(request, env) {
 }
 function sameOrigin(request) {
   const origin = request.headers.get("Origin");
-  return !origin || origin === new URL(request.url).origin;
+  return !origin || origin === new URL(request.url).origin || origin === FRONTEND_ORIGIN;
+}
+function corsHeaders() {
+  return {
+    "access-control-allow-origin": FRONTEND_ORIGIN,
+    "access-control-allow-credentials": "true",
+    "access-control-allow-methods": "GET, POST, PATCH, OPTIONS",
+    "access-control-allow-headers": "Content-Type",
+    "access-control-max-age": "86400",
+    "vary": "Origin"
+  };
 }
 async function readJson(request) {
   try { return await request.json(); } catch { return null; }
@@ -90,7 +101,7 @@ async function handleAccountApi(request, env, path) {
     const extension = ({ "image/jpeg":"jpg", "image/png":"png", "image/webp":"webp", "image/gif":"gif" })[file.type];
     const key = account.id + "/" + kind + "-" + crypto.randomUUID() + "." + extension;
     await env.PROFILE_MEDIA.put(key, file.stream(), { httpMetadata: { contentType: file.type, cacheControl: "public, max-age=31536000, immutable" } });
-    return json({ url: "/media/" + key }, 201);
+    return json({ url: new URL("/media/" + key, request.url).toString() }, 201);
   }
 
   if (path.startsWith("/media/") && request.method === "GET") {
@@ -104,6 +115,7 @@ async function handleAccountApi(request, env, path) {
     headers.set("etag", object.httpEtag);
     headers.set("cache-control", "public, max-age=31536000, immutable");
     headers.set("x-content-type-options", "nosniff");
+    Object.entries(corsHeaders()).forEach(([name, value]) => headers.set(name, value));
     return new Response(object.body, { headers });
   }
 
@@ -190,7 +202,7 @@ async function handleAccountApi(request, env, path) {
 function json(data, status = 200, headers = {}) {
   return new Response(JSON.stringify(data), {
     status,
-    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...headers }
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...corsHeaders(), ...headers }
   });
 }
 function normaliseSpotify(value) {
@@ -227,7 +239,12 @@ export default {
       const url = new URL(request.url);
       const path = decodeURIComponent(url.pathname);
 
-      if (path.startsWith("/api/auth/") || path === "/api/profile") {
+      if ((path.startsWith("/api/") || path.startsWith("/media/")) && request.method === "OPTIONS") {
+        if (!sameOrigin(request)) return json({ error: "Invalid request origin." }, 403);
+        return new Response(null, { status: 204, headers: corsHeaders() });
+      }
+
+      if (path.startsWith("/api/auth/") || path === "/api/profile" || path === "/api/media" || path.startsWith("/media/")) {
         if (request.method !== "GET" && !sameOrigin(request)) return json({ error: "Invalid request origin." }, 403);
         const accountResponse = await handleAccountApi(request, env, path);
         if (accountResponse) return accountResponse;
