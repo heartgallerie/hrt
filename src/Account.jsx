@@ -30,6 +30,7 @@ function ProfileDropdown(){
    <Link to="/settings/profile/" onClick={()=>setOpen(false)}>✎ <span>Edit profile</span></Link>
    <Link to="/settings/" onClick={()=>setOpen(false)}>⚙ <span>Settings</span></Link>
    <div/>
+   {loggedIn&&<Link to="/admin/" onClick={()=>setOpen(false)}>⌘ <span>Open Admin dashboard</span></Link>}
    {loggedIn?<button type="button" onClick={logout}>↪ <span>Log out</span></button>:<Link to="/login/" onClick={()=>setOpen(false)}>↪ <span>Sign in</span></Link>}
   </nav></>}
  </div>
