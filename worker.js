@@ -90,18 +90,23 @@ async function createSession(account, env) {
 }
 async function handleAccountApi(request, env, path) {
   if (path === "/api/admin/overview" && request.method === "GET") {
-    const admin = await currentAccount(request, env);
-    if (!admin || admin.role !== "owner") return json({ error: "Administrator access required." }, 403);
-    const result = await env.DB.prepare("SELECT * FROM accounts ORDER BY created_at DESC").all();
-    const accounts = (result.results || []).map(publicAccount);
-    return json({
-      stats: {
-        users: accounts.length,
-        active: accounts.filter(account => account.status === "active").length,
-        profiles: accounts.filter(account => account.status === "active").length
-      },
-      accounts
-    });
+    try {
+      const admin = await currentAccount(request, env);
+      if (!admin || admin.role !== "owner") return json({ error: "Administrator access required." }, 403);
+      const result = await env.DB.prepare("SELECT * FROM accounts ORDER BY created_at DESC").all();
+      const accounts = (result.results || []).map(publicAccount);
+      return json({
+        stats: {
+          users: accounts.length,
+          active: accounts.filter(account => account.status === "active").length,
+          profiles: accounts.filter(account => account.status === "active").length
+        },
+        accounts
+      });
+    } catch (error) {
+      console.error("Admin overview failed:", error?.stack || error);
+      return json({ error: "The admin overview couldn't load. Check the Worker database binding and account table." }, 500);
+    }
   }
 
 
