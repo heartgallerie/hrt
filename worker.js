@@ -1,4 +1,4 @@
-const RESERVED = new Set(["api", "g", "go", "tools", "convert", "assets", "admin", "about", "contact", "index", "favicon", "login", "settings", "media"]);
+const RESERVED = new Set(["api", "g", "go", "tools", "convert", "assets", "admin", "about", "contact", "index", "favicon", "login", "settings", "media", "stream"]);
 const TYPES = new Set(["track", "album", "playlist", "artist", "episode", "show", "audiobook"]);
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const PROFILE_USERNAME = "heartgallerie";
@@ -80,9 +80,7 @@ export default {
           }
           if (!saved) return json({ error: "Couldn't generate a link right now. Please try again." }, 503);
         }
-        const rawLinkBase = env.LINK_HOST || "https://stream.hrt.us.mw";
-        const linkBase = rawLinkBase.endsWith("/") ? rawLinkBase.slice(0, -1) : rawLinkBase;
-        return json({ slug, url: linkBase + "/" + slug, custom: customSlug }, 201);
+        return json({ slug, url: url.origin + "/stream/" + slug, custom: customSlug }, 201);
       }
 
       if (path.startsWith("/api/links/") && request.method === "GET") {
