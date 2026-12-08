@@ -30,9 +30,17 @@
   <main class="converter-main">
     <section class="converter-heading">
       <h1>heart<span>.mp3</span></h1>
-      <p>Convert a YouTube link to audio</p>
+      <p>Convert a YouTube link or audio file</p>
     </section>
     <section class="converter-card" aria-label="YouTube converter">
+      <input id="audio-file-input" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.opus,.flac,.aiff,.wma" hidden>
+      <div class="file-drop-overlay" id="file-drop-overlay" aria-hidden="true">
+        <div class="file-drop-panel">
+          <span class="file-drop-icon" aria-hidden="true">↥</span>
+          <strong>drop your audio file here</strong>
+          <span>MP3, WAV, M4A, FLAC and more</span>
+        </div>
+      </div>
       <form id="youtube-form" class="convert-form">
         <div class="url-input-wrap">
           <span class="url-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5 8.5 15a4 4 0 0 1-5.7-5.7l3-3a4 4 0 0 1 5.7 0"/><path d="m14 10.5 1.5-1.5a4 4 0 0 1 5.7 5.7l-3 3a4 4 0 0 1-5.7 0"/><path d="m8.5 15 7-7"/></svg></span>
