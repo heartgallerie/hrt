@@ -225,6 +225,7 @@ export function SettingsPage(){
             <div className="editor-profile-preview memento-profile-page">
               <div className={"profile-view profile-layout-"+(["classic","wide","minimal"].includes(profile.layout)?profile.layout:"classic")+" profile-avatar-shape-"+(["circle","square","rounded"].includes(profile.avatar_shape)?profile.avatar_shape:"circle")+" "+(!previewBanner?"profile-has-no-banner":"")}>
                 {previewBanner&&<div className={"profile-banner "+(profile.banner_fade?"profile-banner-fade":"")} style={{backgroundImage:"url("+JSON.stringify(previewBanner)+")"}}/>}
+                <label className="preview-pencil preview-banner-pencil" title="Change banner" aria-label="Change banner"><ProfileGlyph type="edit"/><input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={e=>choose("banner",e.target.files?.[0])}/></label>
                 <div className={"profile-main "+(!previewBanner?"profile-no-banner":"")}>
                   <div className="profile-heading-row">
                     <div className="profile-avatar-stack">
@@ -232,11 +233,7 @@ export function SettingsPage(){
                         {previewAvatar?<img src={previewAvatar} alt="Profile picture preview"/>:(profile.display_name||"heartgallerie").trim().slice(0,1).toUpperCase()}
                       </div>
                       {previewFrame&&(profile.avatar_shape||"circle")==="circle"&&<AnimatedAvatarFrame src={previewFrame} continuous/>}
-                    </div>
-                    <div className="profile-heading-actions">
-                      <span className="editor-preview-label">live preview</span>
-                      <label className="preview-image-action">change pfp<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={e=>choose("avatar",e.target.files?.[0])}/></label>
-                      <label className="preview-image-action">change banner<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={e=>choose("banner",e.target.files?.[0])}/></label>
+                      <label className="preview-pencil preview-avatar-pencil" title="Change profile picture" aria-label="Change profile picture"><ProfileGlyph type="edit"/><input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={e=>choose("avatar",e.target.files?.[0])}/></label>
                     </div>
                   </div>
                   <div className="profile-fields">
@@ -246,6 +243,7 @@ export function SettingsPage(){
                       {profile.show_verified_badge!==false&&<svg className="profile-verified-badge" viewBox="0 0 24 24" aria-label="Verified profile"><path d="M12 21s-8.5-5.2-8.5-11.3A4.7 4.7 0 0 1 12 6.8a4.7 4.7 0 0 1 8.5 2.9C20.5 15.8 12 21 12 21Z" fill="#ef334f"/><path d="m8.4 12.2 2.2 2.2 5-5" fill="none" stroke="#fff" strokeWidth="1.9"/></svg>}
                       {profile.show_hellokitty_badge!==false&&<img className="profile-hellokitty-badge" src="https://raw.githubusercontent.com/heartgallerie/memento/web-prototype/custom-emojis/hello-kitty-fbnujaer33.png" alt="Hello Kitty"/>}
                     </strong>
+                    <label className="preview-pencil preview-name-pencil" title="Change display name" aria-label="Change display name"><ProfileGlyph type="edit"/><input type="text" value={profile.display_name||""} maxLength={100} onChange={e=>change("display_name",e.target.value)}/></label>
                     <span className="profile-handle-display">@heartgallerie</span>
                   </div>
                 </div>
