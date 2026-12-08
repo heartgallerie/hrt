@@ -347,11 +347,11 @@ function startDownloadDemo() {
     progress = Math.min(100, progress + Math.floor(Math.random() * 8) + 3);
     downloadProgressFill.style.width = progress + "%";
     downloadProgress.setAttribute("aria-valuenow", String(progress));
-    downloadProgressLabel.textContent = progress < 100 ? "Downloading…" : "Complete";
+    downloadProgressLabel.textContent = progress < 100 ? (selectedSource === "file" ? "Converting…" : "Downloading…") : "Complete";
     downloadProgressValue.textContent = progress + "%";
     if (progress >= 100) {
       clearInterval(downloadDemoTimer);
-      downloadStatus.textContent = "DOWNLOAD COMPLETE · DEMO";
+      downloadStatus.textContent = selectedSource === "file" ? "CONVERSION COMPLETE · DEMO" : "DOWNLOAD COMPLETE · DEMO";
       downloadScreenFormat.textContent = selectedFormat.toUpperCase() + " simulation finished";
     }
   }, 260);
