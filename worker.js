@@ -84,7 +84,7 @@ async function handleAccountApi(request, env, path) {
     const form = await request.formData();
     const file = form.get("file");
     const kind = String(form.get("kind") || "");
-    if (!["avatar","banner","note_media"].includes(kind) || !(file instanceof File)) return json({ error: "Choose a valid profile image." }, 400);
+    if (!["avatar","banner","note_media","avatar_frame"].includes(kind) || !(file instanceof File)) return json({ error: "Choose a valid profile image." }, 400);
     if (!["image/jpeg","image/png","image/webp","image/gif"].includes(file.type) || file.size < 1 || file.size > 5 * 1024 * 1024) return json({ error: "Use a JPG, PNG, WebP or GIF image up to 5 MB." }, 400);
     if (!env.PROFILE_MEDIA) return json({ error: "Profile image storage is not configured yet." }, 503);
     const extension = ({ "image/jpeg":"jpg", "image/png":"png", "image/webp":"webp", "image/gif":"gif" })[file.type];
@@ -96,7 +96,7 @@ async function handleAccountApi(request, env, path) {
   if (path.startsWith("/media/") && request.method === "GET") {
     if (!env.PROFILE_MEDIA) return new Response("Media storage unavailable.", { status: 503 });
     const key = path.slice("/media/".length);
-    if (!/^[a-f0-9-]{36}\/(avatar|banner|note_media)-[a-f0-9-]{36}\.(jpg|png|webp|gif)$/i.test(key)) return new Response("Not found.", { status: 404 });
+    if (!/^[a-f0-9-]{36}\/(avatar|banner|note_media|avatar_frame)-[a-f0-9-]{36}\.(jpg|png|webp|gif)$/i.test(key)) return new Response("Not found.", { status: 404 });
     const object = await env.PROFILE_MEDIA.get(key);
     if (!object) return new Response("Not found.", { status: 404 });
     const headers = new Headers();
