@@ -61,7 +61,7 @@ async function currentAccount(request, env) {
   ).bind(tokenHash, new Date().toISOString()).first();
   return row || null;
 }
-const ALLOWED_ORIGINS = new Set([FRONTEND_ORIGIN, "https://www.hrt.us.mw"]);
+const ALLOWED_ORIGINS = new Set([FRONTEND_ORIGIN, "https://www.hrt.us.mw", "http://localhost:5173", "http://127.0.0.1:5173"]);
 function sameOrigin(request) {
   const origin = request.headers.get("Origin");
   return !origin || origin === new URL(request.url).origin || ALLOWED_ORIGINS.has(origin);
