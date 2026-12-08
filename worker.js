@@ -266,7 +266,7 @@ async function handleAccountApi(request, env, path) {
     const password = String(body.password || "");
     if (!username || !password || password.length > 128) return json({ error: "Enter your username and password." }, 400);
     const account = await env.DB.prepare("SELECT * FROM accounts WHERE username=? COLLATE NOCASE").bind(username).first();
-    if (!account || account.status !== "active" || await passwordHash(password, account.password_salt) !== account.password_hash) {
+    if (!account || account.status !== "active" || account.claim_status !== "claimed" || await passwordHash(password, account.password_salt) !== account.password_hash) {
       return json({ error: "Incorrect username or password." }, 401);
     }
     const token = await createSession(account, env);
