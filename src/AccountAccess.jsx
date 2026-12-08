@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 
 const API_BASE = "https://hrt.anziolangeveldtiscool.workers.dev";
 const SESSION_KEY = "hrt_profile_session";
