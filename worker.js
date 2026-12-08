@@ -101,7 +101,7 @@ async function handleAccountApi(request, env, path) {
     const placeholder = b64url(crypto.getRandomValues(new Uint8Array(32)));
     try {
       await env.DB.prepare("INSERT INTO accounts (id, username, display_name, password_hash, password_salt, role, status, profile_json, created_at, updated_at) VALUES (?, ?, ?, ?, ?, 'member', 'unclaimed', ?, ?, ?)")
-        .bind(id, username, username, placeholder, salt, JSON.stringify({ ...PROFILE_DEFAULTS, display_name: username }), now, now).run();
+        .bind(id, username, username, placeholder, salt, JSON.stringify({ ...PROFILE_DEFAULTS, display_name: username, show_owner_badge: false }), now, now).run();
     } catch {
       return json({ error: "That username is already taken." }, 409);
     }
