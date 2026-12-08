@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d0e">
+  <meta name="description" content="heart.mp3 — find and preview YouTube videos.">
+  <title>heart.mp3 — hrt ♡</title>
+  <link rel="icon" href="/assets/heart.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/converter-original.css">
+</head>
+<body class="converter-page">
+  <header class="site-header converter-header"><div class="converter-nav-left"><a class="wordmark" href="/" aria-label="hrt home">hrt<svg class="wordmark-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></a><nav class="breadcrumb header-breadcrumb" aria-label="Breadcrumb"><a href="/">h<span class="home-heart" aria-hidden="true">♡</span>me</a><span class="slash">/</span><a href="/explore/">explore</a><span class="slash">/</span><a href="/tools/">tools</a><span class="slash">/</span><span>convert</span></nav></div><div class="header-tools"><div class="account-menu" id="account-menu">
+        <button class="account-menu-trigger" id="account-menu-trigger" type="button" aria-label="Open account menu" aria-haspopup="true" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.6-3.4 3.1-5.2 7-5.2s6.4 1.8 7 5.2"/></svg>
+        </button>
+        <div class="account-menu-panel" id="account-menu-panel" hidden>
+          <a class="account-menu-item" href="/login/">
+            <span class="account-menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5M15 12H3"/></svg></span>
+            <span class="account-menu-copy"><strong>Log In</strong><small>Access your account</small></span>
+            <span class="account-menu-arrow">↗</span>
+          </a>
+          <button class="account-menu-item account-menu-create" type="button" disabled>
+            <span class="account-menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M19 8v6m-3-3h6"/></svg></span>
+            <span class="account-menu-copy"><strong>Create Account</strong><small>Join hrt</small></span>
+            <span class="account-menu-soon">SOON</span>
+          </button>
+        </div>
+      </div><div class="theme-switch" role="group" aria-label="Colour theme"><button type="button" data-theme-choice="dark" aria-label="Dark theme" title="Dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.2 15.1A8.2 8.2 0 0 1 8.9 4.8 8.4 8.4 0 1 0 19.2 15.1Z"/><path d="m17.5 4 .5 1.4 1.4.5-1.4.5-.5 1.4-.5-1.4-1.4-.5 1.4-.5.5-1.4Z"/></svg></button><button type="button" data-theme-choice="red" aria-label="Default theme" title="Default theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 5.9a5 5 0 0 0-7.1 0L12 7.1l-1.2-1.2a5 5 0 0 0-7.1 7.1l1.2 1.2L12 21l7.1-6.8 1.2-1.2a5 5 0 0 0 0-7.1Z"/><path d="m7.2 8.2.6.6"/></svg></button></div></div></header>
+  <main class="converter-main">
+    <section class="converter-heading">
+      <h1>heart<span>.mp3</span></h1>
+      <p>Convert a YouTube link to audio</p>
+    </section>
+    <section class="converter-card" aria-label="YouTube converter">
+      <form id="youtube-form" class="search-form">
+        <div class="url-input-wrap">
+          <span class="url-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></span>
+          <input id="youtube-url" type="text" inputmode="url" aria-label="YouTube URL or search" placeholder="Paste a YouTube link or search videos…" autocomplete="off">
+          <button class="icon-button" id="paste-button" type="button" aria-label="Paste from clipboard" title="Paste from clipboard">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5h-2A2.5 2.5 0 0 0 4.5 7v12A2.5 2.5 0 0 0 7 21.5h10a2.5 2.5 0 0 0 2.5-2.5V7A2.5 2.5 0 0 0 17 4.5h-2"/><rect x="9" y="2.5" width="6" height="4" rx="1.5"/><path d="M12 10v6m-2.5-2.5L12 16l2.5-2.5"/></svg>
+          </button>
+        </div>
+        <button class="search-button" id="convert-button" type="submit">Search</button>
+      </form>
+      <div class="search-loading" id="search-loading" role="status" aria-live="polite" aria-atomic="true" hidden>
+        <span class="loading-spinner" aria-hidden="true"></span>
+        <span id="loading-message">Searching YouTube…</span>
+      </div>
+      <p class="convert-error" id="convert-error" role="alert"></p>
+      <section class="result-card" id="result-card" aria-live="polite" aria-label="Selected video">
+        <div class="card-label"><span>02 / selected video</span><span id="video-source">YOUTUBE</span></div>
+        <div class="selected-video">
+          <button class="video-thumb-button" id="play-video" type="button" aria-label="Play video preview">
+            <img class="result-thumb" id="video-thumbnail" alt="YouTube video thumbnail">
+            <span class="play-overlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 10 6-10 6z"/></svg></span>
+            <span class="video-duration" id="selected-video-duration" hidden></span>
+          </button>
+          <div class="result-meta">
+            <strong id="video-title">Video title</strong>
+            <span class="selected-video-author" id="video-author"><svg class="youtube-channel-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8Z"/><path class="youtube-play" d="m9.6 15.5 6.2-3.5-6.2-3.5z"/></svg><span class="channel-label">Channel name</span></span>
+          </div>
+          <div class="download-menu" id="download-menu">
+            <div class="key-bpm-row">
+              <span class="key-bpm-coming">Coming soon</span>
+              <button class="key-bpm-button" id="key-bpm-button" type="button" disabled aria-label="Key and BPM analysis, coming soon">
+                <svg class="key-bpm-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h2l2.2-6 3.2 12 3.2-12 3.2 12 2.2-6H22"/></svg>
+                <span>Key &amp; BPM</span>
+              </button>
+            </div>
+            <div class="download-control">
+              <button class="download-button" id="download-button" type="button">Download MP3</button>
+              <button class="download-toggle" id="download-toggle" type="button" aria-label="Choose download format" aria-haspopup="true" aria-expanded="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+              </button>
+            </div>
+            <div class="download-options" id="download-options" hidden>
+              <button type="button" data-format="mp3"><svg class="format-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5.8a1 1 0 0 1 .84-.99l11-1.83A1 1 0 0 1 22 3.97V16a4 4 0 1 1-2-3.46V6.36L11 7.86V18a4 4 0 1 1-2-3.46Z"/></svg><span>MP3 · audio</span></button>
+              <button type="button" data-format="wav"><svg class="format-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5.8a1 1 0 0 1 .84-.99l11-1.83A1 1 0 0 1 22 3.97V16a4 4 0 1 1-2-3.46V6.36L11 7.86V18a4 4 0 1 1-2-3.46Z"/></svg><span>WAV · audio</span></button>
+              <button type="button" data-format="m4a"><svg class="format-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5.8a1 1 0 0 1 .84-.99l11-1.83A1 1 0 0 1 22 3.97V16a4 4 0 1 1-2-3.46V6.36L11 7.86V18a4 4 0 1 1-2-3.46Z"/></svg><span>M4A · audio</span></button>
+              <button type="button" data-format="webm"><svg class="format-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11a2 2 0 0 1 2 2v1.2l3.4-2.27A1 1 0 0 1 22 6.76v10.48a1 1 0 0 1-1.6.8L17 15.8V17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm5 3.5v7l6-3.5-6-3.5Z"/></svg><span>WEBM · video/audio</span></button>
+              <button type="button" data-format="mp4"><svg class="format-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11a2 2 0 0 1 2 2v1.2l3.4-2.27A1 1 0 0 1 22 6.76v10.48a1 1 0 0 1-1.6.8L17 15.8V17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm5 3.5v7l6-3.5-6-3.5Z"/></svg><span>MP4 · video</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="video-player-wrap" id="video-player-wrap" hidden></div>
+        <p class="result-message">Choose a format from the download menu. Download processing will be connected separately.</p>
+      </section>
+      <section class="download-screen" id="download-screen" hidden aria-live="polite">
+        <div class="download-screen-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M5 17v3h14v-3"/></svg></div>
+        <p class="download-eyebrow" id="download-status">DOWNLOADING · DEMO</p>
+        <h2 id="download-title">Your video title</h2>
+        <p class="download-format" id="download-format">Preparing MP3 file</p>
+        <div class="download-progress-track" role="progressbar" aria-label="Simulated download progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="download-progress"><span id="download-progress-fill"></span></div>
+        <div class="download-progress-meta"><span id="download-progress-label">Starting…</span><span id="download-progress-value">0%</span></div>
+        <p class="download-demo-note">This is a visual demo — no file is being downloaded yet.</p>
+        <button class="download-back-button" id="download-back" type="button">Back to video</button>
+      </section>
+      <section class="search-results" id="search-results" hidden>
+        <div class="card-label"><span>SEARCH RESULTS</span><span id="results-count"></span></div>
+        <div class="results-grid" id="results-grid"></div>
+        <div class="pagination" id="pagination">
+          <button type="button" id="previous-page" disabled>← Previous</button>
+          <span id="page-indicator">Page 1</span>
+          <button type="button" id="next-page" disabled>Next →</button>
+        </div>
+      </section>
+    </section>
+  </main>
+  <footer class="site-footer converter-footer"><span>heart.mp3</span><span>by heartgallerie ♡</span></footer>
+  <script src="/convert.js"></script>
+  <script src="/theme.js"></script>
+  <script>
+    (() => {
+      const menu = document.getElementById("account-menu");
+      const trigger = document.getElementById("account-menu-trigger");
+      const panel = document.getElementById("account-menu-panel");
+      if (!menu || !trigger || !panel) return;
+      const close = () => {
+        panel.hidden = true;
+        trigger.setAttribute("aria-expanded", "false");
+      };
+      const open = () => {
+        panel.hidden = false;
+        trigger.setAttribute("aria-expanded", "true");
+      };
+      trigger.addEventListener("click", () => panel.hidden ? open() : close());
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape") { close(); trigger.focus(); }
+      });
+      document.addEventListener("click", event => {
+        if (!menu.contains(event.target)) close();
+      });
+    })();
+  </script>
+
+</body>
+</html>
