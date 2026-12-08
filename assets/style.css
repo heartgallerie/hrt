@@ -1660,3 +1660,62 @@ html, body, body *, body *::before, body *::after {
   .invite-access .auth-card h1 { gap:8px; }
   .invite-title-icon { width:19px; height:19px; }
 }
+
+
+/* Invitation page finishing touches */
+.invite-access .invite-brand-eyebrow {
+  display:flex;
+  align-items:center;
+  gap:3px;
+  margin:0 0 20px;
+  color:var(--text);
+  font-family:var(--sans);
+  font-size:23px;
+  font-weight:800;
+  letter-spacing:-1.5px;
+  line-height:1;
+}
+.invite-access .invite-brand-eyebrow .wordmark-heart {
+  width:12px;
+  height:12px;
+  margin:0 0 0 2px;
+}
+.invite-access .invite-recipient {
+  justify-items:center;
+  text-align:center;
+}
+.invite-password-wrap {
+  position:relative;
+  display:flex;
+  align-items:center;
+}
+.invite-password-wrap input {
+  width:100%;
+  padding-right:48px;
+}
+.invite-eye-button {
+  position:absolute;
+  right:7px;
+  top:50%;
+  width:36px;
+  height:36px;
+  display:grid;
+  place-items:center;
+  transform:translateY(-50%);
+  border:0;
+  border-radius:9px;
+  background:transparent;
+  color:var(--muted);
+  cursor:pointer;
+}
+.invite-eye-button:hover { color:var(--text); background:rgba(255,255,255,.045); }
+.invite-eye-button:focus-visible { outline:2px solid var(--red-bright); outline-offset:1px; }
+.invite-eye-button svg {
+  width:18px;
+  height:18px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.6;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
