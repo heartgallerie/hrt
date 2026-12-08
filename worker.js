@@ -177,6 +177,7 @@ async function handleAccountApi(request, env, path) {
   if (path === "/api/auth/password/change" && request.method === "POST") {
     const account = await currentAccount(request, env);
     if (!account) return json({ error: "Please log in again." }, 401);
+    if (!account.must_change_password) return json({ error: "A temporary password reset is not pending for this account." }, 403);
     const body = await readJson(request);
     const password = String(body?.password || "");
     if (password.length < 12 || password.length > 128) return json({ error: "Choose a password between 12 and 128 characters." }, 400);
