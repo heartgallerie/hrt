@@ -224,8 +224,10 @@ export function SettingsPage(){
             </div>
             <div className="editor-profile-preview memento-profile-page">
               <div className={"profile-view profile-layout-"+(["classic","wide","minimal"].includes(profile.layout)?profile.layout:"classic")+" profile-avatar-shape-"+(["circle","square","rounded"].includes(profile.avatar_shape)?profile.avatar_shape:"circle")+" "+(!previewBanner?"profile-has-no-banner":"")}>
-                {previewBanner&&<div className={"profile-banner "+(profile.banner_fade?"profile-banner-fade":"")} style={{backgroundImage:"url("+JSON.stringify(previewBanner)+")"}}/>}
-                <label className="preview-pencil preview-banner-pencil" title="Change banner" aria-label="Change banner"><ProfileGlyph type="edit"/><input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={e=>choose("banner",e.target.files?.[0])}/></label>
+                <div className="preview-banner-wrap">
+                  {previewBanner&&<div className={"profile-banner "+(profile.banner_fade?"profile-banner-fade":"")} style={{backgroundImage:"url("+JSON.stringify(previewBanner)+")"}}/>}
+                  <label className="preview-pencil preview-banner-pencil" title="Change banner" aria-label="Change banner"><ProfileGlyph type="edit"/><input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={e=>choose("banner",e.target.files?.[0])}/></label>
+                </div>
                 <div className={"profile-main "+(!previewBanner?"profile-no-banner":"")}>
                   <div className="profile-heading-row">
                     <div className="profile-avatar-stack">
@@ -237,13 +239,15 @@ export function SettingsPage(){
                     </div>
                   </div>
                   <div className="profile-fields">
-                    <strong className="profile-name-display">
-                      {profile.display_name||"heartgallerie"}
-                      {profile.show_owner_badge!==false&&<svg className="profile-owner-crown" viewBox="0 0 24 24" aria-label="Owner"><path d="M3 7.5 7.4 11l4.6-7 4.6 7L21 7.5l-2 11H5l-2-11Z" fill="#f6bd3c" stroke="#ffd978" strokeWidth="1.1"/></svg>}
-                      {profile.show_verified_badge!==false&&<svg className="profile-verified-badge" viewBox="0 0 24 24" aria-label="Verified profile"><path d="M12 21s-8.5-5.2-8.5-11.3A4.7 4.7 0 0 1 12 6.8a4.7 4.7 0 0 1 8.5 2.9C20.5 15.8 12 21 12 21Z" fill="#ef334f"/><path d="m8.4 12.2 2.2 2.2 5-5" fill="none" stroke="#fff" strokeWidth="1.9"/></svg>}
-                      {profile.show_hellokitty_badge!==false&&<img className="profile-hellokitty-badge" src="https://raw.githubusercontent.com/heartgallerie/memento/web-prototype/custom-emojis/hello-kitty-fbnujaer33.png" alt="Hello Kitty"/>}
-                    </strong>
-                    <button type="button" className="preview-pencil preview-name-pencil" title="Edit display name" aria-label="Edit display name" onClick={()=>document.getElementById("profile-display-name-input")?.focus()}><ProfileGlyph type="edit"/></button>
+                    <div className="profile-name-row">
+                      <strong className="profile-name-display">
+                        {profile.display_name||"heartgallerie"}
+                        {profile.show_owner_badge!==false&&<svg className="profile-owner-crown" viewBox="0 0 24 24" aria-label="Owner"><path d="M3 7.5 7.4 11l4.6-7 4.6 7L21 7.5l-2 11H5l-2-11Z" fill="#f6bd3c" stroke="#ffd978" strokeWidth="1.1"/></svg>}
+                        {profile.show_verified_badge!==false&&<svg className="profile-verified-badge" viewBox="0 0 24 24" aria-label="Verified profile"><path d="M12 21s-8.5-5.2-8.5-11.3A4.7 4.7 0 0 1 12 6.8a4.7 4.7 0 0 1 8.5 2.9C20.5 15.8 12 21 12 21Z" fill="#ef334f"/><path d="m8.4 12.2 2.2 2.2 5-5" fill="none" stroke="#fff" strokeWidth="1.9"/></svg>}
+                        {profile.show_hellokitty_badge!==false&&<img className="profile-hellokitty-badge" src="https://raw.githubusercontent.com/heartgallerie/memento/web-prototype/custom-emojis/hello-kitty-fbnujaer33.png" alt="Hello Kitty"/>}
+                      </strong>
+                      <button type="button" className="preview-pencil preview-name-pencil" title="Edit display name" aria-label="Edit display name" onClick={()=>document.getElementById("profile-display-name-input")?.focus()}><ProfileGlyph type="edit"/></button>
+                    </div>
                     <span className="profile-handle-display">@heartgallerie</span>
                   </div>
                 </div>
