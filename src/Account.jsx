@@ -225,7 +225,7 @@ export function SettingsPage(){
             <div className="editor-profile-preview memento-profile-page">
               <div className={"profile-view profile-layout-"+(["classic","wide","minimal"].includes(profile.layout)?profile.layout:"classic")+" profile-avatar-shape-"+(["circle","square","rounded"].includes(profile.avatar_shape)?profile.avatar_shape:"circle")+" "+(!previewBanner?"profile-has-no-banner":"")}>
                 <div className="preview-banner-wrap">
-                  {previewBanner&&<div className={"profile-banner "+(profile.banner_fade?"profile-banner-fade":"")} style={{backgroundImage:"url("+JSON.stringify(previewBanner)+")"}}/>}
+                  <div className={"profile-banner "+(profile.banner_fade?"profile-banner-fade":"")} style={previewBanner?{backgroundImage:"url("+JSON.stringify(previewBanner)+")"}:undefined}/>
                   <label className="preview-pencil preview-banner-pencil" title="Change banner" aria-label="Change banner"><ProfileGlyph type="edit"/><input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={e=>choose("banner",e.target.files?.[0])}/></label>
                 </div>
                 <div className={"profile-main "+(!previewBanner?"profile-no-banner":"")}>
