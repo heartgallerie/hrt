@@ -1451,3 +1451,36 @@ html, body, body *, body *::before, body *::after {
   }
   .converter-page .file-drop-panel strong { font-size:14px; }
 }
+
+
+/* Keep the link field and Convert action side by side at their intended sizes. */
+.converter-page .convert-form {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  width:100%;
+}
+.converter-page .convert-form .url-input-wrap {
+  flex:1 1 0%;
+  width:auto;
+  min-width:0;
+}
+.converter-page .convert-form .convert-button {
+  flex:0 0 auto;
+  width:auto;
+  min-width:112px;
+  min-height:44px;
+  margin:0;
+  padding:0 22px;
+}
+#audio-file-input[hidden] {
+  display:none !important;
+}
+@media(max-width:460px) {
+  .converter-page .convert-form { gap:8px; }
+  .converter-page .convert-form .convert-button {
+    min-width:88px;
+    min-height:40px;
+    padding:0 14px;
+  }
+}
