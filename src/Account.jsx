@@ -202,15 +202,112 @@ export function SettingsPage(){
  const previewAvatar=previews.avatar||savedAvatar,previewBanner=previews.banner||savedBanner,previewFrame=previews.avatar_frame||savedFrame;
  async function submit(e){e.preventDefault();setBusy(true);setMessage("saving your profile…");try{const next={...profile};for(const [field,file] of Object.entries(files)){const form=new FormData();form.append("file",file);form.append("kind",field);const upload=await fetch(API_BASE + "/api/media",{method:"POST",body:form,credentials:"include"});const uploaded=await upload.json();if(!upload.ok)throw new Error(uploaded.error||"Couldn't upload image.");next[field]=uploaded.url}const response=await fetch(API_BASE + "/api/profile",{method:"PATCH",headers:{"content-type":"application/json"},credentials:"include",body:JSON.stringify({profile:next})});const data=await response.json();if(!response.ok)throw new Error(data.error||"Couldn't save profile.");setProfile(data.account.profile);setFiles({});setMessage("saved!");navigate("/@heartgallerie")}catch(err){setMessage(err.message||"Couldn't save your profile.")}finally{setBusy(false)}}
  async function logout(){try{await fetch(API_BASE + "/api/auth/logout",{method:"POST",credentials:"include"})}finally{localStorage.removeItem(SESSION_KEY);navigate("/@heartgallerie")}}
- return <div className="settings-overlay-page"><div className="settings-profile-backdrop" aria-hidden="true"><PublicProfilePage/></div><div className="profile-page settings-page settings-modal-layer"><AccountHeader label="profile settings"><Link className="profile-header-link" to="/@heartgallerie">view profile ↗</Link><button className="profile-header-link profile-logout" type="button" onClick={logout}>log out</button></AccountHeader><main className="settings-shell"><div className="settings-heading"><p className="profile-eyebrow">your space</p><h1>edit profile</h1><p>Make this little corner feel like yours.</p></div><form className="profile-editor" onSubmit={submit}><section className="editor-section editor-preview-section"><div className="editor-section-heading"><span>preview</span><div><h2>your profile</h2><p>Changes appear here as you edit.</p></div></div><div className="editor-profile-preview memento-profile-page"><div className={"profile-view profile-layout-"+(["classic","wide","minimal"].includes(profile.layout)?profile.layout:"classic")+" profile-avatar-shape-"+(["circle","square","rounded"].includes(profile.avatar_shape)?profile.avatar_shape:"circle")+" "+(!previewBanner?"profile-has-no-banner":"")}>{previewBanner&&<div className={"profile-banner "+(profile.banner_fade?"profile-banner-fade":"")} style={{backgroundImage:"url("+JSON.stringify(previewBanner)+")"}}/>}<div className={"profile-main "+(!previewBanner?"profile-no-banner":"")}><div className="profile-heading-row"><div className="profile-avatar-stack"><div className="profile-avatar">{previewAvatar?<img src={previewAvatar} alt="Profile picture preview"/>:(profile.display_name||"heartgallerie").trim().slice(0,1).toUpperCase()}</div>{previewFrame&&(profile.avatar_shape||"circle")==="circle"&&<AnimatedAvatarFrame src={previewFrame} continuous/>}</div><div className="profile-heading-actions"><span className="editor-preview-label">live preview</span><label className="preview-image-action">change pfp<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={e=>choose("avatar",e.target.files?.[0])}/></label><label className="preview-image-action">change banner<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={e=>choose("banner",e.target.files?.[0])}/></label></div></div><div className="profile-fields"><strong className="profile-name-display">{profile.display_name||"heartgallerie"}{profile.show_owner_badge!==false&&<svg className="profile-owner-crown" viewBox="0 0 24 24" aria-label="Owner"><path d="M3 7.5 7.4 11l4.6-7 4.6 7L21 7.5l-2 11H5l-2-11Z" fill="#f6bd3c" stroke="#ffd978" strokeWidth="1.1"/></svg>}{profile.show_verified_badge!==false&&<svg className="profile-verified-badge" viewBox="0 0 24 24" aria-label="Verified profile"><path d="M12 21s-8.5-5.2-8.5-11.3A4.7 4.7 0 0 1 12 6.8a4.7 4.7 0 0 1 8.5 2.9C20.5 15.8 12 21 12 21Z" fill="#ef334f"/><path d="m8.4 12.2 2.2 2.2 5-5" fill="none" stroke="#fff" strokeWidth="1.9"/></svg>}{profile.show_hellokitty_badge!==false&&<img className="profile-hellokitty-badge" src="https://raw.githubusercontent.com/heartgallerie/memento/web-prototype/custom-emojis/hello-kitty-fbnujaer33.png" alt="Hello Kitty"/>}</strong><span className="profile-handle-display">@heartgallerie</span></div></div></div></div>
-<section className="editor-section editor-advanced-section">
-  <details className="editor-advanced">
-    <summary><span><strong>Advanced</strong><small>Profile picture shape, banner fade and badges</small></span><b>＋</b></summary>
-    <div className="editor-advanced-content">
-      <div className="avatar-shape-control"><span className="avatar-shape-label">profile picture shape</span><div className="avatar-shape-options" role="group" aria-label="Profile picture shape">{[["circle","Circle"],["square","Square"],["rounded","Rounded square"]].map(([value,label])=><button type="button" key={value} className={(profile.avatar_shape||"circle")===value?"selected":""} aria-pressed={(profile.avatar_shape||"circle")===value} onClick={()=>change("avatar_shape",value)}><span className={"avatar-shape-swatch avatar-shape-swatch-"+value}/><span>{label}</span></button>)}</div><small>Avatar frames are available with the circular shape only.</small></div>
-      <label>banner bottom effect<select value={profile.banner_fade?"fade":"none"} onChange={e=>change("banner_fade",e.target.value==="fade")}><option value="none">no fade (current)</option><option value="fade">fade into page</option></select><small>Blend the bottom edge of your banner into the page.</small></label>
-      <div className="profile-badge-toggles"><p>badges</p><label><input type="checkbox" checked={profile.show_owner_badge!==false} onChange={e=>change("show_owner_badge",e.target.checked)}/> Owner</label><label><input type="checkbox" checked={profile.show_verified_badge!==false} onChange={e=>change("show_verified_badge",e.target.checked)}/> Verified profile</label><label><input type="checkbox" checked={profile.show_hellokitty_badge!==false} onChange={e=>change("show_hellokitty_badge",e.target.checked)}/> Hello Kitty</label></div>
+ return (
+  <div className="settings-overlay-page">
+    <div className="settings-profile-backdrop" aria-hidden="true"><PublicProfilePage/></div>
+    <div className="profile-page settings-page settings-modal-layer">
+      <AccountHeader label="profile settings">
+        <Link className="profile-header-link" to="/@heartgallerie">view profile ↗</Link>
+        <button className="profile-header-link profile-logout" type="button" onClick={logout}>log out</button>
+      </AccountHeader>
+      <main className="settings-shell">
+        <div className="settings-heading">
+          <p className="profile-eyebrow">your space</p>
+          <h1>edit profile</h1>
+          <p>Make this little corner feel like yours.</p>
+        </div>
+        <form className="profile-editor" onSubmit={submit}>
+          <section className="editor-section editor-preview-section">
+            <div className="editor-section-heading">
+              <span>preview</span>
+              <div><h2>your profile</h2><p>Changes appear here as you edit.</p></div>
+            </div>
+            <div className="editor-profile-preview memento-profile-page">
+              <div className={"profile-view profile-layout-"+(["classic","wide","minimal"].includes(profile.layout)?profile.layout:"classic")+" profile-avatar-shape-"+(["circle","square","rounded"].includes(profile.avatar_shape)?profile.avatar_shape:"circle")+" "+(!previewBanner?"profile-has-no-banner":"")}>
+                {previewBanner&&<div className={"profile-banner "+(profile.banner_fade?"profile-banner-fade":"")} style={{backgroundImage:"url("+JSON.stringify(previewBanner)+")"}}/>}
+                <div className={"profile-main "+(!previewBanner?"profile-no-banner":"")}>
+                  <div className="profile-heading-row">
+                    <div className="profile-avatar-stack">
+                      <div className="profile-avatar">
+                        {previewAvatar?<img src={previewAvatar} alt="Profile picture preview"/>:(profile.display_name||"heartgallerie").trim().slice(0,1).toUpperCase()}
+                      </div>
+                      {previewFrame&&(profile.avatar_shape||"circle")==="circle"&&<AnimatedAvatarFrame src={previewFrame} continuous/>}
+                    </div>
+                    <div className="profile-heading-actions">
+                      <span className="editor-preview-label">live preview</span>
+                      <label className="preview-image-action">change pfp<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={e=>choose("avatar",e.target.files?.[0])}/></label>
+                      <label className="preview-image-action">change banner<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={e=>choose("banner",e.target.files?.[0])}/></label>
+                    </div>
+                  </div>
+                  <div className="profile-fields">
+                    <strong className="profile-name-display">
+                      {profile.display_name||"heartgallerie"}
+                      {profile.show_owner_badge!==false&&<svg className="profile-owner-crown" viewBox="0 0 24 24" aria-label="Owner"><path d="M3 7.5 7.4 11l4.6-7 4.6 7L21 7.5l-2 11H5l-2-11Z" fill="#f6bd3c" stroke="#ffd978" strokeWidth="1.1"/></svg>}
+                      {profile.show_verified_badge!==false&&<svg className="profile-verified-badge" viewBox="0 0 24 24" aria-label="Verified profile"><path d="M12 21s-8.5-5.2-8.5-11.3A4.7 4.7 0 0 1 12 6.8a4.7 4.7 0 0 1 8.5 2.9C20.5 15.8 12 21 12 21Z" fill="#ef334f"/><path d="m8.4 12.2 2.2 2.2 5-5" fill="none" stroke="#fff" strokeWidth="1.9"/></svg>}
+                      {profile.show_hellokitty_badge!==false&&<img className="profile-hellokitty-badge" src="https://raw.githubusercontent.com/heartgallerie/memento/web-prototype/custom-emojis/hello-kitty-fbnujaer33.png" alt="Hello Kitty"/>}
+                    </strong>
+                    <span className="profile-handle-display">@heartgallerie</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section className="editor-section">
+            <div className="editor-section-heading"><span>01</span><div><h2>the basics</h2><p>Your name and the details people see first.</p></div></div>
+            {textFields.slice(0,5).map(([field,label,type,placeholder])=><label key={field}>{label}{type==="textarea"?<textarea rows="3" maxLength={field==="bio"?1200:undefined} value={profile[field]||""} placeholder={placeholder} onChange={e=>change(field,e.target.value)}/>:<input value={profile[field]||""} maxLength={100} placeholder={placeholder} onChange={e=>change(field,e.target.value)}/>}</label>)}
+          </section>
+
+          <section className="editor-section">
+            <div className="editor-section-heading"><span>02</span><div><h2>appearance</h2><p>Your profile picture, banner and layout.</p></div></div>
+            <details className="editor-advanced">
+              <summary><span><strong>Advanced</strong><small>Profile picture shape, banner fade and badges</small></span><b>＋</b></summary>
+              <div className="editor-advanced-content">
+                <div className="avatar-shape-control">
+                  <span className="avatar-shape-label">profile picture shape</span>
+                  <div className="avatar-shape-options" role="group" aria-label="Profile picture shape">
+                    {[[ "circle","Circle" ],[ "square","Square" ],[ "rounded","Rounded square" ]].map(([value,label])=><button type="button" key={value} className={(profile.avatar_shape||"circle")===value?"selected":""} aria-pressed={(profile.avatar_shape||"circle")===value} onClick={()=>change("avatar_shape",value)}><span className={"avatar-shape-swatch avatar-shape-swatch-"+value}/><span>{label}</span></button>)}
+                  </div>
+                  <small>Avatar frames are available with the circular shape only.</small>
+                </div>
+                <label>banner bottom effect<select value={profile.banner_fade?"fade":"none"} onChange={e=>change("banner_fade",e.target.value==="fade")}><option value="none">no fade (current)</option><option value="fade">fade into page</option></select><small>Blend the bottom edge of your banner into the page.</small></label>
+                <div className="profile-badge-toggles">
+                  <p>badges</p>
+                  <label><input type="checkbox" checked={profile.show_owner_badge!==false} onChange={e=>change("show_owner_badge",e.target.checked)}/> Owner</label>
+                  <label><input type="checkbox" checked={profile.show_verified_badge!==false} onChange={e=>change("show_verified_badge",e.target.checked)}/> Verified profile</label>
+                  <label><input type="checkbox" checked={profile.show_hellokitty_badge!==false} onChange={e=>change("show_hellokitty_badge",e.target.checked)}/> Hello Kitty</label>
+                </div>
+              </div>
+            </details>
+            <label>upload a custom avatar frame<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={e=>choose("avatar_frame",e.target.files?.[0])}/><small>Optional transparent image · max 5 MB</small></label>
+            <div className="avatar-frame-picker">
+              <div className="avatar-frame-picker-heading"><strong>memento frame collection</strong><span>{AVATAR_FRAMES.length} frames</span></div>
+              <input className="avatar-frame-search" type="search" value={frameSearch} placeholder="search frames…" onChange={e=>setFrameSearch(e.target.value)}/>
+              <div className="avatar-frame-grid">
+                <button type="button" className={!profile.avatar_frame?"selected":""} onClick={()=>selectFrame("")}><span className="avatar-frame-none">×</span><small>no frame</small></button>
+                {AVATAR_FRAMES.filter(name=>name.replace(/\.png$/i,"").replace(/_/g," ").includes(frameSearch.trim().toLowerCase())).map(name=>{const src=AVATAR_FRAME_BASE+name;return <button type="button" key={name} className={profile.avatar_frame===src?"selected":""} aria-pressed={profile.avatar_frame===src} onClick={()=>selectFrame(src)}><img src={src} alt="" loading="lazy"/><small>{name.replace(/\.png$/i,"").replace(/_/g," ")}</small></button>})}
+              </div>
+            </div>
+            <label>profile layout<select value={profile.layout} onChange={e=>change("layout",e.target.value)}><option value="classic">classic</option><option value="wide">wide</option><option value="minimal">minimal</option></select></label>
+          </section>
+
+          <section className="editor-section">
+            <div className="editor-section-heading"><span>03</span><div><h2>note</h2><p>A little thought beside your picture.</p></div></div>
+            <label>note bubble<textarea rows="2" maxLength={80} value={profile.note} onChange={e=>change("note",e.target.value)}/><small>Up to 80 characters.</small></label>
+            <div className="profile-color-field"><span>note bubble colour</span><ColorPicker className="bubble-color-picker" value={profile.note_color||"#000000"} onChange={color=>change("note_color",color.toString("hex"))}><ColorPicker.Trigger><ColorSwatch/><Label>{(profile.note_color||"#000000").toUpperCase()}</Label></ColorPicker.Trigger><ColorPicker.Popover><ColorArea colorSpace="hsb" xChannel="saturation" yChannel="brightness"><ColorArea.Thumb/></ColorArea><ColorSlider channel="hue" colorSpace="hsb"><ColorSlider.Track><ColorSlider.Thumb/></ColorSlider.Track></ColorSlider></ColorPicker.Popover></ColorPicker></div>
+            <label>note image<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={e=>choose("note_media",e.target.files?.[0])}/></label>
+          </section>
+
+          <section className="editor-section">
+            <div className="editor-section-heading"><span>04</span><div><h2>elsewhere & extras</h2><p>Links and little facts for visitors to discover.</p></div></div>
+            {textFields.slice(5).map(([field,label,type,placeholder])=><label key={field}>{label}<small>{field==="socials"?"One per line: label | full URL":"One per line: label | answer"}</small><textarea rows="4" value={profile[field]||""} placeholder={placeholder} onChange={e=>change(field,e.target.value)}/></label>)}
+          </section>
+          <div className="editor-save-row"><p className="form-message" role="status">{message}</p><button className="profile-primary-button" type="submit" disabled={busy}>save changes <span>↗</span></button></div>
+        </form>
+      </main>
+      <AccountFooter/>
     </div>
-  </details>
-</section><label>upload a custom avatar frame<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={e=>choose("avatar_frame",e.target.files?.[0])}/><small>Optional transparent image · max 5 MB</small></label><div className="avatar-frame-picker"><div className="avatar-frame-picker-heading"><strong>memento frame collection</strong><span>{AVATAR_FRAMES.length} frames</span></div><input className="avatar-frame-search" type="search" value={frameSearch} placeholder="search frames…" onChange={e=>setFrameSearch(e.target.value)}/><div className="avatar-frame-grid"><button type="button" className={!profile.avatar_frame?"selected":""} onClick={()=>selectFrame("")}><span className="avatar-frame-none">×</span><small>no frame</small></button>{AVATAR_FRAMES.filter(name=>name.replace(/\.png$/i,"").replace(/_/g," ").includes(frameSearch.trim().toLowerCase())).map(name=>{const src=AVATAR_FRAME_BASE+name;return <button type="button" key={name} className={profile.avatar_frame===src?"selected":""} aria-pressed={profile.avatar_frame===src} onClick={()=>selectFrame(src)}><img src={src} alt="" loading="lazy"/><small>{name.replace(/\.png$/i,"").replace(/_/g," ")}</small></button>})}</div></div><label>profile layout<select value={profile.layout} onChange={e=>change("layout",e.target.value)}><option value="classic">classic</option><option value="wide">wide</option><option value="minimal">minimal</option></select></label></section><section className="editor-section"><div className="editor-section-heading"><span>04</span><div><h2>note</h2><p>A little thought beside your picture.</p></div></div><label>note bubble<textarea rows="2" maxLength={80} value={profile.note} onChange={e=>change("note",e.target.value)}/><small>Up to 80 characters.</small></label><div className="profile-color-field"><span>note bubble colour</span><ColorPicker className="bubble-color-picker" value={profile.note_color||"#000000"} onChange={color=>change("note_color",color.toString("hex"))}><ColorPicker.Trigger><ColorSwatch/><Label>{(profile.note_color||"#000000").toUpperCase()}</Label></ColorPicker.Trigger><ColorPicker.Popover><ColorArea colorSpace="hsb" xChannel="saturation" yChannel="brightness"><ColorArea.Thumb/></ColorArea><ColorSlider channel="hue" colorSpace="hsb"><ColorSlider.Track><ColorSlider.Thumb/></ColorSlider.Track></ColorSlider></ColorPicker.Popover></ColorPicker></div><label>note image<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={e=>choose("note_media",e.target.files?.[0])}/></label></section><section className="editor-section"><div className="editor-section-heading"><span>05</span><div><h2>elsewhere & extras</h2><p>Links and little facts for visitors to discover.</p></div></div>{textFields.slice(5).map(([field,label,type,placeholder])=><label key={field}>{label}<small>{field==="socials"?"One per line: label | full URL":"One per line: label | answer"}</small><textarea rows="4" value={profile[field]||""} placeholder={placeholder} onChange={e=>change(field,e.target.value)}/></label>)}</section><div className="editor-save-row"><p className="form-message" role="status">{message}</p><button className="profile-primary-button" type="submit" disabled={busy}>save changes <span>↗</span></button></div></form></main><AccountFooter/></div></section><section className="editor-section"><div className="editor-section-heading"><span>01</span><div><h2>the basics</h2><p>Your name and the details people see first.</p></div></div>{textFields.slice(0,5).map(([field,label,type,placeholder])=><label key={field}>{label}{type==="textarea"?<textarea rows="3" maxLength={field==="bio"?1200:undefined} value={profile[field]||""} placeholder={placeholder} onChange={e=>change(field,e.target.value)}/>:<input value={profile[field]||""} maxLength={100} placeholder={placeholder} onChange={e=>change(field,e.target.value)}/>}</label>)}</section><section className="editor-section"><div className="editor-section-heading"><span>02</span><div><h2>appearance</h2><p>Your profile picture, banner and layout.</p></div></div></div>
+  </div>
+ );
+
 }
