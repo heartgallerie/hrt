@@ -2,6 +2,8 @@ const form = document.querySelector("#youtube-form");
 const input = document.querySelector("#youtube-url");
 const convertButton = document.querySelector("#convert-button");
 const pasteButton = document.querySelector("#paste-button");
+const fileInput = document.querySelector("#audio-file-input");
+const dropOverlay = document.querySelector("#file-drop-overlay");
 const resultCard = document.querySelector("#result-card");
 const errorBox = document.querySelector("#convert-error");
 const loadingBox = document.querySelector("#convert-loading");
@@ -27,8 +29,12 @@ const downloadBack = document.querySelector("#download-back");
 let downloadDemoTimer = null;
 
 let selectedVideoId = null;
+let selectedAudioFile = null;
+let selectedAudioUrl = null;
+let selectedSource = "youtube";
 let selectedFormat = "mp3";
-const PAGE_SIZE = 6;
+let dragDepth = 0;
+const MAX_AUDIO_SIZE = 250 * 1024 * 1024;
 
 function getYouTubeId(value) {
   const raw = value.trim();
@@ -100,6 +106,13 @@ async function fetchVideo(id) {
 
 function selectVideo(video) {
   clearInterval(downloadDemoTimer);
+  if (selectedAudioUrl) URL.revokeObjectURL(selectedAudioUrl);
+  selectedAudioUrl = null;
+  selectedAudioFile = null;
+  selectedSource = "youtube";
+  document.querySelector("#video-source").textContent = "YOUTUBE";
+  thumbnail.hidden = false;
+  document.querySelector("#play-video").hidden = false;
   downloadScreen.hidden = true;
   selectedVideoId = video.id;
   titleNode.textContent = video.title;
@@ -122,6 +135,106 @@ const playButton = document.querySelector("#play-video");
   playButton.querySelector(".play-overlay").innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 10 6-10 6z"/></svg>';
   resultCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
+
+
+function isAudioFile(file) {
+  if (!file) return false;
+  const extension = file.name.split(".").pop()?.toLowerCase();
+  const knownExtensions = ["mp3", "wav", "m4a", "aac", "ogg", "opus", "flac", "aiff", "aif", "wma"];
+  return file.type.startsWith("audio/") || knownExtensions.includes(extension);
+}
+
+function loadAudioFile(file) {
+  clearError();
+  hideLoading();
+  if (!isAudioFile(file)) {
+    showError("That file doesn't look like a supported audio file.");
+    return;
+  }
+  if (file.size > MAX_AUDIO_SIZE) {
+    showError("That file is larger than 250 MB. Choose a smaller audio file.");
+    return;
+  }
+  clearInterval(downloadDemoTimer);
+  downloadScreen.hidden = true;
+  if (selectedAudioUrl) URL.revokeObjectURL(selectedAudioUrl);
+  selectedAudioFile = file;
+  selectedAudioUrl = URL.createObjectURL(file);
+  selectedSource = "file";
+  selectedVideoId = null;
+  document.querySelector("#video-source").textContent = "YOUR FILE";
+  titleNode.textContent = file.name;
+  authorNode.textContent = "Local audio file";
+  thumbnail.hidden = true;
+  thumbnail.removeAttribute("src");
+  selectedDuration.textContent = "";
+  selectedDuration.hidden = true;
+  videoPlayer.replaceChildren();
+  videoPlayer.hidden = true;
+  resultCard.classList.add("is-visible");
+  selectedFormat = "mp3";
+  downloadButton.textContent = "Download MP3";
+  downloadOptions.hidden = true;
+  downloadToggle.setAttribute("aria-expanded", "false");
+  const play = document.querySelector("#play-video");
+  play.hidden = false;
+  play.setAttribute("aria-label", "Preview audio file");
+  play.dataset.playing = "false";
+  play.querySelector(".play-overlay").innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14l11-7z"/></svg>';
+  const metadataAudio = new Audio();
+  metadataAudio.preload = "metadata";
+  metadataAudio.src = selectedAudioUrl;
+  metadataAudio.addEventListener("loadedmetadata", () => {
+    if (selectedSource !== "file" || selectedAudioFile !== file) return;
+    const duration = formatDuration(metadataAudio.duration);
+    selectedDuration.textContent = duration;
+    selectedDuration.hidden = !duration;
+    metadataAudio.src = "";
+  }, { once: true });
+  metadataAudio.addEventListener("error", () => {
+    metadataAudio.src = "";
+  }, { once: true });
+  resultCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+fileInput.addEventListener("change", () => {
+  const file = fileInput.files?.[0];
+  if (file) loadAudioFile(file);
+  fileInput.value = "";
+});
+
+function hasDraggedFiles(event) {
+  return Array.from(event.dataTransfer?.types || []).includes("Files");
+}
+window.addEventListener("dragenter", event => {
+  if (!hasDraggedFiles(event)) return;
+  event.preventDefault();
+  dragDepth += 1;
+  dropOverlay.classList.add("is-visible");
+});
+window.addEventListener("dragover", event => {
+  if (!hasDraggedFiles(event)) return;
+  event.preventDefault();
+  if (event.dataTransfer) event.dataTransfer.dropEffect = "copy";
+  dropOverlay.classList.add("is-visible");
+});
+window.addEventListener("dragleave", event => {
+  if (!hasDraggedFiles(event)) return;
+  dragDepth = Math.max(0, dragDepth - 1);
+  if (dragDepth === 0) dropOverlay.classList.remove("is-visible");
+});
+window.addEventListener("drop", event => {
+  if (!hasDraggedFiles(event)) return;
+  event.preventDefault();
+  dragDepth = 0;
+  dropOverlay.classList.remove("is-visible");
+  const file = Array.from(event.dataTransfer.files || []).find(isAudioFile);
+  if (!file) {
+    showError("Drop an audio file to load it into the converter.");
+    return;
+  }
+  loadAudioFile(file);
+});
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -169,6 +282,28 @@ function formatDuration(seconds) {
 
 const playButton = document.querySelector("#play-video");
 playButton.addEventListener("click", () => {
+  if (selectedSource === "file" && selectedAudioUrl) {
+    const isPlayingFile = playButton.dataset.playing === "true";
+    if (isPlayingFile) {
+      videoPlayer.replaceChildren();
+      videoPlayer.hidden = true;
+      playButton.dataset.playing = "false";
+      playButton.setAttribute("aria-label", "Preview audio file");
+      playButton.querySelector(".play-overlay").innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14l11-7z"/></svg>';
+      return;
+    }
+    const audio = document.createElement("audio");
+    audio.controls = true;
+    audio.autoplay = true;
+    audio.src = selectedAudioUrl;
+    audio.className = "local-audio-preview";
+    videoPlayer.replaceChildren(audio);
+    videoPlayer.hidden = false;
+    playButton.dataset.playing = "true";
+    playButton.setAttribute("aria-label", "Close audio preview");
+    playButton.querySelector(".play-overlay").innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+    return;
+  }
   if (!selectedVideoId) return;
   const isPlaying = playButton.dataset.playing === "true";
   if (isPlaying) {
@@ -192,7 +327,7 @@ playButton.addEventListener("click", () => {
 });
 
 function startDownloadDemo() {
-  if (!selectedVideoId) return;
+  if (!selectedVideoId && !selectedAudioFile) return;
   clearInterval(downloadDemoTimer);
   clearError();
   downloadOptions.hidden = true;
@@ -200,7 +335,7 @@ function startDownloadDemo() {
   resultCard.classList.remove("is-visible");
   downloadScreenTitle.textContent = titleNode.textContent || "Untitled video";
   downloadScreenFormat.textContent = "Preparing " + selectedFormat.toUpperCase() + " file";
-  downloadStatus.textContent = "DOWNLOADING · DEMO";
+  downloadStatus.textContent = selectedSource === "file" ? "CONVERTING · DEMO" : "DOWNLOADING · DEMO";
   downloadProgressFill.style.width = "0%";
   downloadProgress.setAttribute("aria-valuenow", "0");
   downloadProgressLabel.textContent = "Starting…";
