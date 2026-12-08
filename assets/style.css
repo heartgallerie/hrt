@@ -1596,3 +1596,67 @@ html, body, body *, body *::before, body *::after {
 .admin-page .admin-issued-secret input {
   min-width:0;
 }
+
+
+/* Invitation page identity and recipient treatment */
+.invite-access .profile-header {
+  justify-content:flex-start;
+  padding-top:8px;
+}
+.invite-access .wordmark {
+  display:inline-flex;
+  align-items:center;
+  gap:2px;
+  color:var(--text);
+  font-size:29px;
+  font-weight:800;
+  letter-spacing:-2px;
+}
+.invite-access .wordmark-heart {
+  width:14px;
+  height:14px;
+  margin:0 0 0 3px;
+  fill:var(--red);
+  stroke:var(--red);
+  vertical-align:middle;
+}
+.invite-access .auth-card h1 {
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.invite-title-icon {
+  width:22px;
+  height:22px;
+  flex:none;
+  fill:none;
+  stroke:var(--red-bright);
+  stroke-width:1.7;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.invite-title-text { min-width:0; }
+.invite-access .invite-recipient {
+  position:relative;
+  overflow:hidden;
+  border-color:rgba(240,68,88,.22);
+  background:
+    radial-gradient(ellipse at 50% 110%,rgba(240,68,88,.13),transparent 68%),
+    linear-gradient(135deg,rgba(255,255,255,.025),rgba(240,68,88,.035)),
+    var(--panel);
+  box-shadow:0 0 24px rgba(240,68,88,.055),inset 0 1px rgba(255,255,255,.025);
+}
+.invite-access .invite-recipient>strong {
+  width:fit-content;
+  max-width:100%;
+  background:linear-gradient(100deg,#fff0f2 0%,#ff9aa7 48%,#f04458 100%);
+  background-clip:text;
+  -webkit-background-clip:text;
+  color:transparent;
+  text-shadow:0 0 18px rgba(240,68,88,.18);
+  filter:drop-shadow(0 0 8px rgba(240,68,88,.12));
+}
+@media(max-width:480px) {
+  .invite-access .auth-card h1 { gap:8px; }
+  .invite-title-icon { width:19px; height:19px; }
+}
