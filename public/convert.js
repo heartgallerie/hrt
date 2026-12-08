@@ -15,12 +15,6 @@ const downloadOptions = document.querySelector("#download-options");
 const downloadToggle = document.querySelector("#download-toggle");
 const keyBpmButton = document.querySelector("#key-bpm-button");
 const videoPlayer = document.querySelector("#video-player-wrap");
-const resultsSection = document.querySelector("#search-results");
-const resultsGrid = document.querySelector("#results-grid");
-const pageIndicator = document.querySelector("#page-indicator");
-const previousPage = document.querySelector("#previous-page");
-const nextPage = document.querySelector("#next-page");
-const resultsCount = document.querySelector("#results-count");
 const downloadScreen = document.querySelector("#download-screen");
 const downloadScreenTitle = document.querySelector("#download-title");
 const downloadScreenFormat = document.querySelector("#download-format");
@@ -33,8 +27,6 @@ const downloadBack = document.querySelector("#download-back");
 let downloadDemoTimer = null;
 
 let selectedVideoId = null;
-let searchItems = [];
-let currentPage = 1;
 let selectedFormat = "mp3";
 const PAGE_SIZE = 6;
 
@@ -138,21 +130,20 @@ form.addEventListener("submit", async (event) => {
   clearInterval(downloadDemoTimer);
   downloadScreen.hidden = true;
   resultCard.classList.remove("is-visible");
-  resultsSection.hidden = true;
   videoPlayer.hidden = true;
   const value = input.value.trim();
-  if (!value) { showError("Paste a YouTube link or type something to search."); return; }
+  if (!value) { showError("Paste a YouTube link first."); return; }
   const id = getYouTubeId(value);
-  setLoading(id ? "Loading video details…" : "Searching YouTube…");
+  if (!id) { showError("That is not a valid YouTube link. Paste a YouTube URL and try again."); return; }
+  setLoading("Loading video details…");
   if (id) {
     searchButton.disabled = true;
-    searchButton.textContent = "Loading…";
+    searchButton.textContent = "Converting…";
     try { selectVideo(await fetchVideo(id)); }
     catch (error) { showError(error.message || "Couldn't load that YouTube video."); }
-    finally { hideLoading(); searchButton.disabled = false; searchButton.textContent = "Search"; }
+    finally { hideLoading(); searchButton.disabled = false; searchButton.textContent = "Convert"; }
     return;
   }
-  await searchYouTube(value);
 });
 
 pasteButton.addEventListener("click", async () => {
@@ -166,41 +157,6 @@ pasteButton.addEventListener("click", async () => {
   } catch (error) { showError(error.message || "Couldn't read the clipboard. Use Ctrl+V to paste."); }
 });
 
-// Search through the hrt Worker using the official YouTube Data API.
-// The API key stays server-side and is never exposed to the browser.
-async function searchYouTube(query) {
-  setLoading("Searching YouTube…");
-  searchButton.disabled = true;
-  searchButton.textContent = "Searching…";
-  try {
-    const url = new URL("https://hrt.anziolangeveldtiscool.workers.dev/api/youtube/search");
-    url.searchParams.set("q", query);
-    const response = await fetch(url, { headers: { Accept: "application/json" } });
-    const payload = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error(payload.error || "YouTube search failed. Please try again.");
-    const list = Array.isArray(payload.results) ? payload.results : [];
-    searchItems = list.map(item => ({
-      id: item.id,
-      title: item.title || "YouTube video",
-      author: item.author || "YouTube",
-      thumbnail: item.thumbnail || `https://i.ytimg.com/vi/${item.id}/hqdefault.jpg`,
-      duration: formatDuration(item.durationSeconds)
-    })).filter(item => item.id);
-    if (!searchItems.length) throw new Error("No videos found for that search.");
-    currentPage = 1;
-    resultCard.classList.remove("is-visible");
-    resultsSection.hidden = false;
-    renderPage();
-    resultsSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  } catch (error) {
-    showError(error.message || "Search failed. Please try again.");
-  } finally {
-    hideLoading();
-    searchButton.disabled = false;
-    searchButton.textContent = "Search";
-  }
-}
-
 function formatDuration(seconds) {
   const value = Number(seconds);
   if (!Number.isFinite(value) || value <= 0) return "";
@@ -210,34 +166,6 @@ function formatDuration(seconds) {
   const secs = total % 60;
   return hours ? `${hours}:${String(minutes).padStart(2, "0")}:${String(secs).padStart(2, "0")}` : `${minutes}:${String(secs).padStart(2, "0")}`;
 }
-
-function renderPage() {
-  const start = (currentPage - 1) * PAGE_SIZE;
-  const pageItems = searchItems.slice(start, start + PAGE_SIZE);
-  resultsGrid.replaceChildren();
-  pageItems.forEach(video => {
-    const card = document.createElement("button");
-    card.type = "button";
-    card.className = "search-result";
-    card.innerHTML = '<span class="search-result-image"><img alt=""><span class="play-overlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 10 6-10 6z"/></svg></span><span class="video-duration" hidden></span></span><span class="search-result-title"></span><span class="search-result-author"><svg class="youtube-channel-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8Z"/><path class="youtube-play" d="m9.6 15.5 6.2-3.5-6.2-3.5z"/></svg><span class="channel-label"></span></span>';
-    card.querySelector("img").src = video.thumbnail;
-    card.querySelector("img").alt = `Thumbnail for ${video.title}`;
-    const durationBadge = card.querySelector(".video-duration");
-    durationBadge.textContent = video.duration || "";
-    durationBadge.hidden = !video.duration;
-    card.querySelector(".search-result-title").textContent = video.title;
-    card.querySelector(".channel-label").textContent = video.author;
-    card.addEventListener("click", () => selectVideo(video));
-    resultsGrid.append(card);
-  });
-  const totalPages = Math.ceil(searchItems.length / PAGE_SIZE);
-  pageIndicator.textContent = `Page ${currentPage} of ${totalPages}`;
-  resultsCount.textContent = `${searchItems.length} VIDEOS`;
-  previousPage.disabled = currentPage === 1;
-  nextPage.disabled = currentPage >= totalPages;
-}
-previousPage.addEventListener("click", () => { if (currentPage > 1) { currentPage--; renderPage(); } });
-nextPage.addEventListener("click", () => { if (currentPage * PAGE_SIZE < searchItems.length) { currentPage++; renderPage(); } });
 
 const playButton = document.querySelector("#play-video");
 playButton.addEventListener("click", () => {
