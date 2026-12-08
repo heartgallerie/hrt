@@ -196,8 +196,8 @@ async function handleAccountApi(request, env, path) {
       return json({
         stats: {
           users: accounts.length,
-          active: accounts.filter(account => account.status === "active").length,
-          profiles: accounts.filter(account => account.status === "active").length
+          active: accounts.filter(account => account.status === "claimed").length,
+          profiles: accounts.filter(account => account.status === "claimed").length
         },
         accounts
       });
