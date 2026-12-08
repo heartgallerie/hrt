@@ -461,3 +461,135 @@
  .settings-modal-layer .editor-two-col { grid-template-columns:1fr; }
  .editor-profile-preview .profile-heading-actions { max-width:70%; }
 }
+
+
+/* Profile editor layout reset: predictable sizing and preview-first order */
+.settings-overlay-page {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+}
+.settings-overlay-page *,
+.settings-overlay-page *::before,
+.settings-overlay-page *::after { box-sizing: border-box; }
+.settings-modal-layer {
+  width: min(860px, calc(100vw - 32px));
+  max-width: 860px;
+  height: min(900px, calc(100svh - 48px));
+  min-height: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.settings-modal-layer > .profile-header {
+  flex: 0 0 62px;
+  min-height: 62px;
+  width: 100%;
+}
+.settings-modal-layer > .settings-shell {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  max-width: none;
+  margin: 0;
+  padding: 22px 26px 28px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+.settings-modal-layer .profile-editor {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
+  gap: 12px;
+  overflow: visible;
+}
+.settings-modal-layer .profile-editor > * { width: 100%; min-width: 0; }
+.settings-modal-layer .editor-section {
+  width: 100%;
+  min-width: 0;
+  padding: 18px 20px;
+  gap: 14px;
+}
+.settings-modal-layer .editor-section:nth-of-type(n) {
+  grid-column: auto;
+  grid-row: auto;
+}
+.settings-modal-layer .editor-preview-section { order: -1; }
+.settings-modal-layer .editor-profile-preview {
+  width: 100%;
+  min-width: 0;
+  padding: 10px;
+}
+.settings-modal-layer .editor-profile-preview .profile-view {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+}
+.settings-modal-layer .editor-profile-preview .profile-heading-actions {
+  max-width: min(72%, 390px);
+  flex-wrap: wrap;
+}
+.settings-modal-layer .editor-save-row {
+  position: sticky;
+  z-index: 5;
+  left: auto;
+  bottom: 0;
+  transform: none;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin-top: 2px;
+  padding: 12px 14px;
+  justify-content: space-between;
+  border-radius: 13px;
+  background: rgba(25,17,20,.96);
+}
+.settings-modal-layer .editor-save-row .form-message { max-width: 65%; }
+@media (max-width: 650px) {
+  .settings-overlay-page { padding: 8px; }
+  .settings-modal-layer {
+    width: calc(100vw - 16px);
+    height: calc(100svh - 16px);
+    border-radius: 15px;
+  }
+  .settings-modal-layer > .profile-header {
+    flex-basis: 56px;
+    min-height: 56px;
+    padding: 0 13px;
+  }
+  .settings-modal-layer > .settings-shell {
+    padding: 16px 11px 18px;
+  }
+  .settings-modal-layer .settings-heading { margin-bottom: 13px; }
+  .settings-modal-layer .editor-section { padding: 14px 12px; }
+  .settings-modal-layer .editor-profile-preview { padding: 7px; }
+  .settings-modal-layer .editor-profile-preview .profile-heading-actions {
+    max-width: 74%;
+    gap: 4px;
+  }
+  .settings-modal-layer .preview-image-action {
+    min-height: 25px;
+    padding: 4px 6px;
+    font-size: 8px;
+  }
+  .settings-modal-layer .editor-save-row {
+    position: sticky;
+    width: 100%;
+    min-height: 0;
+    padding: 9px;
+    gap: 8px;
+  }
+  .settings-modal-layer .editor-save-row .form-message {
+    display: block;
+    max-width: 48%;
+    font-size: 10px;
+  }
+}
