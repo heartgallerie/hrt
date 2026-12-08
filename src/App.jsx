@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, Route, Routes, useLocation } from "react-router-dom";
+import { Link, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { LoginPage, PublicProfilePage, SettingsPage } from "./Account.jsx";
 import { GoPage, SharedSpotifyPage } from "./GoPages.jsx";
 import { FilePage, FileReceiverPage } from "./FilePages.jsx";
