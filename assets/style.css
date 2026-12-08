@@ -1529,3 +1529,16 @@ html, body, body *, body *::before, body *::after {
 .admin-account-actions button{padding:8px 10px;font-size:12px}
 .admin-account-status.is-unclaimed{background:rgba(234,179,8,.12);color:#eab308}
 @media(max-width:760px){.admin-create-account{grid-template-columns:1fr}.admin-issued-secret{grid-template-columns:1fr}.admin-issued-secret small{grid-column:auto}.admin-table{min-width:680px}}
+
+/* Hardcoded invitation preview */
+.invite-claim-form{display:grid;gap:10px}
+.invite-recipient{display:grid;gap:6px;margin:5px 0 12px;padding:17px 18px;border:1px solid var(--line);border-radius:13px;background:var(--panel)}
+.invite-recipient>span{color:var(--muted);font-size:9px;font-weight:700;letter-spacing:1.2px}
+.invite-recipient>strong{color:var(--text);font-size:22px;font-weight:700;letter-spacing:-.5px}
+.invite-recipient>small,.invite-footnote{color:var(--muted);font-size:10px;line-height:1.6}
+.invite-claim-form .profile-primary-button,.invite-invalid .profile-primary-button{width:100%;margin-top:8px}
+.invite-footnote{margin:8px 0 0;text-align:center}
+.invite-invalid{display:grid;gap:16px}
+.invite-invalid p{color:var(--muted);font-size:12px;line-height:1.7}
+.invite-invalid strong{color:var(--text)}
+.admin-create-account>div strong{font-size:14px}
