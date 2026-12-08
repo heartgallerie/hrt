@@ -57,7 +57,7 @@ async function currentAccount(request, env) {
   if (!token) return null;
   const tokenHash = await digest(token);
   const row = await env.DB.prepare(
-    "SELECT a.*, s.id AS session_id FROM account_sessions s JOIN accounts a ON a.id=s.account_id WHERE s.token_hash=? AND s.expires_at>? AND a.status='active' AND a.claim_status='claimed' AND a.claim_status='claimed'"
+    "SELECT a.*, s.id AS session_id FROM account_sessions s JOIN accounts a ON a.id=s.account_id WHERE s.token_hash=? AND s.expires_at>? AND a.status='active' AND a.claim_status='claimed'"
   ).bind(tokenHash, new Date().toISOString()).first();
   return row || null;
 }
@@ -114,9 +114,9 @@ async function handleAccountApi(request, env, path) {
     if (!admin || admin.role !== "owner") return json({ error: "Administrator access required." }, 403);
     const body = await readJson(request);
     const accountId = String(body?.account_id || "");
-    const account = await env.DB.prepare("SELECT id, username, status FROM accounts WHERE id=?").bind(accountId).first();
+    const account = await env.DB.prepare("SELECT id, username, status, claim_status FROM accounts WHERE id=?").bind(accountId).first();
     if (!account) return json({ error: "Account not found." }, 404);
-    if (account.status !== "unclaimed") return json({ error: "Only unclaimed accounts can receive an invitation." }, 409);
+    if (account.claim_status !== "unclaimed") return json({ error: "Only unclaimed accounts can receive an invitation." }, 409);
     const token = b64url(crypto.getRandomValues(new Uint8Array(32)));
     const now = new Date();
     const expires = new Date(now.getTime() + 7 * 86400000);
