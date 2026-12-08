@@ -48,7 +48,7 @@ function publicAccount(row) {
   return {
     id: row.id, username: row.username, display_name: row.display_name,
     role: row.role, username_change_allowed: !!row.username_change_allowed,
-    status: row.status, profile: { ...PROFILE_DEFAULTS, ...profile },
+    status: row.status, must_change_password: !!row.must_change_password, profile: { ...PROFILE_DEFAULTS, ...profile },
     created_at: row.created_at, updated_at: row.updated_at
   };
 }
@@ -89,6 +89,104 @@ async function createSession(account, env) {
   return token;
 }
 async function handleAccountApi(request, env, path) {
+  if (path === "/api/admin/accounts" && request.method === "POST") {
+    const admin = await currentAccount(request, env);
+    if (!admin || admin.role !== "owner") return json({ error: "Administrator access required." }, 403);
+    const body = await readJson(request);
+    const username = String(body?.username || "").trim().toLowerCase();
+    if (!USERNAME_RE.test(username)) return json({ error: "Use 3–24 lowercase letters, numbers or underscores." }, 400);
+    const now = new Date().toISOString();
+    const id = crypto.randomUUID();
+    const salt = b64url(crypto.getRandomValues(new Uint8Array(16)));
+    const placeholder = b64url(crypto.getRandomValues(new Uint8Array(32)));
+    try {
+      await env.DB.prepare("INSERT INTO accounts (id, username, display_name, password_hash, password_salt, role, status, profile_json, created_at, updated_at) VALUES (?, ?, ?, ?, ?, 'member', 'unclaimed', ?, ?, ?)")
+        .bind(id, username, username, placeholder, salt, JSON.stringify({ ...PROFILE_DEFAULTS, display_name: username }), now, now).run();
+    } catch {
+      return json({ error: "That username is already taken." }, 409);
+    }
+    const created = await env.DB.prepare("SELECT * FROM accounts WHERE id=?").bind(id).first();
+    return json({ account: publicAccount(created) }, 201);
+  }
+
+  if (path === "/api/admin/invitations" && request.method === "POST") {
+    const admin = await currentAccount(request, env);
+    if (!admin || admin.role !== "owner") return json({ error: "Administrator access required." }, 403);
+    const body = await readJson(request);
+    const accountId = String(body?.account_id || "");
+    const account = await env.DB.prepare("SELECT id, username, status FROM accounts WHERE id=?").bind(accountId).first();
+    if (!account) return json({ error: "Account not found." }, 404);
+    if (account.status !== "unclaimed") return json({ error: "Only unclaimed accounts can receive an invitation." }, 409);
+    const token = b64url(crypto.getRandomValues(new Uint8Array(32)));
+    const now = new Date();
+    const expires = new Date(now.getTime() + 7 * 86400000);
+    await env.DB.prepare("DELETE FROM account_invitations WHERE account_id=? AND used_at IS NULL").bind(accountId).run();
+    await env.DB.prepare("INSERT INTO account_invitations (id, account_id, token_hash, created_at, expires_at) VALUES (?, ?, ?, ?, ?)")
+      .bind(crypto.randomUUID(), accountId, await digest(token), now.toISOString(), expires.toISOString()).run();
+    return json({ invitation_url: FRONTEND_ORIGIN + "/invite/" + token, expires_at: expires.toISOString() }, 201);
+  }
+
+  if (path === "/api/admin/password-reset" && request.method === "POST") {
+    const admin = await currentAccount(request, env);
+    if (!admin || admin.role !== "owner") return json({ error: "Administrator access required." }, 403);
+    const body = await readJson(request);
+    const accountId = String(body?.account_id || "");
+    const account = await env.DB.prepare("SELECT id, username, role FROM accounts WHERE id=? AND status='active'").bind(accountId).first();
+    if (!account) return json({ error: "Active account not found." }, 404);
+    if (account.role === "owner") return json({ error: "The owner password cannot be reset from this screen." }, 403);
+    const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$";
+    const bytes = crypto.getRandomValues(new Uint8Array(20));
+    const temporaryPassword = Array.from(bytes, byte => alphabet[byte % alphabet.length]).join("");
+    const salt = b64url(crypto.getRandomValues(new Uint8Array(16)));
+    const hash = await passwordHash(temporaryPassword, salt);
+    await env.DB.prepare("UPDATE accounts SET password_hash=?, password_salt=?, must_change_password=1, updated_at=? WHERE id=?")
+      .bind(hash, salt, new Date().toISOString(), accountId).run();
+    await env.DB.prepare("DELETE FROM account_sessions WHERE account_id=?").bind(accountId).run();
+    return json({ username: account.username, temporary_password: temporaryPassword });
+  }
+
+  if (path === "/api/invitations/validate" && request.method === "GET") {
+    const token = new URL(request.url).searchParams.get("token") || "";
+    if (!token || token.length > 100) return json({ error: "This invitation link is invalid." }, 400);
+    const row = await env.DB.prepare("SELECT a.username, i.expires_at FROM account_invitations i JOIN accounts a ON a.id=i.account_id WHERE i.token_hash=? AND i.used_at IS NULL AND i.expires_at>? AND a.status='unclaimed'")
+      .bind(await digest(token), new Date().toISOString()).first();
+    return row ? json({ username: row.username, expires_at: row.expires_at }) : json({ error: "This invitation has expired, already been used, or is invalid." }, 404);
+  }
+
+  if (path === "/api/invitations/claim" && request.method === "POST") {
+    const body = await readJson(request);
+    const token = String(body?.token || "");
+    const password = String(body?.password || "");
+    if (password.length < 12 || password.length > 128) return json({ error: "Choose a password between 12 and 128 characters." }, 400);
+    const tokenHash = await digest(token);
+    const invitation = await env.DB.prepare("SELECT account_id FROM account_invitations WHERE token_hash=? AND used_at IS NULL AND expires_at>?")
+      .bind(tokenHash, new Date().toISOString()).first();
+    if (!invitation) return json({ error: "This invitation has expired, already been used, or is invalid." }, 404);
+    const salt = b64url(crypto.getRandomValues(new Uint8Array(16)));
+    const hash = await passwordHash(password, salt);
+    const now = new Date().toISOString();
+    const changed = await env.DB.prepare("UPDATE accounts SET password_hash=?, password_salt=?, status='active', must_change_password=0, updated_at=? WHERE id=? AND status='unclaimed'")
+      .bind(hash, salt, now, invitation.account_id).run();
+    if (!changed.meta?.changes) return json({ error: "This account has already been claimed." }, 409);
+    await env.DB.prepare("UPDATE account_invitations SET used_at=? WHERE token_hash=? AND used_at IS NULL").bind(now, tokenHash).run();
+    const account = await env.DB.prepare("SELECT * FROM accounts WHERE id=?").bind(invitation.account_id).first();
+    const session = await createSession(account, env);
+    return json({ account: publicAccount(account) }, 201, { "set-cookie": sessionCookie(session) });
+  }
+
+  if (path === "/api/auth/password/change" && request.method === "POST") {
+    const account = await currentAccount(request, env);
+    if (!account) return json({ error: "Please log in again." }, 401);
+    const body = await readJson(request);
+    const password = String(body?.password || "");
+    if (password.length < 12 || password.length > 128) return json({ error: "Choose a password between 12 and 128 characters." }, 400);
+    const salt = b64url(crypto.getRandomValues(new Uint8Array(16)));
+    const hash = await passwordHash(password, salt);
+    await env.DB.prepare("UPDATE accounts SET password_hash=?, password_salt=?, must_change_password=0, updated_at=? WHERE id=?")
+      .bind(hash, salt, new Date().toISOString(), account.id).run();
+    return json({ ok: true });
+  }
+
   if (path === "/api/admin/overview" && request.method === "GET") {
     try {
       const admin = await currentAccount(request, env);
@@ -265,7 +363,12 @@ export default {
         return new Response(null, { status: 204, headers: corsHeaders(request.headers.get("Origin") || FRONTEND_ORIGIN) });
       }
 
-      if (path.startsWith("/api/auth/") || path.startsWith("/api/admin/") || path === "/api/profile" || path === "/api/media" || path.startsWith("/media/")) {
+      if (path.startsWith("/api/auth/") || path.startsWith("/api/admin/") || path.startsWith("/api/invitations/") || path === "/api/profile" || path === "/api/media" || path.startsWith("/media/")) {
+        const passwordChangeAllowed = ["/api/auth/login", "/api/auth/bootstrap", "/api/auth/logout", "/api/auth/me", "/api/auth/password/change", "/api/invitations/validate", "/api/invitations/claim"].includes(path);
+        if (path.startsWith("/api/") && !passwordChangeAllowed) {
+          const signedIn = await currentAccount(request, env);
+          if (signedIn?.must_change_password) return json({ error: "Change your temporary password before continuing.", code: "password_change_required" }, 403);
+        }
         if (request.method !== "GET" && !sameOrigin(request)) return json({ error: "Invalid request origin." }, 403);
         const accountResponse = await handleAccountApi(request, env, path);
         if (accountResponse) {
