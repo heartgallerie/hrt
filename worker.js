@@ -99,6 +99,12 @@ export default {
         return json({ type: link.spotify_type, id: link.spotify_id, webUrl, appUrl: "spotify:" + link.spotify_type + ":" + link.spotify_id, metadata });
       }
 
+      // Serve the original standalone converter page explicitly. This prevents the
+      // React SPA fallback from taking over /convert and /convert/.
+      if (request.method === "GET" && (path === "/convert" || path === "/convert/")) {
+        return asset(request, env, "/convert/index.html");
+      }
+
       const response = await env.ASSETS.fetch(request);
       if (response.status !== 404) return response;
       if (request.method === "GET" && request.headers.get("accept")?.includes("text/html")) {
