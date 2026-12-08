@@ -8,8 +8,8 @@ const PROFILE_KEY = "hrt_profile_heartgallerie";
 const SESSION_KEY = "hrt_profile_session";
 const DB_NAME = "hrt-profile-local";
 const STORE = "images";
-const FIELDS = ["display_name","bio","note","note_color","note_style","note_media","avatar","banner","avatar_frame","pronouns","location","occupation","layout","socials","pills"];
-const defaults = {display_name:"heartgallerie",bio:"a little corner of the internet ♡",note:"",note_color:"#000000",note_style:"classic",note_media:"",banner_fade:false,avatar:"",banner:"",avatar_frame:"",pronouns:"",location:"",occupation:"",layout:"classic",avatar_shape:"circle",show_owner_badge:true,show_verified_badge:true,show_hellokitty_badge:true,socials:"",pills:"",updated_at:""};
+const FIELDS = ["display_name","bio","note","note_color","note_style","note_media","avatar","banner","avatar_frame","pronouns","location","occupation","layout","socials"];
+const defaults = {display_name:"heartgallerie",bio:"a little corner of the internet ♡",note:"",note_color:"#000000",note_style:"classic",note_media:"",banner_fade:false,avatar:"",banner:"",avatar_frame:"",pronouns:"",location:"",occupation:"",layout:"classic",avatar_shape:"circle",show_owner_badge:true,show_verified_badge:true,show_hellokitty_badge:true,socials:"",updated_at:""};
 export const isLoggedIn = () => localStorage.getItem(SESSION_KEY) === "true";
 function loadProfile(){try{const saved=JSON.parse(localStorage.getItem(PROFILE_KEY)||"{}");if(saved.note_color==="#ffffff")saved.note_color="#000000";return {...defaults,...saved}}catch{return {...defaults}}}
 function saveProfile(p){localStorage.setItem(PROFILE_KEY,JSON.stringify(p))}
@@ -56,7 +56,6 @@ function ProfileSkeleton(){
    <div className="skeleton-heading"><span className="skeleton-avatar"/><span className="skeleton-edit"/></div>
    <div className="skeleton-line skeleton-name"/><div className="skeleton-line skeleton-handle"/><div className="skeleton-line skeleton-bio"/>
    <div className="skeleton-line skeleton-bio-short"/>
-   <div className="skeleton-pills"><i/><i/><i/></div>
    <div className="skeleton-tabs"><i/><i/></div>
    <div className="skeleton-socials"><i/><i/><i/><i/></div>
   </div>
