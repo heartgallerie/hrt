@@ -302,6 +302,7 @@ export default {
       }
       return errorPage(request, env, 404);
     } catch (error) {
+      console.error("hrt Worker request failed:", error?.stack || error);
       try { return await errorPage(request, env, 500); }
       catch { return new Response("hrt is having a little trouble right now. Please try again shortly.", { status: 500, headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" } }); }
     }
