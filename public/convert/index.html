@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#100d0e">
-  <meta name="description" content="heart.mp3 — find and preview YouTube videos.">
+  <meta name="description" content="heart.mp3 — convert YouTube links to audio.">
   <title>heart.mp3 — hrt ♡</title>
   <link rel="icon" href="/assets/heart.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/converter-original.css">
@@ -36,16 +36,16 @@
       <form id="youtube-form" class="search-form">
         <div class="url-input-wrap">
           <span class="url-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></span>
-          <input id="youtube-url" type="text" inputmode="url" aria-label="YouTube URL or search" placeholder="Paste a YouTube link or search videos…" autocomplete="off">
+          <input id="youtube-url" type="text" inputmode="url" aria-label="YouTube link" placeholder="Paste a Youtube link" autocomplete="off">
           <button class="icon-button" id="paste-button" type="button" aria-label="Paste from clipboard" title="Paste from clipboard">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5h-2A2.5 2.5 0 0 0 4.5 7v12A2.5 2.5 0 0 0 7 21.5h10a2.5 2.5 0 0 0 2.5-2.5V7A2.5 2.5 0 0 0 17 4.5h-2"/><rect x="9" y="2.5" width="6" height="4" rx="1.5"/><path d="M12 10v6m-2.5-2.5L12 16l2.5-2.5"/></svg>
           </button>
         </div>
-        <button class="search-button" id="convert-button" type="submit">Search</button>
+        <button class="search-button" id="convert-button" type="submit">Convert</button>
       </form>
       <div class="search-loading" id="search-loading" role="status" aria-live="polite" aria-atomic="true" hidden>
         <span class="loading-spinner" aria-hidden="true"></span>
-        <span id="loading-message">Searching YouTube…</span>
+        <span id="loading-message">Loading video details…</span>
       </div>
       <p class="convert-error" id="convert-error" role="alert"></p>
       <section class="result-card" id="result-card" aria-live="polite" aria-label="Selected video">
@@ -95,15 +95,6 @@
         <div class="download-progress-meta"><span id="download-progress-label">Starting…</span><span id="download-progress-value">0%</span></div>
         <p class="download-demo-note">This is a visual demo — no file is being downloaded yet.</p>
         <button class="download-back-button" id="download-back" type="button">Back to video</button>
-      </section>
-      <section class="search-results" id="search-results" hidden>
-        <div class="card-label"><span>SEARCH RESULTS</span><span id="results-count"></span></div>
-        <div class="results-grid" id="results-grid"></div>
-        <div class="pagination" id="pagination">
-          <button type="button" id="previous-page" disabled>← Previous</button>
-          <span id="page-indicator">Page 1</span>
-          <button type="button" id="next-page" disabled>Next →</button>
-        </div>
       </section>
     </section>
   </main>
