@@ -392,3 +392,31 @@
     padding-right: 4px !important;
   }
 }
+
+/* Account menu SVG icons */
+.profile-menu-icon{display:block;flex:none;color:currentColor}
+.profile-menu-trigger .profile-menu-icon{width:19px;height:19px}
+.profile-menu-panel .profile-menu-divider{height:1px;margin:5px 6px;background:rgba(255,255,255,.09)}
+.profile-menu-panel a>span,.profile-menu-panel>button>span{flex:1}
+
+/* Public profile loading skeleton */
+.profile-skeleton{pointer-events:none;overflow:hidden}
+.profile-skeleton .skeleton-banner{height:190px;border-radius:14px;background:#21191c}
+.profile-skeleton .skeleton-main{padding:0 24px}
+.profile-skeleton .skeleton-heading{height:66px;display:flex;align-items:flex-start;justify-content:space-between}
+.profile-skeleton .skeleton-avatar{width:112px;height:112px;margin-top:-48px;border:5px solid var(--bg);border-radius:50%;background:#2b2024}
+.profile-skeleton .skeleton-edit{width:72px;height:30px;margin-top:14px;border-radius:999px;background:#241b1f}
+.profile-skeleton .skeleton-line,.profile-skeleton .skeleton-pills i,.profile-skeleton .skeleton-tabs i,.profile-skeleton .skeleton-socials i{display:block;border-radius:7px;background:linear-gradient(100deg,#21191c 20%,#33252a 38%,#21191c 56%);background-size:220% 100%;animation:profile-skeleton-shimmer 1.35s ease-in-out infinite}
+.profile-skeleton .skeleton-name{width:190px;height:22px;margin-top:12px}
+.profile-skeleton .skeleton-handle{width:110px;height:11px;margin-top:9px}
+.profile-skeleton .skeleton-bio{width:min(440px,90%);height:12px;margin-top:16px}
+.profile-skeleton .skeleton-bio-short{width:min(280px,65%);height:12px;margin-top:8px}
+.profile-skeleton .skeleton-pills{display:flex;gap:8px;margin:17px 0 20px}
+.profile-skeleton .skeleton-pills i{width:105px;height:30px;border-radius:999px}
+.profile-skeleton .skeleton-tabs{display:flex;gap:10px;padding:13px 0;border-bottom:1px solid var(--line)}
+.profile-skeleton .skeleton-tabs i{width:50%;height:14px}
+.profile-skeleton .skeleton-socials{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding-top:17px}
+.profile-skeleton .skeleton-socials i{height:40px;border:1px solid var(--line);border-radius:9px}
+@keyframes profile-skeleton-shimmer{0%{background-position:100% 0}100%{background-position:-120% 0}}
+@media(max-width:800px){.profile-skeleton{padding:0 4px}.profile-skeleton .skeleton-banner{height:145px}.profile-skeleton .skeleton-main{padding:0 16px}}
+@media(prefers-reduced-motion:reduce){.profile-skeleton .skeleton-line,.profile-skeleton .skeleton-pills i,.profile-skeleton .skeleton-tabs i,.profile-skeleton .skeleton-socials i{animation:none}}
