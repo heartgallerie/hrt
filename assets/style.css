@@ -1719,3 +1719,15 @@ html, body, body *, body *::before, body *::after {
   stroke-linecap:round;
   stroke-linejoin:round;
 }
+
+
+/* Keep the invitation title on one line on narrow screens */
+@media(max-width:480px) {
+  .invite-access .auth-card h1 {
+    white-space:nowrap;
+    gap:7px;
+    font-size:clamp(18px,5.1vw,23px);
+    letter-spacing:-.055em;
+  }
+  .invite-access .invite-title-icon { width:17px; height:17px; }
+}
