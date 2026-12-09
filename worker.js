@@ -366,7 +366,8 @@ export default {
 
       if (path.startsWith("/api/auth/") || path.startsWith("/api/admin/") || path.startsWith("/api/invitations/") || path === "/api/profile" || path === "/api/media" || path.startsWith("/media/")) {
         const passwordChangeAllowed = ["/api/auth/login", "/api/auth/bootstrap", "/api/auth/logout", "/api/auth/me", "/api/auth/password/change", "/api/invitations/validate", "/api/invitations/claim"].includes(path);
-        if (path.startsWith("/api/") && !passwordChangeAllowed) {
+        // Public profile reads do not need an authenticated-session lookup.
+        if (path.startsWith("/api/") && !passwordChangeAllowed && !(path === "/api/profile" && request.method === "GET")) {
           const signedIn = await currentAccount(request, env);
           if (signedIn?.must_change_password) return json({ error: "Change your temporary password before continuing.", code: "password_change_required" }, 403);
         }
@@ -449,8 +450,18 @@ export default {
       return errorPage(request, env, 404);
     } catch (error) {
       console.error("hrt Worker request failed:", error?.stack || error);
-      try { return await errorPage(request, env, 500); }
-      catch { return new Response("hrt is having a little trouble right now. Please try again shortly.", { status: 500, headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" } }); }
+      const cors = corsHeaders(request.headers.get("Origin") || FRONTEND_ORIGIN);
+      try {
+        const response = await errorPage(request, env, 500);
+        const headers = new Headers(response.headers);
+        Object.entries(cors).forEach(([name, value]) => headers.set(name, value));
+        return new Response(response.body, { status: 500, headers });
+      } catch {
+        return new Response("hrt is having a little trouble right now. Please try again shortly.", {
+          status: 500,
+          headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store", ...cors }
+        });
+      }
     }
   }
 };
