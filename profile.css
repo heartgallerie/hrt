@@ -835,3 +835,16 @@
     max-height: none;
   }
 }
+
+
+/* Keep the note bubble anchored to the avatar centre as its width changes */
+.memento-profile-page .profile-status-bubble {
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  animation: profile-status-pop-centred .24s cubic-bezier(.175,.885,.32,1.275);
+}
+@keyframes profile-status-pop-centred {
+  from { opacity: 0; scale: .84; }
+  to { opacity: 1; scale: 1; }
+}
