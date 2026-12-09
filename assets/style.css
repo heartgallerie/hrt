@@ -1834,3 +1834,143 @@ html, body, body *, body *::before, body *::after {
  .admin-page .admin-create-account>button{padding:9px 11px;font-size:10px}
  .admin-page .admin-create-modal{margin:0 5px}
 }
+
+
+
+/* Real account creation, badge iconography and suspended-account screen */
+.admin-page .admin-create-modal .admin-generate-invite-secondary{
+  margin-top:0;
+  border:1px solid var(--ad-border);
+  background:#211a1d;
+  color:var(--ad-text);
+}
+.admin-page .admin-create-modal .admin-generate-invite-secondary:hover{
+  border-color:#f0445866;
+  background:#2a2024;
+}
+.admin-page .admin-badge-label{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+}
+.admin-page .admin-badge-label>span:last-child{
+  display:grid;
+  gap:4px;
+}
+.admin-page .admin-badge-mark{
+  display:block;
+  width:24px;
+  height:24px;
+  flex:0 0 24px;
+  filter:drop-shadow(0 2px 5px rgba(0,0,0,.22));
+}
+.admin-page .admin-badge-mark-kitty{
+  width:25px;
+  height:25px;
+  object-fit:contain;
+  border-radius:4px;
+}
+.admin-page .admin-current-badges{
+  display:inline-flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:9px;
+  min-height:28px;
+}
+.admin-page .admin-current-badges .admin-badge-mark{
+  width:22px;
+  height:22px;
+  flex-basis:22px;
+}
+.account-banned-page .ban-screen{
+  position:relative;
+  overflow:hidden;
+  text-align:center;
+  border-color:rgba(225,82,101,.34);
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(225,65,88,.14),transparent 60%),
+    var(--panel);
+}
+.account-banned-page .ban-screen::before{
+  content:"";
+  position:absolute;
+  inset:0 0 auto;
+  height:3px;
+  background:linear-gradient(90deg,transparent,#e34b60,transparent);
+}
+.ban-screen-icon{
+  display:grid;
+  place-items:center;
+  width:66px;
+  height:66px;
+  margin:0 auto 20px;
+  border:1px solid rgba(225,82,101,.3);
+  border-radius:20px;
+  background:rgba(225,65,88,.09);
+  box-shadow:0 10px 35px rgba(225,65,88,.09);
+}
+.ban-screen-icon svg{
+  width:37px;
+  height:37px;
+  fill:none;
+  stroke:#ff8292;
+  stroke-width:2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.ban-screen-eyebrow{
+  margin:0 0 9px;
+  color:#f17b8b;
+  font-size:9px;
+  font-weight:750;
+  letter-spacing:.18em;
+}
+.account-banned-page .ban-screen h1{
+  justify-content:center;
+  margin:0;
+  color:var(--text);
+  font-size:clamp(21px,5vw,28px);
+  letter-spacing:-.055em;
+}
+.ban-screen-copy{
+  max-width:390px;
+  margin:13px auto 20px;
+  color:var(--text-muted);
+  font-size:12px;
+  line-height:1.7;
+}
+.ban-screen-details{
+  display:grid;
+  grid-template-columns:1fr auto;
+  align-items:center;
+  gap:10px 14px;
+  margin:0 0 18px;
+  padding:14px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:rgba(0,0,0,.12);
+  text-align:left;
+}
+.ban-screen-details span{
+  color:var(--text-muted);
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:.12em;
+}
+.ban-screen-details strong{
+  color:var(--text);
+  font-size:11px;
+  text-align:right;
+}
+.ban-screen-details .ban-status-label{color:#ff8292}
+.account-banned-page .ban-screen .profile-primary-button{
+  display:flex;
+  justify-content:center;
+  text-decoration:none;
+}
+@media(max-width:480px){
+  .admin-page .admin-badge-label{gap:8px}
+  .admin-page .admin-badge-mark{width:22px;height:22px;flex-basis:22px}
+  .ban-screen-icon{width:58px;height:58px;margin-bottom:16px}
+}
