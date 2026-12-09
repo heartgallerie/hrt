@@ -16,17 +16,29 @@
       <nav class="breadcrumb header-breadcrumb" aria-label="Breadcrumb"><a href="/">h<span class="home-heart" aria-hidden="true">♡</span>me</a><span class="slash">/</span><a href="/explore/">explore</a><span class="slash">/</span><a href="/tools/">tools</a><span class="slash">/</span><span>convert</span></nav>
     </div>
     <div class="profile-header-actions">
-      <div class="account-menu" id="account-menu">
-        <button class="account-menu-trigger" id="account-menu-trigger" type="button" aria-label="Open account menu" aria-haspopup="true" aria-expanded="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.6-3.4 3.1-5.2 7-5.2s6.4 1.8 7 5.2"/></svg>
-        </button>
-        <div class="account-menu-panel" id="account-menu-panel" hidden>
-          <a class="account-menu-item" href="/@heartgallerie"><span class="account-menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.6-3.4 3.1-5.2 7-5.2s6.4 1.8 7 5.2"/></svg></span><span class="account-menu-copy"><strong>Go to profile</strong><small>View the public profile</small></span><span class="account-menu-arrow">↗</span></a>
-          <a class="account-menu-item" href="/settings/profile/"><span class="account-menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg></span><span class="account-menu-copy"><strong>Edit profile</strong><small>Manage your public profile</small></span><span class="account-menu-arrow">↗</span></a>
-          <a class="account-menu-item" href="/settings/"><span class="account-menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5v.1h-2.6v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1-1.8-1.8.1-.1A1.7 1.7 0 0 0 8 15a1.7 1.7 0 0 0-1.5-1H6.4v-2.6h.1A1.7 1.7 0 0 0 8 10a1.7 1.7 0 0 0-.3-1.9l-.1-.1 1.8-1.8.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.5V5h2.6v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1 1.8 1.8-.1.1A1.7 1.7 0 0 0 19.4 10a1.7 1.7 0 0 0 1.5 1h.1v2.6h-.1a1.7 1.7 0 0 0-1.5 1.4Z"/></svg></span><span class="account-menu-copy"><strong>Settings</strong><small>Account preferences</small></span><span class="account-menu-arrow">↗</span></a>
-          <div class="account-menu-divider"></div>
-          <div class="account-menu-appearance"><span>Appearance</span><div class="theme-switch" role="group" aria-label="Colour theme"><button type="button" data-theme-choice="dark" aria-label="Dark theme" title="Dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.2 15.1A8.2 8.2 0 0 1 8.9 4.8 8.4 8.4 0 1 0 19.2 15.1Z"/></svg></button><button type="button" data-theme-choice="red" aria-label="Default theme" title="Default theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 5.9a5 5 0 0 0-7.1 0L12 7.1l-1.2-1.2a5 5 0 0 0-7.1 7.1l1.2 1.2L12 21l7.1-6.8 1.2-1.2a5 5 0 0 0 0-7.1Z"/></svg></button></div></div>
-          <a class="account-menu-item" href="/login/"><span class="account-menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5M15 12H3"/></svg></span><span class="account-menu-copy"><strong>Sign in</strong><small>Access your account</small></span><span class="account-menu-arrow">↗</span></a>
+      <div class="converter-account-controls">
+        <div class="header-theme-control" role="group" aria-label="Colour theme">
+          <button type="button" data-theme-choice="dark" aria-label="Dark theme" title="Dark theme"><svg viewBox="0 0 24 24"><path d="M19.2 15.1A8.2 8.2 0 0 1 8.9 4.8 8.4 8.4 0 1 0 19.2 15.1Z"/></svg></button>
+          <button type="button" data-theme-choice="red" aria-label="Heart theme" title="Heart theme"><svg viewBox="0 0 24 24"><path d="M20.3 5.9a5 5 0 0 0-7.1 0L12 7.1l-1.2-1.2a5 5 0 0 0-7.1 7.1l1.2 1.2L12 21l7.1-6.8 1.2-1.2a5 5 0 0 0 0-7.1Z"/></svg></button>
+        </div>
+        <div class="profile-menu" id="profile-menu">
+          <button type="button" class="profile-menu-trigger" id="profile-menu-trigger" aria-label="Account menu" aria-expanded="false"><span class="profile-menu-trigger-avatar" id="profile-menu-trigger-avatar"><svg class="profile-menu-icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.5-4 3.2-6 7.5-6s7 2 7.5 6"/></svg></span></button>
+          <nav class="profile-menu-panel" id="profile-menu-panel" aria-label="Account menu" hidden>
+            <a class="profile-menu-head" id="profile-menu-head" href="/@heartgallerie">
+              <span class="profile-menu-head-avatar" id="profile-menu-head-avatar"><svg class="profile-menu-icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.5-4 3.2-6 7.5-6s7 2 7.5 6"/></svg></span>
+              <span class="profile-menu-head-copy"><span id="profile-menu-status">welcome to hrt</span><strong id="profile-menu-username">guest</strong></span>
+              <svg class="profile-menu-head-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+            </a>
+            <div class="profile-menu-divider"></div>
+            <div class="profile-menu-links">
+              <button type="button" class="profile-menu-copy-link" id="copy-profile-link"><svg class="profile-menu-icon" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy profile link</span></button>
+              <a href="/settings/profile/" id="profile-menu-edit"><svg class="profile-menu-icon" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg><span>Edit profile</span></a>
+              <a href="/settings/"><svg class="profile-menu-icon" viewBox="0 0 24 24"><path d="M12 3.2 14 3.7l.7 2.1 1.8 1.1 2.2-.4 1.3 2.2-1.4 1.8v2l1.4 1.8-1.3 2.2-2.2-.4-1.8 1.1-.7 2.1-2 .5-2-.5-.7-2.1-1.8-1.1-2.2.4-1.3-2.2 1.4-1.8v-2L4 8.7l1.3-2.2 2.2.4 1.8-1.1.7-2.1Z"/><circle cx="12" cy="12" r="3"/></svg><span>Settings</span></a>
+              <a href="/admin/" id="profile-menu-admin" hidden><svg class="profile-menu-icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg><span>Admin dashboard</span></a>
+            </div>
+            <div class="profile-menu-divider"></div>
+            <button type="button" class="profile-menu-logout" id="profile-menu-logout"><svg class="profile-menu-icon" viewBox="0 0 24 24"><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg><span>Sign in</span></button>
+          </nav>
         </div>
       </div>
     </div>
@@ -115,25 +127,32 @@
   <script src="/theme.js"></script>
   <script>
     (() => {
-      const menu = document.getElementById("account-menu");
-      const trigger = document.getElementById("account-menu-trigger");
-      const panel = document.getElementById("account-menu-panel");
-      if (!menu || !trigger || !panel) return;
-      const close = () => {
-        panel.hidden = true;
-        trigger.setAttribute("aria-expanded", "false");
-      };
-      const open = () => {
-        panel.hidden = false;
-        trigger.setAttribute("aria-expanded", "true");
-      };
-      trigger.addEventListener("click", () => panel.hidden ? open() : close());
-      document.addEventListener("keydown", event => {
-        if (event.key === "Escape") { close(); trigger.focus(); }
-      });
-      document.addEventListener("click", event => {
-        if (!menu.contains(event.target)) close();
-      });
+      const menu=document.getElementById("profile-menu"),trigger=document.getElementById("profile-menu-trigger"),panel=document.getElementById("profile-menu-panel");
+      if(!menu||!trigger||!panel)return;
+      const close=()=>{panel.hidden=true;trigger.setAttribute("aria-expanded","false");};
+      const open=()=>{panel.hidden=false;trigger.setAttribute("aria-expanded","true");};
+      trigger.addEventListener("click",()=>panel.hidden?open():close());
+      document.addEventListener("keydown",e=>{if(e.key==="Escape"){close();trigger.focus();}});
+      document.addEventListener("click",e=>{if(!menu.contains(e.target))close();});
+      const api="https://hrt.anziolangeveldtiscool.workers.dev",loggedIn=localStorage.getItem("hrt_profile_session")==="true";
+      const status=document.getElementById("profile-menu-status"),username=document.getElementById("profile-menu-username"),head=document.getElementById("profile-menu-head"),headAvatar=document.getElementById("profile-menu-head-avatar"),triggerAvatar=document.getElementById("profile-menu-trigger-avatar"),edit=document.getElementById("profile-menu-edit"),admin=document.getElementById("profile-menu-admin"),logout=document.getElementById("profile-menu-logout"),copy=document.getElementById("copy-profile-link");
+      let currentUsername="heartgallerie";
+      const fallback='<svg class="profile-menu-icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.5-4 3.2-6 7.5-6s7 2 7.5 6"/></svg>';
+      const setAvatar=(node,url)=>{node.innerHTML=url?'<img src="'+url.replace(/&/g,"&amp;").replace(/"/g,"&quot;")+'" alt="">':fallback;};
+      if(!loggedIn){status.textContent="welcome to hrt";username.textContent="guest";edit.hidden=true;logout.querySelector("span").textContent="Sign in";logout.addEventListener("click",()=>location.href="/login/");}
+      else{
+        status.textContent="signed in as";username.textContent="@…";logout.querySelector("span").textContent="Log out";
+        fetch(api+"/api/auth/me",{credentials:"include",cache:"no-store"}).then(r=>r.json().then(data=>({ok:r.ok,data}))).then(({ok,data})=>{
+          if(!ok||!data.account)throw new Error("not signed in");
+          currentUsername=data.account.username||"heartgallerie";username.textContent="@"+currentUsername;head.href="/@"+currentUsername;admin.hidden=data.account.role!=="owner";
+          return fetch(api+"/api/profile?username="+encodeURIComponent(currentUsername),{credentials:"include",cache:"no-store"});
+        }).then(r=>r.ok?r.json():null).then(data=>{
+          const profile=data?.profile?.profile||{},avatar=profile.avatar||"";
+          setAvatar(headAvatar,avatar);setAvatar(triggerAvatar,avatar);
+        }).catch(()=>{localStorage.removeItem("hrt_profile_session");status.textContent="welcome to hrt";username.textContent="guest";edit.hidden=true;logout.querySelector("span").textContent="Sign in";logout.onclick=()=>location.href="/login/";});
+        logout.addEventListener("click",async()=>{try{await fetch(api+"/api/auth/logout",{method:"POST",credentials:"include"});}finally{localStorage.removeItem("hrt_profile_session");location.href="/";}});
+      }
+      copy.addEventListener("click",async()=>{const url=location.origin.replace(/^(https?:\/\/)stream\./,"$1")+"/@"+currentUsername;try{await navigator.clipboard.writeText(url);copy.querySelector("span").textContent="Copied link!";setTimeout(()=>copy.querySelector("span").textContent="Copy profile link",1800);}catch{window.prompt("Copy your profile link:",url);}});
     })();
   </script>
 
