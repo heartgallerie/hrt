@@ -188,6 +188,43 @@ async function handleAccountApi(request, env, path) {
     return json({ ok: true });
   }
 
+  if (path === "/api/admin/user-management" && request.method === "POST") {
+    const admin = await currentAccount(request, env);
+    if (!admin || admin.role !== "owner") return json({ error: "Administrator access required." }, 403);
+    const body = await readJson(request);
+    const accountId = String(body?.account_id || "");
+    const action = String(body?.action || "");
+    const target = await env.DB.prepare("SELECT * FROM accounts WHERE id=?").bind(accountId).first();
+    if (!target) return json({ error: "Account not found." }, 404);
+    if (target.role === "owner" || target.id === admin.id) return json({ error: "The owner account is protected from user-management actions." }, 403);
+    const now = new Date().toISOString();
+    if (action === "username") {
+      const username = String(body?.username || "").trim().toLowerCase();
+      if (!USERNAME_RE.test(username)) return json({ error: "Use 3–24 lowercase letters, numbers or underscores." }, 400);
+      try { await env.DB.prepare("UPDATE accounts SET username=?, updated_at=? WHERE id=?").bind(username, now, accountId).run(); }
+      catch { return json({ error: "That username is already taken." }, 409); }
+    } else if (action === "badges") {
+      let profile = {};
+      try { profile = JSON.parse(target.profile_json || "{}"); } catch {}
+      const incoming = body?.badges && typeof body.badges === "object" ? body.badges : {};
+      for (const field of ["show_verified_badge", "show_hellokitty_badge"]) if (Object.hasOwn(incoming, field)) profile[field] = !!incoming[field];
+      profile.show_owner_badge = false;
+      profile.updated_at = now;
+      await env.DB.prepare("UPDATE accounts SET profile_json=?, updated_at=? WHERE id=?").bind(JSON.stringify(profile), now, accountId).run();
+    } else if (action === "suspend" || action === "restore") {
+      if (target.claim_status !== "claimed") return json({ error: "Only claimed accounts can be banned or unbanned." }, 409);
+      await env.DB.prepare("UPDATE accounts SET status=?, updated_at=? WHERE id=?").bind(action === "suspend" ? "suspended" : "active", now, accountId).run();
+      if (action === "suspend") await env.DB.prepare("DELETE FROM account_sessions WHERE account_id=?").bind(accountId).run();
+    } else if (action === "delete") {
+      await env.DB.prepare("DELETE FROM account_sessions WHERE account_id=?").bind(accountId).run();
+      await env.DB.prepare("DELETE FROM account_invitations WHERE account_id=?").bind(accountId).run();
+      await env.DB.prepare("DELETE FROM accounts WHERE id=?").bind(accountId).run();
+      return json({ ok: true, deleted: true });
+    } else return json({ error: "Unknown user-management action." }, 400);
+    const updated = await env.DB.prepare("SELECT * FROM accounts WHERE id=?").bind(accountId).first();
+    return json({ account: publicAccount(updated) });
+  }
+
   if (path === "/api/admin/overview" && request.method === "GET") {
     try {
       const admin = await currentAccount(request, env);
