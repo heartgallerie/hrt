@@ -10,7 +10,7 @@ const PROFILE_DEFAULTS = {
   display_name: "heartgallerie", bio: "a little corner of the internet ♡",
   note: "", note_color: "#000000", note_style: "classic", note_media: "",
   banner_fade: false, avatar: "", banner: "", avatar_frame: "",
-  pronouns: "", location: "", occupation: "", layout: "classic",
+  pronouns: "", location: "", occupation: "", layout: "classic", meta_style: "classic",
   avatar_shape: "circle", show_owner_badge: true, show_verified_badge: true,
   show_hellokitty_badge: true, socials: "", pills: "", updated_at: ""
 };
@@ -299,7 +299,7 @@ async function handleAccountApi(request, env, path) {
     const body = await readJson(request);
     if (!body || typeof body.profile !== "object" || Array.isArray(body.profile)) return json({ error: "Invalid profile data." }, 400);
     const incoming = body.profile;
-    const allowed = ["display_name","bio","note","note_color","note_style","note_media","banner_fade","avatar","banner","avatar_frame","pronouns","location","occupation","layout","avatar_shape","show_owner_badge","show_verified_badge","show_hellokitty_badge","socials","pills"];
+    const allowed = ["display_name","bio","note","note_color","note_style","note_media","banner_fade","avatar","banner","avatar_frame","pronouns","location","occupation","layout","meta_style","avatar_shape","show_owner_badge","show_verified_badge","show_hellokitty_badge","socials","pills"];
     const previous = publicAccount(account).profile;
     const next = { ...previous };
     for (const field of allowed) if (Object.hasOwn(incoming, field)) next[field] = incoming[field];
