@@ -296,6 +296,42 @@ function ImageCropDialog({file,field,onCancel,onApply}){
   </section>
  </div>
 }
+export function AccountSettingsPage(){
+ const navigate=useNavigate();
+ const [account,setAccount]=useState(null),[loading,setLoading]=useState(true);
+ useEffect(()=>{
+  let active=true;
+  if(!isLoggedIn()){navigate("/login/?next=/settings/",{replace:true});return}
+  fetch(API_BASE+"/api/auth/me",{credentials:"include",cache:"no-store"})
+   .then(async response=>{const data=await response.json();if(!response.ok||!data.account)throw new Error("Please sign in again.");if(active)setAccount(data.account)})
+   .catch(()=>{localStorage.removeItem(SESSION_KEY);if(active)navigate("/login/?next=/settings/",{replace:true})})
+   .finally(()=>{if(active)setLoading(false)});
+  return()=>{active=false};
+ },[navigate]);
+ async function logout(){try{await fetch(API_BASE+"/api/auth/logout",{method:"POST",credentials:"include"})}finally{localStorage.removeItem(SESSION_KEY);navigate("/@"+(account?.username||"heartgallerie"))}}
+ return <div className="profile-page account-settings-page">
+  <AccountHeader label="settings"/>
+  <main className="account-settings-shell">
+   <div className="account-settings-heading"><p>YOUR ACCOUNT</p><h1>settings<span>♡</span></h1><span>Manage your account and your hrt profile.</span></div>
+   <section className="account-settings-card account-settings-identity">
+    <div className="account-settings-avatar"><MenuIcon name="profile"/></div>
+    <div><small>SIGNED IN AS</small><strong>{loading?"loading…":"@"+(account?.username||"")}</strong><span>{account?.role==="owner"?"Owner account":"Member account"}</span></div>
+    <Link to={"/@"+(account?.username||"heartgallerie")}>View profile <span>↗</span></Link>
+   </section>
+   <section className="account-settings-group">
+    <p className="account-settings-eyebrow">PROFILE</p>
+    <Link className="account-settings-item" to="/settings/profile/"><span className="account-settings-item-icon"><MenuIcon name="edit"/></span><span><strong>Edit profile</strong><small>Change your avatar, banner, bio, socials and profile appearance.</small></span><b>›</b></Link>
+   </section>
+   <section className="account-settings-group">
+    <p className="account-settings-eyebrow">ACCOUNT & SECURITY</p>
+    <Link className="account-settings-item" to="/password/change/"><span className="account-settings-item-icon"><MenuIcon name="settings"/></span><span><strong>Change password</strong><small>Update the password you use to sign in.</small></span><b>›</b></Link>
+   </section>
+   <div className="account-settings-footer"><button type="button" onClick={logout}>Log out <MenuIcon name="logout"/></button></div>
+  </main>
+  <AccountFooter/>
+ </div>
+}
+
 export function SettingsPage(){
  const navigate=useNavigate(),[profile,setProfile]=useState(defaults),[accountUsername,setAccountUsername]=useState(""),[files,setFiles]=useState({}),[previews,setPreviews]=useState({}),[message,setMessage]=useState(""),[busy,setBusy]=useState(false),[frameSearch,setFrameSearch]=useState(""),[cropRequest,setCropRequest]=useState(null);
  const savedAvatar=useImage(profile.avatar),savedBanner=useImage(profile.banner),savedFrame=useImage(profile.avatar_frame),savedNoteMedia=useImage(profile.note_media);
