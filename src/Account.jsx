@@ -207,7 +207,8 @@ export function SettingsPage(){
  useEffect(()=>{let active=true;if(!isLoggedIn()){navigate("/login/?next=/settings/profile/",{replace:true});return}fetch(API_BASE + "/api/auth/me",{credentials:"include",cache:"no-store"}).then(async response=>{const data=await response.json();if(!response.ok||!data.account)throw new Error("Please log in again.");if(active){setProfile(data.account.profile);setAccountUsername(data.account.username)}}).catch(()=>{localStorage.removeItem(SESSION_KEY);if(active)navigate("/login/?next=/settings/profile/",{replace:true})});return()=>{active=false}},[navigate]);
  useEffect(()=>()=>Object.values(previews).forEach(URL.revokeObjectURL),[previews]);
  function change(field,value){setProfile(p=>({...p,[field]:value}))}
- function choose(field,file){if(!file)return;if(!["image/jpeg","image/png","image/webp","image/gif"].includes(file.type)){setMessage("Use a JPG, PNG, WebP or GIF image.");return}if(file.size>5*1024*1024){setMessage("That image is larger than 5 MB.");return}setFiles(p=>({...p,[field]:file}));if(["avatar","banner","avatar_frame","note_media"].includes(field)){const url=URL.createObjectURL(file);setPreviews(p=>{if(p[field])URL.revokeObjectURL(p[field]);return {...p,[field]:url}})}setMessage("")}
+ function choose(field,file){if(!file)return;if(!["image/jpeg","image/png","image/webp","image/gif"].includes(file.type)){setMessage("Use a JPG, PNG, WebP or GIF image.");return}if(file.size>5*1024*1024){setMessage("That image is larger than 5 MB.");return}if(["avatar","banner"].includes(field)&&file.type!=="image/gif"){setCropRequest({field,file});setMessage("");return}applyImage(field,file)}
+  function applyImage(field,file){setFiles(p=>({...p,[field]:file}));if(["avatar","banner","avatar_frame","note_media"].includes(field)){const url=URL.createObjectURL(file);setPreviews(p=>{if(p[field])URL.revokeObjectURL(p[field]);return {...p,[field]:url}})}setCropRequest(null);setMessage("")}
   function removeNoteImage(){setFiles(p=>{const next={...p};delete next.note_media;return next});setPreviews(p=>{if(p.note_media)URL.revokeObjectURL(p.note_media);const next={...p};delete next.note_media;return next});change("note_media","");setMessage("")}
  function selectFrame(value){setFiles(p=>{const next={...p};delete next.avatar_frame;return next});setPreviews(p=>{if(p.avatar_frame)URL.revokeObjectURL(p.avatar_frame);const next={...p};delete next.avatar_frame;return next});change("avatar_frame",value)}
  const previewAvatar=previews.avatar||savedAvatar,previewBanner=previews.banner||savedBanner,previewFrame=previews.avatar_frame||savedFrame,previewNoteMedia=previews.note_media||savedNoteMedia;
@@ -257,7 +258,7 @@ export function SettingsPage(){
                       </strong>
                       <button type="button" className="preview-pencil preview-name-pencil" title="Edit display name" aria-label="Edit display name" onClick={()=>document.getElementById("profile-display-name-input")?.focus()}><ProfileGlyph type="edit"/></button>
                     </div>
-                    <span className="profile-handle-display">@heartgallerie</span><p className="profile-bio">{profile.bio}</p>{(profile.location||profile.occupation)&&<div className={"profile-meta"+(profile.meta_style==="pills"?" profile-meta-pills":"")}>{profile.occupation&&<span><ProfileGlyph type="occupation"/>{profile.occupation}</span>}{profile.location&&<span><ProfileGlyph type="location"/>{profile.location}</span>}</div>}
+                    <span className="profile-handle-display">@{accountUsername||"…"}</span><p className="profile-bio">{profile.bio}</p>{(profile.location||profile.occupation)&&<div className={"profile-meta"+(profile.meta_style==="pills"?" profile-meta-pills":"")}>{profile.occupation&&<span><ProfileGlyph type="occupation"/>{profile.occupation}</span>}{profile.location&&<span><ProfileGlyph type="location"/>{profile.location}</span>}</div>}
                   </div>
                 </div>
               </div>
@@ -322,6 +323,7 @@ export function SettingsPage(){
         </form>
       </main>
       <AccountFooter/>
+      {cropRequest&&<ImageCropDialog file={cropRequest.file} field={cropRequest.field} onCancel={()=>setCropRequest(null)} onApply={file=>applyImage(cropRequest.field,file)}/>}
     </div>
   </div>
  );
