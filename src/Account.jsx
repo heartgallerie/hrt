@@ -49,14 +49,14 @@ function MenuIcon({name}) {
  return <svg className="profile-menu-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]||paths.profile}</svg>
 }
 function ProfileDropdown(){
- const [open,setOpen]=useState(false),[profile,setProfile]=useState(defaults),[accountUsername,setAccountUsername]=useState(""),[isAdmin,setIsAdmin]=useState(false);
+ const [open,setOpen]=useState(false),[accountUsername,setAccountUsername]=useState(""),[menuAvatarKey,setMenuAvatarKey]=useState(""),[isAdmin,setIsAdmin]=useState(false);
  const { username: routeUsername } = useParams();
- const loggedIn=isLoggedIn(),avatar=useImage(profile.avatar),navigate=useNavigate();
+ const loggedIn=isLoggedIn(),avatar=useImage(menuAvatarKey),navigate=useNavigate();
  const [theme,setTheme]=useState(()=>localStorage.getItem("hrt-theme")||"red");
  useEffect(()=>{document.documentElement.dataset.theme=theme;localStorage.setItem("hrt-theme",theme);const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=theme==="red"?"#dc2626":"#100d0e"},[theme]);
  const currentUsername=(loggedIn&&accountUsername)||routeUsername||window.location.pathname.match(/^\/@([^/]+)/)?.[1]||"heartgallerie";
- useEffect(()=>{setProfile(loadProfile())},[]);
- useEffect(()=>{let active=true;if(!loggedIn){setAccountUsername("");setIsAdmin(false);return}fetch(API_BASE+"/api/auth/me",{credentials:"include",cache:"no-store"}).then(async response=>{const data=await response.json();if(!response.ok||!data.account)throw new Error("Not signed in");if(active){setAccountUsername(data.account.username);setIsAdmin(data.account.role==="owner")}}).catch(()=>{if(active){setAccountUsername("");setIsAdmin(false)}});return()=>{active=false}},[loggedIn]);
+ 
+ useEffect(()=>{let active=true;if(!loggedIn){setAccountUsername("");setMenuAvatarKey("");setIsAdmin(false);return}fetch(API_BASE+"/api/auth/me",{credentials:"include",cache:"no-store"}).then(async response=>{const data=await response.json();if(!response.ok||!data.account)throw new Error("Not signed in");if(!active)return;setAccountUsername(data.account.username);setIsAdmin(data.account.role==="owner");return fetch(API_BASE+"/api/profile?username="+encodeURIComponent(data.account.username),{credentials:"include",cache:"no-store"})}).then(async response=>{if(!response?.ok)return null;return response.json()}).then(data=>{if(active)setMenuAvatarKey(data?.profile?.profile?.avatar||"")}).catch(()=>{if(active){setAccountUsername("");setMenuAvatarKey("");setIsAdmin(false)}});return()=>{active=false}},[loggedIn]);
  useEffect(()=>{if(!open)return;function close(e){if(e.key==="Escape")setOpen(false)}window.addEventListener("keydown",close);return()=>window.removeEventListener("keydown",close)},[open]);
  async function logout(){try{await fetch(API_BASE + "/api/auth/logout",{method:"POST",credentials:"include"})}finally{localStorage.removeItem(SESSION_KEY);setOpen(false);navigate("/@"+currentUsername)}}
  return <div className="profile-menu">
@@ -333,7 +333,7 @@ export function SettingsPage(){
                     <div className="profile-name-row">
                       <strong className="profile-name-display">
                         {profile.display_name||"heartgallerie"}
-                        {profile.show_owner_badge!==false&&<svg className="profile-owner-crown" viewBox="0 0 24 24" aria-label="Owner"><path d="M3 7.5 7.4 11l4.6-7 4.6 7L21 7.5l-2 11H5l-2-11Z" fill="#f6bd3c" stroke="#ffd978" strokeWidth="1.1"/></svg>}
+                        {profile.show_owner_badge!==false&&<svg className="profile-owner-crown" viewBox="0 0 24 24" role="img" aria-label="Owner"><path d="M3 7.5 7.4 11l4.6-7 4.6 7L21 7.5l-2 11H5l-2-11Z" fill="#f6bd3c" stroke="#ffd978" strokeWidth="1.1" strokeLinejoin="round"/><path d="M5.2 21h13.6" stroke="#e7a52c" strokeWidth="1.8" strokeLinecap="round"/></svg>}
                         {profile.show_verified_badge!==false&&<svg className="profile-verified-badge" viewBox="0 0 24 24" aria-label="Verified profile"><path d="M12 21s-8.5-5.2-8.5-11.3A4.7 4.7 0 0 1 12 6.8a4.7 4.7 0 0 1 8.5 2.9C20.5 15.8 12 21 12 21Z" fill="#ef334f"/><path d="m8.4 12.2 2.2 2.2 5-5" fill="none" stroke="#fff" strokeWidth="1.9"/></svg>}
                         {profile.show_hellokitty_badge!==false&&<img className="profile-hellokitty-badge" src="https://raw.githubusercontent.com/heartgallerie/memento/web-prototype/custom-emojis/hello-kitty-fbnujaer33.png" alt="Hello Kitty"/>}
                       </strong>
