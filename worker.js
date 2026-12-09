@@ -315,11 +315,11 @@ async function handleAccountApi(request, env, path) {
     const password = String(body.password || "");
     if (!username || !password || password.length > 128) return json({ error: "Enter your username and password." }, 400);
     const account = await env.DB.prepare("SELECT * FROM accounts WHERE username=? COLLATE NOCASE").bind(username).first();
+    if (account?.status === "suspended") {
+      return json({ error: "This account has been banned.", code: "ACCOUNT_BANNED" }, 403);
+    }
     if (!account || account.claim_status !== "claimed" || await passwordHash(password, account.password_salt) !== account.password_hash) {
       return json({ error: "Incorrect username or password." }, 401);
-    }
-    if (account.status === "suspended") {
-      return json({ error: "This account has been suspended by an administrator.", code: "ACCOUNT_BANNED" }, 403);
     }
     if (account.status !== "active") return json({ error: "Incorrect username or password." }, 401);
     const token = await createSession(account, env);
@@ -340,8 +340,11 @@ async function handleAccountApi(request, env, path) {
   if (path === "/api/profile" && request.method === "GET") {
     const username = (new URL(request.url).searchParams.get("username") || "").toLowerCase();
     if (!USERNAME_RE.test(username)) return json({ error: "Invalid username." }, 400);
-    const account = await env.DB.prepare("SELECT * FROM accounts WHERE username=? COLLATE NOCASE AND status='active'").bind(username).first();
-    return account ? json({ profile: publicAccount(account) }) : json({ error: "Profile not found." }, 404);
+    const account = await env.DB.prepare("SELECT * FROM accounts WHERE username=? COLLATE NOCASE").bind(username).first();
+    if (!account) return json({ error: "Profile not found." }, 404);
+    if (account.status === "suspended") return json({ error: "This user has been banned.", code: "ACCOUNT_BANNED", username: account.username }, 403);
+    if (account.status !== "active") return json({ error: "Profile not found." }, 404);
+    return json({ profile: publicAccount(account) });
   }
 
   if (path === "/api/profile" && request.method === "PATCH") {
