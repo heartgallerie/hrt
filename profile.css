@@ -860,3 +860,27 @@
     max-width: calc(100vw - 32px);
   }
 }
+
+
+/* Optional pill styling for occupation and location */
+.memento-profile-page .profile-meta.profile-meta-pills {
+  gap: 7px;
+  margin-top: 10px;
+}
+.memento-profile-page .profile-meta.profile-meta-pills > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 4px 10px;
+  border: 1px solid color-mix(in srgb, var(--red) 34%, var(--line));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--panel) 88%, var(--red) 12%);
+  color: var(--text);
+  font-size: 11px;
+  line-height: 1.25;
+}
+.memento-profile-page .profile-meta.profile-meta-pills svg {
+  color: var(--red-bright);
+  opacity: 1;
+}
