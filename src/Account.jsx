@@ -63,11 +63,10 @@ function ProfileDropdown(){
  async function logout(){try{await fetch(API_BASE + "/api/auth/logout",{method:"POST",credentials:"include"})}finally{localStorage.removeItem(SESSION_KEY);setOpen(false);navigate("/@"+currentUsername)}}
  return <div className="profile-menu">
   <div className="header-theme-control" role="group" aria-label="Colour theme">
-   <span>Theme:</span>
    <button type="button" className={theme==="dark"?"is-active":""} aria-label="Dark theme" title="Dark theme" aria-pressed={theme==="dark"} onClick={()=>setTheme("dark")}><svg viewBox="0 0 24 24"><path d="M19.2 15.1A8.2 8.2 0 0 1 8.9 4.8 8.4 8.4 0 1 0 19.2 15.1Z"/></svg></button>
    <button type="button" className={theme==="red"?"is-active":""} aria-label="Heart theme" title="Heart theme" aria-pressed={theme==="red"} onClick={()=>setTheme("red")}><svg viewBox="0 0 24 24"><path d="M20.3 5.9a5 5 0 0 0-7.1 0L12 7.1l-1.2-1.2a5 5 0 0 0-7.1 7.1l1.2 1.2L12 21l7.1-6.8 1.2-1.2a5 5 0 0 0 0-7.1Z"/></svg></button>
   </div>
-  <button type="button" className="profile-menu-trigger" aria-label="Account menu" aria-expanded={open} onClick={()=>setOpen(v=>!v)}><span className="profile-menu-trigger-avatar">{loggedIn&&avatar?<img src={avatar} alt=""/>:<MenuIcon name="profile"/>}{loggedIn&&menuFrame&&<img className="profile-menu-trigger-frame" src={menuFrame} alt="" draggable="false"/>}</span></button>
+  <button type="button" className="profile-menu-trigger" aria-label="Account menu" aria-expanded={open} onClick={()=>setOpen(v=>!v)}><span className="profile-menu-trigger-avatar">{loggedIn&&avatar?<img src={avatar} alt=""/>:<MenuIcon name="profile"/>}</span></button>
   {open&&<><button className="profile-menu-backdrop" aria-label="Close menu" onClick={()=>setOpen(false)}/><nav className="profile-menu-panel" aria-label="Account menu">
    <Link className="profile-menu-head" to={"/@"+currentUsername} onClick={()=>setOpen(false)}>
     <div className="profile-menu-head-avatar">{loggedIn&&avatar?<img src={avatar} alt=""/>:<MenuIcon name="profile"/>}</div>
