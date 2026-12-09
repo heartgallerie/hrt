@@ -175,7 +175,7 @@ function ProfileGlyph({type}){
 }
 function ProfileStatusBubble({note,media,color}){
  if(!note?.trim()&&!media)return null;
- return <div className={"profile-status-bubble"+(media?" has-media":"")} style={{"--note-bubble-color":color||"#ffffff"}} role="note">{note?.trim()&&<span className="profile-status-text">{note}</span>}{media&&<img className="profile-status-media" src={media} alt="Profile status media"/>}</div>
+ return <div className={"profile-status-bubble"+(media?" has-media":"")} style={{"--note-bubble-color":color||"#ffffff"}} role="note"><div className="profile-status-content">{note?.trim()&&<span className="profile-status-text">{note}</span>}{media&&<img className="profile-status-media" src={media} alt="Profile status media"/>}</div></div>
 }
 export function PublicProfilePage(){
  const { username: routeUsername = "heartgallerie" } = useParams();
