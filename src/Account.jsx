@@ -20,7 +20,7 @@ function parseLines(value){return String(value||"").split("\n").map(x=>x.trim())
 function safeUrl(value){try{const u=new URL(value);return ["http:","https:"].includes(u.protocol)?u.href:""}catch{return ""}}
 function renderBioMentions(value){
  const text=String(value||"");
- const pattern=/(^|[\\s([{])@([a-z0-9_]{1,24})(?![a-z0-9_])/gi;
+ const pattern=/(^|[\s([{])@([a-z0-9_]{1,24})(?![a-z0-9_])/gi;
  const parts=[];
  let last=0,match;
  while((match=pattern.exec(text))){
