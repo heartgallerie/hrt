@@ -1974,3 +1974,10 @@ html, body, body *, body *::before, body *::after {
   .admin-page .admin-badge-mark{width:22px;height:22px;flex-basis:22px}
   .ban-screen-icon{width:58px;height:58px;margin-bottom:16px}
 }
+
+.profile-ban-card{display:flex;flex-direction:column;align-items:center;justify-content:center;width:min(100%,560px);min-height:300px;margin:42px auto;padding:42px 24px;border:1px solid rgba(225,82,101,.22);border-radius:20px;background:linear-gradient(145deg,rgba(225,65,88,.07),rgba(0,0,0,.12));text-align:center}
+.profile-ban-icon{display:grid;place-items:center;width:64px;height:64px;margin-bottom:20px;border:1px solid rgba(225,82,101,.3);border-radius:19px;background:rgba(225,65,88,.09);box-shadow:0 10px 35px rgba(225,65,88,.09)}
+.profile-ban-icon svg{width:36px;height:36px;fill:none;stroke:#ff8292;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.profile-ban-eyebrow{margin:0 0 9px;color:#f17b8b;font-size:9px;font-weight:750;letter-spacing:.18em}
+.profile-ban-card h1{margin:0;color:var(--text);font-size:clamp(20px,5vw,27px);letter-spacing:-.045em}
+.profile-ban-card strong{margin-top:12px;color:var(--text-muted);font-size:12px;font-weight:600}
