@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams, useParams, useLocation } from "react-router-dom";
 import { ColorArea, ColorPicker, ColorSlider, ColorSwatch, Label } from "@heroui/react";
 import { AVATAR_FRAME_BASE, AVATAR_FRAMES } from "./avatarFrames";
