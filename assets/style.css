@@ -2558,3 +2558,17 @@ html, body, body *, body *::before, body *::after {
   background-color: transparent !important;
   background-image: none !important;
 }
+
+
+/* Account dropdown glass surface and circular profile photo. */
+.profile-header .profile-menu-panel {
+  background: color-mix(in srgb, var(--panel) 78%, transparent) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(155%) !important;
+  backdrop-filter: blur(18px) saturate(155%) !important;
+  border: 1px solid rgba(255,255,255,.12) !important;
+  box-shadow: 0 20px 60px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.06) !important;
+}
+.profile-header .profile-menu-panel .profile-menu-head-avatar,
+.profile-header .profile-menu-panel .profile-menu-head-avatar img {
+  border-radius: 50% !important;
+}
