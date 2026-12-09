@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useNavigate, useSearchParams, useParams } from "react-router-dom";
+import { Link, useNavigate, useSearchParams, useParams, useLocation } from "react-router-dom";
 import { ColorArea, ColorPicker, ColorSlider, ColorSwatch, Label } from "@heroui/react";
 import { AVATAR_FRAME_BASE, AVATAR_FRAMES } from "./avatarFrames";
 
@@ -34,7 +34,7 @@ function ProfileDropdown(){
  const [open,setOpen]=useState(false),[profile,setProfile]=useState(defaults),[accountUsername,setAccountUsername]=useState("");
  const { username: routeUsername } = useParams();
  const loggedIn=isLoggedIn(),avatar=useImage(profile.avatar),navigate=useNavigate();
- const currentUsername=(loggedIn&&accountUsername)||routeUsername||window.location.pathname.match(/^\\/@([^/]+)/)?.[1]||"heartgallerie";
+ const currentUsername=(loggedIn&&accountUsername)||routeUsername||window.location.pathname.match(/^\/@([^/]+)/)?.[1]||"heartgallerie";
  useEffect(()=>{setProfile(loadProfile())},[]);
  useEffect(()=>{let active=true;if(!loggedIn){setAccountUsername("");return}fetch(API_BASE+"/api/auth/me",{credentials:"include",cache:"no-store"}).then(async response=>{const data=await response.json();if(!response.ok||!data.account)throw new Error("Not signed in");if(active)setAccountUsername(data.account.username)}).catch(()=>{if(active)setAccountUsername("")});return()=>{active=false}},[loggedIn]);
  useEffect(()=>{if(!open)return;function close(e){if(e.key==="Escape")setOpen(false)}window.addEventListener("keydown",close);return()=>window.removeEventListener("keydown",close)},[open]);
@@ -185,7 +185,7 @@ function ProfileStatusBubble({note,media,color}){
 }
 export function PublicProfilePage(){
  const params=useParams(),location=useLocation();
- const routeUsername=params.username||location.pathname.match(/^\\/@([^/]+)/)?.[1]||"heartgallerie";
+ const routeUsername=params.username||location.pathname.match(/^\/@([^/]+)/)?.[1]||"heartgallerie";
  const username = String(routeUsername).replace(/^@/, "").toLowerCase();
  const [profile,setProfile]=useState(defaults),[loaded,setLoaded]=useState(false),[error,setError]=useState(""),[tab,setTab]=useState("Socials");
  useEffect(()=>{const previousTitle=document.title;document.title="@"+username+" ♡";return()=>{document.title=previousTitle}},[username]);
