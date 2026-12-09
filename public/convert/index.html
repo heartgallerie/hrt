@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+  <script>document.documentElement.style.visibility="hidden";</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#100d0e">
@@ -135,6 +136,7 @@
       document.addEventListener("keydown",e=>{if(e.key==="Escape"){close();trigger.focus();}});
       document.addEventListener("click",e=>{if(!menu.contains(e.target))close();});
       const api="https://hrt.anziolangeveldtiscool.workers.dev",loggedIn=localStorage.getItem("hrt_profile_session")==="true";
+      fetch(api+"/api/auth/me",{credentials:"include",cache:"no-store"}).then(async response=>{const data=await response.json();if(!response.ok||!data.account)throw new Error("Sign in required");document.documentElement.style.visibility="visible";}).catch(()=>{const next=location.pathname+location.search+location.hash;location.replace("/login/?next="+encodeURIComponent(next));});
       const status=document.getElementById("profile-menu-status"),username=document.getElementById("profile-menu-username"),head=document.getElementById("profile-menu-head"),headAvatar=document.getElementById("profile-menu-head-avatar"),triggerAvatar=document.getElementById("profile-menu-trigger-avatar"),edit=document.getElementById("profile-menu-edit"),admin=document.getElementById("profile-menu-admin"),logout=document.getElementById("profile-menu-logout"),copy=document.getElementById("copy-profile-link");
       let currentUsername="heartgallerie";
       const fallback='<svg class="profile-menu-icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.5-4 3.2-6 7.5-6s7 2 7.5 6"/></svg>';
