@@ -2106,3 +2106,8 @@ html, body, body *, body *::before, body *::after {
 .image-crop-dialog>footer .profile-primary-button{width:auto;margin:0;padding:10px 15px}
 .image-crop-dialog>footer .profile-primary-button:disabled{opacity:.45;cursor:not-allowed}
 @media(max-width:480px){.image-crop-dialog{padding:16px;border-radius:16px}.image-crop-frame.is-avatar{width:min(230px,100%)}}
+
+
+/* Clickable @mentions in profile bios */
+.profile-bio-mention{color:#f04458;font-weight:750;text-decoration:none;transition:color .16s ease,text-decoration-color .16s ease}
+.profile-bio-mention:hover{color:#ff7183;text-decoration:underline;text-underline-offset:3px}
