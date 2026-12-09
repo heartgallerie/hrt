@@ -2598,3 +2598,69 @@ html, body, body *, body *::before, body *::after {
 .profile-header .profile-menu-panel > .profile-menu-logout:hover .profile-menu-icon {
   color: #fff !important;
 }
+
+
+/* Account dropdown refinements: clickable identity header and framed topbar avatar. */
+.profile-header .profile-menu-panel .profile-menu-head {
+  border: 0 !important;
+  background: transparent !important;
+  margin: 0 0 10px !important;
+  padding: 11px 7px 10px !important;
+  text-decoration: none !important;
+  cursor: pointer;
+}
+.profile-header .profile-menu-panel .profile-menu-head:hover {
+  background: rgba(255,255,255,.045) !important;
+}
+.profile-header .profile-menu-head-arrow {
+  flex: 0 0 auto;
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 16px;
+  transition: transform .16s ease, color .16s ease;
+}
+.profile-header .profile-menu-head:hover .profile-menu-head-arrow {
+  color: var(--text);
+  transform: translate(2px,-2px);
+}
+.profile-header .profile-menu-panel .profile-menu-divider {
+  margin-top: 5px !important;
+  margin-bottom: 10px !important;
+}
+.profile-header .profile-menu-panel .profile-menu-links {
+  padding-top: 3px !important;
+}
+.profile-header .profile-menu-trigger {
+  overflow:visible !important;
+  padding:0 !important;
+  border:0 !important;
+  background:transparent !important;
+}
+.profile-header .profile-menu-trigger-avatar {
+  position:relative;
+  display:grid;
+  width:36px;
+  height:36px;
+  place-items:center;
+  border-radius:50%;
+}
+.profile-header .profile-menu-trigger-avatar > img:not(.profile-menu-trigger-frame) {
+  display:block;
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  object-fit:cover;
+}
+.profile-header .profile-menu-trigger-avatar > .profile-menu-icon {
+  width:18px;
+  height:18px;
+}
+.profile-header .profile-menu-trigger-frame {
+  position:absolute;
+  inset:-5px;
+  z-index:2;
+  width:calc(100% + 10px);
+  height:calc(100% + 10px);
+  object-fit:contain;
+  pointer-events:none;
+}
