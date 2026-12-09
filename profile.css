@@ -680,3 +680,18 @@
   margin: 0;
   vertical-align: middle;
 }
+
+
+/* Keep note bubbles with images centred on the avatar */
+.memento-profile-page .profile-status-bubble.has-media {
+  box-sizing: border-box;
+  width: min(230px, 70vw);
+  align-items: stretch;
+}
+.memento-profile-page .profile-status-bubble.has-media .profile-status-media {
+  width: 100%;
+  max-width: 100%;
+  max-height: 120px;
+  height: auto;
+  object-fit: contain;
+}
