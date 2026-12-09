@@ -2738,3 +2738,36 @@ html, body, body *, body *::before, body *::after {
 .profile-layout-locked small { color:#82777a!important; }
 /* Larger topbar avatar frame. */
 .profile-header .profile-menu-trigger-frame { width:56px!important; height:56px!important; }
+
+
+/* Topbar refinements: no avatar frame, cleaner icon-only theme switch. */
+.profile-header .profile-menu-trigger-frame{display:none!important}
+.profile-header .header-theme-control{
+  min-height:36px!important;
+  padding:0!important;
+  gap:5px!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+}
+.profile-header .header-theme-control>span{display:none!important}
+.profile-header .header-theme-control>button{
+  width:30px!important;
+  height:30px!important;
+  border:0!important;
+  border-radius:50%!important;
+  background:transparent!important;
+}
+.profile-header .header-theme-control>button:hover{background:var(--panel-2)!important}
+.profile-header .header-theme-control>button.is-active{
+  border:0!important;
+  background:rgba(240,68,88,.15)!important;
+  color:var(--red-bright,var(--red))!important;
+}
+/* Tighten the transition from the clickable profile identity to the first menu action. */
+.profile-header .profile-menu-panel .profile-menu-head{padding-bottom:5px!important}
+.profile-header .profile-menu-panel .profile-menu-divider{margin:1px 2px 5px!important}
+@media(max-width:600px){
+  .profile-header .header-theme-control{min-height:32px!important;padding:0!important;gap:3px!important}
+  .profile-header .header-theme-control>button{width:28px!important;height:28px!important}
+}
