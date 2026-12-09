@@ -2549,3 +2549,66 @@ html, body, body *, body *::before, body *::after {
     min-height:342px!important;
   }
 }
+
+
+/* Refine account menu header and remove the oversized gap above logout. */
+.profile-header .profile-menu-panel{
+  min-height:0!important;
+  height:auto!important;
+  padding:11px!important;
+}
+.profile-header .profile-menu-panel>.profile-menu-divider:nth-last-child(2){
+  margin:8px 2px 7px!important;
+  flex:0 0 1px!important;
+}
+.profile-header .profile-menu-panel .profile-menu-head{
+  align-items:center!important;
+  gap:10px!important;
+  padding:5px 5px 10px!important;
+}
+.profile-header .profile-menu-panel .profile-menu-head-avatar{
+  flex:0 0 42px!important;
+  width:42px!important;
+  height:42px!important;
+  border-radius:12px!important;
+}
+.profile-header .profile-menu-panel .profile-menu-head-copy{
+  flex:1 1 0!important;
+  min-width:0!important;
+  gap:3px!important;
+  align-content:center!important;
+}
+.profile-header .profile-menu-panel .profile-menu-head-copy>span{
+  display:block!important;
+  color:var(--muted)!important;
+  font-size:8px!important;
+  font-weight:700!important;
+  line-height:1.25!important;
+  letter-spacing:.12em!important;
+  white-space:nowrap!important;
+}
+.profile-header .profile-menu-panel .profile-menu-head-copy>strong{
+  display:block!important;
+  max-width:100%!important;
+  color:var(--text)!important;
+  font-size:12px!important;
+  font-weight:750!important;
+  line-height:1.3!important;
+  letter-spacing:-.02em!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  white-space:nowrap!important;
+}
+.profile-header .profile-menu-panel .profile-menu-owner{
+  flex:0 0 22px!important;
+  width:22px!important;
+  height:22px!important;
+}
+.profile-header .profile-menu-panel .profile-menu-owner svg{
+  width:14px!important;
+  height:14px!important;
+}
+@media(max-width:600px){
+  .profile-header .profile-menu-panel{min-height:0!important}
+  .profile-header .profile-menu-panel:has(.profile-menu-links a[href="/admin/"]){min-height:0!important}
+}
