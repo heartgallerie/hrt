@@ -26,7 +26,9 @@ const downloadProgressFill = document.querySelector("#download-progress-fill");
 const downloadProgressLabel = document.querySelector("#download-progress-label");
 const downloadProgressValue = document.querySelector("#download-progress-value");
 const downloadBack = document.querySelector("#download-back");
-let downloadDemoTimer = null;
+let ffmpegInstance = null;
+let ffmpegLoading = null;
+let conversionBusy = false;
 
 let selectedVideoId = null;
 let selectedAudioFile = null;
@@ -96,7 +98,7 @@ async function fetchVideo(id) {
 }
 
 function selectVideo(video) {
-  clearInterval(downloadDemoTimer);
+  
   if (selectedAudioUrl) URL.revokeObjectURL(selectedAudioUrl);
   selectedAudioUrl = null;
   selectedAudioFile = null;
@@ -146,7 +148,7 @@ function loadAudioFile(file) {
     showError("That file is larger than 250 MB. Choose a smaller audio file.");
     return;
   }
-  clearInterval(downloadDemoTimer);
+  
   downloadScreen.hidden = true;
   if (selectedAudioUrl) URL.revokeObjectURL(selectedAudioUrl);
   selectedAudioFile = file;
@@ -231,7 +233,7 @@ form.addEventListener("submit", async (event) => {
   event.preventDefault();
   clearError();
   hideLoading();
-  clearInterval(downloadDemoTimer);
+  
   downloadScreen.hidden = true;
   resultCard.classList.remove("is-visible");
   videoPlayer.hidden = true;
@@ -317,39 +319,125 @@ playButton.addEventListener("click", () => {
   playButton.querySelector(".play-overlay").innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
 });
 
-function startDownloadDemo() {
-  if (!selectedVideoId && !selectedAudioFile) return;
-  clearInterval(downloadDemoTimer);
-  clearError();
-  downloadOptions.hidden = true;
-  downloadToggle.setAttribute("aria-expanded", "false");
-  resultCard.classList.remove("is-visible");
-  downloadScreenTitle.textContent = titleNode.textContent || "Untitled video";
-  downloadScreenFormat.textContent = "Preparing " + selectedFormat.toUpperCase() + " file";
-  downloadStatus.textContent = selectedSource === "file" ? "CONVERTING · DEMO" : "DOWNLOADING · DEMO";
-  downloadProgressFill.style.width = "0%";
-  downloadProgress.setAttribute("aria-valuenow", "0");
-  downloadProgressLabel.textContent = "Starting…";
-  downloadProgressValue.textContent = "0%";
-  downloadScreen.hidden = false;
-  downloadScreen.scrollIntoView({ behavior: "smooth", block: "center" });
-  let progress = 0;
-  downloadDemoTimer = setInterval(() => {
-    progress = Math.min(100, progress + Math.floor(Math.random() * 8) + 3);
-    downloadProgressFill.style.width = progress + "%";
-    downloadProgress.setAttribute("aria-valuenow", String(progress));
-    downloadProgressLabel.textContent = progress < 100 ? (selectedSource === "file" ? "Converting…" : "Downloading…") : "Complete";
-    downloadProgressValue.textContent = progress + "%";
-    if (progress >= 100) {
-      clearInterval(downloadDemoTimer);
-      downloadStatus.textContent = selectedSource === "file" ? "CONVERSION COMPLETE · DEMO" : "DOWNLOAD COMPLETE · DEMO";
-      downloadScreenFormat.textContent = selectedFormat.toUpperCase() + " simulation finished";
-    }
-  }, 260);
+function setConversionProgress(percent, label) {
+  const safePercent = Math.max(0, Math.min(100, Math.round(percent || 0)));
+  downloadProgressFill.style.width = safePercent + "%";
+  downloadProgress.setAttribute("aria-valuenow", String(safePercent));
+  downloadProgressLabel.textContent = label;
+  downloadProgressValue.textContent = safePercent + "%";
 }
+
+async function getFFmpeg() {
+  if (ffmpegInstance) return ffmpegInstance;
+  if (ffmpegLoading) return ffmpegLoading;
+  if (!window.FFmpeg?.createFFmpeg || !window.FFmpeg?.fetchFile) {
+    throw new Error("The conversion engine couldn't load. Check your connection and refresh the page.");
+  }
+  ffmpegLoading = (async () => {
+    const engine = window.FFmpeg.createFFmpeg({
+      log: false,
+      corePath: "https://unpkg.com/@ffmpeg/core@0.11.0/dist/ffmpeg-core.js",
+      progress: ({ ratio }) => {
+        if (conversionBusy && Number.isFinite(ratio)) setConversionProgress(ratio * 100, "Converting audio…");
+      }
+    });
+    await engine.load();
+    ffmpegInstance = engine;
+    return engine;
+  })();
+  try { return await ffmpegLoading; }
+  catch (error) { ffmpegLoading = null; throw error; }
+}
+
+function safeBaseName(filename) {
+  const withoutExtension = filename.replace(/\.[^.]+$/, "");
+  const cleaned = withoutExtension.replace(/[^a-z0-9-_ ]/gi, "").trim().replace(/\s+/g, "-");
+  return (cleaned || "audio").slice(0, 80);
+}
+
+async function convertLocalAudio() {
+  if (!selectedAudioFile || conversionBusy) return;
+  if (selectedAudioFile.size > 100 * 1024 * 1024 && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+    showError("This file is quite large for mobile browser conversion. Try a file under 100 MB.");
+    return;
+  }
+  conversionBusy = true;
+  downloadButton.disabled = true;
+  downloadScreen.hidden = false;
+  resultCard.classList.remove("is-visible");
+  downloadScreenTitle.textContent = titleNode.textContent || "Audio file";
+  downloadScreenFormat.textContent = "Loading conversion engine…";
+  downloadStatus.textContent = "PREPARING AUDIO";
+  setConversionProgress(0, "Loading converter…");
+  downloadScreen.querySelector(".download-demo-note").textContent = "Your file stays in this browser and is not uploaded.";
+  downloadScreen.scrollIntoView({ behavior: "smooth", block: "center" });
+  let inputName = "";
+  let outputName = "";
+  try {
+    const engine = await getFFmpeg();
+    const fetchFile = window.FFmpeg.fetchFile;
+    const extension = selectedFormat;
+    const inputExtension = (selectedAudioFile.name.split(".").pop() || "audio").toLowerCase().replace(/[^a-z0-9]/g, "") || "audio";
+    inputName = "source." + inputExtension;
+    outputName = "converted." + extension;
+    const argsByFormat = {
+      mp3: ["-c:a", "libmp3lame", "-b:a", "192k"],
+      wav: ["-c:a", "pcm_s16le"],
+      m4a: ["-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart"],
+      webm: ["-c:a", "libopus", "-b:a", "128k"]
+    };
+    const args = argsByFormat[extension];
+    if (!args) throw new Error("Choose MP3, WAV, M4A or WEBM.");
+    downloadStatus.textContent = "CONVERTING AUDIO";
+    downloadScreenFormat.textContent = "Converting to " + extension.toUpperCase();
+    setConversionProgress(0, "Preparing file…");
+    engine.FS("writeFile", inputName, await fetchFile(selectedAudioFile));
+    await engine.run("-i", inputName, "-vn", ...args, outputName);
+    const outputData = engine.FS("readFile", outputName);
+    const mimeTypes = { mp3: "audio/mpeg", wav: "audio/wav", m4a: "audio/mp4", webm: "audio/webm" };
+    const blob = new Blob([outputData.buffer], { type: mimeTypes[extension] });
+    const outputUrl = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = outputUrl;
+    link.download = safeBaseName(selectedAudioFile.name) + "." + extension;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(outputUrl), 60000);
+    setConversionProgress(100, "Complete — your download should begin.");
+    downloadStatus.textContent = "CONVERSION COMPLETE";
+    downloadScreenFormat.textContent = extension.toUpperCase() + " file ready";
+    downloadScreen.querySelector(".download-demo-note").textContent = "Converted locally in your browser. No upload was made.";
+  } catch (error) {
+    console.error("Audio conversion failed:", error);
+    downloadStatus.textContent = "CONVERSION FAILED";
+    downloadScreenFormat.textContent = "The file couldn't be converted";
+    downloadProgressLabel.textContent = "Please try another format or a smaller file.";
+    downloadProgressValue.textContent = "";
+    showError(error?.message || "Audio conversion failed. Try another file or format.");
+  } finally {
+    if (ffmpegInstance) {
+      try { if (inputName) ffmpegInstance.FS("unlink", inputName); } catch {}
+      try { if (outputName) ffmpegInstance.FS("unlink", outputName); } catch {}
+    }
+    conversionBusy = false;
+    downloadButton.disabled = false;
+  }
+}
+
+function startDownloadDemo() {
+  if (selectedSource === "file" && selectedAudioFile) {
+    convertLocalAudio();
+    return;
+  }
+  if (selectedSource === "youtube" && selectedVideoId) {
+    showError("YouTube conversion isn't connected yet. You can preview the video, but no audio file will be downloaded.");
+  }
+}
+
 downloadButton.addEventListener("click", startDownloadDemo);
 downloadBack.addEventListener("click", () => {
-  clearInterval(downloadDemoTimer);
+  
   downloadScreen.hidden = true;
   resultCard.classList.add("is-visible");
 });
