@@ -31,12 +31,14 @@ function MenuIcon({name}) {
  return <svg className="profile-menu-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]||paths.profile}</svg>
 }
 function ProfileDropdown(){
- const [open,setOpen]=useState(false),[profile,setProfile]=useState(defaults);
- const { username: currentUsername = "heartgallerie" } = useParams();
+ const [open,setOpen]=useState(false),[profile,setProfile]=useState(defaults),[accountUsername,setAccountUsername]=useState("");
+ const { username: routeUsername } = useParams();
  const loggedIn=isLoggedIn(),avatar=useImage(profile.avatar),navigate=useNavigate();
+ const currentUsername=(loggedIn&&accountUsername)||routeUsername||window.location.pathname.match(/^\\/@([^/]+)/)?.[1]||"heartgallerie";
  useEffect(()=>{setProfile(loadProfile())},[]);
+ useEffect(()=>{let active=true;if(!loggedIn){setAccountUsername("");return}fetch(API_BASE+"/api/auth/me",{credentials:"include",cache:"no-store"}).then(async response=>{const data=await response.json();if(!response.ok||!data.account)throw new Error("Not signed in");if(active)setAccountUsername(data.account.username)}).catch(()=>{if(active)setAccountUsername("")});return()=>{active=false}},[loggedIn]);
  useEffect(()=>{if(!open)return;function close(e){if(e.key==="Escape")setOpen(false)}window.addEventListener("keydown",close);return()=>window.removeEventListener("keydown",close)},[open]);
- async function logout(){try{await fetch(API_BASE + "/api/auth/logout",{method:"POST",credentials:"include"})}finally{localStorage.removeItem(SESSION_KEY);setOpen(false);navigate("/@heartgallerie")}}
+ async function logout(){try{await fetch(API_BASE + "/api/auth/logout",{method:"POST",credentials:"include"})}finally{localStorage.removeItem(SESSION_KEY);setOpen(false);navigate("/@"+currentUsername)}}
  return <div className="profile-menu">
   <button type="button" className="profile-menu-trigger" aria-label="Account menu" aria-expanded={open} onClick={()=>setOpen(v=>!v)}>{loggedIn&&avatar?<img src={avatar} alt=""/>:<MenuIcon name="profile"/>}</button>
   {open&&<><button className="profile-menu-backdrop" aria-label="Close menu" onClick={()=>setOpen(false)}/><nav className="profile-menu-panel" aria-label="Account menu">
@@ -182,7 +184,8 @@ function ProfileStatusBubble({note,media,color}){
  return <div className={"profile-status-bubble"+(media?" has-media":"")+(emojiOnly?" emoji-only":"")} style={{"--note-bubble-color":color||"#ffffff"}} role="note"><div className="profile-status-content">{trimmedNote&&<span className={"profile-status-text"+(emojiOnly?" profile-status-emoji-only":"")}>{noteLines}</span>}{media&&<img className="profile-status-media" src={media} alt="Profile status media"/>}</div></div>
 }
 export function PublicProfilePage(){
- const { username: routeUsername = "heartgallerie" } = useParams();
+ const params=useParams(),location=useLocation();
+ const routeUsername=params.username||location.pathname.match(/^\\/@([^/]+)/)?.[1]||"heartgallerie";
  const username = String(routeUsername).replace(/^@/, "").toLowerCase();
  const [profile,setProfile]=useState(defaults),[loaded,setLoaded]=useState(false),[error,setError]=useState(""),[tab,setTab]=useState("Socials");
  useEffect(()=>{const previousTitle=document.title;document.title="@"+username+" ♡";return()=>{document.title=previousTitle}},[username]);
@@ -196,23 +199,23 @@ export function PublicProfilePage(){
 const textFields=[["display_name","display name","text","heartgallerie"],["bio","bio","textarea","A little about you…"],["pronouns","pronouns","text","he/him"],["location","location","text","Cape Town"],["occupation","what you do","text","musician, artist…"],["socials","social links","textarea","SoundCloud | https://soundcloud.com/heartgallerie"]];
 const fileFields=[["avatar-file","avatar","profile picture"],["banner-file","banner","profile banner"],["frame-file","avatar_frame","avatar frame image"],["note-media-file","note_media","note image"]];
 export function SettingsPage(){
- const navigate=useNavigate(),[profile,setProfile]=useState(defaults),[files,setFiles]=useState({}),[previews,setPreviews]=useState({}),[message,setMessage]=useState(""),[busy,setBusy]=useState(false),[frameSearch,setFrameSearch]=useState("");
+ const navigate=useNavigate(),[profile,setProfile]=useState(defaults),[accountUsername,setAccountUsername]=useState("heartgallerie"),[files,setFiles]=useState({}),[previews,setPreviews]=useState({}),[message,setMessage]=useState(""),[busy,setBusy]=useState(false),[frameSearch,setFrameSearch]=useState("");
  const savedAvatar=useImage(profile.avatar),savedBanner=useImage(profile.banner),savedFrame=useImage(profile.avatar_frame),savedNoteMedia=useImage(profile.note_media);
- useEffect(()=>{let active=true;if(!isLoggedIn()){navigate("/login/?next=/settings/profile/",{replace:true});return}fetch(API_BASE + "/api/auth/me",{credentials:"include"}).then(async response=>{const data=await response.json();if(!response.ok||!data.account)throw new Error("Please log in again.");if(active)setProfile(data.account.profile)}).catch(()=>{localStorage.removeItem(SESSION_KEY);if(active)navigate("/login/?next=/settings/profile/",{replace:true})});return()=>{active=false}},[navigate]);
+ useEffect(()=>{let active=true;if(!isLoggedIn()){navigate("/login/?next=/settings/profile/",{replace:true});return}fetch(API_BASE + "/api/auth/me",{credentials:"include",cache:"no-store"}).then(async response=>{const data=await response.json();if(!response.ok||!data.account)throw new Error("Please log in again.");if(active){setProfile(data.account.profile);setAccountUsername(data.account.username)}}).catch(()=>{localStorage.removeItem(SESSION_KEY);if(active)navigate("/login/?next=/settings/profile/",{replace:true})});return()=>{active=false}},[navigate]);
  useEffect(()=>()=>Object.values(previews).forEach(URL.revokeObjectURL),[previews]);
  function change(field,value){setProfile(p=>({...p,[field]:value}))}
  function choose(field,file){if(!file)return;if(!["image/jpeg","image/png","image/webp","image/gif"].includes(file.type)){setMessage("Use a JPG, PNG, WebP or GIF image.");return}if(file.size>5*1024*1024){setMessage("That image is larger than 5 MB.");return}setFiles(p=>({...p,[field]:file}));if(["avatar","banner","avatar_frame","note_media"].includes(field)){const url=URL.createObjectURL(file);setPreviews(p=>{if(p[field])URL.revokeObjectURL(p[field]);return {...p,[field]:url}})}setMessage("")}
   function removeNoteImage(){setFiles(p=>{const next={...p};delete next.note_media;return next});setPreviews(p=>{if(p.note_media)URL.revokeObjectURL(p.note_media);const next={...p};delete next.note_media;return next});change("note_media","");setMessage("")}
  function selectFrame(value){setFiles(p=>{const next={...p};delete next.avatar_frame;return next});setPreviews(p=>{if(p.avatar_frame)URL.revokeObjectURL(p.avatar_frame);const next={...p};delete next.avatar_frame;return next});change("avatar_frame",value)}
  const previewAvatar=previews.avatar||savedAvatar,previewBanner=previews.banner||savedBanner,previewFrame=previews.avatar_frame||savedFrame,previewNoteMedia=previews.note_media||savedNoteMedia;
- async function submit(e){e.preventDefault();setBusy(true);setMessage("saving your profile…");try{const next={...profile};for(const [field,file] of Object.entries(files)){const form=new FormData();form.append("file",file);form.append("kind",field);const upload=await fetch(API_BASE + "/api/media",{method:"POST",body:form,credentials:"include"});const uploaded=await upload.json();if(!upload.ok)throw new Error(uploaded.error||"Couldn't upload image.");next[field]=uploaded.url}const response=await fetch(API_BASE + "/api/profile",{method:"PATCH",headers:{"content-type":"application/json"},credentials:"include",body:JSON.stringify({profile:next})});const data=await response.json();if(!response.ok)throw new Error(data.error||"Couldn't save profile.");setProfile(data.account.profile);setFiles({});setMessage("saved!");navigate("/@heartgallerie")}catch(err){setMessage(err.message||"Couldn't save your profile.")}finally{setBusy(false)}}
- async function logout(){try{await fetch(API_BASE + "/api/auth/logout",{method:"POST",credentials:"include"})}finally{localStorage.removeItem(SESSION_KEY);navigate("/@heartgallerie")}}
+ async function submit(e){e.preventDefault();setBusy(true);setMessage("saving your profile…");try{const next={...profile};for(const [field,file] of Object.entries(files)){const form=new FormData();form.append("file",file);form.append("kind",field);const upload=await fetch(API_BASE + "/api/media",{method:"POST",body:form,credentials:"include"});const uploaded=await upload.json();if(!upload.ok)throw new Error(uploaded.error||"Couldn't upload image.");next[field]=uploaded.url}const response=await fetch(API_BASE + "/api/profile",{method:"PATCH",headers:{"content-type":"application/json"},credentials:"include",body:JSON.stringify({profile:next})});const data=await response.json();if(!response.ok)throw new Error(data.error||"Couldn't save profile.");setProfile(data.account.profile);setFiles({});setMessage("saved!");navigate("/@"+accountUsername)}catch(err){setMessage(err.message||"Couldn't save your profile.")}finally{setBusy(false)}}
+ async function logout(){try{await fetch(API_BASE + "/api/auth/logout",{method:"POST",credentials:"include"})}finally{localStorage.removeItem(SESSION_KEY);navigate("/@"+accountUsername)}}
  return (
   <div className="settings-overlay-page">
     <div className="settings-profile-backdrop" aria-hidden="true"><PublicProfilePage/></div>
     <div className="profile-page settings-page settings-modal-layer">
       <AccountHeader label="profile settings">
-        <Link className="profile-header-link" to="/@heartgallerie">view profile ↗</Link>
+        <Link className="profile-header-link" to={"/@"+accountUsername}>view profile ↗</Link>
         <button className="profile-header-link profile-logout" type="button" onClick={logout}>log out</button>
       </AccountHeader>
       <main className="settings-shell">
