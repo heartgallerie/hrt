@@ -2513,3 +2513,39 @@ html, body, body *, body *::before, body *::after {
 @media(max-width:380px){
   .profile-header .profile-menu-panel{right:-1px!important;width:calc(100vw - 24px)!important}
 }
+
+
+/* Account dropdown: full-height layout with logout anchored at the bottom. */
+.profile-header .profile-menu-panel{
+  width:286px!important;
+  min-height:310px!important;
+  max-height:none!important;
+  overflow:visible!important;
+  overflow-y:visible!important;
+  justify-content:flex-start!important;
+  padding:12px!important;
+}
+.profile-header .profile-menu-panel:has(.profile-menu-links a[href="/admin/"]){
+  min-height:352px!important;
+}
+.profile-header .profile-menu-panel>.profile-menu-divider:nth-last-child(2){
+  margin-top:auto!important;
+  margin-bottom:8px!important;
+  flex:0 0 1px!important;
+}
+.profile-header .profile-menu-panel>.profile-menu-logout{
+  flex:0 0 42px!important;
+  min-height:42px!important;
+  margin-top:0!important;
+}
+@media(max-width:600px){
+  .profile-header .profile-menu-panel{
+    width:min(286px,calc(100vw - 24px))!important;
+    min-height:300px!important;
+    max-height:none!important;
+    overflow:visible!important;
+  }
+  .profile-header .profile-menu-panel:has(.profile-menu-links a[href="/admin/"]){
+    min-height:342px!important;
+  }
+}
