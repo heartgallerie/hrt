@@ -761,3 +761,33 @@
   }
   .memento-profile-page .profile-no-banner .profile-status-bubble { bottom: calc(100% + 3px); }
 }
+
+
+/* Scroll note content without clipping its decorative tail */
+.memento-profile-page .profile-status-bubble {
+  overflow: visible;
+  max-height: none;
+}
+.memento-profile-page .profile-status-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  width: 100%;
+  min-width: 0;
+  max-height: 190px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.memento-profile-page .profile-status-content::-webkit-scrollbar { display: none; }
+.memento-profile-page .profile-status-bubble.has-media .profile-status-content {
+  align-items: center;
+  gap: 4px;
+  max-height: 174px;
+}
+@media (max-width: 650px) {
+  .memento-profile-page .profile-status-content { max-height: 108px; }
+  .memento-profile-page .profile-status-bubble.has-media .profile-status-content { max-height: 92px; }
+}
