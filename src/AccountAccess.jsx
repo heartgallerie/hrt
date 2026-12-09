@@ -29,7 +29,7 @@ export function InvitationPage() {
       <div className="invite-password-wrap"><input id="invite-password" type={showPassword?"text":"password"} autoComplete="new-password" minLength={8} maxLength={128} value={password} onChange={e=>setPassword(e.target.value)} placeholder="at least 8 characters" required/><button className="invite-eye-button" type="button" aria-label={showPassword?"hide password":"show password"} aria-pressed={showPassword} onClick={()=>setShowPassword(v=>!v)}>{eye(showPassword)}</button></div>
       <label htmlFor="invite-confirm">confirm your password</label>
       <div className="invite-password-wrap"><input id="invite-confirm" type={showConfirm?"text":"password"} autoComplete="new-password" minLength={8} maxLength={128} value={confirm} onChange={e=>setConfirm(e.target.value)} placeholder="type it again" required/><button className="invite-eye-button" type="button" aria-label={showConfirm?"hide password":"show password"} aria-pressed={showConfirm} onClick={()=>setShowConfirm(v=>!v)}>{eye(showConfirm)}</button></div>
-      <button className="profile-primary-button" type="submit" disabled={busy}>accept invitation <span>↗</span></button>
+      <button className="profile-primary-button" type="submit" disabled={busy}>accept invitation</button>
       {message&&<p className="form-message is-error" role="status">{message}</p>}
       <p className="invite-footnote">By accepting this invitation, you'll be able to create your account using this username.</p>
     </form>:<div className="invite-invalid"><p>This test invitation is only available at <strong>/invite/a8f29c</strong>.</p><Link className="profile-primary-button" to="/">back to hrt <span>↗</span></Link></div>}
