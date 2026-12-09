@@ -89,6 +89,10 @@ async function createSession(account, env) {
   return token;
 }
 async function handleAccountApi(request, env, path) {
+  if (path === "/api/site-status" && request.method === "GET") {
+    const setting = await env.DB.prepare("SELECT value FROM site_settings WHERE key='maintenance_mode'").first();
+    return json({ maintenance: setting?.value === "1" });
+  }
   if (path === "/api/admin/control" && (request.method === "GET" || request.method === "POST")) {
     const admin = await currentAccount(request, env);
     if (!admin || admin.role !== "owner") return json({ error: "Administrator access required." }, 403);
@@ -465,7 +469,15 @@ export default {
         return new Response(null, { status: 204, headers: corsHeaders(request.headers.get("Origin") || FRONTEND_ORIGIN) });
       }
 
-      if (path.startsWith("/api/auth/") || path.startsWith("/api/admin/") || path.startsWith("/api/invitations/") || path === "/api/profile" || path === "/api/media" || path.startsWith("/media/")) {
+      if (path.startsWith("/api/") && path !== "/api/site-status" && !["/api/auth/login","/api/auth/bootstrap","/api/auth/logout","/api/auth/me","/api/auth/password/change"].includes(path)) {
+        const maintenance = await env.DB.prepare("SELECT value FROM site_settings WHERE key='maintenance_mode'").first();
+        if (maintenance?.value === "1") {
+          const viewer = await currentAccount(request, env);
+          if (!viewer || viewer.role !== "owner") return json({ error: "hrt is currently under maintenance.", code: "MAINTENANCE_MODE" }, 503);
+        }
+      }
+
+      if (path.startsWith("/api/auth/") || path.startsWith("/api/admin/") || path.startsWith("/api/invitations/") || path === "/api/profile" || path === "/api/media" || path === "/api/site-status" || path.startsWith("/media/")) {
         const passwordChangeAllowed = ["/api/auth/login", "/api/auth/bootstrap", "/api/auth/logout", "/api/auth/me", "/api/auth/password/change", "/api/invitations/validate", "/api/invitations/claim"].includes(path);
         // Public profile reads do not need an authenticated-session lookup.
         if (path.startsWith("/api/") && !passwordChangeAllowed && !(path === "/api/profile" && request.method === "GET")) {
