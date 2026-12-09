@@ -2550,3 +2550,11 @@ html, body, body *, body *::before, body *::after {
     min-height:342px!important;
   }
 }
+
+
+/* Keep account dropdown sections transparent; only the menu panel itself has a surface. */
+.profile-header .profile-menu-panel > div {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
