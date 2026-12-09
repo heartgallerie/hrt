@@ -1,3 +1,4 @@
+import { UnifiedHeader } from "./Account.jsx";
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 
@@ -5,7 +6,7 @@ const API_BASE = "https://hrt.anziolangeveldtiscool.workers.dev";
 const SESSION_KEY = "hrt_profile_session";
 
 function AccessShell({eyebrow,title,description,children,className=""}) {
-  return <div className={`profile-page auth-page ${className}`}><header className="site-header converter-header profile-header"><div className="converter-nav-left"><Link className="wordmark" to="/" aria-label="hrt home">hrt<svg className="wordmark-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></Link><span className="header-note">invitation</span></div></header><main className="auth-shell"><div className="auth-card"><h1>{title}</h1><p className="auth-description">{description}</p>{children}</div></main></div>;
+  return <div className={`profile-page auth-page ${className}`}><UnifiedHeader label="invitation"/><main className="auth-shell"><div className="auth-card"><h1>{title}</h1><p className="auth-description">{description}</p>{children}</div></main></div>;
 }
 
 export function InvitationPage() {
