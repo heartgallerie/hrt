@@ -2664,3 +2664,39 @@ html, body, body *, body *::before, body *::after {
   object-fit:contain;
   pointer-events:none;
 }
+
+
+/* Account menu copy action, precise frame alignment and dedicated settings page. */
+.profile-header .profile-menu-head-arrow{width:18px;height:18px;margin-left:auto;flex:0 0 18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:var(--muted);transition:transform .16s ease,color .16s ease}
+.profile-header .profile-menu-head:hover .profile-menu-head-arrow{color:var(--text);transform:translateX(3px)}
+.profile-header .profile-menu-links .profile-menu-copy-link{position:relative;display:flex;align-items:center;gap:11px;width:100%;min-width:0;min-height:41px;padding:9px 10px;border:0;border-radius:9px;background:transparent;color:var(--soft);font:inherit;font-size:11px;text-align:left;cursor:pointer}
+.profile-header .profile-menu-links .profile-menu-copy-link:hover{background:rgba(255,255,255,.055);color:var(--text)}
+.profile-header .profile-menu-links .profile-menu-copy-link .profile-menu-icon{width:16px;height:16px;flex:none;color:var(--muted)}
+.profile-header .profile-menu-trigger-avatar{width:36px;height:36px}
+.profile-header .profile-menu-trigger-frame{inset:auto!important;top:50%!important;left:50%!important;width:42px!important;height:42px!important;transform:translate(-50%,-50%)!important;object-fit:contain!important}
+.account-settings-shell{width:min(760px,calc(100% - 36px));margin:54px auto 80px}
+.account-settings-heading{margin-bottom:25px}
+.account-settings-heading>p,.account-settings-eyebrow{margin:0 0 9px;color:var(--red-bright,#f06b80);font-size:9px;font-weight:800;letter-spacing:.16em}
+.account-settings-heading h1{margin:0;color:var(--text);font-size:clamp(27px,5vw,38px);font-weight:800;letter-spacing:-.055em}
+.account-settings-heading h1 span{margin-left:8px;color:var(--red-bright,#f06b80);font-size:.8em}
+.account-settings-heading>span{display:block;margin-top:8px;color:var(--muted);font-size:12px}
+.account-settings-card{display:flex;align-items:center;gap:14px;padding:17px;border:1px solid var(--line);border-radius:15px;background:var(--panel)}
+.account-settings-avatar,.account-settings-item-icon{display:grid;flex:0 0 40px;width:40px;height:40px;place-items:center;border:1px solid var(--line);border-radius:12px;background:var(--panel-2);color:var(--muted)}
+.account-settings-avatar svg,.account-settings-item-icon svg{width:18px;height:18px}
+.account-settings-identity>div:nth-child(2){display:grid;min-width:0;gap:3px;flex:1}
+.account-settings-identity small{color:var(--muted);font-size:8px;font-weight:800;letter-spacing:.12em}
+.account-settings-identity strong{overflow:hidden;color:var(--text);font-size:13px;text-overflow:ellipsis}
+.account-settings-identity>div:nth-child(2)>span{color:var(--muted);font-size:10px}
+.account-settings-identity>a{flex:none;color:var(--red-bright,#f06b80);font-size:10px;font-weight:700;text-decoration:none}
+.account-settings-group{margin-top:30px}
+.account-settings-item{display:flex;align-items:center;gap:13px;padding:15px;border:1px solid var(--line);border-radius:13px;background:var(--panel);color:inherit;text-decoration:none;transition:border-color .16s ease,background .16s ease,transform .16s ease}
+.account-settings-item:hover{border-color:rgba(240,68,88,.38);background:var(--panel-2);transform:translateY(-1px)}
+.account-settings-item>span:nth-child(2){display:grid;min-width:0;flex:1;gap:4px}
+.account-settings-item strong{color:var(--text);font-size:12px}
+.account-settings-item small{color:var(--muted);font-size:10px;line-height:1.5}
+.account-settings-item>b{color:var(--muted);font-size:22px;font-weight:400}
+.account-settings-footer{display:flex;justify-content:flex-end;margin-top:30px;padding-top:18px;border-top:1px solid var(--line)}
+.account-settings-footer button{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid rgba(240,68,88,.24);border-radius:9px;background:rgba(240,68,88,.07);color:#f04458;font:inherit;font-size:11px;cursor:pointer}
+.account-settings-footer button:hover{background:#e43d52;color:#fff}
+.account-settings-footer svg{width:15px;height:15px}
+@media(max-width:560px){.account-settings-shell{width:calc(100% - 28px);margin:35px auto 60px}.account-settings-identity{gap:10px;padding:13px}.account-settings-identity>a{font-size:9px}.account-settings-item{padding:13px}}
