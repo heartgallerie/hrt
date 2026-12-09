@@ -2572,3 +2572,29 @@ html, body, body *, body *::before, body *::after {
 .profile-header .profile-menu-panel .profile-menu-head-avatar img {
   border-radius: 50% !important;
 }
+
+
+/* Account menu header outline and red logout action. */
+.profile-header .profile-menu-panel .profile-menu-head {
+  border: 1px solid var(--line) !important;
+  border-radius: 12px !important;
+  padding: 9px !important;
+  margin: 0 0 7px !important;
+}
+.profile-header .profile-menu-panel > .profile-menu-logout {
+  color: #f04458 !important;
+  background: rgba(240,68,88,.08) !important;
+  border: 1px solid rgba(240,68,88,.22) !important;
+  border-radius: 10px !important;
+}
+.profile-header .profile-menu-panel > .profile-menu-logout .profile-menu-icon {
+  color: #f04458 !important;
+}
+.profile-header .profile-menu-panel > .profile-menu-logout:hover {
+  color: #fff !important;
+  background: #e43d52 !important;
+  border-color: #e43d52 !important;
+}
+.profile-header .profile-menu-panel > .profile-menu-logout:hover .profile-menu-icon {
+  color: #fff !important;
+}
