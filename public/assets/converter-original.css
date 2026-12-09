@@ -2079,3 +2079,303 @@ html, body, body *, body *::before, body *::after {
   .converter-page .profile-header .header-breadcrumb { gap:5px;font-size:7px; }
   .converter-page .profile-header .profile-menu-trigger { width:38px;height:38px; }
 }
+
+
+/* Exact shared account dropdown CSS copied from assets/style.css. */
+/* Final account dropdown layout: one predictable vertical stack. */
+.profile-header .profile-menu-panel{
+  position:absolute!important;
+  top:calc(100% + 12px)!important;
+  right:0!important;
+  left:auto!important;
+  z-index:300!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  gap:0!important;
+  width:264px!important;
+  max-width:calc(100vw - 24px)!important;
+  max-height:calc(100dvh - 96px)!important;
+  margin:0!important;
+  padding:10px!important;
+  box-sizing:border-box!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain;
+  border:1px solid var(--line)!important;
+  border-radius:16px!important;
+  background:var(--panel)!important;
+  box-shadow:0 20px 60px rgba(0,0,0,.42)!important;
+}
+.profile-header .profile-menu-panel *,
+.profile-header .profile-menu-panel *::before,
+.profile-header .profile-menu-panel *::after{box-sizing:border-box}
+.profile-header .profile-menu-panel .profile-menu-head{
+  display:flex!important;
+  flex:0 0 auto!important;
+  align-items:center!important;
+  gap:11px!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:7px 5px 12px!important;
+}
+.profile-header .profile-menu-panel .profile-menu-head-avatar{
+  display:grid!important;
+  flex:0 0 40px!important;
+  width:40px!important;
+  height:40px!important;
+  overflow:hidden!important;
+}
+.profile-header .profile-menu-panel .profile-menu-head-copy{
+  display:grid!important;
+  flex:1 1 auto!important;
+  min-width:0!important;
+  gap:4px!important;
+}
+.profile-header .profile-menu-panel .profile-menu-owner{flex:0 0 24px!important}
+.profile-header .profile-menu-panel .profile-menu-divider{
+  display:block!important;
+  flex:0 0 1px!important;
+  width:auto!important;
+  height:1px!important;
+  min-height:1px!important;
+  margin:3px 2px 8px!important;
+  background:none!important;
+}
+.profile-header .profile-menu-panel .profile-menu-links{
+  display:grid!important;
+  flex:0 0 auto!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-auto-rows:minmax(42px,auto)!important;
+  gap:3px!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+}
+.profile-header .profile-menu-panel .profile-menu-links>a,
+.profile-header .profile-menu-panel>.profile-menu-logout,
+.profile-header .profile-menu-panel> a{
+  position:relative!important;
+  inset:auto!important;
+  display:flex!important;
+  flex:0 0 auto!important;
+  align-items:center!important;
+  gap:11px!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  min-height:42px!important;
+  margin:0!important;
+  padding:0 11px!important;
+  border:1px solid transparent!important;
+  border-radius:10px!important;
+  background:transparent!important;
+  color:var(--soft)!important;
+  font:600 11px/1.35 inherit!important;
+  text-align:left!important;
+  text-decoration:none!important;
+  white-space:normal!important;
+  cursor:pointer!important;
+}
+.profile-header .profile-menu-panel .profile-menu-links>a:hover,
+.profile-header .profile-menu-panel>.profile-menu-logout:hover,
+.profile-header .profile-menu-panel> a:hover{
+  border-color:var(--line)!important;
+  background:var(--panel-2)!important;
+  color:var(--text)!important;
+}
+.profile-header .profile-menu-panel .profile-menu-links>a>.profile-menu-icon,
+.profile-header .profile-menu-panel>.profile-menu-logout>.profile-menu-icon,
+.profile-header .profile-menu-panel> a>.profile-menu-icon{
+  display:block!important;
+  flex:0 0 16px!important;
+  width:16px!important;
+  height:16px!important;
+}
+.profile-header .profile-menu-panel .profile-menu-links>a>span,
+.profile-header .profile-menu-panel> a>span{
+  display:block!important;
+  flex:1 1 auto!important;
+  min-width:0!important;
+  overflow-wrap:anywhere!important;
+}
+.profile-header .profile-menu-panel .profile-menu-links>a>small{
+  flex:0 0 auto!important;
+  margin-left:auto!important;
+}
+.profile-header .profile-menu-panel>.profile-menu-logout{justify-content:flex-start!important}
+.profile-header .profile-menu-backdrop{z-index:250!important}
+@media(max-width:600px){
+  .profile-header .profile-menu-panel{
+    top:calc(100% + 9px)!important;
+    right:-2px!important;
+    width:min(264px,calc(100vw - 24px))!important;
+    max-height:calc(100dvh - 86px)!important;
+  }
+}
+@media(max-width:380px){
+  .profile-header .profile-menu-panel{right:-1px!important;width:calc(100vw - 24px)!important}
+}
+
+
+/* Account dropdown: full-height layout with logout anchored at the bottom. */
+.profile-header .profile-menu-panel{
+  width:286px!important;
+  min-height:310px!important;
+  max-height:none!important;
+  overflow:visible!important;
+  overflow-y:visible!important;
+  justify-content:flex-start!important;
+  padding:12px!important;
+}
+.profile-header .profile-menu-panel:has(.profile-menu-links a[href="/admin/"]){
+  min-height:352px!important;
+}
+.profile-header .profile-menu-panel>.profile-menu-divider:nth-last-child(2){
+  margin-top:auto!important;
+  margin-bottom:8px!important;
+  flex:0 0 1px!important;
+}
+.profile-header .profile-menu-panel>.profile-menu-logout{
+  flex:0 0 42px!important;
+  min-height:42px!important;
+  margin-top:0!important;
+}
+@media(max-width:600px){
+  .profile-header .profile-menu-panel{
+    width:min(286px,calc(100vw - 24px))!important;
+    min-height:300px!important;
+    max-height:none!important;
+    overflow:visible!important;
+  }
+  .profile-header .profile-menu-panel:has(.profile-menu-links a[href="/admin/"]){
+    min-height:342px!important;
+  }
+}
+
+
+/* Keep account dropdown sections transparent; only the menu panel itself has a surface. */
+.profile-header .profile-menu-panel > div {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+
+/* Account dropdown glass surface and circular profile photo. */
+.profile-header .profile-menu-panel {
+  background: color-mix(in srgb, var(--panel) 78%, transparent) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(155%) !important;
+  backdrop-filter: blur(18px) saturate(155%) !important;
+  border: 1px solid rgba(255,255,255,.12) !important;
+  box-shadow: 0 20px 60px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.06) !important;
+}
+.profile-header .profile-menu-panel .profile-menu-head-avatar,
+.profile-header .profile-menu-panel .profile-menu-head-avatar img {
+  border-radius: 50% !important;
+}
+
+
+/* Account menu header outline and red logout action. */
+.profile-header .profile-menu-panel .profile-menu-head {
+  border: 1px solid var(--line) !important;
+  border-radius: 12px !important;
+  padding: 9px !important;
+  margin: 0 0 7px !important;
+}
+.profile-header .profile-menu-panel > .profile-menu-logout {
+  color: #f04458 !important;
+  background: rgba(240,68,88,.08) !important;
+  border: 1px solid rgba(240,68,88,.22) !important;
+  border-radius: 10px !important;
+}
+.profile-header .profile-menu-panel > .profile-menu-logout .profile-menu-icon {
+  color: #f04458 !important;
+}
+.profile-header .profile-menu-panel > .profile-menu-logout:hover {
+  color: #fff !important;
+  background: #e43d52 !important;
+  border-color: #e43d52 !important;
+}
+.profile-header .profile-menu-panel > .profile-menu-logout:hover .profile-menu-icon {
+  color: #fff !important;
+}
+
+
+/* Account dropdown refinements: clickable identity header and framed topbar avatar. */
+.profile-header .profile-menu-panel .profile-menu-head {
+  border: 0 !important;
+  background: transparent !important;
+  margin: 0 0 10px !important;
+  padding: 11px 7px 10px !important;
+  text-decoration: none !important;
+  cursor: pointer;
+}
+.profile-header .profile-menu-panel .profile-menu-head:hover {
+  background: rgba(255,255,255,.045) !important;
+}
+.profile-header .profile-menu-head-arrow {
+  flex: 0 0 auto;
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 16px;
+  transition: transform .16s ease, color .16s ease;
+}
+.profile-header .profile-menu-head:hover .profile-menu-head-arrow {
+  color: var(--text);
+  transform: translate(2px,-2px);
+}
+.profile-header .profile-menu-panel .profile-menu-divider {
+  margin-top: 5px !important;
+  margin-bottom: 10px !important;
+}
+.profile-header .profile-menu-panel .profile-menu-links {
+  padding-top: 3px !important;
+}
+.profile-header .profile-menu-trigger {
+  overflow:visible !important;
+  padding:0 !important;
+  border:0 !important;
+  background:transparent !important;
+}
+.profile-header .profile-menu-trigger-avatar {
+  position:relative;
+  display:grid;
+  width:36px;
+  height:36px;
+  place-items:center;
+  border-radius:50%;
+}
+.profile-header .profile-menu-trigger-avatar > img:not(.profile-menu-trigger-frame) {
+  display:block;
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  object-fit:cover;
+}
+.profile-header .profile-menu-trigger-avatar > .profile-menu-icon {
+  width:18px;
+  height:18px;
+}
+.profile-header .profile-menu-trigger-frame {
+  position:absolute;
+  inset:-5px;
+  z-index:2;
+  width:calc(100% + 10px);
+  height:calc(100% + 10px);
+  object-fit:contain;
+  pointer-events:none;
+}
+
+
+/* Account menu copy action, precise frame alignment and dedicated settings page. */
+.profile-header .profile-menu-head-arrow{width:18px;height:18px;margin-left:auto;flex:0 0 18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:var(--muted);transition:transform .16s ease,color .16s ease}
+.profile-header .profile-menu-head:hover .profile-menu-head-arrow{color:var(--text);transform:translateX(3px)}
+.profile-header .profile-menu-links .profile-menu-copy-link{position:relative;display:flex;align-items:center;gap:11px;width:100%;min-width:0;min-height:41px;padding:9px 10px;border:0;border-radius:9px;background:transparent;color:var(--soft);font:inherit;font-size:11px;text-align:left;cursor:pointer}
+.profile-header .profile-menu-links .profile-menu-copy-link:hover{background:rgba(255,255,255,.055);color:var(--text)}
+.profile-header .profile-menu-links .profile-menu-copy-link .profile-menu-icon{width:16px;height:16px;flex:none;color:var(--muted)}
+.profile-header .profile-menu-trigger-avatar{width:36px;height:36px}
+.profile-header .profile-menu-trigger-frame{inset:auto!important;top:50%!important;left:50%!important;width:42px!important;height:42px!important;transform:translate(-50%,-50%)!important;object-fit:contain!important}
