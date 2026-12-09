@@ -97,16 +97,27 @@ async function handleAccountApi(request, env, path) {
     if (!USERNAME_RE.test(username)) return json({ error: "Use 3–24 lowercase letters, numbers or underscores." }, 400);
     const now = new Date().toISOString();
     const id = crypto.randomUUID();
+    const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$";
+    const bytes = crypto.getRandomValues(new Uint8Array(20));
+    const temporaryPassword = Array.from(bytes, byte => alphabet[byte % alphabet.length]).join("");
     const salt = b64url(crypto.getRandomValues(new Uint8Array(16)));
-    const placeholder = b64url(crypto.getRandomValues(new Uint8Array(32)));
+    const hash = await passwordHash(temporaryPassword, salt);
+    const profile = {
+      ...PROFILE_DEFAULTS,
+      display_name: username,
+      bio: "",
+      show_owner_badge: false,
+      show_verified_badge: false,
+      show_hellokitty_badge: false
+    };
     try {
-      await env.DB.prepare("INSERT INTO accounts (id, username, display_name, password_hash, password_salt, role, status, claim_status, profile_json, created_at, updated_at) VALUES (?, ?, ?, ?, ?, 'member', 'active', 'unclaimed', ?, ?, ?)")
-        .bind(id, username, username, placeholder, salt, JSON.stringify({ ...PROFILE_DEFAULTS, display_name: username, show_owner_badge: false }), now, now).run();
+      await env.DB.prepare("INSERT INTO accounts (id, username, display_name, password_hash, password_salt, role, status, claim_status, must_change_password, profile_json, created_at, updated_at) VALUES (?, ?, ?, ?, ?, 'member', 'active', 'claimed', 1, ?, ?, ?)")
+        .bind(id, username, username, hash, salt, JSON.stringify(profile), now, now).run();
     } catch {
       return json({ error: "That username is already taken." }, 409);
     }
     const created = await env.DB.prepare("SELECT * FROM accounts WHERE id=?").bind(id).first();
-    return json({ account: publicAccount(created) }, 201);
+    return json({ account: publicAccount(created), temporary_password: temporaryPassword }, 201);
   }
 
   if (path === "/api/admin/invitations" && request.method === "POST") {
@@ -304,9 +315,13 @@ async function handleAccountApi(request, env, path) {
     const password = String(body.password || "");
     if (!username || !password || password.length > 128) return json({ error: "Enter your username and password." }, 400);
     const account = await env.DB.prepare("SELECT * FROM accounts WHERE username=? COLLATE NOCASE").bind(username).first();
-    if (!account || account.status !== "active" || account.claim_status !== "claimed" || await passwordHash(password, account.password_salt) !== account.password_hash) {
+    if (!account || account.claim_status !== "claimed" || await passwordHash(password, account.password_salt) !== account.password_hash) {
       return json({ error: "Incorrect username or password." }, 401);
     }
+    if (account.status === "suspended") {
+      return json({ error: "This account has been suspended by an administrator.", code: "ACCOUNT_BANNED" }, 403);
+    }
+    if (account.status !== "active") return json({ error: "Incorrect username or password." }, 401);
     const token = await createSession(account, env);
     return json({ account: publicAccount(account) }, 200, { "set-cookie": sessionCookie(token) });
   }
