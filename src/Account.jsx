@@ -40,6 +40,7 @@ function renderBioMentions(value){
 function MenuIcon({name}) {
  const paths={
   profile:<><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.5-4 3.2-6 7.5-6s7 2 7.5 6"/></>,
+  copy:<><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></>,
   edit:<><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></>,
   settings:<><path d="M12 3.2 14 3.7l.7 2.1 1.8 1.1 2.2-.4 1.3 2.2-1.4 1.8v2l1.4 1.8-1.3 2.2-2.2-.4-1.8 1.1-.7 2.1-2 .5-2-.5-.7-2.1-1.8-1.1-2.2.4-1.3-2.2 1.4-1.8v-2L4 8.7l1.3-2.2 2.2.4 1.8-1.1.7-2.1Z"/><circle cx="12" cy="12" r="3"/></>,
   admin:<><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></>,
@@ -49,7 +50,7 @@ function MenuIcon({name}) {
  return <svg className="profile-menu-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]||paths.profile}</svg>
 }
 function ProfileDropdown(){
- const [open,setOpen]=useState(false),[accountUsername,setAccountUsername]=useState(""),[menuAvatarKey,setMenuAvatarKey]=useState(""),[menuFrameKey,setMenuFrameKey]=useState(""),[isAdmin,setIsAdmin]=useState(false);
+ const [open,setOpen]=useState(false),[accountUsername,setAccountUsername]=useState(""),[menuAvatarKey,setMenuAvatarKey]=useState(""),[menuFrameKey,setMenuFrameKey]=useState(""),[isAdmin,setIsAdmin]=useState(false),[copied,setCopied]=useState(false);
  const { username: routeUsername } = useParams();
  const loggedIn=isLoggedIn(),avatar=useImage(menuAvatarKey),menuFrame=useImage(menuFrameKey),navigate=useNavigate();
  const [theme,setTheme]=useState(()=>localStorage.getItem("hrt-theme")||"red");
@@ -58,6 +59,7 @@ function ProfileDropdown(){
  
  useEffect(()=>{let active=true;if(!loggedIn){setAccountUsername("");setMenuAvatarKey("");setMenuFrameKey("");setIsAdmin(false);return}fetch(API_BASE+"/api/auth/me",{credentials:"include",cache:"no-store"}).then(async response=>{const data=await response.json();if(!response.ok||!data.account)throw new Error("Not signed in");if(!active)return;setAccountUsername(data.account.username);setIsAdmin(data.account.role==="owner");return fetch(API_BASE+"/api/profile?username="+encodeURIComponent(data.account.username),{credentials:"include",cache:"no-store"})}).then(async response=>{if(!response?.ok)return null;return response.json()}).then(data=>{if(active){setMenuAvatarKey(data?.profile?.profile?.avatar||"");setMenuFrameKey(data?.profile?.profile?.avatar_frame||"")}}).catch(()=>{if(active){setAccountUsername("");setMenuAvatarKey("");setMenuFrameKey("");setIsAdmin(false)}});return()=>{active=false}},[loggedIn]);
  useEffect(()=>{if(!open)return;function close(e){if(e.key==="Escape")setOpen(false)}window.addEventListener("keydown",close);return()=>window.removeEventListener("keydown",close)},[open]);
+ async function copyProfileLink(){const url=window.location.origin+"/@"+currentUsername;try{await navigator.clipboard.writeText(url);setCopied(true);window.setTimeout(()=>setCopied(false),1800)}catch{window.prompt("Copy your profile link:",url)}}
  async function logout(){try{await fetch(API_BASE + "/api/auth/logout",{method:"POST",credentials:"include"})}finally{localStorage.removeItem(SESSION_KEY);setOpen(false);navigate("/@"+currentUsername)}}
  return <div className="profile-menu">
   <div className="header-theme-control" role="group" aria-label="Colour theme">
@@ -70,10 +72,11 @@ function ProfileDropdown(){
    <Link className="profile-menu-head" to={"/@"+currentUsername} onClick={()=>setOpen(false)}>
     <div className="profile-menu-head-avatar">{loggedIn&&avatar?<img src={avatar} alt=""/>:<MenuIcon name="profile"/>}</div>
     <div className="profile-menu-head-copy"><span>{loggedIn?"signed in as":"welcome to hrt"}</span><strong>{loggedIn?"@"+(accountUsername||"…"):"guest"}</strong></div>
-    <span className="profile-menu-head-arrow" aria-hidden="true">↗</span>
+    <svg className="profile-menu-head-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
    </Link>
    <div className="profile-menu-divider"/>
    <div className="profile-menu-links">
+    <button type="button" className="profile-menu-copy-link" onClick={copyProfileLink}><MenuIcon name="copy"/><span>{copied?"Copied link!":"Copy profile link"}</span></button>
     {loggedIn&&<Link to="/settings/profile/" onClick={()=>setOpen(false)}><MenuIcon name="edit"/><span>Edit profile</span></Link>}
     <Link to="/settings/" onClick={()=>setOpen(false)}><MenuIcon name="settings"/><span>Settings</span></Link>
     {isAdmin&&<Link to="/admin/" onClick={()=>setOpen(false)}><MenuIcon name="admin"/><span>Admin dashboard</span></Link>}
