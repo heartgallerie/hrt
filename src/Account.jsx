@@ -193,13 +193,14 @@ const textFields=[["display_name","display name","text","heartgallerie"],["bio",
 const fileFields=[["avatar-file","avatar","profile picture"],["banner-file","banner","profile banner"],["frame-file","avatar_frame","avatar frame image"],["note-media-file","note_media","note image"]];
 export function SettingsPage(){
  const navigate=useNavigate(),[profile,setProfile]=useState(defaults),[files,setFiles]=useState({}),[previews,setPreviews]=useState({}),[message,setMessage]=useState(""),[busy,setBusy]=useState(false),[frameSearch,setFrameSearch]=useState("");
- const savedAvatar=useImage(profile.avatar),savedBanner=useImage(profile.banner),savedFrame=useImage(profile.avatar_frame);
+ const savedAvatar=useImage(profile.avatar),savedBanner=useImage(profile.banner),savedFrame=useImage(profile.avatar_frame),savedNoteMedia=useImage(profile.note_media);
  useEffect(()=>{let active=true;if(!isLoggedIn()){navigate("/login/?next=/settings/profile/",{replace:true});return}fetch(API_BASE + "/api/auth/me",{credentials:"include"}).then(async response=>{const data=await response.json();if(!response.ok||!data.account)throw new Error("Please log in again.");if(active)setProfile(data.account.profile)}).catch(()=>{localStorage.removeItem(SESSION_KEY);if(active)navigate("/login/?next=/settings/profile/",{replace:true})});return()=>{active=false}},[navigate]);
  useEffect(()=>()=>Object.values(previews).forEach(URL.revokeObjectURL),[previews]);
  function change(field,value){setProfile(p=>({...p,[field]:value}))}
- function choose(field,file){if(!file)return;if(!["image/jpeg","image/png","image/webp","image/gif"].includes(file.type)){setMessage("Use a JPG, PNG, WebP or GIF image.");return}if(file.size>5*1024*1024){setMessage("That image is larger than 5 MB.");return}setFiles(p=>({...p,[field]:file}));if(["avatar","banner","avatar_frame"].includes(field)){const url=URL.createObjectURL(file);setPreviews(p=>{if(p[field])URL.revokeObjectURL(p[field]);return {...p,[field]:url}})}setMessage("")}
+ function choose(field,file){if(!file)return;if(!["image/jpeg","image/png","image/webp","image/gif"].includes(file.type)){setMessage("Use a JPG, PNG, WebP or GIF image.");return}if(file.size>5*1024*1024){setMessage("That image is larger than 5 MB.");return}setFiles(p=>({...p,[field]:file}));if(["avatar","banner","avatar_frame","note_media"].includes(field)){const url=URL.createObjectURL(file);setPreviews(p=>{if(p[field])URL.revokeObjectURL(p[field]);return {...p,[field]:url}})}setMessage("")}
+  function removeNoteImage(){setFiles(p=>{const next={...p};delete next.note_media;return next});setPreviews(p=>{if(p.note_media)URL.revokeObjectURL(p.note_media);const next={...p};delete next.note_media;return next});change("note_media","");setMessage("")}
  function selectFrame(value){setFiles(p=>{const next={...p};delete next.avatar_frame;return next});setPreviews(p=>{if(p.avatar_frame)URL.revokeObjectURL(p.avatar_frame);const next={...p};delete next.avatar_frame;return next});change("avatar_frame",value)}
- const previewAvatar=previews.avatar||savedAvatar,previewBanner=previews.banner||savedBanner,previewFrame=previews.avatar_frame||savedFrame;
+ const previewAvatar=previews.avatar||savedAvatar,previewBanner=previews.banner||savedBanner,previewFrame=previews.avatar_frame||savedFrame,previewNoteMedia=previews.note_media||savedNoteMedia;
  async function submit(e){e.preventDefault();setBusy(true);setMessage("saving your profile…");try{const next={...profile};for(const [field,file] of Object.entries(files)){const form=new FormData();form.append("file",file);form.append("kind",field);const upload=await fetch(API_BASE + "/api/media",{method:"POST",body:form,credentials:"include"});const uploaded=await upload.json();if(!upload.ok)throw new Error(uploaded.error||"Couldn't upload image.");next[field]=uploaded.url}const response=await fetch(API_BASE + "/api/profile",{method:"PATCH",headers:{"content-type":"application/json"},credentials:"include",body:JSON.stringify({profile:next})});const data=await response.json();if(!response.ok)throw new Error(data.error||"Couldn't save profile.");setProfile(data.account.profile);setFiles({});setMessage("saved!");navigate("/@heartgallerie")}catch(err){setMessage(err.message||"Couldn't save your profile.")}finally{setBusy(false)}}
  async function logout(){try{await fetch(API_BASE + "/api/auth/logout",{method:"POST",credentials:"include"})}finally{localStorage.removeItem(SESSION_KEY);navigate("/@heartgallerie")}}
  return (
@@ -231,7 +232,7 @@ export function SettingsPage(){
                 <div className={"profile-main "+(!previewBanner?"profile-no-banner":"")}>
                   <div className="profile-heading-row">
                     <div className="profile-avatar-stack">
-                      <div className="profile-avatar">
+                      <ProfileStatusBubble note={profile.note} media={previewNoteMedia} color={profile.note_color||"#000000"}/><div className="profile-avatar">
                         {previewAvatar?<img src={previewAvatar} alt="Profile picture preview"/>:(profile.display_name||"heartgallerie").trim().slice(0,1).toUpperCase()}
                       </div>
                       {previewFrame&&(profile.avatar_shape||"circle")==="circle"&&<AnimatedAvatarFrame src={previewFrame} continuous/>}
@@ -297,7 +298,11 @@ export function SettingsPage(){
             <div className="editor-section-heading"><span>03</span><div><h2>note</h2><p>A little thought beside your picture.</p></div></div>
             <label>note bubble<textarea rows="2" maxLength={80} value={profile.note} onChange={e=>change("note",e.target.value)}/><small>Up to 80 characters.</small></label>
             <div className="profile-color-field"><span>note bubble colour</span><ColorPicker className="bubble-color-picker" value={profile.note_color||"#000000"} onChange={color=>change("note_color",color.toString("hex"))}><ColorPicker.Trigger><ColorSwatch/><Label>{(profile.note_color||"#000000").toUpperCase()}</Label></ColorPicker.Trigger><ColorPicker.Popover><ColorArea colorSpace="hsb" xChannel="saturation" yChannel="brightness"><ColorArea.Thumb/></ColorArea><ColorSlider channel="hue" colorSpace="hsb"><ColorSlider.Track><ColorSlider.Thumb/></ColorSlider.Track></ColorSlider></ColorPicker.Popover></ColorPicker></div>
-            <label>note image<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={e=>choose("note_media",e.target.files?.[0])}/></label>
+            <div className="note-image-editor">
+               <div className="note-image-editor-heading"><strong>note image</strong><small>Optional · JPG, PNG, WebP or GIF · max 5 MB</small></div>
+               {previewNoteMedia?<div className="note-image-current"><img src={previewNoteMedia} alt="Current note image preview"/><div><span>{previews.note_media?"new image selected":"currently on your profile"}</span><button type="button" className="note-image-remove" onClick={removeNoteImage}>remove image</button></div></div>:<p className="note-image-empty">No image added to your note.</p>}
+               <label className="note-image-choose">{previewNoteMedia?"replace image":"choose image"}<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={e=>{choose("note_media",e.target.files?.[0]);e.target.value="";}}/></label>
+             </div>
           </section>
 
           <section className="editor-section">
