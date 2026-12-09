@@ -176,7 +176,7 @@ function ProfileGlyph({type}){
 function ProfileStatusBubble({note,media,color}){
  if(!note?.trim()&&!media)return null;
  const trimmedNote=note?.trim()||"";
- const emojiOnly=!!trimmedNote&&/[\p{Extended_Pictographic}\p{Regional_Indicator}]/u.test(trimmedNote)&&/^[\p{Emoji}\p{Emoji_Component}\uFE0F\u200D\u20E3\s]+$/u.test(trimmedNote);
+ const emojiOnly=!!trimmedNote&&/[\p{Extended_Pictographic}\p{Regional_Indicator}]/u.test(trimmedNote)&&/^[\p{Emoji}\p{Emoji_Component}\p{Emoji_Modifier}\uFE0E\uFE0F\u200D\u20E3\u{E0020}-\u{E007F}\s]+$/u.test(trimmedNote);
  const noteLines=emojiOnly?trimmedNote:trimmedNote.split("\n").flatMap(paragraph=>{const chars=Array.from(paragraph);return Array.from({length:Math.ceil(chars.length/20)},(_,i)=>chars.slice(i*20,(i+1)*20).join(""))}).join("\n");
  return <div className={"profile-status-bubble"+(media?" has-media":"")+(emojiOnly?" emoji-only":"")} style={{"--note-bubble-color":color||"#ffffff"}} role="note"><div className="profile-status-content">{trimmedNote&&<span className={"profile-status-text"+(emojiOnly?" profile-status-emoji-only":"")}>{noteLines}</span>}{media&&<img className="profile-status-media" src={media} alt="Profile status media"/>}</div></div>
 }
