@@ -185,7 +185,7 @@ function ProfileStatusBubble({note,media,color}){
 }
 export function PublicProfilePage(){
  const params=useParams(),location=useLocation();
- const routeUsername=params.username||location.pathname.match(/^\/@([^/]+)/)?.[1]||"heartgallerie";
+ const routeUsername=params.username||(params.slug?.startsWith("@")?params.slug.slice(1):null)||location.pathname.match(/^\/@([^/]+)/)?.[1]||"heartgallerie";
  const username = String(routeUsername).replace(/^@/, "").toLowerCase();
  const [profile,setProfile]=useState(defaults),[loaded,setLoaded]=useState(false),[error,setError]=useState(""),[tab,setTab]=useState("Socials");
  useEffect(()=>{const previousTitle=document.title;document.title="@"+username+" ♡";return()=>{document.title=previousTitle}},[username]);
