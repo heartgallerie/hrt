@@ -203,7 +203,7 @@ const textFields=[["display_name","display name","text","heartgallerie"],["bio",
 const fileFields=[["avatar-file","avatar","profile picture"],["banner-file","banner","profile banner"],["frame-file","avatar_frame","avatar frame image"],["note-media-file","note_media","note image"]];
 function ImageCropDialog({file,field,onCancel,onApply}){
  const [zoom,setZoom]=useState(1),[image,setImage]=useState(null),[error,setError]=useState(""),[position,setPosition]=useState({x:.5,y:.5});
- const drag=useRef(null);
+ const drag=useRef(null),canvasRef=useRef(null);
  const imageUrl=useMemo(()=>URL.createObjectURL(file),[file]);
  useEffect(()=>()=>URL.revokeObjectURL(imageUrl),[imageUrl]);
  const aspect=field==="avatar"?1:3.2;
@@ -212,6 +212,17 @@ function ImageCropDialog({file,field,onCancel,onApply}){
   const width=Math.min(image.naturalWidth,image.naturalHeight*aspect)/zoom;
   return {width,height:width/aspect};
  }
+ useEffect(()=>{
+  if(!image||!canvasRef.current)return;
+  const crop=cropDimensions();
+  const sx=(image.naturalWidth-crop.width)*position.x;
+  const sy=(image.naturalHeight-crop.height)*position.y;
+  const canvas=canvasRef.current,ctx=canvas.getContext("2d");
+  canvas.width=field==="avatar"?900:1800;
+  canvas.height=Math.round(canvas.width/aspect);
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.drawImage(image,sx,sy,crop.width,crop.height,0,0,canvas.width,canvas.height);
+ },[image,zoom,position,field,aspect]);
  function moveImage(e){
   if(!drag.current||!image)return;
   const crop=cropDimensions();
@@ -239,10 +250,10 @@ function ImageCropDialog({file,field,onCancel,onApply}){
  return <div className="image-crop-backdrop" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)onCancel()}}>
   <section className="image-crop-dialog" role="dialog" aria-modal="true" aria-labelledby="image-crop-title">
    <header><div><span>IMAGE POSITION</span><h2 id="image-crop-title">crop {field==="avatar"?"profile picture":"banner"}</h2></div><button type="button" onClick={onCancel} aria-label="Close cropper">×</button></header>
-   <p className="image-crop-hint">Drag to reposition. Pinch or use the slider to zoom.</p>
+   <p className="image-crop-hint">Drag to reposition. Use the slider to zoom.</p>
    <div className={"image-crop-frame "+(field==="avatar"?"is-avatar":"is-banner")} onPointerDown={e=>{if(!image)return;e.preventDefault();e.currentTarget.setPointerCapture(e.pointerId);drag.current={x:e.clientX,y:e.clientY,position:{...position},frame:e.currentTarget}}} onPointerMove={moveImage} onPointerUp={e=>{drag.current=null;if(e.currentTarget.hasPointerCapture(e.pointerId))e.currentTarget.releasePointerCapture(e.pointerId)}} onPointerCancel={()=>{drag.current=null}} onLostPointerCapture={()=>{drag.current=null}}>
-    {image&&(()=>{const crop=cropDimensions(),scaleX=image.naturalWidth/crop.width,scaleY=image.naturalHeight/crop.height;return <img src={imageUrl} alt="Crop preview" draggable="false" style={{width:`${scaleX*100}%`,height:`${scaleY*100}%`,left:`${-position.x*(scaleX-1)*100}%`,top:`${-position.y*(scaleY-1)*100}%`}}/>})()}
-    {!image&&<img src={imageUrl} alt="Crop preview" draggable="false" onLoad={e=>setImage(e.currentTarget)}/>}
+    <canvas ref={canvasRef} aria-label="Crop preview"/>
+    {!image&&<img src={imageUrl} alt="" draggable="false" onLoad={e=>setImage(e.currentTarget)}/>}
    </div>
    <label className="image-crop-zoom">zoom <input type="range" min="1" max="3" step=".01" value={zoom} onChange={e=>setZoom(Number(e.target.value))}/><span>{zoom.toFixed(1)}×</span></label>
    {error&&<p className="image-crop-error">{error}</p>}
