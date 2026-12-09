@@ -111,7 +111,6 @@ async function handleAccountApi(request, env, path) {
     if (action === "block-add" || action === "block-remove") {
       const username = String(body?.username || "").trim().replace(/^@/, "").toLowerCase();
       if (!USERNAME_RE.test(username)) return json({ error: "Use 1–24 lowercase letters, numbers or underscores." }, 400);
-    if (await env.DB.prepare("SELECT username FROM blocked_usernames WHERE username=? COLLATE NOCASE").bind(username).first()) return json({ error: "That username is not allowed." }, 400);
       if (action === "block-add") {
         try { await env.DB.prepare("INSERT INTO blocked_usernames (username,created_at) VALUES (?,?)").bind(username,new Date().toISOString()).run(); }
         catch { return json({ error: "That username is already on the list." }, 409); }
@@ -141,6 +140,7 @@ async function handleAccountApi(request, env, path) {
     const body = await readJson(request);
     const username = String(body?.username || "").trim().toLowerCase();
     if (!USERNAME_RE.test(username)) return json({ error: "Use 1–24 lowercase letters, numbers or underscores." }, 400);
+    if (await env.DB.prepare("SELECT username FROM blocked_usernames WHERE username=? COLLATE NOCASE").bind(username).first()) return json({ error: "That username is not allowed." }, 400);
     const now = new Date().toISOString();
     const id = crypto.randomUUID();
     const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$";
