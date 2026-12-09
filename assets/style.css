@@ -2730,3 +2730,11 @@ html, body, body *, body *::before, body *::after {
     }
   }
 }
+
+
+/* Profile layout is standardized to wide; keep the setting visible but unavailable. */
+.profile-layout-locked { opacity:.48; }
+.profile-layout-locked select:disabled { color:#8d8587!important; background:#211b1d!important; border-color:#3b3032!important; cursor:not-allowed!important; opacity:.7; }
+.profile-layout-locked small { color:#82777a!important; }
+/* Larger topbar avatar frame. */
+.profile-header .profile-menu-trigger-frame { width:56px!important; height:56px!important; }
