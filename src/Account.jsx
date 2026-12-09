@@ -49,14 +49,14 @@ function MenuIcon({name}) {
  return <svg className="profile-menu-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]||paths.profile}</svg>
 }
 function ProfileDropdown(){
- const [open,setOpen]=useState(false),[accountUsername,setAccountUsername]=useState(""),[menuAvatarKey,setMenuAvatarKey]=useState(""),[isAdmin,setIsAdmin]=useState(false);
+ const [open,setOpen]=useState(false),[accountUsername,setAccountUsername]=useState(""),[menuAvatarKey,setMenuAvatarKey]=useState(""),[menuFrameKey,setMenuFrameKey]=useState(""),[isAdmin,setIsAdmin]=useState(false);
  const { username: routeUsername } = useParams();
- const loggedIn=isLoggedIn(),avatar=useImage(menuAvatarKey),navigate=useNavigate();
+ const loggedIn=isLoggedIn(),avatar=useImage(menuAvatarKey),menuFrame=useImage(menuFrameKey),navigate=useNavigate();
  const [theme,setTheme]=useState(()=>localStorage.getItem("hrt-theme")||"red");
  useEffect(()=>{document.documentElement.dataset.theme=theme;localStorage.setItem("hrt-theme",theme);const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=theme==="red"?"#dc2626":"#100d0e"},[theme]);
  const currentUsername=(loggedIn&&accountUsername)||routeUsername||window.location.pathname.match(/^\/@([^/]+)/)?.[1]||"heartgallerie";
  
- useEffect(()=>{let active=true;if(!loggedIn){setAccountUsername("");setMenuAvatarKey("");setIsAdmin(false);return}fetch(API_BASE+"/api/auth/me",{credentials:"include",cache:"no-store"}).then(async response=>{const data=await response.json();if(!response.ok||!data.account)throw new Error("Not signed in");if(!active)return;setAccountUsername(data.account.username);setIsAdmin(data.account.role==="owner");return fetch(API_BASE+"/api/profile?username="+encodeURIComponent(data.account.username),{credentials:"include",cache:"no-store"})}).then(async response=>{if(!response?.ok)return null;return response.json()}).then(data=>{if(active)setMenuAvatarKey(data?.profile?.profile?.avatar||"")}).catch(()=>{if(active){setAccountUsername("");setMenuAvatarKey("");setIsAdmin(false)}});return()=>{active=false}},[loggedIn]);
+ useEffect(()=>{let active=true;if(!loggedIn){setAccountUsername("");setMenuAvatarKey("");setMenuFrameKey("");setIsAdmin(false);return}fetch(API_BASE+"/api/auth/me",{credentials:"include",cache:"no-store"}).then(async response=>{const data=await response.json();if(!response.ok||!data.account)throw new Error("Not signed in");if(!active)return;setAccountUsername(data.account.username);setIsAdmin(data.account.role==="owner");return fetch(API_BASE+"/api/profile?username="+encodeURIComponent(data.account.username),{credentials:"include",cache:"no-store"})}).then(async response=>{if(!response?.ok)return null;return response.json()}).then(data=>{if(active){setMenuAvatarKey(data?.profile?.profile?.avatar||"");setMenuFrameKey(data?.profile?.profile?.avatar_frame||"")}}).catch(()=>{if(active){setAccountUsername("");setMenuAvatarKey("");setMenuFrameKey("");setIsAdmin(false)}});return()=>{active=false}},[loggedIn]);
  useEffect(()=>{if(!open)return;function close(e){if(e.key==="Escape")setOpen(false)}window.addEventListener("keydown",close);return()=>window.removeEventListener("keydown",close)},[open]);
  async function logout(){try{await fetch(API_BASE + "/api/auth/logout",{method:"POST",credentials:"include"})}finally{localStorage.removeItem(SESSION_KEY);setOpen(false);navigate("/@"+currentUsername)}}
  return <div className="profile-menu">
@@ -65,16 +65,15 @@ function ProfileDropdown(){
    <button type="button" className={theme==="dark"?"is-active":""} aria-label="Dark theme" title="Dark theme" aria-pressed={theme==="dark"} onClick={()=>setTheme("dark")}><svg viewBox="0 0 24 24"><path d="M19.2 15.1A8.2 8.2 0 0 1 8.9 4.8 8.4 8.4 0 1 0 19.2 15.1Z"/></svg></button>
    <button type="button" className={theme==="red"?"is-active":""} aria-label="Heart theme" title="Heart theme" aria-pressed={theme==="red"} onClick={()=>setTheme("red")}><svg viewBox="0 0 24 24"><path d="M20.3 5.9a5 5 0 0 0-7.1 0L12 7.1l-1.2-1.2a5 5 0 0 0-7.1 7.1l1.2 1.2L12 21l7.1-6.8 1.2-1.2a5 5 0 0 0 0-7.1Z"/></svg></button>
   </div>
-  <button type="button" className="profile-menu-trigger" aria-label="Account menu" aria-expanded={open} onClick={()=>setOpen(v=>!v)}>{loggedIn&&avatar?<img src={avatar} alt=""/>:<MenuIcon name="profile"/>}</button>
+  <button type="button" className="profile-menu-trigger" aria-label="Account menu" aria-expanded={open} onClick={()=>setOpen(v=>!v)}><span className="profile-menu-trigger-avatar">{loggedIn&&avatar?<img src={avatar} alt=""/>:<MenuIcon name="profile"/>}{loggedIn&&menuFrame&&<img className="profile-menu-trigger-frame" src={menuFrame} alt="" draggable="false"/>}</span></button>
   {open&&<><button className="profile-menu-backdrop" aria-label="Close menu" onClick={()=>setOpen(false)}/><nav className="profile-menu-panel" aria-label="Account menu">
-   <div className="profile-menu-head">
+   <Link className="profile-menu-head" to={"/@"+currentUsername} onClick={()=>setOpen(false)}>
     <div className="profile-menu-head-avatar">{loggedIn&&avatar?<img src={avatar} alt=""/>:<MenuIcon name="profile"/>}</div>
     <div className="profile-menu-head-copy"><span>{loggedIn?"signed in as":"welcome to hrt"}</span><strong>{loggedIn?"@"+(accountUsername||"…"):"guest"}</strong></div>
-    {isAdmin&&<span className="profile-menu-owner" title="Owner"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 7.4 11l4.6-7 4.6 7L21 7.5l-2 11H5l-2-11Z" fill="url(#menu-owner-gold)" stroke="#ffd978" strokeWidth="1.1"/><defs><linearGradient id="menu-owner-gold" x1="4" y1="3" x2="20" y2="21"><stop stopColor="#fff0a6"/><stop offset=".48" stopColor="#f6bd3c"/><stop offset="1" stopColor="#c98216"/></linearGradient></defs></svg></span>}
-   </div>
+    <span className="profile-menu-head-arrow" aria-hidden="true">↗</span>
+   </Link>
    <div className="profile-menu-divider"/>
    <div className="profile-menu-links">
-    <Link to={"/@"+currentUsername} onClick={()=>setOpen(false)}><MenuIcon name="profile"/><span>View profile</span><small>↗</small></Link>
     {loggedIn&&<Link to="/settings/profile/" onClick={()=>setOpen(false)}><MenuIcon name="edit"/><span>Edit profile</span></Link>}
     <Link to="/settings/" onClick={()=>setOpen(false)}><MenuIcon name="settings"/><span>Settings</span></Link>
     {isAdmin&&<Link to="/admin/" onClick={()=>setOpen(false)}><MenuIcon name="admin"/><span>Admin dashboard</span><small>OWNER</small></Link>}
