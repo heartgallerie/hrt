@@ -1533,3 +1533,90 @@ html, body, body *, body *::before, body *::after {
   .converter-page .profile-header .header-breadcrumb{gap:6px;font-size:9px}
   .converter-page .account-menu-trigger{width:35px;height:35px}
 }
+
+
+/* Converter header now mirrors the shared hrt topbar and account dropdown. */
+.converter-page .profile-header .converter-account-controls{display:flex;align-items:center;gap:9px}
+.converter-page .profile-header .header-theme-control{
+  display:flex;align-items:center;gap:3px;min-height:36px;padding:3px;
+  border:1px solid var(--line);border-radius:999px;background:var(--panel);box-sizing:border-box
+}
+.converter-page .profile-header .header-theme-control>button{
+  display:grid;place-items:center;width:29px;height:29px;padding:0;
+  border:1px solid transparent;border-radius:50%;background:transparent;color:var(--muted);cursor:pointer
+}
+.converter-page .profile-header .header-theme-control>button svg{
+  width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round
+}
+.converter-page .profile-header .header-theme-control>button:last-child svg{fill:currentColor}
+.converter-page .profile-header .header-theme-control>button.is-active{
+  border-color:rgba(240,68,88,.24);background:rgba(240,68,88,.16);color:var(--red-bright,var(--red))
+}
+.converter-page .profile-header .profile-menu{position:relative;display:flex;align-items:center;z-index:82}
+.converter-page .profile-header .profile-menu-trigger{
+  display:grid;place-items:center;width:38px;height:38px;padding:0;border:0;border-radius:50%;
+  background:transparent;color:var(--text);cursor:pointer
+}
+.converter-page .profile-header .profile-menu-trigger:hover,
+.converter-page .profile-header .profile-menu-trigger[aria-expanded="true"]{background:var(--panel-2)}
+.converter-page .profile-header .profile-menu-trigger-avatar,
+.converter-page .profile-header .profile-menu-head-avatar{
+  display:grid;place-items:center;overflow:hidden;border-radius:50%;background:var(--panel-2);color:var(--muted)
+}
+.converter-page .profile-header .profile-menu-trigger-avatar{width:36px;height:36px}
+.converter-page .profile-header .profile-menu-trigger-avatar img,
+.converter-page .profile-header .profile-menu-head-avatar img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.converter-page .profile-header .profile-menu-icon{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.converter-page .profile-header .profile-menu-panel{
+  position:absolute;top:calc(100% + 12px);right:0;z-index:300;display:flex;flex-direction:column;align-items:stretch;
+  gap:0;width:286px;max-width:calc(100vw - 24px);min-height:310px;margin:0;padding:12px;box-sizing:border-box;
+  overflow:visible;border:1px solid var(--line);border-radius:16px;
+  background:rgba(25,20,21,.94);box-shadow:0 20px 60px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.06);
+  -webkit-backdrop-filter:blur(30px) saturate(165%);backdrop-filter:blur(30px) saturate(165%)
+}
+.converter-page .profile-header .profile-menu-panel[hidden]{display:none}
+.converter-page .profile-header .profile-menu-head{
+  display:flex;align-items:center;gap:11px;width:100%;min-width:0;margin:0;padding:11px 7px 10px;
+  border:0;border-radius:10px;background:transparent;color:inherit;text-decoration:none
+}
+.converter-page .profile-header .profile-menu-head:hover{background:rgba(255,255,255,.045)}
+.converter-page .profile-header .profile-menu-head-avatar{flex:0 0 40px;width:40px;height:40px}
+.converter-page .profile-header .profile-menu-head-copy{display:grid;flex:1;min-width:0;gap:4px}
+.converter-page .profile-header .profile-menu-head-copy>span{color:var(--muted);font-size:9px}
+.converter-page .profile-header .profile-menu-head-copy strong{color:var(--text);font-size:12px}
+.converter-page .profile-header .profile-menu-head-arrow{width:18px;height:18px;flex:none;margin-left:auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:var(--muted)}
+.converter-page .profile-header .profile-menu-divider{display:block;flex:0 0 1px;height:1px;min-height:1px;margin:2px 3px 8px;background:var(--line);opacity:.9}
+.converter-page .profile-header .profile-menu-links{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;width:100%;margin:0;padding:0}
+.converter-page .profile-header .profile-menu-links>a,
+.converter-page .profile-header .profile-menu-links>.profile-menu-copy-link,
+.converter-page .profile-header .profile-menu-logout{
+  display:flex;align-items:center;gap:11px;width:100%;min-width:0;min-height:42px;margin:0;padding:0 11px;
+  border:1px solid transparent;border-radius:10px;background:transparent;color:var(--soft);
+  font:600 11px/1.35 inherit;text-align:left;text-decoration:none;cursor:pointer
+}
+.converter-page .profile-header .profile-menu-links>a:hover,
+.converter-page .profile-header .profile-menu-links>.profile-menu-copy-link:hover{border-color:var(--line);background:var(--panel-2);color:var(--text)}
+.converter-page .profile-header .profile-menu-links .profile-menu-icon,
+.converter-page .profile-header .profile-menu-logout .profile-menu-icon{flex:0 0 16px;width:16px;height:16px;color:var(--muted)}
+.converter-page .profile-header .profile-menu-links span{flex:1;min-width:0}
+.converter-page .profile-header .profile-menu-panel>.profile-menu-divider:nth-last-child(2){margin-top:auto;margin-bottom:8px}
+.converter-page .profile-header .profile-menu-logout{flex:0 0 42px;justify-content:flex-start;color:#f04458;background:rgba(240,68,88,.08);border-color:rgba(240,68,88,.22)}
+.converter-page .profile-header .profile-menu-logout:hover{color:#fff;background:#e43d52;border-color:#e43d52}
+.converter-page .profile-header [hidden]{display:none!important}
+@media(max-width:600px){
+  .converter-page .profile-header .converter-account-controls{gap:6px}
+  .converter-page .profile-header .header-theme-control{min-height:33px;padding:2px;gap:2px}
+  .converter-page .profile-header .header-theme-control>button{width:27px;height:27px}
+  .converter-page .profile-header .profile-menu-panel{
+    width:min(286px,calc(100vw - 24px));min-height:300px;max-height:calc(100dvh - 86px);
+    overflow-y:auto;background:rgba(18,14,16,.97)!important;
+    -webkit-backdrop-filter:blur(38px) saturate(175%)!important;
+    backdrop-filter:blur(38px) saturate(175%)!important;
+    box-shadow:0 22px 70px rgba(0,0,0,.68),inset 0 1px 0 rgba(255,255,255,.07)
+  }
+}
+@media(max-width:460px){
+  .converter-page .profile-header .converter-nav-left{gap:8px}
+  .converter-page .profile-header .header-breadcrumb{font-size:7px;gap:4px}
+  .converter-page .profile-header .wordmark{font-size:22px}
+}
