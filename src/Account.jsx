@@ -62,8 +62,9 @@ function ProfileDropdown(){
  return <div className="profile-menu">
   <button type="button" className="profile-menu-trigger" aria-label="Account menu" aria-expanded={open} onClick={()=>setOpen(v=>!v)}>{loggedIn&&avatar?<img src={avatar} alt=""/>:<MenuIcon name="profile"/>}</button>
   {open&&<><button className="profile-menu-backdrop" aria-label="Close menu" onClick={()=>setOpen(false)}/><nav className="profile-menu-panel" aria-label="Account menu">
+   <div className="profile-menu-account"><span>account</span><strong>@{loggedIn?(accountUsername||"…"):"guest"}</strong></div>
+   <div className="profile-menu-divider"/>
    <Link to={"/@"+currentUsername} onClick={()=>setOpen(false)}><MenuIcon name="profile"/><span>Go to profile</span></Link>
-   <Link to="/settings/profile/" onClick={()=>setOpen(false)}><MenuIcon name="edit"/><span>Edit profile</span></Link>
    <Link to="/settings/" onClick={()=>setOpen(false)}><MenuIcon name="settings"/><span>Settings</span></Link>
    <div className="profile-menu-divider"/>
    <div className="profile-menu-theme"><span>Appearance</span><div className="theme-switch" role="group" aria-label="Colour theme"><button type="button" data-theme-choice="dark" className={theme==="dark"?"is-active":""} aria-pressed={theme==="dark"} aria-label="Dark theme" onClick={()=>setTheme("dark")}><svg viewBox="0 0 24 24"><path d="M19.2 15.1A8.2 8.2 0 0 1 8.9 4.8 8.4 8.4 0 1 0 19.2 15.1Z"/></svg></button><button type="button" data-theme-choice="red" className={theme==="red"?"is-active":""} aria-pressed={theme==="red"} aria-label="Default theme" onClick={()=>setTheme("red")}><svg viewBox="0 0 24 24"><path d="M20.3 5.9a5 5 0 0 0-7.1 0L12 7.1l-1.2-1.2a5 5 0 0 0-7.1 7.1l1.2 1.2L12 21l7.1-6.8 1.2-1.2a5 5 0 0 0 0-7.1Z"/></svg></button></div></div>
