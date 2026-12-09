@@ -43,7 +43,7 @@ function MenuIcon({name}) {
   copy:<><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></>,
   edit:<><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></>,
   settings:<><path d="M12 3.2 14 3.7l.7 2.1 1.8 1.1 2.2-.4 1.3 2.2-1.4 1.8v2l1.4 1.8-1.3 2.2-2.2-.4-1.8 1.1-.7 2.1-2 .5-2-.5-.7-2.1-1.8-1.1-2.2.4-1.3-2.2 1.4-1.8v-2L4 8.7l1.3-2.2 2.2.4 1.8-1.1.7-2.1Z"/><circle cx="12" cy="12" r="3"/></>,
-  admin:<><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></>,
+  admin:<><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></>,
   logout:<><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></>,
   login:<><path d="M14 17l5-5-5-5"/><path d="M19 12H7"/><path d="M12 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h6"/></>
  };
