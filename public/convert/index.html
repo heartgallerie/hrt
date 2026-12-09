@@ -10,23 +10,27 @@
   <link rel="stylesheet" href="/assets/converter-original.css">
 </head>
 <body class="converter-page">
-  <header class="site-header converter-header"><div class="converter-nav-left"><a class="wordmark" href="/" aria-label="hrt home">hrt<svg class="wordmark-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></a><nav class="breadcrumb header-breadcrumb" aria-label="Breadcrumb"><a href="/">h<span class="home-heart" aria-hidden="true">♡</span>me</a><span class="slash">/</span><a href="/explore/">explore</a><span class="slash">/</span><a href="/tools/">tools</a><span class="slash">/</span><span>convert</span></nav></div><div class="header-tools"><div class="account-menu" id="account-menu">
+  <header class="site-header converter-header profile-header">
+    <div class="converter-nav-left">
+      <a class="wordmark" href="/" aria-label="hrt home">hrt<svg class="wordmark-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></a>
+      <nav class="breadcrumb header-breadcrumb" aria-label="Breadcrumb"><a href="/">h<span class="home-heart" aria-hidden="true">♡</span>me</a><span class="slash">/</span><a href="/explore/">explore</a><span class="slash">/</span><a href="/tools/">tools</a><span class="slash">/</span><span>convert</span></nav>
+    </div>
+    <div class="profile-header-actions">
+      <div class="account-menu" id="account-menu">
         <button class="account-menu-trigger" id="account-menu-trigger" type="button" aria-label="Open account menu" aria-haspopup="true" aria-expanded="false">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.6-3.4 3.1-5.2 7-5.2s6.4 1.8 7 5.2"/></svg>
         </button>
         <div class="account-menu-panel" id="account-menu-panel" hidden>
-          <a class="account-menu-item" href="/login/">
-            <span class="account-menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5M15 12H3"/></svg></span>
-            <span class="account-menu-copy"><strong>Log In</strong><small>Access your account</small></span>
-            <span class="account-menu-arrow">↗</span>
-          </a>
-          <button class="account-menu-item account-menu-create" type="button" disabled>
-            <span class="account-menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M19 8v6m-3-3h6"/></svg></span>
-            <span class="account-menu-copy"><strong>Create Account</strong><small>Join hrt</small></span>
-            <span class="account-menu-soon">SOON</span>
-          </button>
+          <a class="account-menu-item" href="/@heartgallerie"><span class="account-menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.6-3.4 3.1-5.2 7-5.2s6.4 1.8 7 5.2"/></svg></span><span class="account-menu-copy"><strong>Go to profile</strong><small>View the public profile</small></span><span class="account-menu-arrow">↗</span></a>
+          <a class="account-menu-item" href="/settings/profile/"><span class="account-menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg></span><span class="account-menu-copy"><strong>Edit profile</strong><small>Manage your public profile</small></span><span class="account-menu-arrow">↗</span></a>
+          <a class="account-menu-item" href="/settings/"><span class="account-menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5v.1h-2.6v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1-1.8-1.8.1-.1A1.7 1.7 0 0 0 8 15a1.7 1.7 0 0 0-1.5-1H6.4v-2.6h.1A1.7 1.7 0 0 0 8 10a1.7 1.7 0 0 0-.3-1.9l-.1-.1 1.8-1.8.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.5V5h2.6v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1 1.8 1.8-.1.1A1.7 1.7 0 0 0 19.4 10a1.7 1.7 0 0 0 1.5 1h.1v2.6h-.1a1.7 1.7 0 0 0-1.5 1.4Z"/></svg></span><span class="account-menu-copy"><strong>Settings</strong><small>Account preferences</small></span><span class="account-menu-arrow">↗</span></a>
+          <div class="account-menu-divider"></div>
+          <div class="account-menu-appearance"><span>Appearance</span><div class="theme-switch" role="group" aria-label="Colour theme"><button type="button" data-theme-choice="dark" aria-label="Dark theme" title="Dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.2 15.1A8.2 8.2 0 0 1 8.9 4.8 8.4 8.4 0 1 0 19.2 15.1Z"/></svg></button><button type="button" data-theme-choice="red" aria-label="Default theme" title="Default theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 5.9a5 5 0 0 0-7.1 0L12 7.1l-1.2-1.2a5 5 0 0 0-7.1 7.1l1.2 1.2L12 21l7.1-6.8 1.2-1.2a5 5 0 0 0 0-7.1Z"/></svg></button></div></div>
+          <a class="account-menu-item" href="/login/"><span class="account-menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5M15 12H3"/></svg></span><span class="account-menu-copy"><strong>Sign in</strong><small>Access your account</small></span><span class="account-menu-arrow">↗</span></a>
         </div>
-      </div><div class="theme-switch" role="group" aria-label="Colour theme"><button type="button" data-theme-choice="dark" aria-label="Dark theme" title="Dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.2 15.1A8.2 8.2 0 0 1 8.9 4.8 8.4 8.4 0 1 0 19.2 15.1Z"/><path d="m17.5 4 .5 1.4 1.4.5-1.4.5-.5 1.4-.5-1.4-1.4-.5 1.4-.5.5-1.4Z"/></svg></button><button type="button" data-theme-choice="red" aria-label="Default theme" title="Default theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 5.9a5 5 0 0 0-7.1 0L12 7.1l-1.2-1.2a5 5 0 0 0-7.1 7.1l1.2 1.2L12 21l7.1-6.8 1.2-1.2a5 5 0 0 0 0-7.1Z"/><path d="m7.2 8.2.6.6"/></svg></button></div></div></header>
+      </div>
+    </div>
+  </header>
   <main class="converter-main">
     <section class="converter-heading">
       <h1>heart<span>.mp3</span></h1>
