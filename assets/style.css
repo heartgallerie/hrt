@@ -1790,3 +1790,12 @@ html, body, body *, body *::before, body *::after {
  .admin-danger-zone{margin:14px 15px 15px}
  .admin-table{min-width:620px}
 }
+@media(max-width:760px){
+ .admin-page .admin-table-wrap{overflow:visible}
+ .admin-page .admin-table{min-width:0}
+ .admin-page .admin-table th:nth-child(2),.admin-page .admin-table td:nth-child(2),
+ .admin-page .admin-table th:nth-child(4),.admin-page .admin-table td:nth-child(4){display:none}
+ .admin-page .admin-table th,.admin-page .admin-table td{padding:11px 9px}
+ .admin-page .admin-table td{white-space:normal}
+ .admin-page .admin-row-menu{right:0}
+}
