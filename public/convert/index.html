@@ -22,6 +22,7 @@
           <button type="button" data-theme-choice="red" aria-label="Heart theme" title="Heart theme"><svg viewBox="0 0 24 24"><path d="M20.3 5.9a5 5 0 0 0-7.1 0L12 7.1l-1.2-1.2a5 5 0 0 0-7.1 7.1l1.2 1.2L12 21l7.1-6.8 1.2-1.2a5 5 0 0 0 0-7.1Z"/></svg></button>
         </div>
           <button type="button" class="profile-menu-trigger" id="profile-menu-trigger" aria-label="Account menu" aria-expanded="false"><span class="profile-menu-trigger-avatar" id="profile-menu-trigger-avatar"><svg class="profile-menu-icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.5-4 3.2-6 7.5-6s7 2 7.5 6"/></svg></span></button>
+          <button type="button" class="profile-menu-backdrop" id="profile-menu-backdrop" aria-label="Close menu" hidden></button>
           <nav class="profile-menu-panel" id="profile-menu-panel" aria-label="Account menu" hidden>
             <a class="profile-menu-head" id="profile-menu-head" href="/@heartgallerie">
               <span class="profile-menu-head-avatar" id="profile-menu-head-avatar"><svg class="profile-menu-icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.5-4 3.2-6 7.5-6s7 2 7.5 6"/></svg></span>
@@ -125,11 +126,12 @@
   <script src="/theme.js"></script>
   <script>
     (() => {
-      const menu=document.getElementById("profile-menu"),trigger=document.getElementById("profile-menu-trigger"),panel=document.getElementById("profile-menu-panel");
+      const menu=document.getElementById("profile-menu"),trigger=document.getElementById("profile-menu-trigger"),panel=document.getElementById("profile-menu-panel"),backdrop=document.getElementById("profile-menu-backdrop");
       if(!menu||!trigger||!panel)return;
-      const close=()=>{panel.hidden=true;trigger.setAttribute("aria-expanded","false");};
-      const open=()=>{panel.hidden=false;trigger.setAttribute("aria-expanded","true");};
+      const close=()=>{panel.hidden=true;if(backdrop)backdrop.hidden=true;trigger.setAttribute("aria-expanded","false");};
+      const open=()=>{panel.hidden=false;if(backdrop)backdrop.hidden=false;trigger.setAttribute("aria-expanded","true");};
       trigger.addEventListener("click",()=>panel.hidden?open():close());
+      backdrop?.addEventListener("click",close);
       document.addEventListener("keydown",e=>{if(e.key==="Escape"){close();trigger.focus();}});
       document.addEventListener("click",e=>{if(!menu.contains(e.target))close();});
       const api="https://hrt.anziolangeveldtiscool.workers.dev",loggedIn=localStorage.getItem("hrt_profile_session")==="true";
