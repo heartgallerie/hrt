@@ -837,23 +837,25 @@
 }
 
 
-/* Keep the note bubble anchored to the avatar centre as its width changes */
-.memento-profile-page .profile-status-bubble {
-  left: 50%;
-  right: auto;
-  transform: translateX(-50%);
-  animation: profile-status-pop-centred .24s cubic-bezier(.175,.885,.32,1.275);
+/* Keep a centred starting width, then let longer notes grow to the right */
+.memento-profile-page .profile-avatar-stack > .profile-status-bubble {
+  left: calc(50% - 75px) !important;
+  right: auto !important;
+  min-width: 150px;
+  width: max-content;
+  max-width: min(320px, calc(100vw - 32px));
+  margin-left: 0 !important;
+  transform: none !important;
+  animation: profile-status-pop-right .24s cubic-bezier(.175,.885,.32,1.275);
 }
-@keyframes profile-status-pop-centred {
+@keyframes profile-status-pop-right {
   from { opacity: 0; scale: .84; }
   to { opacity: 1; scale: 1; }
 }
-
-
-/* Hard-anchor note bubble to the avatar stack centre at every width */
-.memento-profile-page .profile-avatar-stack > .profile-status-bubble {
-  left: 50% !important;
-  right: auto !important;
-  margin-left: 0 !important;
-  transform: translateX(-50%) !important;
+@media (max-width: 650px) {
+  .memento-profile-page .profile-avatar-stack > .profile-status-bubble {
+    left: calc(50% - 75px) !important;
+    min-width: min(150px, calc(100vw - 32px));
+    max-width: calc(100vw - 32px);
+  }
 }
