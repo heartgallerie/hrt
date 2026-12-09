@@ -906,17 +906,20 @@
 }
 .memento-profile-page .profile-status-text.profile-status-emoji-only {
   display: block;
-  width: auto;
-  max-width: 100%;
-  font-size: 30px;
-  line-height: 1.15;
+  width: max-content;
+  max-width: min(280px, calc(100vw - 64px));
+  font-size: 26px;
+  line-height: 1.2;
   letter-spacing: 0;
   text-align: center;
-  white-space: pre-wrap;
+  white-space: nowrap;
+  overflow: visible;
   overflow-wrap: normal;
+  -webkit-line-clamp: unset;
 }
 @media (max-width: 650px) {
   .memento-profile-page .profile-status-text.profile-status-emoji-only {
-    font-size: 27px;
+    font-size: 24px;
+    max-width: calc(100vw - 64px);
   }
 }
