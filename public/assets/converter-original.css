@@ -1620,3 +1620,60 @@ html, body, body *, body *::before, body *::after {
   .converter-page .profile-header .header-breadcrumb{font-size:7px;gap:4px}
   .converter-page .profile-header .wordmark{font-size:22px}
 }
+
+
+/* Mobile account avatar sizing safeguard: keep the profile photo confined to its trigger. */
+@media (max-width: 600px) {
+  .converter-page .site-header.profile-header {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:nowrap;
+    overflow:visible;
+  }
+  .converter-page .profile-header .profile-header-actions,
+  .converter-page .profile-header .converter-account-controls,
+  .converter-page .profile-header .profile-menu {
+    display:flex;
+    flex:0 0 auto;
+    align-items:center;
+    width:auto;
+    min-width:0;
+  }
+  .converter-page .profile-header .profile-menu-trigger {
+    display:grid !important;
+    flex:0 0 36px !important;
+    width:36px !important;
+    min-width:36px !important;
+    max-width:36px !important;
+    height:36px !important;
+    min-height:36px !important;
+    max-height:36px !important;
+    padding:0 !important;
+    overflow:hidden !important;
+    border-radius:50% !important;
+  }
+  .converter-page .profile-header .profile-menu-trigger-avatar {
+    display:block !important;
+    flex:0 0 34px !important;
+    width:34px !important;
+    min-width:34px !important;
+    max-width:34px !important;
+    height:34px !important;
+    min-height:34px !important;
+    max-height:34px !important;
+    overflow:hidden !important;
+    border-radius:50% !important;
+  }
+  .converter-page .profile-header .profile-menu-trigger-avatar img {
+    display:block !important;
+    width:100% !important;
+    min-width:0 !important;
+    max-width:100% !important;
+    height:100% !important;
+    min-height:0 !important;
+    max-height:100% !important;
+    object-fit:cover !important;
+    border-radius:50% !important;
+  }
+}
