@@ -795,6 +795,7 @@
 
 /* Keep profile note text to three visible lines */
 .memento-profile-page .profile-status-text {
+  white-space: pre-wrap;
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
