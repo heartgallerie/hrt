@@ -89,6 +89,48 @@ async function createSession(account, env) {
   return token;
 }
 async function handleAccountApi(request, env, path) {
+  if (path === "/api/admin/control" && (request.method === "GET" || request.method === "POST")) {
+    const admin = await currentAccount(request, env);
+    if (!admin || admin.role !== "owner") return json({ error: "Administrator access required." }, 403);
+    if (request.method === "GET") {
+      const setting = await env.DB.prepare("SELECT value FROM site_settings WHERE key='maintenance_mode'").first();
+      const blocked = await env.DB.prepare("SELECT username, created_at FROM blocked_usernames ORDER BY username COLLATE NOCASE").all();
+      return json({ maintenance: setting?.value === "1", blocked_usernames: blocked.results || [] });
+    }
+    const body = await readJson(request);
+    const action = String(body?.action || "");
+    if (action === "maintenance") {
+      await env.DB.prepare("INSERT INTO site_settings (key,value,updated_at) VALUES ('maintenance_mode',?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value, updated_at=excluded.updated_at")
+        .bind(body.enabled ? "1" : "0", new Date().toISOString()).run();
+      return json({ maintenance: !!body.enabled });
+    }
+    if (action === "block-add" || action === "block-remove") {
+      const username = String(body?.username || "").trim().replace(/^@/, "").toLowerCase();
+      if (!USERNAME_RE.test(username)) return json({ error: "Use 1–24 lowercase letters, numbers or underscores." }, 400);
+    if (await env.DB.prepare("SELECT username FROM blocked_usernames WHERE username=? COLLATE NOCASE").bind(username).first()) return json({ error: "That username is not allowed." }, 400);
+      if (action === "block-add") {
+        try { await env.DB.prepare("INSERT INTO blocked_usernames (username,created_at) VALUES (?,?)").bind(username,new Date().toISOString()).run(); }
+        catch { return json({ error: "That username is already on the list." }, 409); }
+      } else await env.DB.prepare("DELETE FROM blocked_usernames WHERE username=? COLLATE NOCASE").bind(username).run();
+      const blocked = await env.DB.prepare("SELECT username, created_at FROM blocked_usernames ORDER BY username COLLATE NOCASE").all();
+      return json({ blocked_usernames: blocked.results || [] });
+    }
+    return json({ error: "Unknown admin control action." }, 400);
+  }
+
+  if (path === "/api/admin/account-note" && request.method === "POST") {
+    const admin = await currentAccount(request, env);
+    if (!admin || admin.role !== "owner") return json({ error: "Administrator access required." }, 403);
+    const body = await readJson(request);
+    const accountId = String(body?.account_id || "");
+    const note = String(body?.note || "").trim().slice(0, 4000);
+    const target = await env.DB.prepare("SELECT id FROM accounts WHERE id=?").bind(accountId).first();
+    if (!target) return json({ error: "Account not found." }, 404);
+    await env.DB.prepare("INSERT INTO account_admin_notes (account_id,note,updated_at) VALUES (?,?,?) ON CONFLICT(account_id) DO UPDATE SET note=excluded.note,updated_at=excluded.updated_at")
+      .bind(accountId,note,new Date().toISOString()).run();
+    return json({ note });
+  }
+
   if (path === "/api/admin/accounts" && request.method === "POST") {
     const admin = await currentAccount(request, env);
     if (!admin || admin.role !== "owner") return json({ error: "Administrator access required." }, 403);
@@ -212,6 +254,7 @@ async function handleAccountApi(request, env, path) {
     if (action === "username") {
       const username = String(body?.username || "").trim().toLowerCase();
       if (!USERNAME_RE.test(username)) return json({ error: "Use 3–24 lowercase letters, numbers or underscores." }, 400);
+      if (await env.DB.prepare("SELECT username FROM blocked_usernames WHERE username=? COLLATE NOCASE").bind(username).first()) return json({ error: "That username is not allowed." }, 400);
       try { await env.DB.prepare("UPDATE accounts SET username=?, updated_at=? WHERE id=?").bind(username, now, accountId).run(); }
       catch { return json({ error: "That username is already taken." }, 409); }
     } else if (action === "badges") {
@@ -242,6 +285,9 @@ async function handleAccountApi(request, env, path) {
       if (!admin || admin.role !== "owner") return json({ error: "Administrator access required." }, 403);
       const result = await env.DB.prepare("SELECT * FROM accounts ORDER BY created_at DESC").all();
       const accounts = (result.results || []).map(publicAccount);
+      const notes = await env.DB.prepare("SELECT account_id,note,updated_at FROM account_admin_notes").all();
+      const noteMap = Object.fromEntries((notes.results || []).map(row => [row.account_id, row.note]));
+      for (const account of accounts) account.admin_note = noteMap[account.id] || "";
       return json({
         stats: {
           users: accounts.length,
