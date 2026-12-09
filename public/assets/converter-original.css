@@ -1484,3 +1484,52 @@ html, body, body *, body *::before, body *::after {
     padding:0 14px;
   }
 }
+
+
+/* Converter header follows the shared hrt navigation treatment */
+.converter-page .profile-header{
+  width:min(1120px,calc(100% - 56px));
+  height:76px;
+  min-height:76px;
+  gap:20px;
+}
+.converter-page .profile-header .wordmark{
+  display:inline-flex;align-items:center;gap:0;
+  font-size:27px;font-weight:800;letter-spacing:-2px;line-height:1;
+}
+.converter-page .profile-header .wordmark-heart{
+  width:13px;height:13px;margin:1px 0 0 4px;flex:none;
+}
+.converter-page .profile-header-actions{display:flex;align-items:center;gap:14px}
+.converter-page .account-menu-trigger{
+  width:38px;height:38px;border-radius:12px;
+  border-color:rgba(255,255,255,.13);background:rgba(255,255,255,.045);
+}
+.account-menu-divider{height:1px;margin:6px 5px;background:rgba(255,255,255,.1)}
+.account-menu-appearance{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 11px;color:#a18d92;font-size:10px;
+}
+.account-menu-appearance .theme-switch{
+  display:flex;align-items:center;gap:3px;padding:3px;
+  border:1px solid rgba(255,255,255,.12);border-radius:999px;background:#100d0e;
+}
+.account-menu-appearance .theme-switch button{
+  width:27px;height:26px;display:grid;place-items:center;
+  border:0;border-radius:50%;background:transparent;color:#a18d92;cursor:pointer;
+}
+.account-menu-appearance .theme-switch button:hover,
+.account-menu-appearance .theme-switch button.is-active{
+  background:#f04458;color:#fff;
+}
+.account-menu-appearance .theme-switch svg{
+  width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;
+  stroke-linecap:round;stroke-linejoin:round;
+}
+.account-menu-appearance .theme-switch button[data-theme-choice="red"] svg{fill:currentColor}
+@media(max-width:600px){
+  .converter-page .profile-header{width:calc(100% - 32px);height:68px;min-height:68px}
+  .converter-page .profile-header .converter-nav-left{gap:12px}
+  .converter-page .profile-header .header-breadcrumb{gap:6px;font-size:9px}
+  .converter-page .account-menu-trigger{width:35px;height:35px}
+}
