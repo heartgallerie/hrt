@@ -2826,3 +2826,8 @@ html, body, body *, body *::before, body *::after {
 .admin-blocked-list button{border:0;background:transparent;color:#f07887;cursor:pointer;font:inherit}
 .admin-note-input{display:block;width:100%;resize:vertical;margin:10px 0;font-size:13px;line-height:1.5}
 .admin-generate-invite{border:0;border-radius:9px;padding:10px 14px;background:#f04458;color:#fff;font:inherit;font-size:12px;cursor:pointer}
+
+.maintenance-screen{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 22px;background:#100d0e;color:#f4e9ed}.maintenance-mark{font-size:30px;font-weight:800;letter-spacing:-2px;margin-bottom:42px}.maintenance-mark span{color:#f04458;margin-left:3px}.maintenance-screen .eyebrow{font-size:10px;letter-spacing:.18em;color:#e86a7b}.maintenance-screen h1{font-size:clamp(34px,7vw,58px);letter-spacing:-.055em;margin:12px 0}.maintenance-screen>p:last-child{max-width:360px;color:#a99ca1;font-size:14px;line-height:1.7}
+.profile-avatar-open{appearance:none;-webkit-appearance:none;display:block;text-align:inherit}
+.admin-maintenance-card{justify-content:space-between;align-items:center;gap:18px}.admin-blocked-usernames{display:block}
+@media(max-width:640px){.admin-maintenance-card{align-items:stretch;flex-direction:column}.admin-maintenance-card>button{width:100%}.profile-avatar-lightbox{padding:18px}.profile-avatar-lightbox img{max-width:92vw;max-height:78vh}}
