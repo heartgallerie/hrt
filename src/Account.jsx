@@ -75,6 +75,7 @@ function ProfileDropdown(){
    <div className="profile-menu-divider"/>
    <div className="profile-menu-links">
     <Link to={"/@"+currentUsername} onClick={()=>setOpen(false)}><MenuIcon name="profile"/><span>View profile</span><small>↗</small></Link>
+    {loggedIn&&<Link to="/settings/profile/" onClick={()=>setOpen(false)}><MenuIcon name="edit"/><span>Edit profile</span></Link>}
     <Link to="/settings/" onClick={()=>setOpen(false)}><MenuIcon name="settings"/><span>Settings</span></Link>
     {isAdmin&&<Link to="/admin/" onClick={()=>setOpen(false)}><MenuIcon name="admin"/><span>Admin dashboard</span><small>OWNER</small></Link>}
    </div>
