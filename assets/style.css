@@ -1799,3 +1799,38 @@ html, body, body *, body *::before, body *::after {
  .admin-page .admin-table td{white-space:normal}
  .admin-page .admin-row-menu{right:0}
 }
+
+/* User row actions and create-account invitation dialog refinements */
+.admin-page .admin-more-button{
+  width:30px;height:32px;padding:0;border:0;border-radius:7px;
+  background:transparent!important;box-shadow:none;color:var(--ad-muted);
+  font-size:16px;letter-spacing:1px;
+}
+.admin-page .admin-more-button:hover,.admin-page .admin-more-button[aria-expanded=true]{
+  border:0;background:transparent!important;color:#fff;
+}
+.admin-page .admin-table-wrap{overflow:visible!important}
+.admin-page .admin-table{overflow:visible}
+.admin-page .admin-table tbody,.admin-page .admin-table tr,.admin-page .admin-table td{overflow:visible}
+.admin-page .admin-row-menu{z-index:1000;position:fixed;width:190px;max-width:calc(100vw - 16px);max-height:calc(100vh - 24px);overflow:auto}
+.admin-page .admin-row-menu button,.admin-page .admin-row-menu a{white-space:normal}
+.admin-page .admin-create-account{grid-template-columns:minmax(0,1fr) auto}
+.admin-page .admin-create-account>button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:10px 16px;border:0;border-radius:9px;background:var(--ad-red);color:#fff;font-size:11px;font-weight:650;cursor:pointer;white-space:nowrap}
+.admin-page .admin-create-account>button>span{font-size:17px;line-height:1}
+.admin-page .admin-create-modal{width:min(430px,100%);padding-bottom:20px;border:1px solid #49363c;border-radius:17px;background:#151214;color:var(--ad-text);box-shadow:0 25px 90px #000b}
+.admin-page .admin-create-modal>header{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;padding:20px 21px 17px;border-bottom:1px solid var(--ad-border)}
+.admin-page .admin-create-modal>header .admin-eyebrow{margin-bottom:7px}
+.admin-page .admin-create-modal>header h2{margin:0;font-size:19px}
+.admin-page .admin-create-modal>header small{display:block;margin-top:6px;color:var(--ad-muted);font-size:10px}
+.admin-page .admin-create-modal form{display:grid;gap:10px;padding:18px 21px 0}
+.admin-page .admin-create-modal form>label{color:var(--ad-muted);font-size:10px}
+.admin-page .admin-create-modal .admin-inline-edit input{height:42px}
+.admin-page .admin-generate-invite{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:7px;padding:12px;border:0;border-radius:9px;background:var(--ad-red);color:#fff;font-size:11px;font-weight:650;cursor:pointer}
+.admin-page .admin-generate-invite:disabled{opacity:.55;cursor:wait}
+@media(max-width:680px){
+ .admin-page .admin-create-account{grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:14px}
+ .admin-page .admin-create-account>div strong{font-size:12px}
+ .admin-page .admin-create-account>div small{font-size:9px}
+ .admin-page .admin-create-account>button{padding:9px 11px;font-size:10px}
+ .admin-page .admin-create-modal{margin:0 5px}
+}
