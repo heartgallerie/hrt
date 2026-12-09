@@ -552,6 +552,11 @@ export default {
       // Serve the original standalone converter page explicitly. This prevents the
       // React SPA fallback from taking over /convert and /convert/.
       if (request.method === "GET" && (path === "/convert" || path === "/convert/")) {
+        const maintenance = await env.DB.prepare("SELECT value FROM site_settings WHERE key='maintenance_mode'").first();
+        if (maintenance?.value === "1") {
+          const viewer = await currentAccount(request, env);
+          if (!viewer || viewer.role !== "owner") return asset(request, env, "/index.html");
+        }
         return asset(request, env, "/convert/index.html");
       }
 
