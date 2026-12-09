@@ -60,6 +60,11 @@ function ProfileDropdown(){
  useEffect(()=>{if(!open)return;function close(e){if(e.key==="Escape")setOpen(false)}window.addEventListener("keydown",close);return()=>window.removeEventListener("keydown",close)},[open]);
  async function logout(){try{await fetch(API_BASE + "/api/auth/logout",{method:"POST",credentials:"include"})}finally{localStorage.removeItem(SESSION_KEY);setOpen(false);navigate("/@"+currentUsername)}}
  return <div className="profile-menu">
+  <div className="header-theme-control" role="group" aria-label="Colour theme">
+   <span>Theme:</span>
+   <button type="button" className={theme==="dark"?"is-active":""} aria-label="Dark theme" title="Dark theme" aria-pressed={theme==="dark"} onClick={()=>setTheme("dark")}><svg viewBox="0 0 24 24"><path d="M19.2 15.1A8.2 8.2 0 0 1 8.9 4.8 8.4 8.4 0 1 0 19.2 15.1Z"/></svg></button>
+   <button type="button" className={theme==="red"?"is-active":""} aria-label="Heart theme" title="Heart theme" aria-pressed={theme==="red"} onClick={()=>setTheme("red")}><svg viewBox="0 0 24 24"><path d="M20.3 5.9a5 5 0 0 0-7.1 0L12 7.1l-1.2-1.2a5 5 0 0 0-7.1 7.1l1.2 1.2L12 21l7.1-6.8 1.2-1.2a5 5 0 0 0 0-7.1Z"/></svg></button>
+  </div>
   <button type="button" className="profile-menu-trigger" aria-label="Account menu" aria-expanded={open} onClick={()=>setOpen(v=>!v)}>{loggedIn&&avatar?<img src={avatar} alt=""/>:<MenuIcon name="profile"/>}</button>
   {open&&<><button className="profile-menu-backdrop" aria-label="Close menu" onClick={()=>setOpen(false)}/><nav className="profile-menu-panel" aria-label="Account menu">
    <div className="profile-menu-head">
@@ -73,14 +78,6 @@ function ProfileDropdown(){
     <Link to="/settings/" onClick={()=>setOpen(false)}><MenuIcon name="settings"/><span>Settings</span></Link>
     {isAdmin&&<Link to="/admin/" onClick={()=>setOpen(false)}><MenuIcon name="admin"/><span>Admin dashboard</span><small>OWNER</small></Link>}
    </div>
-   <div className="profile-menu-divider"/>
-   <div className="profile-menu-appearance"><div className="profile-menu-theme" role="group" aria-label="Colour theme">
-    <span className="profile-menu-theme-label">Theme:</span>
-    <div className="profile-menu-theme-options">
-     <button type="button" className={theme==="dark"?"is-active":""} aria-label="Dark theme" title="Dark theme" aria-pressed={theme==="dark"} onClick={()=>setTheme("dark")}><svg viewBox="0 0 24 24"><path d="M19.2 15.1A8.2 8.2 0 0 1 8.9 4.8 8.4 8.4 0 1 0 19.2 15.1Z"/></svg></button>
-     <button type="button" className={theme==="red"?"is-active":""} aria-label="Heart theme" title="Heart theme" aria-pressed={theme==="red"} onClick={()=>setTheme("red")}><svg viewBox="0 0 24 24"><path d="M20.3 5.9a5 5 0 0 0-7.1 0L12 7.1l-1.2-1.2a5 5 0 0 0-7.1 7.1l1.2 1.2L12 21l7.1-6.8 1.2-1.2a5 5 0 0 0 0-7.1Z"/></svg></button>
-    </div>
-   </div></div>
    <div className="profile-menu-divider"/>
    {loggedIn?<button type="button" className="profile-menu-logout" onClick={logout}><MenuIcon name="logout"/><span>Log out</span></button>:<Link to="/login/" onClick={()=>setOpen(false)}><MenuIcon name="login"/><span>Sign in</span></Link>}
   </nav></>}
