@@ -2771,3 +2771,38 @@ html, body, body *, body *::before, body *::after {
   .profile-header .header-theme-control{min-height:32px!important;padding:0!important;gap:3px!important}
   .profile-header .header-theme-control>button{width:28px!important;height:28px!important}
 }
+
+
+/* Final topbar theme selector: both choices sit inside one compact pill. */
+.profile-header .header-theme-control{
+  display:flex!important;
+  align-items:center!important;
+  gap:3px!important;
+  min-height:36px!important;
+  padding:3px!important;
+  border:1px solid var(--line)!important;
+  border-radius:999px!important;
+  background:var(--panel)!important;
+}
+.profile-header .header-theme-control>button{
+  width:29px!important;
+  height:29px!important;
+  border:1px solid transparent!important;
+  border-radius:50%!important;
+}
+.profile-header .header-theme-control>button.is-active{
+  border-color:rgba(240,68,88,.24)!important;
+  background:rgba(240,68,88,.16)!important;
+  color:var(--red-bright,var(--red))!important;
+}
+.profile-header .profile-menu-panel .profile-menu-head + .profile-menu-divider{
+  height:1px!important;
+  min-height:1px!important;
+  margin:2px 3px 8px!important;
+  background:var(--line)!important;
+  opacity:.9;
+}
+@media(max-width:600px){
+  .profile-header .header-theme-control{min-height:33px!important;padding:2px!important;gap:2px!important}
+  .profile-header .header-theme-control>button{width:27px!important;height:27px!important}
+}
