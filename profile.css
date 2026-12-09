@@ -791,3 +791,13 @@
   .memento-profile-page .profile-status-content { max-height: 108px; }
   .memento-profile-page .profile-status-bubble.has-media .profile-status-content { max-height: 92px; }
 }
+
+
+/* Keep profile note text to three visible lines */
+.memento-profile-page .profile-status-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
