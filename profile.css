@@ -840,7 +840,7 @@
 
 /* Keep a centred starting width, then let longer notes grow to the right */
 .memento-profile-page .profile-avatar-stack > .profile-status-bubble {
-  left: calc(50% - 75px) !important;
+  left: 50% !important;
   right: auto !important;
   min-width: 150px;
   width: max-content;
@@ -855,7 +855,7 @@
 }
 @media (max-width: 650px) {
   .memento-profile-page .profile-avatar-stack > .profile-status-bubble {
-    left: calc(50% - 75px) !important;
+    left: 50% !important;
     min-width: min(150px, calc(100vw - 32px));
     max-width: calc(100vw - 32px);
   }
