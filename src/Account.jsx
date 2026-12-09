@@ -265,7 +265,7 @@ export function SettingsPage(){
               <div className={"profile-view profile-layout-"+(["classic","wide","minimal"].includes(profile.layout)?profile.layout:"classic")+" profile-avatar-shape-"+(["circle","square","rounded"].includes(profile.avatar_shape)?profile.avatar_shape:"circle")+" "+(!previewBanner?"profile-has-no-banner":"")}>
                 <div className="preview-banner-wrap">
                   <div className={"profile-banner "+(profile.banner_fade?"profile-banner-fade":"")} style={previewBanner?{backgroundImage:"url("+JSON.stringify(previewBanner)+")"}:undefined}/>
-                  <label className="preview-pencil preview-banner-pencil" title="Change banner" aria-label="Change banner"><ProfileGlyph type="edit"/><input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={e=>choose("banner",e.target.files?.[0])}/></label>
+                  <label className="preview-pencil preview-banner-pencil" title="Change banner" aria-label="Change banner"><ProfileGlyph type="edit"/><input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={e=>{choose("banner",e.target.files?.[0]);e.target.value="";}}/></label>
                 </div>
                 <div className={"profile-main "+(!previewBanner?"profile-no-banner":"")}>
                   <div className="profile-heading-row">
@@ -274,7 +274,7 @@ export function SettingsPage(){
                         {previewAvatar?<img src={previewAvatar} alt="Profile picture preview"/>:(profile.display_name||"heartgallerie").trim().slice(0,1).toUpperCase()}
                       </div>
                       {previewFrame&&(profile.avatar_shape||"circle")==="circle"&&<AnimatedAvatarFrame src={previewFrame} continuous/>}
-                      <label className="preview-pencil preview-avatar-pencil" title="Change profile picture" aria-label="Change profile picture"><ProfileGlyph type="edit"/><input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={e=>choose("avatar",e.target.files?.[0])}/></label>
+                      <label className="preview-pencil preview-avatar-pencil" title="Change profile picture" aria-label="Change profile picture"><ProfileGlyph type="edit"/><input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={e=>{choose("avatar",e.target.files?.[0]);e.target.value="";}}/></label>
                     </div>
                   </div>
                   <div className="profile-fields">
