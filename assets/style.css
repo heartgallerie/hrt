@@ -2307,3 +2307,71 @@ html, body, body *, body *::before, body *::after {
 @media(max-width:600px){
   .profile-menu-panel{width:min(276px,calc(100vw - 28px))}
 }
+
+/* Compact theme selector beside the account avatar in the shared topbar */
+.profile-header .profile-menu{
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  gap:9px;
+}
+.profile-header .header-theme-control{
+  display:flex;
+  align-items:center;
+  gap:4px;
+  min-height:38px;
+  padding:3px 5px 3px 9px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--panel);
+  box-sizing:border-box;
+}
+.profile-header .header-theme-control>span{
+  margin-right:3px;
+  color:var(--muted);
+  font-size:9px;
+  font-weight:650;
+}
+.profile-header .header-theme-control>button{
+  display:grid;
+  place-items:center;
+  width:29px;
+  height:29px;
+  padding:0;
+  border:1px solid transparent;
+  border-radius:8px;
+  background:transparent;
+  color:var(--muted);
+  cursor:pointer;
+  transition:background .16s ease,border-color .16s ease,color .16s ease;
+}
+.profile-header .header-theme-control>button svg{
+  display:block;
+  width:15px;
+  height:15px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.7;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.profile-header .header-theme-control>button:last-child svg{fill:currentColor}
+.profile-header .header-theme-control>button:hover{
+  background:var(--panel-2);
+  color:var(--text);
+}
+.profile-header .header-theme-control>button.is-active{
+  border-color:rgba(240,68,88,.3);
+  background:rgba(240,68,88,.15);
+  color:var(--red-bright,var(--red));
+}
+@media(max-width:600px){
+  .profile-header .profile-menu{gap:6px}
+  .profile-header .header-theme-control{
+    min-height:35px;
+    padding:2px 4px 2px 7px;
+    gap:2px;
+  }
+  .profile-header .header-theme-control>span{font-size:8px}
+  .profile-header .header-theme-control>button{width:26px;height:27px}
+}
