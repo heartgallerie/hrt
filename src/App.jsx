@@ -1,26 +1,13 @@
 import { useEffect, useState } from "react";
 import { Link, Route, Routes, useLocation, useNavigate, useParams } from "react-router-dom";
-import { LoginPage, PublicProfilePage, SettingsPage } from "./Account.jsx";
+import { LoginPage, PublicProfilePage, SettingsPage, UnifiedHeader } from "./Account.jsx";
 import { InvitationPage, PasswordChangePage } from "./AccountAccess.jsx";
 import { GoPage, SharedSpotifyPage } from "./GoPages.jsx";
 import { FilePage, FileReceiverPage } from "./FilePages.jsx";
 import { ConverterPage } from "./ConverterPage.jsx";
 
-function ThemeSwitch() {
-  const [theme, setTheme] = useState(() => localStorage.getItem("hrt-theme") || "red");
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    localStorage.setItem("hrt-theme", theme);
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = theme === "red" ? "#dc2626" : "#100d0e";
-  }, [theme]);
-  return <div className="theme-switch" role="group" aria-label="Colour theme">
-    <button type="button" data-theme-choice="dark" className={theme === "dark" ? "is-active" : ""} aria-pressed={theme === "dark"} aria-label="Dark theme" onClick={() => setTheme("dark")}><svg viewBox="0 0 24 24"><path d="M19.2 15.1A8.2 8.2 0 0 1 8.9 4.8 8.4 8.4 0 1 0 19.2 15.1Z"/></svg></button>
-    <button type="button" data-theme-choice="red" className={theme === "red" ? "is-active" : ""} aria-pressed={theme === "red"} aria-label="Default theme" onClick={() => setTheme("red")}><svg viewBox="0 0 24 24"><path d="M20.3 5.9a5 5 0 0 0-7.1 0L12 7.1l-1.2-1.2a5 5 0 0 0-7.1 7.1l1.2 1.2L12 21l7.1-6.8 1.2-1.2a5 5 0 0 0 0-7.1Z"/></svg></button>
-  </div>;
-}
 function Header({crumbs=[],note,home=false}) {
-  return <header className="site-header converter-header"><div className="converter-nav-left"><Link className="wordmark" to="/">hrt<svg className="wordmark-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></Link><nav className="breadcrumb header-breadcrumb">{home?<span>h<span className="home-heart">♡</span>me</span>:<><Link to="/">home</Link>{crumbs.map((c,i)=><span className="crumb-part" key={i}><span className="slash">/</span>{c.to?<Link to={c.to}>{c.label}</Link>:c.label}</span>)}</>}</nav></div><div className="header-tools">{home&&<Link className="header-note" to="/@heartgallerie">profile ↗</Link>}{note&&<span className="header-note">{note}</span>}<ThemeSwitch/></div></header>;
+  return <UnifiedHeader crumbs={crumbs} home={home} note={note}>{home&&<Link className="header-note" to="/@heartgallerie">profile ↗</Link>}</UnifiedHeader>;
 }
 function Footer(){return <footer className="site-footer"><span>hrt.us.mw</span><span>♡</span></footer>}
 function Layout({children,crumbs,note}){return <><Header crumbs={crumbs} note={note}/>{children}<Footer/></>}
