@@ -228,7 +228,7 @@ function ImageCropDialog({file,field,onCancel,onApply}){
   const ctx=canvas.getContext("2d");
   if(!ctx){setError("Your browser couldn't prepare this crop.");return}
   ctx.drawImage(image,sx,sy,cropWidth,cropHeight,0,0,canvas.width,canvas.height);
-  canvas.toBlob(blob=>{if(!blob){setError("Couldn't create the cropped image.");return}onApply(new File([blob],file.name.replace(/\\.[^.]+$/,"")+(field==="avatar"?"-avatar":"-banner")+".jpg",{type:"image/jpeg",lastModified:Date.now()}))},"image/jpeg",.92);
+  canvas.toBlob(blob=>{if(!blob){setError("Couldn't create the cropped image.");return}onApply(new File([blob],file.name.replace(/\.[^.]+$/,"")+(field==="avatar"?"-avatar":"-banner")+".jpg",{type:"image/jpeg",lastModified:Date.now()}))},"image/jpeg",.92);
  }
  return <div className="image-crop-backdrop" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)onCancel()}}>
   <section className="image-crop-dialog" role="dialog" aria-modal="true" aria-labelledby="image-crop-title">
