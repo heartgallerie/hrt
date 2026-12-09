@@ -2111,3 +2111,21 @@ html, body, body *, body *::before, body *::after {
 /* Clickable @mentions in profile bios */
 .profile-bio-mention{color:#f04458;font-weight:750;text-decoration:none;transition:color .16s ease,text-decoration-color .16s ease}
 .profile-bio-mention:hover{color:#ff7183;text-decoration:underline;text-underline-offset:3px}
+
+
+/* Account dropdown refinements */
+.profile-menu-account{display:grid;gap:4px;padding:10px 11px 9px}
+.profile-menu-account>span{color:var(--muted);font-size:9px;font-weight:650;letter-spacing:.09em;text-transform:uppercase}
+.profile-menu-account>strong{color:var(--text);font-size:13px;font-weight:750;letter-spacing:-.02em;overflow-wrap:anywhere}
+.profile-menu-panel{width:244px;padding:8px}
+.profile-menu-theme{margin:3px 2px;padding:10px 9px;border:1px solid var(--line);border-radius:11px;background:var(--panel-2)}
+.profile-menu-theme>span{color:var(--soft);font-size:10px;font-weight:650}
+.profile-menu-theme .theme-switch{gap:4px;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.profile-menu-theme .theme-switch button{width:31px;height:29px;border-radius:8px;color:var(--muted);transition:background .16s ease,color .16s ease,transform .16s ease}
+.profile-menu-theme .theme-switch button:hover{background:rgba(240,68,88,.10);color:var(--text);transform:none}
+.profile-menu-theme .theme-switch button.is-active{background:var(--red);color:#fff;box-shadow:0 2px 8px rgba(220,38,38,.22)}
+.profile-menu-theme .theme-switch svg{width:15px;height:15px}
+.profile-menu-trigger img{display:block}
+.admin-owner-chip{display:flex;align-items:center;gap:7px}
+.admin-owner-chip .admin-badge-mark{width:17px;height:17px;flex:0 0 17px;filter:drop-shadow(0 1px 3px rgba(246,189,60,.3))}
+@media(max-width:600px){.profile-menu-panel{width:min(244px,calc(100vw - 32px))}}
