@@ -891,3 +891,32 @@
   color: currentColor;
   opacity: .95;
 }
+
+
+/* Emoji-only notes: use the space for the emojis, not an empty text-sized box */
+.memento-profile-page .profile-status-bubble.emoji-only {
+  width: fit-content;
+  min-width: 0;
+  padding: 8px 13px;
+}
+.memento-profile-page .profile-status-bubble.emoji-only .profile-status-content {
+  width: auto;
+  max-width: 100%;
+  align-items: center;
+}
+.memento-profile-page .profile-status-text.profile-status-emoji-only {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  font-size: 30px;
+  line-height: 1.15;
+  letter-spacing: 0;
+  text-align: center;
+  white-space: pre-wrap;
+  overflow-wrap: normal;
+}
+@media (max-width: 650px) {
+  .memento-profile-page .profile-status-text.profile-status-emoji-only {
+    font-size: 27px;
+  }
+}
