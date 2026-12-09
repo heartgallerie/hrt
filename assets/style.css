@@ -2700,3 +2700,33 @@ html, body, body *, body *::before, body *::after {
 .account-settings-footer button:hover{background:#e43d52;color:#fff}
 .account-settings-footer svg{width:15px;height:15px}
 @media(max-width:560px){.account-settings-shell{width:calc(100% - 28px);margin:35px auto 60px}.account-settings-identity{gap:10px;padding:13px}.account-settings-identity>a{font-size:9px}.account-settings-item{padding:13px}}
+
+
+/* Topbar avatar frame sizing and reliable mobile glass rendering. */
+.profile-header .profile-menu-trigger-frame{
+  width:48px!important;
+  height:48px!important;
+}
+.profile-header .profile-menu-panel{
+  background:rgba(25,20,21,.9)!important;
+  -webkit-backdrop-filter:blur(24px) saturate(160%)!important;
+  backdrop-filter:blur(24px) saturate(160%)!important;
+  isolation:isolate;
+}
+@supports (background:color-mix(in srgb,black,transparent)){
+  .profile-header .profile-menu-panel{
+    background:color-mix(in srgb,var(--panel) 76%,transparent)!important;
+  }
+}
+@media(max-width:600px){
+  .profile-header .profile-menu-panel{
+    background:rgba(25,20,21,.88)!important;
+    -webkit-backdrop-filter:blur(26px) saturate(165%)!important;
+    backdrop-filter:blur(26px) saturate(165%)!important;
+  }
+  @supports (background:color-mix(in srgb,black,transparent)){
+    .profile-header .profile-menu-panel{
+      background:color-mix(in srgb,var(--panel) 72%,transparent)!important;
+    }
+  }
+}
