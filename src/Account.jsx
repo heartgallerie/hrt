@@ -201,8 +201,37 @@ export function PublicProfilePage(){
 }
 const textFields=[["display_name","display name","text","heartgallerie"],["bio","bio","textarea","A little about you…"],["pronouns","pronouns","text","he/him"],["location","location","text","Cape Town"],["occupation","what you do","text","musician, artist…"],["socials","social links","textarea","SoundCloud | https://soundcloud.com/heartgallerie"]];
 const fileFields=[["avatar-file","avatar","profile picture"],["banner-file","banner","profile banner"],["frame-file","avatar_frame","avatar frame image"],["note-media-file","note_media","note image"]];
+function ImageCropDialog({file,field,onCancel,onApply}){
+ const [zoom,setZoom]=useState(1),[image,setImage]=useState(null),[error,setError]=useState("");
+ const imageUrl=useMemo(()=>URL.createObjectURL(file),[file]);
+ useEffect(()=>()=>URL.revokeObjectURL(imageUrl),[imageUrl]);
+ const aspect=field==="avatar"?1:3.2;
+ function apply(){
+  if(!image)return;
+  const baseWidth=Math.min(image.naturalWidth,image.naturalHeight*aspect);
+  const cropWidth=baseWidth/zoom,cropHeight=cropWidth/aspect;
+  const sx=(image.naturalWidth-cropWidth)/2,sy=(image.naturalHeight-cropHeight)/2;
+  const canvas=document.createElement("canvas");
+  canvas.width=field==="avatar"?900:1800;canvas.height=Math.round(canvas.width/aspect);
+  const ctx=canvas.getContext("2d");
+  if(!ctx){setError("Your browser couldn't prepare this crop.");return}
+  ctx.drawImage(image,sx,sy,cropWidth,cropHeight,0,0,canvas.width,canvas.height);
+  canvas.toBlob(blob=>{if(!blob){setError("Couldn't create the cropped image.");return}onApply(new File([blob],file.name.replace(/\\.[^.]+$/,"")+(field==="avatar"?"-avatar":"-banner")+".jpg",{type:"image/jpeg",lastModified:Date.now()}))},"image/jpeg",.92);
+ }
+ return <div className="image-crop-backdrop" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)onCancel()}}>
+  <section className="image-crop-dialog" role="dialog" aria-modal="true" aria-labelledby="image-crop-title">
+   <header><div><span>IMAGE POSITION</span><h2 id="image-crop-title">crop {field==="avatar"?"profile picture":"banner"}</h2></div><button type="button" onClick={onCancel} aria-label="Close cropper">×</button></header>
+   <p className="image-crop-hint">Adjust the zoom to choose exactly what will appear on your profile.</p>
+   <div className={"image-crop-frame "+(field==="avatar"?"is-avatar":"is-banner")}><img src={imageUrl} alt="Crop preview" style={{transform:`scale(${zoom})`}} onLoad={e=>setImage(e.currentTarget)}/></div>
+   <label className="image-crop-zoom">zoom <input type="range" min="1" max="3" step=".01" value={zoom} onChange={e=>setZoom(Number(e.target.value))}/><span>{zoom.toFixed(1)}×</span></label>
+   {error&&<p className="image-crop-error">{error}</p>}
+   <footer><button type="button" className="image-crop-cancel" onClick={onCancel}>cancel</button><button type="button" className="profile-primary-button" disabled={!image} onClick={apply}>use this crop</button></footer>
+  </section>
+ </div>
+}
+
 export function SettingsPage(){
- const navigate=useNavigate(),[profile,setProfile]=useState(defaults),[accountUsername,setAccountUsername]=useState("heartgallerie"),[files,setFiles]=useState({}),[previews,setPreviews]=useState({}),[message,setMessage]=useState(""),[busy,setBusy]=useState(false),[frameSearch,setFrameSearch]=useState("");
+ const navigate=useNavigate(),[profile,setProfile]=useState(defaults),[accountUsername,setAccountUsername]=useState(""),[files,setFiles]=useState({}),[previews,setPreviews]=useState({}),[message,setMessage]=useState(""),[busy,setBusy]=useState(false),[frameSearch,setFrameSearch]=useState(""),[cropRequest,setCropRequest]=useState(null);
  const savedAvatar=useImage(profile.avatar),savedBanner=useImage(profile.banner),savedFrame=useImage(profile.avatar_frame),savedNoteMedia=useImage(profile.note_media);
  useEffect(()=>{let active=true;if(!isLoggedIn()){navigate("/login/?next=/settings/profile/",{replace:true});return}fetch(API_BASE + "/api/auth/me",{credentials:"include",cache:"no-store"}).then(async response=>{const data=await response.json();if(!response.ok||!data.account)throw new Error("Please log in again.");if(active){setProfile(data.account.profile);setAccountUsername(data.account.username)}}).catch(()=>{localStorage.removeItem(SESSION_KEY);if(active)navigate("/login/?next=/settings/profile/",{replace:true})});return()=>{active=false}},[navigate]);
  useEffect(()=>()=>Object.values(previews).forEach(URL.revokeObjectURL),[previews]);
