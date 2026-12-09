@@ -846,7 +846,7 @@
 .memento-profile-page .profile-avatar-stack > .profile-status-bubble {
   left: 50% !important;
   right: auto !important;
-  min-width: 150px;
+  min-width: 0;
   width: max-content;
   max-width: min(320px, calc(100vw - 32px));
   margin-left: 0 !important;
@@ -860,7 +860,7 @@
 @media (max-width: 650px) {
   .memento-profile-page .profile-avatar-stack > .profile-status-bubble {
     left: 50% !important;
-    min-width: min(150px, calc(100vw - 32px));
+    min-width: 0;
     max-width: calc(100vw - 32px);
   }
 }
@@ -926,4 +926,16 @@
     font-size: 24px;
     max-width: calc(100vw - 64px);
   }
+}
+
+
+/* Center short and long text notes without forcing a minimum-width bubble */
+.memento-profile-page .profile-avatar-stack > .profile-status-bubble:not(.has-media) .profile-status-content {
+  align-items: center;
+  width: max-content;
+  min-width: 0;
+  max-width: 100%;
+}
+.memento-profile-page .profile-avatar-stack > .profile-status-bubble:not(.has-media) .profile-status-text {
+  text-align: center;
 }
