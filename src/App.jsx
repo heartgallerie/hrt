@@ -7,7 +7,7 @@ import { FilePage, FileReceiverPage } from "./FilePages.jsx";
 import { ConverterPage } from "./ConverterPage.jsx";
 
 function Header({crumbs=[],note,home=false}) {
-  return <UnifiedHeader crumbs={crumbs} home={home} note={note}>{home&&<Link className="header-note" to="/@heartgallerie">profile ↗</Link>}</UnifiedHeader>;
+  return <UnifiedHeader crumbs={crumbs} home={home} note={note}/>;
 }
 function Footer(){return <footer className="site-footer"><span>hrt.us.mw</span><span>♡</span></footer>}
 function Layout({children,crumbs,note}){return <><Header crumbs={crumbs} note={note}/>{children}<Footer/></>}
