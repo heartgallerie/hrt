@@ -214,9 +214,7 @@ export function SettingsPage(){
       </AccountHeader>
       <main className="settings-shell">
         <div className="settings-heading">
-          <p className="profile-eyebrow">your space</p>
           <h1>edit profile</h1>
-          <p>Make this little corner feel like yours.</p>
         </div>
         <form className="profile-editor" onSubmit={submit}>
           <section className="editor-section editor-preview-section">
@@ -311,7 +309,7 @@ export function SettingsPage(){
             <div className="editor-section-heading"><span>04</span><div><h2>elsewhere & extras</h2><p>Links and little facts for visitors to discover.</p></div></div>
             {textFields.slice(5).map(([field,label,type,placeholder])=><label key={field}>{label}<small>{field==="socials"?"One per line: label | full URL":"One per line: label | answer"}</small><textarea rows="4" value={profile[field]||""} placeholder={placeholder} onChange={e=>change(field,e.target.value)}/></label>)}
           </section>
-          <div className="editor-save-row"><p className="form-message" role="status">{message}</p><button className="profile-primary-button" type="submit" disabled={busy}>save changes <span>↗</span></button></div>
+          <div className="editor-save-row"><p className="form-message" role="status">{message}</p><button className="profile-primary-button" type="submit" disabled={busy}>save changes</button></div>
         </form>
       </main>
       <AccountFooter/>
