@@ -81,7 +81,7 @@ function AdminDashboard(){
   catch(err){setActionMessage(err.message||"Couldn't reset password.");setModalMessage(err.message||"Couldn't reset password.");}
   finally{setAccountBusy(false)}
  }
- function openManage(account){setSelectedAccount(account);setDraftUsername(account.username||"");setModalMessage("");setOpenMenu(null);}
+ function openManage(account){setSelectedAccount(account);setDraftUsername(account.username||"");setModalMessage("");setResetCredential(null);setOpenMenu(null);}
  async function userAction(action,extra={}){
   if(!selectedAccount)return null;
   setAccountBusy(true);setModalMessage("");
