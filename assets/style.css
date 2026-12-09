@@ -2076,3 +2076,8 @@ html, body, body *, body *::before, body *::after {
   .profile-menu-trigger{width:35px;height:35px;border-radius:11px}
   .profile-menu-panel{right:0;width:min(230px,calc(100vw - 32px))}
 }
+
+.admin-brand-heart{
+  display:block;width:13px;height:13px;flex:none;margin:2px 0 0 2px;
+  fill:var(--ad-red);stroke:var(--ad-red);
+}
