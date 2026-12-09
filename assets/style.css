@@ -2437,6 +2437,7 @@ html, body, body *, body *::before, body *::after {
   height:1px!important;
   min-height:1px!important;
   margin:3px 2px 8px!important;
+  background:none!important;
 }
 .profile-header .profile-menu-panel .profile-menu-links{
   display:grid!important;
