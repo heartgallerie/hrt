@@ -136,7 +136,7 @@
 .memento-profile-page .profile-status-bubble:before,.memento-profile-page .profile-status-bubble:after { content:""; position:absolute; border-radius:50%; background:color-mix(in srgb,var(--note-bubble-color) 78%,transparent); border:1px solid color-mix(in srgb,var(--note-bubble-color) 72%,#000 28%); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); }
 .memento-profile-page .profile-status-bubble:before { width:10px; height:10px; bottom:-8px; left:22px; }
 .memento-profile-page .profile-status-bubble:after { width:6px; height:6px; bottom:-16px; left:13px; }
-.memento-profile-page .profile-status-bubble img { display:block; width:100%; max-width:100%; max-height:180px; object-fit:contain; border-radius:9px; background:var(--panel-2); }
+.memento-profile-page .profile-status-bubble img { display:block; width:auto; max-width:140px; max-height:80px; object-fit:contain; border-radius:9px; background:transparent; }
 @keyframes profile-status-pop { from {opacity:0;transform:translateX(-50%) scale(.84)} to {opacity:1;transform:translateX(-50%) scale(1)} }
 .memento-profile-page .profile-heading-actions { position:absolute; top:66px; right:24px; z-index:5; display:flex; align-items:flex-start; gap:8px; }
 .memento-profile-page .profile-heading-actions .profile-edit-button { margin-top:0; }
