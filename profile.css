@@ -712,3 +712,16 @@
   object-fit: contain;
   background: transparent;
 }
+
+/* Note image picker and existing-image preview */
+.note-image-editor{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.note-image-editor-heading{display:flex;flex-direction:column;gap:3px}
+.note-image-editor-heading strong{font-size:13px;font-weight:600;color:var(--text)}
+.note-image-editor-heading small,.note-image-current span{font-size:11px;color:var(--soft)}
+.note-image-current{display:flex;align-items:center;gap:13px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--panel-2);min-width:0}
+.note-image-current img{display:block;width:76px;height:64px;flex:0 0 76px;object-fit:contain;border-radius:8px;background:transparent}
+.note-image-current>div{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0}
+.note-image-remove{border:0;padding:0;background:transparent;color:#ef7183;font:600 11px var(--sans);cursor:pointer}
+.note-image-choose{position:relative;display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;padding:9px 13px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--text);font:600 11px var(--sans);cursor:pointer}
+.note-image-choose input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.note-image-empty{margin:0;padding:12px;border:1px dashed var(--line);border-radius:10px;color:var(--soft);font-size:11px}
