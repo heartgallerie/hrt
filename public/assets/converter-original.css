@@ -1677,3 +1677,123 @@ html, body, body *, body *::before, body *::after {
     border-radius:50% !important;
   }
 }
+
+
+/* Match the shared hrt topbar styling on the standalone converter page. */
+.converter-page .site-header.profile-header {
+  width:min(1120px,calc(100% - 56px));
+  height:76px;
+  min-height:76px;
+  gap:20px;
+}
+.converter-page .profile-header .wordmark {
+  display:inline-flex;
+  align-items:center;
+  color:var(--text);
+  font-size:27px;
+  font-weight:800;
+  letter-spacing:-2px;
+  line-height:1;
+}
+.converter-page .profile-header .wordmark-heart {
+  width:13px;
+  height:13px;
+  margin:1px 0 0 4px;
+}
+.converter-page .profile-header .converter-nav-left {
+  gap:20px;
+}
+.converter-page .profile-header .header-breadcrumb {
+  gap:9px;
+  font-size:10px;
+  line-height:1.4;
+}
+.converter-page .profile-header-actions {
+  position:relative;
+  flex:none;
+  gap:14px;
+}
+.converter-page .profile-header .converter-account-controls {
+  gap:9px;
+}
+.converter-page .profile-header .header-theme-control {
+  min-height:38px;
+  padding:3px 5px 3px 9px;
+  gap:4px;
+  border-radius:12px;
+  background:var(--panel);
+}
+.converter-page .profile-header .header-theme-control>button {
+  width:29px;
+  height:29px;
+  border-radius:8px;
+}
+.converter-page .profile-header .header-theme-control>button svg {
+  width:15px;
+  height:15px;
+}
+.converter-page .profile-header .profile-menu-trigger {
+  width:38px;
+  height:38px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--panel);
+  color:var(--soft);
+  transition:border-color .18s,background .18s,color .18s;
+}
+.converter-page .profile-header .profile-menu-trigger:hover,
+.converter-page .profile-header .profile-menu-trigger[aria-expanded="true"] {
+  border-color:rgba(240,68,88,.55);
+  background:var(--panel-2);
+  color:var(--text);
+}
+.converter-page .profile-header .profile-menu-trigger-avatar {
+  width:32px;
+  height:32px;
+  border-radius:50%;
+}
+.converter-page .profile-header .profile-menu-trigger-avatar img {
+  border-radius:50%;
+}
+.converter-page .profile-header .profile-menu-panel {
+  width:264px;
+  min-height:0;
+  padding:10px;
+  border-radius:16px;
+  background:var(--panel);
+  -webkit-backdrop-filter:blur(30px) saturate(165%);
+  backdrop-filter:blur(30px) saturate(165%);
+}
+@media(max-width:700px) {
+  .converter-page .site-header.profile-header {
+    width:calc(100% - 36px);
+    height:68px;
+    min-height:68px;
+    gap:10px;
+  }
+  .converter-page .profile-header .converter-nav-left { gap:10px; }
+  .converter-page .profile-header .header-breadcrumb { gap:6px;font-size:8px; }
+  .converter-page .profile-header-actions { gap:8px; }
+  .converter-page .profile-header .header-theme-control {
+    min-height:35px;
+    padding:2px 4px 2px 7px;
+    gap:2px;
+  }
+  .converter-page .profile-header .header-theme-control>button {
+    width:26px;
+    height:27px;
+  }
+}
+@media(max-width:460px) {
+  .converter-page .site-header.profile-header {
+    width:calc(100% - 28px);
+    height:64px;
+    min-height:64px;
+  }
+  .converter-page .profile-header .header-breadcrumb { font-size:7px;gap:5px; }
+  .converter-page .profile-header .wordmark { font-size:22px; }
+  .converter-page .profile-header .profile-menu-trigger {
+    width:38px;
+    height:38px;
+  }
+}
