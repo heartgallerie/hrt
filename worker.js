@@ -4,7 +4,7 @@ const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const PROFILE_USERNAME = "heartgallerie";
 const FRONTEND_ORIGIN = "https://hrt.us.mw";
 
-const USERNAME_RE = /^[a-z0-9_]{3,24}$/;
+const USERNAME_RE = /^[a-z0-9_]{1,24}$/;
 const SESSION_DAYS = 30;
 const PROFILE_DEFAULTS = {
   display_name: "heartgallerie", bio: "a little corner of the internet ♡",
@@ -94,7 +94,7 @@ async function handleAccountApi(request, env, path) {
     if (!admin || admin.role !== "owner") return json({ error: "Administrator access required." }, 403);
     const body = await readJson(request);
     const username = String(body?.username || "").trim().toLowerCase();
-    if (!USERNAME_RE.test(username)) return json({ error: "Use 3–24 lowercase letters, numbers or underscores." }, 400);
+    if (!USERNAME_RE.test(username)) return json({ error: "Use 1–24 lowercase letters, numbers or underscores." }, 400);
     const now = new Date().toISOString();
     const id = crypto.randomUUID();
     const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$";
@@ -297,7 +297,7 @@ async function handleAccountApi(request, env, path) {
     const password = String(body?.password || "");
     const displayName = String(body?.display_name || username).trim().slice(0, 80);
     if (!USERNAME_RE.test(username) || !displayName || password.length < 12 || password.length > 128) {
-      return json({ error: "Use a 3–24 character username (letters, numbers, underscores), a display name, and a password of 12–128 characters." }, 400);
+      return json({ error: "Use a 1–24 character username (letters, numbers, underscores), a display name, and a password of 12–128 characters." }, 400);
     }
     const salt = b64url(crypto.getRandomValues(new Uint8Array(16)));
     const now = new Date().toISOString();
