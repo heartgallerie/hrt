@@ -218,10 +218,12 @@ function ImageCropDialog({file,field,onCancel,onApply}){
   const excessX=Math.max(0,image.naturalWidth-crop.width),excessY=Math.max(0,image.naturalHeight-crop.height);
   const dx=(e.clientX-drag.current.x)*crop.width/Math.max(1,drag.current.frame.clientWidth);
   const dy=(e.clientY-drag.current.y)*crop.height/Math.max(1,drag.current.frame.clientHeight);
-  setPosition({
+  const next={
    x:Math.max(0,Math.min(1,drag.current.position.x-dx/Math.max(1,excessX))),
    y:Math.max(0,Math.min(1,drag.current.position.y-dy/Math.max(1,excessY)))
-  });
+  };
+  drag.current={...drag.current,x:e.clientX,y:e.clientY,position:next};
+  setPosition(next);
  }
  function apply(){
   if(!image)return;
@@ -239,7 +241,8 @@ function ImageCropDialog({file,field,onCancel,onApply}){
    <header><div><span>IMAGE POSITION</span><h2 id="image-crop-title">crop {field==="avatar"?"profile picture":"banner"}</h2></div><button type="button" onClick={onCancel} aria-label="Close cropper">×</button></header>
    <p className="image-crop-hint">Drag to reposition. Pinch or use the slider to zoom.</p>
    <div className={"image-crop-frame "+(field==="avatar"?"is-avatar":"is-banner")} onPointerDown={e=>{if(!image)return;e.preventDefault();e.currentTarget.setPointerCapture(e.pointerId);drag.current={x:e.clientX,y:e.clientY,position:{...position},frame:e.currentTarget}}} onPointerMove={moveImage} onPointerUp={e=>{drag.current=null;if(e.currentTarget.hasPointerCapture(e.pointerId))e.currentTarget.releasePointerCapture(e.pointerId)}} onPointerCancel={()=>{drag.current=null}} onLostPointerCapture={()=>{drag.current=null}}>
-    <img src={imageUrl} alt="Crop preview" draggable="false" style={{objectPosition:`${position.x*100}% ${position.y*100}%`,transform:`scale(${zoom})`}} onLoad={e=>setImage(e.currentTarget)}/>
+    {image&&(()=>{const crop=cropDimensions(),scaleX=image.naturalWidth/crop.width,scaleY=image.naturalHeight/crop.height;return <img src={imageUrl} alt="Crop preview" draggable="false" style={{width:`${scaleX*100}%`,height:`${scaleY*100}%`,left:`${-position.x*(scaleX-1)*100}%`,top:`${-position.y*(scaleY-1)*100}%`}}/>})()}
+    {!image&&<img src={imageUrl} alt="Crop preview" draggable="false" onLoad={e=>setImage(e.currentTarget)}/>}
    </div>
    <label className="image-crop-zoom">zoom <input type="range" min="1" max="3" step=".01" value={zoom} onChange={e=>setZoom(Number(e.target.value))}/><span>{zoom.toFixed(1)}×</span></label>
    {error&&<p className="image-crop-error">{error}</p>}
