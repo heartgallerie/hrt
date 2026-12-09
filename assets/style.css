@@ -2806,3 +2806,23 @@ html, body, body *, body *::before, body *::after {
   .profile-header .header-theme-control{min-height:33px!important;padding:2px!important;gap:2px!important}
   .profile-header .header-theme-control>button{width:27px!important;height:27px!important}
 }
+
+/* Profile image lightbox and admin moderation controls */
+.profile-avatar-open{border:0;padding:0;background:transparent;color:inherit;cursor:zoom-in;font:inherit}.profile-avatar-open:disabled{cursor:default}
+.profile-avatar-lightbox{position:fixed;inset:0;z-index:10000;background:rgba(5,3,5,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);display:flex;align-items:center;justify-content:center;padding:28px}
+.profile-avatar-lightbox img{display:block;max-width:min(82vw,620px);max-height:82vh;object-fit:contain;border-radius:18px;box-shadow:0 18px 70px #0008}
+.profile-avatar-lightbox-close{position:absolute;top:20px;right:22px;width:42px;height:42px;border:1px solid #ffffff30;border-radius:50%;background:#ffffff12;color:white;font-size:27px;cursor:pointer}
+.admin-user-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0 12px}
+.admin-user-tabs button{border:1px solid var(--border-color,rgba(255,255,255,.1));background:transparent;color:var(--text-muted);padding:9px 12px;border-radius:10px;font:inherit;font-size:12px;cursor:pointer}
+.admin-user-tabs button.active{background:rgba(240,68,88,.12);border-color:rgba(240,68,88,.4);color:var(--text-primary)}
+.admin-user-tabs button span{margin-left:7px;opacity:.65}
+.admin-maintenance-card,.admin-blocked-usernames{margin-top:14px}
+.admin-maintenance-card>div{display:flex;align-items:flex-start;gap:14px}
+.admin-maintenance-card>button,.admin-blocked-add button{border:0;border-radius:10px;padding:10px 14px;background:#f04458;color:white;font:inherit;font-size:12px;cursor:pointer}
+.admin-maintenance-on{color:#f04458!important}.admin-maintenance-off{color:var(--text-muted)}
+.admin-blocked-add{display:flex;align-items:center;gap:8px;margin-top:14px}.admin-blocked-add span{color:var(--text-muted)}
+.admin-blocked-add input,.admin-note-input{min-width:0;flex:1;border:1px solid var(--border-color,rgba(255,255,255,.12));border-radius:10px;padding:11px 12px;background:var(--surface-2,rgba(255,255,255,.04));color:var(--text-primary);font:inherit}
+.admin-blocked-list{display:grid;gap:7px;margin-top:12px}.admin-blocked-list>div{display:flex;justify-content:space-between;align-items:center;padding:9px 11px;border-radius:9px;background:var(--surface-2,rgba(255,255,255,.04));font-size:12px}
+.admin-blocked-list button{border:0;background:transparent;color:#f07887;cursor:pointer;font:inherit}
+.admin-note-input{display:block;width:100%;resize:vertical;margin:10px 0;font-size:13px;line-height:1.5}
+.admin-generate-invite{border:0;border-radius:9px;padding:10px 14px;background:#f04458;color:#fff;font:inherit;font-size:12px;cursor:pointer}
