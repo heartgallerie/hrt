@@ -140,3 +140,6 @@
 .stash-song-card .stash-folder-menu a{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:35px;padding:0 10px;border-radius:8px;color:var(--text);font-size:11px;text-decoration:none}
 .stash-song-card .stash-folder-menu a:hover{background:var(--panel-2)}
 @media(max-width:600px){.stash-song-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:19px 12px}.stash-song-cover-wrap{border-radius:15px}.stash-song-card .stash-grid-play{right:9px;bottom:9px}}
+
+/* Subtle molded plastic hub ring around the CD's open centre. */
+.stash-song-disc:after{content:"";position:absolute;inset:35%;border:1px solid rgba(105,115,128,.48);border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.34),inset 0 0 0 1px rgba(255,255,255,.45)}
