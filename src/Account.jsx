@@ -97,7 +97,38 @@ function ProfileSkeleton(){
   </div>
  </section>
 }
-export function UnifiedHeader({label,crumbs=[],home=false,note,children}){return <header className="site-header converter-header profile-header"><div className="converter-nav-left"><Link className="wordmark" to="/" aria-label="hrt home">hrt<svg className="wordmark-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></Link><nav className="breadcrumb header-breadcrumb">{home?<span>h<span className="home-heart">♡</span>me</span>:<><Link to="/">home</Link>{crumbs.map((c,i)=><span className="crumb-part" key={i}><span className="slash">/</span>{c.to?<Link to={c.to}>{c.label}</Link>:c.label}</span>)}{label&&!crumbs.length&&<span className="crumb-part"><span className="slash">/</span>{label}</span>}</>}</nav></div><div className="profile-header-actions">{note&&<span className="header-note">{note}</span>}{children}<ProfileDropdown/></div></header>}
+export function UnifiedHeader({label,crumbs=[],home=false,note,children}){
+ const [sidebarOpen,setSidebarOpen]=useState(false);
+ const location=useLocation();
+ useEffect(()=>{setSidebarOpen(false)},[location.pathname]);
+ useEffect(()=>{if(!sidebarOpen)return;function close(e){if(e.key==="Escape")setSidebarOpen(false)}window.addEventListener("keydown",close);document.body.classList.add("site-sidebar-open");return()=>{window.removeEventListener("keydown",close);document.body.classList.remove("site-sidebar-open")}},[sidebarOpen]);
+ return <header className="site-header converter-header profile-header"><div className="converter-nav-left">
+  <button type="button" className="site-sidebar-trigger" aria-label="Open navigation" aria-expanded={sidebarOpen} onClick={()=>setSidebarOpen(true)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <Link className="wordmark" to="/" aria-label="hrt home">hrt<svg className="wordmark-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></Link>
+  <nav className="breadcrumb header-breadcrumb">{home?<span>h<span className="home-heart">♡</span>me</span>:<><Link to="/">home</Link>{crumbs.map((c,i)=><span className="crumb-part" key={i}><span className="slash">/</span>{c.to?<Link to={c.to}>{c.label}</Link>:c.label}</span>)}{label&&!crumbs.length&&<span className="crumb-part"><span className="slash">/</span>{label}</span>}</>}</nav>
+ </div><div className="profile-header-actions">{note&&<span className="header-note">{note}</span>}{children}<ProfileDropdown/></div>
+ {sidebarOpen&&<><button type="button" className="site-sidebar-backdrop" aria-label="Close navigation" onClick={()=>setSidebarOpen(false)}/><aside className="site-sidebar" role="dialog" aria-modal="true" aria-label="Site navigation">
+  <div className="site-sidebar-heading"><div><span className="site-sidebar-eyebrow">YOUR CORNER OF THE INTERNET</span><strong>navigate <span>♡</span></strong></div><button type="button" className="site-sidebar-close" aria-label="Close navigation" onClick={()=>setSidebarOpen(false)}>×</button></div>
+  <nav className="site-sidebar-links">
+   <span className="site-sidebar-label">MAIN</span>
+   <Link to="/" onClick={()=>setSidebarOpen(false)}><span className="site-sidebar-icon">⌂</span><span>Home</span></Link>
+   <Link to="/explore/" onClick={()=>setSidebarOpen(false)}><span className="site-sidebar-icon">⌘</span><span>Explore</span></Link>
+   <span className="site-sidebar-label">DISCOVER</span>
+   <Link to="/tools/" onClick={()=>setSidebarOpen(false)}><span className="site-sidebar-icon">✳</span><span>Tools</span></Link>
+   <Link to="/music/" onClick={()=>setSidebarOpen(false)}><span className="site-sidebar-icon">♫</span><span>Music</span></Link>
+   <Link to="/socials/" onClick={()=>setSidebarOpen(false)}><span className="site-sidebar-icon">↗</span><span>Socials</span></Link>
+   <Link to="/status/" onClick={()=>setSidebarOpen(false)}><span className="site-sidebar-icon">◌</span><span>Status</span></Link>
+   <span className="site-sidebar-label">TOOLS</span>
+   <Link to="/convert/" onClick={()=>setSidebarOpen(false)}><span className="site-sidebar-icon">♫</span><span>heart converter</span><small>audio</small></Link>
+   <Link to="/go/" onClick={()=>setSidebarOpen(false)}><span className="site-sidebar-icon">↗</span><span>heart go</span><small>links</small></Link>
+   <Link to="/file/" onClick={()=>setSidebarOpen(false)}><span className="site-sidebar-icon">↥</span><span>file share</span><small>files</small></Link>
+   <span className="site-sidebar-label">ACCOUNT</span>
+   {isLoggedIn()?<><Link to="/settings/" onClick={()=>setSidebarOpen(false)}><span className="site-sidebar-icon">⚙</span><span>Settings</span></Link></>:<Link to="/login/" onClick={()=>setSidebarOpen(false)}><span className="site-sidebar-icon">↪</span><span>Sign in</span></Link>}
+  </nav>
+  <div className="site-sidebar-footer"><span>hrt.us.mw</span><span>made with ♡</span></div>
+ </aside></>}
+ </header>
+}
 function AccountHeader({label,children}){return <UnifiedHeader label={label}>{children}</UnifiedHeader>}
 function AccountFooter(){return <footer className="site-footer profile-footer"><span>made with ♡ on hrt</span><span>© hrt</span></footer>}
 
