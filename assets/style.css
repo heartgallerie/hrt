@@ -2831,3 +2831,22 @@ html, body, body *, body *::before, body *::after {
 .profile-avatar-open{appearance:none;-webkit-appearance:none;display:block;text-align:inherit}
 .admin-maintenance-card{justify-content:space-between;align-items:center;gap:18px}.admin-blocked-usernames{display:block}
 @media(max-width:640px){.admin-maintenance-card{align-items:stretch;flex-direction:column}.admin-maintenance-card>button{width:100%}.profile-avatar-lightbox{padding:18px}.profile-avatar-lightbox img{max-width:92vw;max-height:78vh}}
+
+
+/* Public profile contact popup */
+.profile-contact-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:0 13px;border:1px solid rgba(240,68,88,.28);border-radius:10px;background:rgba(240,68,88,.1);color:var(--red-bright,#f06b80);font:inherit;font-size:11px;font-weight:700;text-decoration:none;cursor:pointer;transition:background .16s ease,border-color .16s ease,transform .16s ease}
+.profile-contact-button:hover{background:rgba(240,68,88,.17);border-color:rgba(240,68,88,.48);transform:translateY(-1px)}
+.profile-contact-button svg{width:15px;height:15px}
+.profile-contact-backdrop{position:fixed;inset:0;z-index:10001;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(7,4,6,.68);backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px)}
+.profile-contact-modal{position:relative;width:min(420px,100%);max-height:min(80vh,620px);overflow:auto;padding:27px;border:1px solid var(--line,rgba(255,255,255,.12));border-radius:19px;background:var(--panel,#191516);color:var(--text,#f4e9ed);box-shadow:0 24px 80px rgba(0,0,0,.42);animation:profile-contact-in .18s ease-out}
+@keyframes profile-contact-in{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.profile-contact-close{position:absolute;top:13px;right:14px;width:32px;height:32px;border:1px solid var(--line);border-radius:50%;background:var(--panel-2,rgba(255,255,255,.05));color:var(--muted);font-size:21px;line-height:1;cursor:pointer}
+.profile-contact-eyebrow{margin:0 0 8px;color:var(--red-bright,#f06b80);font-size:9px;font-weight:800;letter-spacing:.17em}
+.profile-contact-modal h2{margin:0;color:var(--text);font-size:clamp(20px,5vw,25px);letter-spacing:-.045em}
+.profile-contact-description{margin:8px 0 20px;color:var(--muted);font-size:12px;line-height:1.6}
+.profile-contact-links{display:grid;gap:8px}
+.profile-contact-link{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:45px;padding:0 13px;border:1px solid var(--line);border-radius:11px;background:var(--panel-2,rgba(255,255,255,.035));color:var(--text);font-size:12px;font-weight:650;text-decoration:none;transition:border-color .15s ease,background .15s ease}
+.profile-contact-link:hover{border-color:rgba(240,68,88,.4);background:rgba(240,68,88,.08)}
+.profile-contact-link span:last-child{color:var(--red-bright,#f06b80);font-size:15px}
+.profile-contact-empty{margin:0;padding:15px;border:1px dashed var(--line);border-radius:11px;color:var(--muted);font-size:12px;text-align:center}
+@media(max-width:480px){.profile-contact-modal{padding:24px 19px;border-radius:16px}}
