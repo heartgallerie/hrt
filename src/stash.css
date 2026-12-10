@@ -559,18 +559,16 @@
 .stash-fullscreen-wave .stash-player-wave-bars{gap:1.5px}
 .stash-fullscreen-wave .stash-player-wave-bars i{max-width:3px;min-width:1px;flex:1 1 0}
 .stash-fullscreen-details{
-  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px 0;
-  padding:13px 8px;border-top:1px solid rgba(255,255,255,.13);
-  border-bottom:1px solid rgba(255,255,255,.13);
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px 15px;
+  padding:0;border:0;
 }
 .stash-fullscreen-details>span{
-  min-width:20%;display:flex;flex-direction:column;align-items:center;gap:4px;
-  padding:0 12px;text-align:center;
+  min-width:0;display:inline-flex;align-items:center;padding:0;
+  color:rgba(255,255,255,.64);font-size:11px;font-weight:550;
+  font-variant-numeric:tabular-nums;white-space:nowrap;
 }
-.stash-fullscreen-details>span+span{border-left:1px solid rgba(255,255,255,.14)}
-.stash-fullscreen-details b{font-size:13px;font-weight:750;color:rgba(255,255,255,.92);white-space:nowrap}
-.stash-fullscreen-details small{font-size:9px;font-weight:650;letter-spacing:.1em;color:rgba(255,255,255,.48)}
-.stash-fullscreen-details .stash-lossless-label b{color:#b8f2d1}
+.stash-fullscreen-details>span+span{border:0}
+.stash-fullscreen-details .stash-lossless-label{color:rgba(184,242,209,.82)}
 .stash-fullscreen-volume{gap:12px}
 .stash-fullscreen-volume input{height:6px;width:min(220px,42vw)}
 .stash-fullscreen-volume input::-webkit-slider-runnable-track{height:6px}
@@ -588,3 +586,9 @@
  .stash-fullscreen-details>span:nth-child(4){border-left:0}
 }
 @media(prefers-reduced-motion:reduce){.stash-fullscreen-player:before{animation:none}}
+
+
+/* Compact, label-free fullscreen metadata on every screen size. */
+.stash-fullscreen-details{gap:7px 15px!important;padding:0!important;border:0!important}
+.stash-fullscreen-details>span{min-width:0!important;padding:0!important;border:0!important;font-size:11px!important;font-weight:550!important}
+.stash-fullscreen-details>span:nth-child(4){border:0!important}
