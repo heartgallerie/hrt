@@ -2960,3 +2960,13 @@ html, body, body *, body *::before, body *::after {
 .site-sidebar-icon{width:21px;font-size:16px}
 .site-sidebar-footer{padding:13px 3px 2px;font-size:8px}
 @media(max-width:600px){.site-sidebar{padding:21px 16px 16px}.site-sidebar-heading{padding-bottom:17px}}
+
+
+/* Sidebar wordmark matches the main hrt logo. */
+.site-sidebar-brand{gap:12px}
+.site-sidebar-brand-mark{display:none!important}
+.site-sidebar-wordmark{display:inline-flex;align-items:center;gap:2px;color:var(--text);font-size:25px;font-weight:850;letter-spacing:-.09em;line-height:1;text-decoration:none}
+.site-sidebar-wordmark svg{width:13px;height:13px;margin-left:1px;fill:var(--red-bright,var(--red));stroke:none}
+.site-sidebar-brand>strong{padding-left:12px}
+.site-sidebar{width:min(300px,calc(100vw - 28px))}
+@media(max-width:600px){.site-sidebar{width:min(300px,calc(100vw - 20px))}}
