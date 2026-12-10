@@ -245,3 +245,34 @@
 .stash-player-volume-pop input{width:88px;height:4px;margin:0;accent-color:#fff;transform:rotate(-90deg);cursor:pointer}
 @media(max-width:850px){.stash-now-playing{grid-template-columns:minmax(150px,190px) minmax(180px,1fr) 75px auto;gap:12px;padding-inline:10px}.stash-player-actions{gap:2px}.stash-player-left .stash-now-playing-art{width:52px;height:52px}.stash-player-controls{gap:11px}}
 @media(max-width:640px){.stash-now-playing{bottom:10px;width:calc(100vw - 20px);min-height:0;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:8px 10px;padding:10px 12px;border-radius:19px}.stash-player-left{grid-column:1;grid-row:1}.stash-player-left .stash-now-playing-art{width:43px;height:43px}.stash-player-left .stash-now-playing-info strong{font-size:11px}.stash-player-left .stash-now-playing-info small{font-size:9px}.stash-player-center{grid-column:1 / -1;grid-row:2;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:13px}.stash-player-controls{gap:8px}.stash-player-controls button{width:25px;height:25px}.stash-player-controls .stash-player-main-play{width:28px;height:28px}.stash-player-waveform{height:22px}.stash-player-time{grid-column:2;grid-row:1;justify-self:end;font-size:9px}.stash-player-actions{grid-column:2;grid-row:1;justify-content:flex-end;gap:1px}.stash-player-actions .stash-player-icon{width:25px;height:25px}.stash-player-actions .stash-player-menu-wrap,.stash-player-actions>button[aria-label="Toggle repeat"],.stash-player-actions>button[aria-label="Toggle shuffle"]{display:none}.stash-player-volume-pop{height:96px}.stash-player-volume-pop input{width:76px}}
+
+/* Player refinement: waveform above transport, stacked track identity, fluid lava-lamp glass. */
+.stash-now-playing{width:min(1120px,calc(100vw - 40px));min-height:94px;grid-template-columns:minmax(185px,235px) minmax(250px,1fr) 90px auto;gap:22px;padding:11px 19px 11px 13px;border-radius:999px}
+.stash-now-playing:before{z-index:0;inset:-85%;background-image:radial-gradient(ellipse at 18% 35%,rgba(248,65,93,.9) 0%,transparent 38%),radial-gradient(ellipse at 78% 25%,rgba(150,78,220,.82) 0%,transparent 40%),radial-gradient(ellipse at 72% 82%,rgba(246,132,74,.8) 0%,transparent 38%),radial-gradient(ellipse at 30% 78%,rgba(65,132,198,.72) 0%,transparent 42%),linear-gradient(120deg,#a63e60,#493c88,#bd634d);background-size:180% 180%,190% 190%,180% 180%,200% 200%,250% 250%;background-position:0% 15%,100% 0%,100% 100%,0% 100%,0% 50%;filter:blur(48px) saturate(1.8);opacity:.94;transform:scale(1.15);animation:stash-lava-flow 15s ease-in-out infinite alternate}
+.stash-now-playing:after{z-index:1;border-radius:inherit;background:linear-gradient(110deg,rgba(18,14,21,.16),rgba(255,255,255,.035) 48%,rgba(0,0,0,.19))}
+@keyframes stash-lava-flow{0%{transform:translate3d(-4%,2%,0) rotate(-7deg) scale(1.12);background-position:0% 15%,100% 0%,100% 100%,0% 100%,0% 50%}35%{transform:translate3d(3%,-3%,0) rotate(5deg) scale(1.22);background-position:80% 85%,15% 70%,10% 10%,90% 15%,100% 40%}70%{transform:translate3d(-2%,4%,0) rotate(-3deg) scale(1.18);background-position:35% 100%,75% 5%,85% 75%,20% 10%,30% 100%}100%{transform:translate3d(4%,-1%,0) rotate(7deg) scale(1.25);background-position:100% 25%,0% 100%,45% 0%,100% 90%,80% 0%}}
+.stash-player-left{gap:11px}
+.stash-player-left .stash-now-playing-info{gap:3px}
+.stash-now-playing-info small{order:0;font-size:10px;font-weight:600;letter-spacing:.02em;color:rgba(255,255,255,.72)}
+.stash-now-playing-info strong{order:1;font-size:13px}
+.stash-player-center{grid-template-rows:25px auto;gap:8px}
+.stash-player-waveform{grid-row:1;height:25px}
+.stash-player-controls{grid-row:2;gap:22px}
+.stash-player-controls button{background:transparent!important;color:rgba(255,255,255,.9);width:27px;height:27px}
+.stash-player-controls button:hover{background:transparent!important;color:#fff;transform:scale(1.12)}
+.stash-player-controls button svg{width:20px;height:20px;fill:currentColor;stroke:none}
+.stash-player-controls .stash-player-main-play{width:29px;height:29px;background:transparent!important;color:#fff}
+.stash-player-controls .stash-player-main-play:hover{background:transparent!important;transform:scale(1.13)}
+.stash-player-controls .stash-player-main-play svg{width:23px;height:23px;fill:currentColor;stroke:none}
+.stash-player-time{font-size:10px;letter-spacing:.01em;color:rgba(255,255,255,.78)}
+.stash-player-time b{font-weight:800;color:#fff}
+.stash-player-actions{gap:8px}
+.stash-player-icon{width:30px;height:30px;color:rgba(255,255,255,.88)}
+.stash-player-icon svg{width:18px;height:18px}
+.stash-player-dots{padding:0;border-radius:50%;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.12)}
+.stash-player-dots svg{width:19px;height:19px}
+.stash-player-dots:hover{background:rgba(255,255,255,.23)}
+.stash-player-volume-pop{border-radius:999px}
+@media(max-width:850px){.stash-now-playing{grid-template-columns:minmax(145px,180px) minmax(170px,1fr) 78px auto;gap:12px;padding-inline:11px}.stash-player-controls{gap:13px}.stash-player-actions{gap:2px}}
+@media(max-width:640px){.stash-now-playing{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:8px 10px;padding:10px 12px;border-radius:999px}.stash-player-center{grid-column:1 / -1;grid-row:2;grid-template-columns:minmax(0,1fr);grid-template-rows:20px auto;gap:6px}.stash-player-waveform{grid-row:1;height:20px}.stash-player-controls{grid-row:2;gap:17px}.stash-player-time{grid-column:2;grid-row:1;align-self:start}.stash-player-actions{grid-column:2;grid-row:1;align-self:end}.stash-player-actions .stash-player-menu-wrap,.stash-player-actions>button[aria-label="Toggle repeat"],.stash-player-actions>button[aria-label="Toggle shuffle"]{display:none}}
+@media(prefers-reduced-motion:reduce){.stash-now-playing:before{animation:none!important}}
