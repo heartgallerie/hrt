@@ -592,3 +592,65 @@
 .stash-fullscreen-details{gap:7px 15px!important;padding:0!important;border:0!important}
 .stash-fullscreen-details>span{min-width:0!important;padding:0!important;border:0!important;font-size:11px!important;font-weight:550!important}
 .stash-fullscreen-details>span:nth-child(4){border:0!important}
+
+
+/* Player control sizing, even waveform bars, and a cleaner fullscreen colour wash. */
+.stash-player-controls{gap:19px}
+.stash-player-controls>button:not(.stash-player-control-toggle){width:34px;height:34px}
+.stash-player-controls>button:not(.stash-player-control-toggle) svg{width:25px;height:25px}
+.stash-player-controls .stash-player-main-play{width:40px;height:40px}
+.stash-player-controls .stash-player-main-play svg{width:29px;height:29px}
+.stash-player-waveform{height:23px!important}
+.stash-player-wave-bars{inset:1px 0!important;gap:2px!important;align-items:center!important}
+.stash-player-wave-bars i{
+  flex:1 1 0!important;
+  width:0!important;
+  min-width:0!important;
+  max-width:none!important;
+  border-radius:999px;
+}
+.stash-fullscreen-wave{height:40px!important}
+.stash-fullscreen-wave .stash-player-wave-bars{gap:2px!important}
+.stash-fullscreen-wave .stash-player-wave-bars i{flex:1 1 0!important;width:0!important;min-width:0!important;max-width:none!important}
+.stash-fullscreen-controls{gap:clamp(18px,4.5vw,34px)!important}
+.stash-fullscreen-controls button{width:50px;height:50px}
+.stash-fullscreen-controls button svg{width:27px;height:27px}
+.stash-fullscreen-controls button.stash-player-main-play{width:68px;height:68px}
+.stash-fullscreen-controls button.stash-player-main-play svg{width:32px;height:32px}
+.stash-fullscreen-player{background:linear-gradient(135deg,#100d16,#17111d 55%,#100d16)}
+.stash-fullscreen-player:before{
+  inset:-24%!important;
+  background:
+    radial-gradient(ellipse at 20% 25%,color-mix(in srgb,var(--art-color-one) 78%,transparent) 0%,transparent 48%),
+    radial-gradient(ellipse at 78% 24%,color-mix(in srgb,var(--art-color-two) 78%,transparent) 0%,transparent 48%),
+    radial-gradient(ellipse at 52% 82%,color-mix(in srgb,var(--art-color-three) 78%,transparent) 0%,transparent 48%),
+    linear-gradient(135deg,#100d16,#201525 55%,#100d16);
+  background-size:170% 170%,180% 180%,165% 165%,100% 100%;
+  background-position:0% 15%,100% 0%,50% 100%,center;
+  filter:blur(100px) saturate(1.35);
+  opacity:.88;
+  animation:stash-fullscreen-liquid-wash 34s ease-in-out infinite alternate!important;
+}
+@keyframes stash-fullscreen-liquid-wash{
+  0%{background-position:0% 15%,100% 0%,50% 100%,center;transform:scale(1)}
+  33%{background-position:75% 5%,15% 85%,100% 35%,center;transform:scale(1.035)}
+  66%{background-position:100% 90%,0% 20%,12% 5%,center;transform:scale(1.015)}
+  100%{background-position:15% 100%,85% 12%,0% 78%,center;transform:scale(1.045)}
+}
+@media(max-width:640px){
+  .stash-player-controls{gap:13px}
+  .stash-player-controls>button:not(.stash-player-control-toggle){width:30px;height:30px}
+  .stash-player-controls>button:not(.stash-player-control-toggle) svg{width:22px;height:22px}
+  .stash-player-controls .stash-player-main-play{width:36px;height:36px}
+  .stash-player-controls .stash-player-main-play svg{width:27px;height:27px}
+  .stash-player-waveform{height:20px!important}
+  .stash-fullscreen-wave{height:34px!important}
+  .stash-fullscreen-controls{gap:12px!important}
+  .stash-fullscreen-controls button{width:42px;height:42px}
+  .stash-fullscreen-controls button svg{width:23px;height:23px}
+  .stash-fullscreen-controls button.stash-player-main-play{width:58px;height:58px}
+  .stash-fullscreen-controls button.stash-player-main-play svg{width:28px;height:28px}
+}
+@media(prefers-reduced-motion:reduce){
+  .stash-fullscreen-player:before{animation:none!important}
+}
