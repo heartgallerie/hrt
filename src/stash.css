@@ -396,3 +396,31 @@
 @media(prefers-reduced-motion:reduce){
   .stash-now-playing:before{animation:none!important}
 }
+
+
+/* Refine the player time separator, volume popover and denser spectral waveform. */
+.stash-player-time{display:flex;align-items:center;justify-content:center;gap:3px;white-space:nowrap}
+.stash-player-time b{font-weight:800;letter-spacing:.015em}
+.stash-player-waveform{height:32px}
+.stash-player-wave-bars{gap:1.5px}
+.stash-player-wave-bars i{max-width:3px;min-width:1px;border-radius:999px;opacity:.78;background:rgba(255,255,255,.42)}
+.stash-player-wave-bars i.is-played{background:#fff;opacity:1;filter:drop-shadow(0 0 3px rgba(255,255,255,.55))}
+.stash-player-volume-pop{
+ width:38px;height:116px;padding:9px 0;border-radius:999px;
+ background:rgba(20,16,24,.72);border:1px solid rgba(255,255,255,.22);
+ box-shadow:0 10px 28px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.12);
+ backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+}
+.stash-player-volume-pop input{
+ -webkit-appearance:none;appearance:none;
+ writing-mode:vertical-lr;direction:rtl;
+ width:5px;height:88px;margin:0;transform:none;
+ border-radius:999px;background:rgba(255,255,255,.24);outline:none;
+ accent-color:#fff;cursor:pointer;
+}
+.stash-player-volume-pop input::-webkit-slider-runnable-track{width:5px;border-radius:999px;background:linear-gradient(to top,rgba(255,255,255,.95),rgba(255,255,255,.42))}
+.stash-player-volume-pop input::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border:2px solid rgba(255,255,255,.95);border-radius:50%;background:#fff;box-shadow:0 1px 7px rgba(0,0,0,.28)}
+.stash-player-volume-pop input::-moz-range-track{width:5px;border-radius:999px;background:rgba(255,255,255,.28)}
+.stash-player-volume-pop input::-moz-range-progress{width:5px;border-radius:999px;background:rgba(255,255,255,.95)}
+.stash-player-volume-pop input::-moz-range-thumb{width:11px;height:11px;border:2px solid #fff;border-radius:50%;background:#fff;box-shadow:0 1px 7px rgba(0,0,0,.28)}
+@media(max-width:640px){.stash-player-waveform{height:25px}.stash-player-wave-bars{gap:1px}.stash-player-wave-bars i{max-width:2px}}
