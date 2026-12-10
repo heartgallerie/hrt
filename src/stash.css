@@ -157,3 +157,18 @@
 .stash-song-card .stash-song-cover-wrap{grid-column:1 / -1;grid-row:1}
 .stash-song-card .stash-grid-details{grid-column:1;grid-row:2;min-width:0}
 .stash-song-card .stash-grid-menu-wrap{grid-column:2;grid-row:2;position:relative;inset:auto;align-self:center;justify-self:end;margin:0;width:30px}
+
+
+/* Unified stash grid artwork and a clear loose-audio section. */
+.stash-song-cover-wrap{width:100%;aspect-ratio:1/1;height:auto;border-radius:19px}
+.stash-song-disc{width:100%;height:100%}
+.stash-song-artwork{display:block;width:100%;height:100%;aspect-ratio:1/1;object-fit:cover;border-radius:19px}
+.stash-section-heading{display:flex;align-items:center;gap:16px;margin:28px 0 18px;color:var(--muted);font-size:11px;font-weight:750;letter-spacing:.12em;text-transform:uppercase}
+.stash-section-heading i{height:1px;flex:1;background:var(--border,rgba(128,128,128,.22))}
+.stash-root-audio{margin-top:0}
+.stash-artwork-input{display:none}
+
+/* Center HeroUI notifications and softly blur the page behind them. */
+.toast-region{position:fixed!important;inset:0!important;z-index:10001!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:20px!important;pointer-events:none!important}
+.toast-region .toast{pointer-events:auto}
+body:has(.toast-region .toast)::after{content:"";position:fixed;inset:0;z-index:10000;background:rgba(12,10,12,.16);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);pointer-events:none}
