@@ -108,7 +108,7 @@ export function UnifiedHeader({label,crumbs=[],home=false,note,children}){
   <nav className="breadcrumb header-breadcrumb">{home?<span>h<span className="home-heart">♡</span>me</span>:<><Link to="/">home</Link>{crumbs.map((c,i)=><span className="crumb-part" key={i}><span className="slash">/</span>{c.to?<Link to={c.to}>{c.label}</Link>:c.label}</span>)}{label&&!crumbs.length&&<span className="crumb-part"><span className="slash">/</span>{label}</span>}</>}</nav>
  </div><div className="profile-header-actions">{note&&<span className="header-note">{note}</span>}{children}<ProfileDropdown/></div>
  {sidebarOpen&&<><button type="button" className="site-sidebar-backdrop" aria-label="Close navigation" onClick={()=>setSidebarOpen(false)}/><aside className="site-sidebar" role="dialog" aria-modal="true" aria-label="Site navigation">
-  <div className="site-sidebar-heading"><div className="site-sidebar-brand"><span className="site-sidebar-brand-mark">hrt<span>♡</span></span><strong>navigation</strong></div><button type="button" className="site-sidebar-close" aria-label="Close navigation" onClick={()=>setSidebarOpen(false)}>×</button></div>
+  <div className="site-sidebar-heading"><div className="site-sidebar-brand"><Link className="site-sidebar-wordmark" to="/" aria-label="hrt home" onClick={()=>setSidebarOpen(false)}>hrt<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></Link><strong>navigation</strong></div><button type="button" className="site-sidebar-close" aria-label="Close navigation" onClick={()=>setSidebarOpen(false)}>×</button></div>
   <nav className="site-sidebar-links">
    <span className="site-sidebar-label">MAIN</span>
    <Link to="/" onClick={()=>setSidebarOpen(false)}><span className="site-sidebar-icon">⌂</span><span>Home</span></Link>
@@ -118,7 +118,7 @@ export function UnifiedHeader({label,crumbs=[],home=false,note,children}){
    <Link to="/music/" onClick={()=>setSidebarOpen(false)}><span className="site-sidebar-icon">♫</span><span>Music</span></Link>
    <Link to="/socials/" onClick={()=>setSidebarOpen(false)}><span className="site-sidebar-icon">↗</span><span>Socials</span></Link>
    <span className="site-sidebar-label">TOOLS</span>
-   <Link to="/convert/" onClick={()=>setSidebarOpen(false)}><span className="site-sidebar-icon">♫</span><span>heart converter</span><small>audio</small></Link>
+   <Link to="/convert/" onClick={()=>setSidebarOpen(false)}><span className="site-sidebar-icon">♫</span><span>heart.mp3</span><small>audio</small></Link>
    <Link to="/go/" onClick={()=>setSidebarOpen(false)}><span className="site-sidebar-icon">↗</span><span>heart go</span><small>links</small></Link>
    <Link to="/file/" onClick={()=>setSidebarOpen(false)}><span className="site-sidebar-icon">↥</span><span>file share</span><small>files</small></Link>
    {isLoggedIn()&&<Link to="/@heartgallerie/stash/" onClick={()=>setSidebarOpen(false)}><span className="site-sidebar-icon">▤</span><span>stash</span><small>local</small></Link>}
