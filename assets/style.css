@@ -2896,3 +2896,50 @@ html, body, body *, body *::before, body *::after {
     border-radius:19px;
   }
 }
+
+
+/* heartgallerie stash — local browser library */
+.stash-shell{width:min(900px,calc(100% - 40px));margin:54px auto 90px}
+.stash-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:28px}
+.stash-heading .eyebrow{margin:0 0 9px;color:var(--red-bright,#f06b80);font-size:9px;font-weight:800;letter-spacing:.16em}
+.stash-heading h1{margin:0;color:var(--text);font-size:clamp(30px,6vw,43px);letter-spacing:-.06em}
+.stash-heading h1 span{color:var(--red-bright,#f06b80)}
+.stash-heading p{margin:8px 0 0;color:var(--muted);font-size:12px;line-height:1.6}
+.stash-local-note{display:inline-flex;align-items:center;gap:7px;margin-top:13px;padding:7px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:10px}
+.stash-local-note i{width:6px;height:6px;border-radius:50%;background:#62bd8a}
+.stash-create-form{display:flex;gap:9px;margin:0 0 23px}
+.stash-create-form input{min-width:0;flex:1;height:42px;padding:0 13px;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--text);font:inherit;font-size:12px;outline:none}
+.stash-create-form input:focus{border-color:rgba(240,68,88,.55)}
+.stash-action-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:0 14px;border:1px solid rgba(240,68,88,.25);border-radius:11px;background:rgba(240,68,88,.12);color:var(--red-bright,#f06b80);font:inherit;font-size:11px;font-weight:750;cursor:pointer;white-space:nowrap}
+.stash-action-button:hover{background:rgba(240,68,88,.2)}
+.stash-action-button:disabled{opacity:.45;cursor:not-allowed}
+.stash-folder-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.stash-folder-card{display:flex;align-items:center;gap:13px;min-width:0;padding:16px;border:1px solid var(--line);border-radius:15px;background:var(--panel);color:var(--text);text-decoration:none;transition:transform .16s,border-color .16s,background .16s}
+.stash-folder-card:hover{transform:translateY(-2px);border-color:rgba(240,68,88,.38);background:var(--panel-2)}
+.stash-folder-icon{display:grid;flex:0 0 42px;width:42px;height:42px;place-items:center;border:1px solid var(--line);border-radius:12px;background:var(--panel-2);color:var(--red-bright,#f06b80);font-size:19px}
+.stash-folder-copy{display:grid;min-width:0;flex:1;gap:4px}
+.stash-folder-copy strong{overflow:hidden;font-size:12px;text-overflow:ellipsis;white-space:nowrap}
+.stash-folder-copy small{color:var(--muted);font-size:10px}
+.stash-folder-arrow{color:var(--muted);font-size:17px}
+.stash-empty{padding:38px 20px;border:1px dashed var(--line);border-radius:15px;color:var(--muted);text-align:center}
+.stash-empty strong{display:block;margin-bottom:6px;color:var(--text);font-size:13px}
+.stash-empty p{margin:0;font-size:11px;line-height:1.6}
+.stash-back{display:inline-flex;align-items:center;gap:7px;margin-bottom:22px;color:var(--muted);font-size:11px;text-decoration:none}
+.stash-back:hover{color:var(--text)}
+.stash-folder-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.stash-folder-toolbar h2{min-width:0;margin:0;overflow-wrap:anywhere;color:var(--text);font-size:22px;letter-spacing:-.045em}
+.stash-track-list{display:grid;gap:10px}
+.stash-track-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.stash-track-main{display:grid;min-width:0;gap:7px}
+.stash-track-title{overflow:hidden;color:var(--text);font-size:12px;font-weight:750;text-overflow:ellipsis;white-space:nowrap}
+.stash-track-meta{color:var(--muted);font-size:10px}
+.stash-track-card audio{display:block;width:100%;height:34px;max-width:520px}
+.stash-track-actions{display:flex;align-items:flex-start;gap:6px}
+.stash-track-actions a,.stash-track-actions button{display:grid;place-items:center;width:31px;height:31px;border:1px solid var(--line);border-radius:9px;background:var(--panel-2);color:var(--muted);font-size:14px;text-decoration:none;cursor:pointer}
+.stash-track-actions a:hover,.stash-track-actions button:hover{border-color:rgba(240,68,88,.4);color:var(--red-bright,#f06b80)}
+.stash-message{margin:12px 0;color:var(--muted);font-size:11px;line-height:1.5}
+.stash-message.error{color:#ef7b89}
+.stash-access-denied{width:min(520px,calc(100% - 36px));margin:90px auto;padding:28px;border:1px solid var(--line);border-radius:18px;background:var(--panel);text-align:center}
+.stash-access-denied h1{margin:0 0 8px;font-size:23px}
+.stash-access-denied p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
+@media(max-width:600px){.stash-shell{width:calc(100% - 28px);margin:34px auto 65px}.stash-heading{align-items:flex-start;flex-direction:column}.stash-create-form{flex-direction:column}.stash-create-form .stash-action-button{width:100%}.stash-folder-grid{grid-template-columns:1fr}.stash-folder-toolbar{align-items:flex-start;flex-direction:column}.stash-track-card{padding:12px}.stash-track-actions{gap:4px}}
