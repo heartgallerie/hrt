@@ -18,7 +18,7 @@ async function removeFolderTracks(folderId){const db=await openStashDb();return 
 function formatSize(bytes){if(bytes<1024*1024)return (bytes/1024).toFixed(0)+" KB";return (bytes/(1024*1024)).toFixed(1)+" MB"}
 
 export function StashPage(){
- const {username}=useParams(),location=useLocation(),navigate=useNavigate();
+ const username=useParams().username||"heartgallerie",location=useLocation(),navigate=useNavigate();
  const [access,setAccess]=useState("checking"),[folders,setFolders]=useState(()=>readFolders()),[folderName,setFolderName]=useState(""),[tracks,setTracks]=useState([]),[message,setMessage]=useState(""),[error,setError]=useState(""),[busy,setBusy]=useState(false),[refresh,setRefresh]=useState(0);
  const folderSlug=decodeURIComponent(location.pathname.split("/stash/")[1]||"").replace(/\/+$/,"");
  const activeFolder=useMemo(()=>folders.find(folder=>folder.slug===folderSlug),[folders,folderSlug]);
