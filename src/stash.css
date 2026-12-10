@@ -87,7 +87,7 @@
 .stash-grid-card .stash-folder-menu-trigger{width:34px;height:34px;border-radius:50%;background:rgba(12,9,10,.58);color:#fff;backdrop-filter:blur(8px)}
 .stash-grid-card .stash-folder-menu-trigger:hover,.stash-grid-card .stash-folder-menu-trigger[aria-expanded=true]{background:rgba(12,9,10,.78);color:#fff}
 .stash-grid-card .stash-folder-menu{top:calc(100% + 5px)}
-.stash-grid-play{position:absolute;right:13px;top:calc((100% - 61px) * .78);z-index:2;display:grid;width:39px;height:39px;place-items:center;border:0;border-radius:50%;background:var(--red-bright,#f04458);color:#fff;box-shadow:0 5px 18px rgba(0,0,0,.25);cursor:pointer;transition:transform .16s,filter .16s}
+.stash-grid-play{position:absolute;right:13px;bottom:48px;z-index:2;display:grid;width:39px;height:39px;place-items:center;border:0;border-radius:50%;background:var(--red-bright,#f04458);color:#fff;box-shadow:0 5px 18px rgba(0,0,0,.25);cursor:pointer;transition:transform .16s,filter .16s}
 .stash-grid-play:hover{transform:scale(1.07);filter:brightness(1.08)}
 .stash-grid-play:disabled{opacity:.45;cursor:not-allowed}
 .stash-grid-play svg{width:17px;height:17px;fill:currentColor;stroke:currentColor;stroke-width:1.2;stroke-linejoin:round}
