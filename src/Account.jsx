@@ -117,11 +117,11 @@ export function UnifiedHeader({label,crumbs=[],home=false,note,children}){
    <Link to="/tools/" onClick={()=>setSidebarOpen(false)}><span className="site-sidebar-icon">✳</span><span>Tools</span></Link>
    <Link to="/music/" onClick={()=>setSidebarOpen(false)}><span className="site-sidebar-icon">♫</span><span>Music</span></Link>
    <Link to="/socials/" onClick={()=>setSidebarOpen(false)}><span className="site-sidebar-icon">↗</span><span>Socials</span></Link>
-   <Link to="/status/" onClick={()=>setSidebarOpen(false)}><span className="site-sidebar-icon">◌</span><span>Status</span></Link>
    <span className="site-sidebar-label">TOOLS</span>
    <Link to="/convert/" onClick={()=>setSidebarOpen(false)}><span className="site-sidebar-icon">♫</span><span>heart converter</span><small>audio</small></Link>
    <Link to="/go/" onClick={()=>setSidebarOpen(false)}><span className="site-sidebar-icon">↗</span><span>heart go</span><small>links</small></Link>
    <Link to="/file/" onClick={()=>setSidebarOpen(false)}><span className="site-sidebar-icon">↥</span><span>file share</span><small>files</small></Link>
+   {isLoggedIn()&&<Link to="/@heartgallerie/stash/" onClick={()=>setSidebarOpen(false)}><span className="site-sidebar-icon">▤</span><span>stash</span><small>local</small></Link>}
    <span className="site-sidebar-label">ACCOUNT</span>
    {isLoggedIn()?<><Link to="/settings/" onClick={()=>setSidebarOpen(false)}><span className="site-sidebar-icon">⚙</span><span>Settings</span></Link></>:<Link to="/login/" onClick={()=>setSidebarOpen(false)}><span className="site-sidebar-icon">↪</span><span>Sign in</span></Link>}
   </nav>
