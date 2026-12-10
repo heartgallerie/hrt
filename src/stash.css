@@ -331,3 +331,32 @@
 .stash-player-waveform input[type=range]{z-index:3}
 @media(max-width:640px){.stash-player-waveform{height:24px}.stash-player-wave-bars{gap:1.5px}}
 @media(prefers-reduced-motion:reduce){.stash-now-playing:before{animation:none!important}}
+
+
+/* Shuffle and repeat sit directly beside the transport buttons. */
+.stash-player-controls .stash-player-control-toggle{
+  width:25px;
+  height:27px;
+  color:rgba(255,255,255,.72);
+}
+.stash-player-controls .stash-player-control-toggle svg{
+  width:17px;
+  height:17px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.stash-player-controls .stash-player-control-toggle.active{
+  color:#fff;
+  filter:drop-shadow(0 0 5px rgba(255,255,255,.38));
+}
+.stash-player-controls .stash-player-control-toggle:hover{
+  color:#fff;
+  background:rgba(255,255,255,.1)!important;
+}
+@media(max-width:640px){
+  .stash-player-controls .stash-player-control-toggle{width:23px;height:25px}
+  .stash-player-controls .stash-player-control-toggle svg{width:15px;height:15px}
+}
