@@ -65,3 +65,38 @@
 .stash-tree-home,.stash-tree-folder{display:grid;place-items:center;flex:none;width:24px;height:24px;color:var(--red-bright,#f06b80)}
 .stash-tree-folder svg{width:20px;height:20px;fill:currentColor}
 @media(max-width:600px){.stash-folder-grid.is-list .stash-folder-row{min-height:72px;padding-left:calc(3px + var(--folder-depth,0)*14px);gap:5px}.stash-folder-row-main{gap:10px}.stash-folder-cover{flex-basis:50px;width:50px;height:50px;border-radius:11px}.stash-folder-row .stash-folder-copy strong{font-size:12px}.stash-folder-row .stash-folder-copy small.stash-folder-stats{gap:6px;font-size:9px}.stash-folder-menu-trigger{width:32px;height:34px}.stash-folder-menu{right:0}}
+
+
+/* Stash grid view: artwork-first folder tiles. */
+.stash-folder-grid:not(.is-list){grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:24px 18px}
+.stash-grid-card{position:relative;min-width:0;padding:0;background:transparent}
+.stash-grid-card-link{display:grid;min-width:0;gap:9px;color:var(--text);text-decoration:none}
+.stash-grid-card .stash-folder-cover{position:relative;display:grid;width:100%;aspect-ratio:1/1;height:auto;overflow:hidden;place-items:center;border-radius:19px;background:linear-gradient(145deg,rgba(240,68,88,.18),var(--panel-2));color:var(--red-bright,#f06b80);transition:transform .18s ease,filter .18s ease}
+.stash-grid-card:hover .stash-folder-cover{transform:translateY(-2px);filter:brightness(1.04)}
+.stash-grid-card .stash-folder-cover>img{width:100%;height:100%;object-fit:cover}
+.stash-grid-card .stash-folder-cover>svg{width:64px;height:64px}
+.stash-folder-collage{display:grid;width:100%;height:100%;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px;padding:3px;background:var(--panel-2)}
+.stash-folder-collage>span{display:grid;min-width:0;min-height:0;overflow:hidden;place-items:center;background:var(--panel);color:var(--red-bright,#f06b80)}
+.stash-folder-collage img{width:100%;height:100%;object-fit:cover}
+.stash-folder-collage svg{width:35px;height:35px;fill:currentColor}
+.stash-grid-folder-name{display:flex;align-items:center;gap:7px;min-width:0;overflow:hidden;font-size:13px;font-weight:750;text-overflow:ellipsis;white-space:nowrap}
+.stash-grid-stats{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:10px;font-variant-numeric:tabular-nums}
+.stash-grid-stats svg{width:13px;height:13px;flex:none;fill:none;stroke:var(--red-bright,var(--red));stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.stash-grid-stats i{font-style:normal;opacity:.65}
+.stash-grid-menu-wrap{position:absolute;z-index:4;top:8px;right:8px}
+.stash-grid-card .stash-folder-menu-trigger{width:34px;height:34px;border-radius:50%;background:rgba(12,9,10,.58);color:#fff;backdrop-filter:blur(8px)}
+.stash-grid-card .stash-folder-menu-trigger:hover,.stash-grid-card .stash-folder-menu-trigger[aria-expanded=true]{background:rgba(12,9,10,.78);color:#fff}
+.stash-grid-card .stash-folder-menu{top:calc(100% + 5px)}
+.stash-grid-play{position:absolute;right:13px;top:calc((100% - 61px) * .78);z-index:2;display:grid;width:39px;height:39px;place-items:center;border:0;border-radius:50%;background:var(--red-bright,#f04458);color:#fff;box-shadow:0 5px 18px rgba(0,0,0,.25);cursor:pointer;transition:transform .16s,filter .16s}
+.stash-grid-play:hover{transform:scale(1.07);filter:brightness(1.08)}
+.stash-grid-play:disabled{opacity:.45;cursor:not-allowed}
+.stash-grid-play svg{width:17px;height:17px;fill:currentColor;stroke:currentColor;stroke-width:1.2;stroke-linejoin:round}
+.stash-edit-tree{display:grid;gap:4px;padding:3px 12px 14px}
+.stash-edit-option{display:flex;align-items:center;gap:12px;width:100%;min-height:57px;padding:8px 11px;border:0;border-radius:10px;background:transparent;color:var(--text);font:inherit;text-align:left;text-decoration:none;cursor:pointer}
+.stash-edit-option:hover{background:var(--panel-2)}
+.stash-edit-option>span:first-child{display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:9px;background:rgba(240,68,88,.1);color:var(--red-bright,#f06b80);font-size:16px}
+.stash-edit-option>span:nth-child(2){display:grid;gap:3px;min-width:0}
+.stash-edit-option strong{font-size:11px}
+.stash-edit-option small{color:var(--muted);font-size:10px}
+.stash-edit-option b{margin-left:auto;color:var(--muted);font-size:19px;font-weight:400}
+@media(max-width:600px){.stash-folder-grid:not(.is-list){grid-template-columns:repeat(2,minmax(0,1fr));gap:19px 12px}.stash-grid-card .stash-folder-cover{border-radius:15px}.stash-grid-folder-name{font-size:12px}.stash-grid-play{right:9px;width:35px;height:35px}}
