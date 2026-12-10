@@ -2943,3 +2943,20 @@ html, body, body *, body *::before, body *::after {
 .stash-access-denied h1{margin:0 0 8px;font-size:23px}
 .stash-access-denied p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
 @media(max-width:600px){.stash-shell{width:calc(100% - 28px);margin:34px auto 65px}.stash-heading{align-items:flex-start;flex-direction:column}.stash-create-form{flex-direction:column}.stash-create-form .stash-action-button{width:100%}.stash-folder-grid{grid-template-columns:1fr}.stash-folder-toolbar{align-items:flex-start;flex-direction:column}.stash-track-card{padding:12px}.stash-track-actions{gap:4px}}
+
+
+/* Refined sidebar heading and navigation rhythm. */
+.site-sidebar{padding:24px 18px 18px;gap:0}
+.site-sidebar-heading{align-items:center;padding:2px 2px 19px}
+.site-sidebar-brand{display:flex;align-items:center;gap:12px}
+.site-sidebar-brand-mark{display:grid;grid-auto-flow:column;align-items:center;gap:2px;font-size:25px;font-weight:850;letter-spacing:-.09em;color:var(--text)}
+.site-sidebar-brand-mark span{color:var(--red-bright,var(--red));font-size:15px;align-self:start;margin-top:1px}
+.site-sidebar-brand strong{margin:0;padding-left:12px;border-left:1px solid var(--line);font-size:13px;font-weight:650;letter-spacing:-.02em;color:var(--soft)}
+.site-sidebar-close{width:32px;height:32px;border-radius:50%;font-size:21px}
+.site-sidebar-links{gap:3px;padding:15px 0}
+.site-sidebar-label{margin:17px 9px 5px;font-size:8px;letter-spacing:.16em}
+.site-sidebar-links>a{min-height:41px;gap:11px;padding:0 11px;border:1px solid transparent;border-radius:11px;font-size:12px}
+.site-sidebar-links>a:hover{border-color:var(--line);background:var(--panel-2)}
+.site-sidebar-icon{width:21px;font-size:16px}
+.site-sidebar-footer{padding:13px 3px 2px;font-size:8px}
+@media(max-width:600px){.site-sidebar{padding:21px 16px 16px}.site-sidebar-heading{padding-bottom:17px}}
