@@ -528,3 +528,63 @@
 .stash-fullscreen-close:hover{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.34);transform:rotate(90deg) scale(1.04)}
 .stash-fullscreen-close svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
 @media(prefers-reduced-motion:reduce){.stash-fullscreen-player:before{animation:none}}
+
+
+/* Slow, abstract three-colour artwork wash for fullscreen playback. */
+.stash-fullscreen-player:before{
+  inset:-18%;
+  background:
+    radial-gradient(ellipse at 18% 28%,color-mix(in srgb,var(--art-color-one) 88%,transparent) 0%,transparent 48%),
+    radial-gradient(ellipse at 78% 22%,color-mix(in srgb,var(--art-color-two) 88%,transparent) 0%,transparent 50%),
+    radial-gradient(ellipse at 54% 82%,color-mix(in srgb,var(--art-color-three) 88%,transparent) 0%,transparent 48%),
+    linear-gradient(135deg,#17121d,#211725);
+  background-size:150% 150%,165% 165%,155% 155%,100% 100%;
+  background-position:0% 20%,100% 0%,50% 100%,center;
+  background-repeat:no-repeat;
+  filter:blur(75px) saturate(1.5);
+  opacity:.76;
+  animation:stash-fullscreen-lava 42s ease-in-out infinite alternate;
+}
+@keyframes stash-fullscreen-lava{
+  0%{background-position:0% 18%,100% 0%,50% 100%,center;transform:scale(1)}
+  25%{background-position:75% 0%,18% 85%,100% 35%,center;transform:scale(1.06)}
+  50%{background-position:100% 85%,0% 25%,20% 0%,center;transform:scale(1.02)}
+  75%{background-position:20% 100%,85% 15%,0% 75%,center;transform:scale(1.08)}
+  100%{background-position:0% 18%,100% 0%,50% 100%,center;transform:scale(1)}
+}
+.stash-fullscreen-content{width:min(760px,100%);gap:22px}
+.stash-fullscreen-progress{grid-template-columns:42px minmax(0,1fr) 42px;gap:12px}
+.stash-fullscreen-progress>b{font-weight:850;color:rgba(255,255,255,.9)}
+.stash-fullscreen-wave{height:52px;width:100%}
+.stash-fullscreen-wave .stash-player-wave-bars{gap:1.5px}
+.stash-fullscreen-wave .stash-player-wave-bars i{max-width:3px;min-width:1px;flex:1 1 0}
+.stash-fullscreen-details{
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px 0;
+  padding:13px 8px;border-top:1px solid rgba(255,255,255,.13);
+  border-bottom:1px solid rgba(255,255,255,.13);
+}
+.stash-fullscreen-details>span{
+  min-width:20%;display:flex;flex-direction:column;align-items:center;gap:4px;
+  padding:0 12px;text-align:center;
+}
+.stash-fullscreen-details>span+span{border-left:1px solid rgba(255,255,255,.14)}
+.stash-fullscreen-details b{font-size:13px;font-weight:750;color:rgba(255,255,255,.92);white-space:nowrap}
+.stash-fullscreen-details small{font-size:9px;font-weight:650;letter-spacing:.1em;color:rgba(255,255,255,.48)}
+.stash-fullscreen-details .stash-lossless-label b{color:#b8f2d1}
+.stash-fullscreen-volume{gap:12px}
+.stash-fullscreen-volume input{height:6px;width:min(220px,42vw)}
+.stash-fullscreen-volume input::-webkit-slider-runnable-track{height:6px}
+.stash-fullscreen-volume input::-moz-range-track{height:6px}
+.stash-fullscreen-volume>span{
+  min-width:34px;font-size:11px;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.8);
+  opacity:0;transition:opacity .25s ease;
+}
+.stash-fullscreen-volume.is-changing>span{opacity:1}
+@media(max-width:640px){
+ .stash-fullscreen-content{width:100%;gap:17px}
+ .stash-fullscreen-progress{grid-template-columns:35px minmax(0,1fr) 35px;gap:7px}
+ .stash-fullscreen-details{gap:12px 0}
+ .stash-fullscreen-details>span{min-width:33.333%;padding:0 7px}
+ .stash-fullscreen-details>span:nth-child(4){border-left:0}
+}
+@media(prefers-reduced-motion:reduce){.stash-fullscreen-player:before{animation:none}}
