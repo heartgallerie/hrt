@@ -360,3 +360,39 @@
   .stash-player-controls .stash-player-control-toggle{width:23px;height:25px}
   .stash-player-controls .stash-player-control-toggle svg{width:15px;height:15px}
 }
+
+
+/* Keep the colour motion inside the capsule; move the colour, not a second pill. */
+.stash-now-playing{isolation:isolate}
+.stash-now-playing:before{
+  inset:0!important;
+  border-radius:inherit;
+  clip-path:inset(0 round 999px)!important;
+  transform:none;
+  background-image:
+    var(--player-artwork),
+    var(--player-artwork),
+    var(--player-artwork),
+    linear-gradient(120deg,rgba(18,12,22,.2),rgba(18,12,22,.08));
+  background-size:210% 210%,175% 175%,250% 250%,100% 100%;
+  background-position:12% 35%,85% 72%,48% 8%,center;
+  background-repeat:no-repeat;
+  background-blend-mode:screen,soft-light,screen,normal;
+  filter:blur(19px) saturate(2.1) contrast(1.08);
+  opacity:.82;
+  animation:stash-artwork-colour-drift 18s ease-in-out infinite alternate!important;
+}
+.stash-now-playing:after{
+  inset:0!important;
+  border-radius:inherit;
+  clip-path:inset(0 round 999px);
+}
+@keyframes stash-artwork-colour-drift{
+  0%{background-position:8% 28%,92% 70%,35% 10%,center;filter:blur(18px) saturate(2.05) contrast(1.06)}
+  35%{background-position:78% 16%,18% 84%,82% 62%,center;filter:blur(23px) saturate(2.25) contrast(1.1)}
+  70%{background-position:95% 82%,5% 18%,18% 92%,center;filter:blur(20px) saturate(2.15) contrast(1.08)}
+  100%{background-position:24% 92%,76% 8%,94% 30%,center;filter:blur(24px) saturate(2.3) contrast(1.12)}
+}
+@media(prefers-reduced-motion:reduce){
+  .stash-now-playing:before{animation:none!important}
+}
