@@ -66,7 +66,6 @@
 .stash-tree-folder svg{width:20px;height:20px;fill:currentColor}
 @media(max-width:600px){.stash-folder-grid.is-list .stash-folder-row{min-height:72px;padding-left:calc(3px + var(--folder-depth,0)*14px);gap:5px}.stash-folder-row-main{gap:10px}.stash-folder-cover{flex-basis:50px;width:50px;height:50px;border-radius:11px}.stash-folder-row .stash-folder-copy strong{font-size:12px}.stash-folder-row .stash-folder-copy small.stash-folder-stats{gap:6px;font-size:9px}.stash-folder-menu-trigger{width:32px;height:34px}.stash-folder-menu{right:0}}
 
-
 /* Stash grid view: artwork-first folder tiles. */
 .stash-folder-grid:not(.is-list){grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:24px 18px}
 .stash-grid-card{position:relative;min-width:0;padding:0;background:transparent}
@@ -117,7 +116,6 @@
 .stash-grid-play svg{width:19px;height:19px;fill:currentColor;stroke:currentColor;stroke-width:1.2;stroke-linejoin:round;filter:drop-shadow(0 1px 3px rgba(0,0,0,.25))}
 @media(max-width:600px){.stash-grid-card{grid-template-columns:minmax(0,1fr) 31px;column-gap:2px}.stash-grid-menu-wrap .stash-folder-menu-trigger{width:31px;height:31px}.stash-grid-play{width:38px;height:38px;right:9px;bottom:9px}}
 
-
 /* Root-level audio uploads, kept outside folders. */
 .stash-root-actions{display:flex;align-items:center;gap:9px;margin-bottom:20px}
 .stash-root-actions .stash-create-form{display:flex;flex:1;min-width:0;gap:8px;margin:0}
@@ -126,14 +124,13 @@
 .stash-root-audio{margin-top:0}
 @media(max-width:600px){.stash-root-actions{align-items:stretch;gap:7px}.stash-root-actions .stash-create-form{gap:6px}.stash-root-actions .stash-create-form .stash-action-button{padding-inline:10px;font-size:10px}.stash-root-upload{padding-inline:11px;font-size:10px}}
 
-
 /* Individual loose tracks use the folder tile layout with CD-style artwork. */
 .stash-song-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:24px 18px}
 .stash-song-card{min-height:0}
 .stash-song-cover-wrap{position:relative;display:grid;width:100%;aspect-ratio:1/1;place-items:center;overflow:hidden;border-radius:19px;background:transparent}
-.stash-song-disc{position:relative;width:82%;height:82%;border-radius:50%;background:conic-gradient(from 8deg,#dce0e5,#aeb7c0,#f4f5f6,#a6b2c0,#e7e8ec,#b7c0c9,#f5f5f3,#b1b8c2,#dce0e5);box-shadow:0 8px 20px rgba(0,0,0,.2),inset 0 0 0 1px rgba(255,255,255,.9)}
+.stash-song-disc{position:relative;width:82%;height:82%;border-radius:50%;background:conic-gradient(from 8deg,#dce0e5,#aeb7c0,#f4f5f6,#a6b2c0,#e7e8ec,#b7c0c9,#f5f5f3,#b1b8c2,#dce0e5);box-shadow:0 8px 20px rgba(0,0,0,.2),inset 0 0 0 1px rgba(255,255,255,.9);-webkit-mask:radial-gradient(circle,transparent 0 12.5%,#000 13%);mask:radial-gradient(circle,transparent 0 12.5%,#000 13%)}
 .stash-song-disc:before{content:"";position:absolute;inset:2.5%;border:1px solid rgba(255,255,255,.82);border-radius:50%}
-.stash-song-disc:after{content:"";position:absolute;inset:39%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.98) 0 43%,rgba(100,110,125,.32) 48% 56%,rgba(255,255,255,.9) 62% 72%,transparent 76%);box-shadow:0 0 0 1px rgba(80,90,105,.18)}
+.stash-song-disc:after{content:none}
 .stash-song-disc-label{display:none}
 .stash-song-disc-label svg{display:none}
 .stash-song-card .stash-grid-play{right:12px;bottom:12px}
