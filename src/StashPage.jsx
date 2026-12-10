@@ -10,7 +10,7 @@ const STORE = "tracks";
 
 function readFolders(){try{const value=JSON.parse(localStorage.getItem(FOLDER_KEY)||"[]");return Array.isArray(value)?value:[]}catch{return []}}
 function writeFolders(value){localStorage.setItem(FOLDER_KEY,JSON.stringify(value))}
-function makeSlug(value){return String(value||"").normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,48)||"folder"}
+function makeSlug(value){return String(value||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,48)||"folder"}
 function openStashDb(){return new Promise((resolve,reject)=>{const request=indexedDB.open(DB_NAME,1);request.onupgradeneeded=()=>{if(!request.result.objectStoreNames.contains(STORE))request.result.createObjectStore(STORE,{keyPath:"id"})};request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error)})}
 async function getTracks(folderId){const db=await openStashDb();return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,"readonly"),request=tx.objectStore(STORE).getAll();request.onsuccess=()=>resolve(request.result.filter(item=>item.folder_id===folderId).sort((a,b)=>b.created_at-a.created_at));request.onerror=()=>reject(request.error);tx.oncomplete=()=>db.close()})}
 async function getAllTracks(){const db=await openStashDb();return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,"readonly"),request=tx.objectStore(STORE).getAll();request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);tx.oncomplete=()=>db.close()})}
@@ -23,7 +23,7 @@ function FolderIcon(){return <svg viewBox="0 0 24 24" aria-hidden="true"><path d
 export function StashPage(){
  const username=useParams().username||"heartgallerie",location=useLocation(),navigate=useNavigate();
  const [access,setAccess]=useState("checking"),[folders,setFolders]=useState(()=>readFolders()),[folderName,setFolderName]=useState(""),[tracks,setTracks]=useState([]),[folderContents,setFolderContents]=useState({}),[search,setSearch]=useState(""),[view,setView]=useState("grid"),[message,setMessage]=useState(""),[error,setError]=useState(""),[busy,setBusy]=useState(false),[refresh,setRefresh]=useState(0);
- const folderSlug=decodeURIComponent(location.pathname.split("/stash/")[1]||"").replace(/\\/+$/,"");
+ const folderSlug=decodeURIComponent(location.pathname.split("/stash/")[1]||"").replace(/\/+$/,"");
  const activeFolder=useMemo(()=>folders.find(folder=>folder.slug===folderSlug),[folders,folderSlug]);
  const visibleFolders=useMemo(()=>{const term=search.trim().toLowerCase();if(!term)return folders;return folders.filter(folder=>[folder.name,folder.slug,...(folderContents[folder.id]||[]).map(item=>item.name)].some(value=>String(value).toLowerCase().includes(term)))},[folders,folderContents,search]);
 
