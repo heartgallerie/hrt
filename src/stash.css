@@ -127,3 +127,21 @@
 .stash-root-audio>h2{margin:0 0 11px;color:var(--text);font-size:15px;letter-spacing:-.03em}
 .stash-root-audio>h2 span{color:var(--muted);font-size:11px;font-weight:500}
 @media(max-width:600px){.stash-root-actions{align-items:stretch;gap:7px}.stash-root-actions .stash-create-form{gap:6px}.stash-root-actions .stash-create-form .stash-action-button{padding-inline:10px;font-size:10px}.stash-root-upload{padding-inline:11px;font-size:10px}}
+
+
+/* Individual loose tracks use the folder tile layout with CD-style artwork. */
+.stash-song-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:24px 18px}
+.stash-song-card{min-height:0}
+.stash-song-cover-wrap{position:relative;display:grid;width:100%;aspect-ratio:1/1;place-items:center;overflow:hidden;border-radius:19px;background:linear-gradient(145deg,rgba(240,68,88,.12),var(--panel-2))}
+.stash-song-disc{position:relative;width:82%;height:82%;border-radius:50%;background:repeating-radial-gradient(circle at center,rgba(255,255,255,.17) 0 1px,transparent 1px 5px),conic-gradient(from 20deg,#242126,#85818a,#29262c,#b0aab0,#302c32,#77717a,#242126);box-shadow:0 9px 24px rgba(0,0,0,.28),inset 0 0 0 1px rgba(255,255,255,.28);}
+.stash-song-disc:before{content:"";position:absolute;inset:4%;border:1px solid rgba(255,255,255,.22);border-radius:50%;box-shadow:inset 0 0 12px rgba(255,255,255,.12)}
+.stash-song-disc:after{content:"";position:absolute;inset:35%;border:1px solid rgba(255,255,255,.3);border-radius:50%;background:rgba(18,15,19,.72);box-shadow:0 0 0 5px rgba(255,255,255,.06)}
+.stash-song-disc-label{position:absolute;z-index:1;inset:34%;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#f7a0a9,#d83f58);color:#fff;box-shadow:0 1px 5px rgba(0,0,0,.25)}
+.stash-song-disc-label svg{width:42%;height:42%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.stash-song-card .stash-grid-play{right:12px;bottom:12px}
+.stash-song-card .stash-grid-details{padding-right:0}
+.stash-song-card .stash-grid-folder-name{display:block;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.stash-song-card .stash-grid-menu-wrap{align-self:end}
+.stash-song-card .stash-folder-menu a{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:35px;padding:0 10px;border-radius:8px;color:var(--text);font-size:11px;text-decoration:none}
+.stash-song-card .stash-folder-menu a:hover{background:var(--panel-2)}
+@media(max-width:600px){.stash-song-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:19px 12px}.stash-song-cover-wrap{border-radius:15px}.stash-song-card .stash-grid-play{right:9px;bottom:9px}}
