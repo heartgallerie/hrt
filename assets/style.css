@@ -2970,3 +2970,15 @@ html, body, body *, body *::before, body *::after {
 .site-sidebar-brand>strong{padding-left:12px}
 .site-sidebar{width:min(300px,calc(100vw - 28px))}
 @media(max-width:600px){.site-sidebar{width:min(300px,calc(100vw - 20px))}}
+
+
+/* Stash controls: keep the search and layout switch visibly above the folder content. */
+.stash-page .stash-library-tools{display:flex!important;visibility:visible!important;align-items:center!important;gap:10px!important;width:100%;margin:0 0 14px!important;position:relative;z-index:1}
+.stash-page .stash-search{display:flex!important;visibility:visible!important;align-items:center!important;min-width:0;flex:1;height:44px!important;padding:0 12px!important;border:1px solid var(--line)!important;border-radius:12px!important;background:var(--panel)!important;color:var(--muted)!important}
+.stash-page .stash-search input{display:block!important;visibility:visible!important;min-width:0;flex:1;width:100%;height:100%;border:0!important;outline:0!important;background:transparent!important;color:var(--text)!important;font:inherit!important;font-size:12px!important}
+.stash-page .stash-search svg{display:block!important;visibility:visible!important;width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7}
+.stash-page .stash-view-toggle{display:flex!important;visibility:visible!important;flex:none;gap:3px;padding:3px;border:1px solid var(--line);border-radius:11px;background:var(--panel)}
+.stash-page .stash-view-toggle button{display:grid!important;visibility:visible!important;width:34px;height:34px;place-items:center;border:0;border-radius:8px;background:transparent;color:var(--muted);cursor:pointer}
+.stash-page .stash-view-toggle button.active{background:rgba(240,68,88,.16);color:var(--red-bright,var(--red))}
+.stash-page .stash-view-toggle svg{display:block;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:600px){.stash-page .stash-library-tools{gap:7px!important}.stash-page .stash-search{height:42px!important}.stash-page .stash-view-toggle button{width:31px;height:31px}}
