@@ -424,3 +424,48 @@
 .stash-player-volume-pop input::-moz-range-progress{width:5px;border-radius:999px;background:rgba(255,255,255,.95)}
 .stash-player-volume-pop input::-moz-range-thumb{width:11px;height:11px;border:2px solid #fff;border-radius:50%;background:#fff;box-shadow:0 1px 7px rgba(0,0,0,.28)}
 @media(max-width:640px){.stash-player-waveform{height:25px}.stash-player-wave-bars{gap:1px}.stash-player-wave-bars i{max-width:2px}}
+
+
+/* Full-screen stash player and original amplitude waveform presentation. */
+.stash-now-playing{cursor:pointer}
+.stash-now-playing-art{padding:0;border:0;background:rgba(255,255,255,.1);color:#fff;cursor:pointer;overflow:hidden;border-radius:50%;display:grid;place-items:center}
+.stash-now-playing-art img{width:100%;height:100%;object-fit:cover}
+.stash-player-wave-bars{gap:1.5px}
+.stash-player-wave-bars i{max-width:3px;min-width:1px}
+.stash-fullscreen-player{
+ position:fixed;inset:0;z-index:10000;display:grid;place-items:center;overflow:auto;
+ padding:clamp(22px,5vw,64px);
+ color:#fff;background:linear-gradient(145deg,rgba(15,12,19,.94),rgba(28,18,31,.96));
+ isolation:isolate;
+}
+.stash-fullscreen-player:before{
+ content:"";position:absolute;inset:-12%;z-index:-1;
+ background-image:var(--player-artwork);background-size:cover;background-position:center;
+ filter:blur(90px) saturate(1.5) brightness(.45);opacity:.75;transform:scale(1.15);
+}
+.stash-fullscreen-close{
+ position:fixed;top:24px;right:28px;width:42px;height:42px;border:1px solid rgba(255,255,255,.2);
+ border-radius:50%;background:rgba(255,255,255,.1);color:#fff;font-size:28px;line-height:1;cursor:pointer;
+}
+.stash-fullscreen-content{width:min(520px,100%);display:flex;flex-direction:column;align-items:stretch;gap:24px}
+.stash-fullscreen-art{width:min(390px,72vw);aspect-ratio:1;margin:0 auto 8px;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.1);box-shadow:0 24px 90px rgba(0,0,0,.4);display:grid;place-items:center;font-size:80px}
+.stash-fullscreen-art img{width:100%;height:100%;object-fit:cover}
+.stash-fullscreen-track{display:flex;flex-direction:column;gap:7px;min-width:0}
+.stash-fullscreen-track small{font-size:13px;color:rgba(255,255,255,.68)}
+.stash-fullscreen-track strong{font-size:clamp(20px,4vw,28px);font-weight:750;overflow-wrap:anywhere}
+.stash-fullscreen-wave{height:48px;position:relative;display:flex;align-items:center;overflow:hidden}
+.stash-fullscreen-wave .stash-player-wave-bars{position:absolute;inset:0;display:flex;align-items:center;gap:2px;pointer-events:none}
+.stash-fullscreen-wave .stash-player-wave-bars i{max-width:5px;flex:1 1 0}
+.stash-fullscreen-wave input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.stash-fullscreen-times{display:flex;justify-content:space-between;margin-top:-17px;font-size:11px;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.7)}
+.stash-fullscreen-times b{font-weight:650}
+.stash-fullscreen-controls{display:flex;align-items:center;justify-content:center;gap:clamp(15px,4vw,30px)}
+.stash-fullscreen-controls button{display:grid;place-items:center;width:38px;height:38px;border:0;border-radius:50%;background:transparent;color:#fff;cursor:pointer}
+.stash-fullscreen-controls button svg{width:21px;height:21px;fill:currentColor;stroke:none}
+.stash-fullscreen-controls button.stash-fullscreen-play{width:54px;height:54px;background:#fff;color:#211a22}
+.stash-fullscreen-controls button.stash-fullscreen-play svg{width:25px;height:25px}
+.stash-fullscreen-controls button.stash-player-control-toggle svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.stash-fullscreen-controls button.active{color:#ff9baa}
+.stash-fullscreen-volume{display:flex;align-items:center;gap:14px;justify-content:center;color:rgba(255,255,255,.7);font-size:12px}
+.stash-fullscreen-volume input{width:min(180px,45vw);accent-color:#fff}
+@media(max-height:650px){.stash-fullscreen-content{width:min(430px,100%);gap:14px}.stash-fullscreen-art{width:min(250px,42vh);margin-bottom:0}.stash-fullscreen-close{top:12px;right:12px}}
