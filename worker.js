@@ -48,7 +48,7 @@ function publicAccount(row) {
   return {
     id: row.id, username: row.username, display_name: row.display_name,
     role: row.role, username_change_allowed: !!row.username_change_allowed,
-    status: row.status === "suspended" ? "suspended" : (row.claim_status || "claimed"), must_change_password: !!row.must_change_password, profile: { ...PROFILE_DEFAULTS, ...profile },
+    status: row.status === "suspended" ? "suspended" : (row.claim_status === "claimed" && row.last_login_at ? "claimed" : "unclaimed"), must_change_password: !!row.must_change_password, profile: { ...PROFILE_DEFAULTS, ...profile },
     created_at: row.created_at, updated_at: row.updated_at
   };
 }
@@ -157,7 +157,7 @@ async function handleAccountApi(request, env, path) {
       show_hellokitty_badge: false
     };
     try {
-      await env.DB.prepare("INSERT INTO accounts (id, username, display_name, password_hash, password_salt, role, status, claim_status, must_change_password, profile_json, created_at, updated_at) VALUES (?, ?, ?, ?, ?, 'member', 'active', 'claimed', 1, ?, ?, ?)")
+      await env.DB.prepare("INSERT INTO accounts (id, username, display_name, password_hash, password_salt, role, status, claim_status, must_change_password, profile_json, created_at, updated_at) VALUES (?, ?, ?, ?, ?, 'member', 'active', 'unclaimed', 1, ?, ?, ?)")
         .bind(id, username, username, hash, salt, JSON.stringify(profile), now, now).run();
     } catch {
       return json({ error: "That username is already taken." }, 409);
@@ -368,12 +368,16 @@ async function handleAccountApi(request, env, path) {
     if (account?.status === "suspended") {
       return json({ error: "This account has been banned.", code: "ACCOUNT_BANNED" }, 403);
     }
-    if (!account || account.claim_status !== "claimed" || await passwordHash(password, account.password_salt) !== account.password_hash) {
+    if (!account || await passwordHash(password, account.password_salt) !== account.password_hash) {
       return json({ error: "Incorrect username or password." }, 401);
     }
     if (account.status !== "active") return json({ error: "Incorrect username or password." }, 401);
+    if (account.claim_status !== "claimed") {
+      await env.DB.prepare("UPDATE accounts SET claim_status='claimed' WHERE id=? AND claim_status='unclaimed'").bind(account.id).run();
+    }
     const token = await createSession(account, env);
-    return json({ account: publicAccount(account) }, 200, { "set-cookie": sessionCookie(token) });
+    const signedInAccount = await env.DB.prepare("SELECT * FROM accounts WHERE id=?").bind(account.id).first();
+    return json({ account: publicAccount(signedInAccount) }, 200, { "set-cookie": sessionCookie(token) });
   }
 
   if (path === "/api/auth/logout" && request.method === "POST") {
