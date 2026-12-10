@@ -143,3 +143,12 @@
 
 /* Subtle molded plastic hub ring around the CD's open centre. */
 .stash-song-disc:after{content:"";position:absolute;inset:35%;border:1px solid rgba(105,115,128,.48);border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.34),inset 0 0 0 1px rgba(255,255,255,.45)}
+
+
+/* Keep the loose-track options button inside its card, without a button backdrop. */
+.stash-song-card{grid-template-columns:minmax(0,1fr) 30px;column-gap:4px;align-items:center;overflow:visible}
+.stash-song-card .stash-grid-details{grid-column:1;grid-row:1;min-width:0}
+.stash-song-card .stash-grid-menu-wrap{grid-column:2;grid-row:1;position:relative;inset:auto;align-self:center;justify-self:end;margin:0;width:30px}
+.stash-song-card .stash-folder-menu-trigger{width:30px;height:32px;padding:0;border:0;border-radius:8px;background:transparent!important;color:var(--muted);box-shadow:none;backdrop-filter:none}
+.stash-song-card .stash-folder-menu-trigger:hover,.stash-song-card .stash-folder-menu-trigger[aria-expanded=true]{background:transparent!important;color:var(--text)}
+.stash-song-card .stash-folder-menu{right:0;top:auto;bottom:calc(100% + 7px);z-index:40}
