@@ -100,3 +100,19 @@
 .stash-edit-option small{color:var(--muted);font-size:10px}
 .stash-edit-option b{margin-left:auto;color:var(--muted);font-size:19px;font-weight:400}
 @media(max-width:600px){.stash-folder-grid:not(.is-list){grid-template-columns:repeat(2,minmax(0,1fr));gap:19px 12px}.stash-grid-card .stash-folder-cover{border-radius:15px}.stash-grid-folder-name{font-size:12px}.stash-grid-play{right:9px;width:35px;height:35px}}
+
+/* Grid card controls: playback glass overlay and menu beside metadata. */
+.stash-grid-card{display:grid;grid-template-columns:minmax(0,1fr) 34px;grid-template-rows:auto;column-gap:5px;align-items:end}
+.stash-grid-card-link{grid-column:1;grid-row:1;display:grid;grid-template-rows:auto auto;gap:9px;min-width:0}
+.stash-grid-cover-wrap{position:relative;display:block;min-width:0}
+.stash-grid-card .stash-folder-cover{display:grid}
+.stash-grid-details{display:grid;gap:7px;min-width:0}
+.stash-grid-menu-wrap{position:relative;grid-column:2;grid-row:1;align-self:end;justify-self:end;top:auto;right:auto;margin-bottom:1px}
+.stash-grid-card .stash-folder-menu-trigger{width:34px;height:34px;background:var(--panel-2);color:var(--muted);backdrop-filter:none}
+.stash-grid-card .stash-folder-menu-trigger:hover,.stash-grid-card .stash-folder-menu-trigger[aria-expanded=true]{background:var(--panel-2);color:var(--text)}
+.stash-grid-card .stash-folder-menu{top:auto;bottom:calc(100% + 6px);right:0}
+.stash-grid-play{position:absolute;right:12px;bottom:12px;top:auto;z-index:2;display:grid;width:48px;height:48px;place-items:center;border:1px solid rgba(255,255,255,.3);border-radius:50%;background:rgba(255,255,255,.16);color:#fff;box-shadow:0 5px 22px rgba(0,0,0,.22);backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%);cursor:pointer;transition:background .18s,transform .18s,border-color .18s}
+.stash-grid-play:hover{transform:scale(1.06);background:rgba(255,255,255,.27);border-color:rgba(255,255,255,.55)}
+.stash-grid-play:disabled{opacity:.4;cursor:not-allowed}
+.stash-grid-play svg{width:19px;height:19px;fill:currentColor;stroke:currentColor;stroke-width:1.2;stroke-linejoin:round;filter:drop-shadow(0 1px 3px rgba(0,0,0,.25))}
+@media(max-width:600px){.stash-grid-card{grid-template-columns:minmax(0,1fr) 31px;column-gap:2px}.stash-grid-menu-wrap .stash-folder-menu-trigger{width:31px;height:31px}.stash-grid-play{width:42px;height:42px;right:9px;bottom:9px}}
