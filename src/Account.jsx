@@ -108,7 +108,7 @@ export function UnifiedHeader({label,crumbs=[],home=false,note,children}){
   <nav className="breadcrumb header-breadcrumb">{home?<span>h<span className="home-heart">♡</span>me</span>:<><Link to="/">home</Link>{crumbs.map((c,i)=><span className="crumb-part" key={i}><span className="slash">/</span>{c.to?<Link to={c.to}>{c.label}</Link>:c.label}</span>)}{label&&!crumbs.length&&<span className="crumb-part"><span className="slash">/</span>{label}</span>}</>}</nav>
  </div><div className="profile-header-actions">{note&&<span className="header-note">{note}</span>}{children}<ProfileDropdown/></div>
  {sidebarOpen&&<><button type="button" className="site-sidebar-backdrop" aria-label="Close navigation" onClick={()=>setSidebarOpen(false)}/><aside className="site-sidebar" role="dialog" aria-modal="true" aria-label="Site navigation">
-  <div className="site-sidebar-heading"><div><span className="site-sidebar-eyebrow">YOUR CORNER OF THE INTERNET</span><strong>navigate <span>♡</span></strong></div><button type="button" className="site-sidebar-close" aria-label="Close navigation" onClick={()=>setSidebarOpen(false)}>×</button></div>
+  <div className="site-sidebar-heading"><div className="site-sidebar-brand"><span className="site-sidebar-brand-mark">hrt<span>♡</span></span><strong>navigation</strong></div><button type="button" className="site-sidebar-close" aria-label="Close navigation" onClick={()=>setSidebarOpen(false)}>×</button></div>
   <nav className="site-sidebar-links">
    <span className="site-sidebar-label">MAIN</span>
    <Link to="/" onClick={()=>setSidebarOpen(false)}><span className="site-sidebar-icon">⌂</span><span>Home</span></Link>
