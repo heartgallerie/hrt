@@ -1,0 +1,10 @@
+Options -MultiViews
+RewriteEngine On
+
+# Keep real files and directories (including /convert/) untouched.
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Serve the React app for client-side routes such as /@heartgallerie/stash/.
+RewriteRule ^ index.html [L]
