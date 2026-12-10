@@ -276,3 +276,37 @@
 @media(max-width:850px){.stash-now-playing{grid-template-columns:minmax(145px,180px) minmax(170px,1fr) 78px auto;gap:12px;padding-inline:11px}.stash-player-controls{gap:13px}.stash-player-actions{gap:2px}}
 @media(max-width:640px){.stash-now-playing{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:8px 10px;padding:10px 12px;border-radius:999px}.stash-player-center{grid-column:1 / -1;grid-row:2;grid-template-columns:minmax(0,1fr);grid-template-rows:20px auto;gap:6px}.stash-player-waveform{grid-row:1;height:20px}.stash-player-controls{grid-row:2;gap:17px}.stash-player-time{grid-column:2;grid-row:1;align-self:start}.stash-player-actions{grid-column:2;grid-row:1;align-self:end}.stash-player-actions .stash-player-menu-wrap,.stash-player-actions>button[aria-label="Toggle repeat"],.stash-player-actions>button[aria-label="Toggle shuffle"]{display:none}}
 @media(prefers-reduced-motion:reduce){.stash-now-playing:before{animation:none!important}}
+
+
+/* Final player fixes: cover-derived colour, mirrored transport icon, accessible popovers. */
+.stash-now-playing{overflow:visible}
+.stash-now-playing:before,.stash-now-playing:after{border-radius:inherit;pointer-events:none}
+.stash-now-playing:before{
+  inset:0;
+  background-image:var(--player-artwork),linear-gradient(125deg,rgba(24,18,26,.35),rgba(24,18,26,.2));
+  background-size:cover,cover;
+  background-position:center,center;
+  background-repeat:no-repeat;
+  filter:blur(27px) saturate(1.65);
+  opacity:.92;
+  transform:scale(1.035);
+  animation:stash-artwork-lava 16s ease-in-out infinite alternate;
+}
+.stash-now-playing:after{inset:0;z-index:1;border-radius:inherit;background:linear-gradient(110deg,rgba(15,12,18,.2),rgba(255,255,255,.035) 48%,rgba(0,0,0,.22))}
+@keyframes stash-artwork-lava{
+  0%{transform:scale(1.08) translate3d(-1.5%,1%,0);background-position:45% 40%,center}
+  50%{transform:scale(1.2) translate3d(1.5%,-1%,0);background-position:58% 62%,center}
+  100%{transform:scale(1.12) translate3d(-.5%,1.5%,0);background-position:38% 55%,center}
+}
+.stash-now-playing-art-play{display:none!important}
+.stash-player-previous svg{transform:scaleX(-1)}
+.stash-player-menu-wrap,.stash-player-volume-wrap{z-index:30}
+.stash-player-menu{z-index:40;bottom:calc(100% + 14px);right:-4px}
+.stash-player-volume-pop{z-index:40;bottom:calc(100% + 14px)}
+.stash-player-menu-wrap:hover,.stash-player-volume-wrap:hover{z-index:35}
+@media(max-width:640px){
+  .stash-player-actions .stash-player-menu-wrap{display:grid!important}
+  .stash-player-menu{right:0;bottom:calc(100% + 12px)}
+  .stash-player-volume-pop{bottom:calc(100% + 12px)}
+}
+@media(prefers-reduced-motion:reduce){.stash-now-playing:before{animation:none!important}}
