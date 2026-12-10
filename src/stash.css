@@ -310,3 +310,24 @@
   .stash-player-volume-pop{bottom:calc(100% + 12px)}
 }
 @media(prefers-reduced-motion:reduce){.stash-now-playing:before{animation:none!important}}
+
+
+/* Keep the artwork-derived liquid colour strictly inside the player capsule. */
+.stash-now-playing{overflow:visible;isolation:isolate}
+.stash-now-playing:before{content:"";position:absolute;z-index:0;inset:-22px;border-radius:inherit;clip-path:inset(22px round 999px);background-image:var(--player-artwork),var(--player-artwork),var(--player-artwork);background-size:185% 185%,235% 235%,150% 150%;background-position:18% 42%,82% 58%,48% 15%;background-repeat:no-repeat;background-blend-mode:screen,soft-light,normal;filter:blur(25px) saturate(2.35) contrast(1.12);opacity:.98;transform:scale(1.16);animation:stash-artwork-liquid 9s ease-in-out infinite alternate;pointer-events:none}
+.stash-now-playing:after{content:"";position:absolute;z-index:1;inset:0;border-radius:inherit;background:linear-gradient(110deg,rgba(16,12,18,.22),rgba(255,255,255,.025) 48%,rgba(0,0,0,.2));pointer-events:none}
+.stash-now-playing>*{position:relative;z-index:2}
+@keyframes stash-artwork-liquid{
+0%{background-position:8% 28%,92% 70%,35% 10%;transform:scale(1.12) rotate(-3deg);filter:blur(23px) saturate(2.2) contrast(1.1)}
+25%{background-position:75% 12%,20% 88%,82% 65%;transform:scale(1.28) rotate(4deg);filter:blur(30px) saturate(2.55) contrast(1.16)}
+55%{background-position:100% 78%,8% 22%,15% 92%;transform:scale(1.18) rotate(-2deg);filter:blur(26px) saturate(2.4) contrast(1.13)}
+100%{background-position:28% 95%,78% 5%,95% 32%;transform:scale(1.3) rotate(3deg);filter:blur(32px) saturate(2.65) contrast(1.18)}
+}
+.stash-player-waveform{height:30px;overflow:hidden;border-radius:7px}
+.stash-player-wave-bars{inset:2px 0;align-items:center;gap:2px}
+.stash-player-wave-bars i{flex:1 1 0;min-width:1px;max-width:5px;height:max(3px,var(--bar-height));border-radius:999px;background:rgba(255,255,255,.38);opacity:.82;transform-origin:center;transition:background .16s,opacity .16s,filter .16s}
+.stash-player-wave-bars i.is-played{background:rgba(255,255,255,.98);opacity:1;filter:drop-shadow(0 0 3px rgba(255,255,255,.42))}
+.stash-player-waveform:before{display:none}
+.stash-player-waveform input[type=range]{z-index:3}
+@media(max-width:640px){.stash-player-waveform{height:24px}.stash-player-wave-bars{gap:1.5px}}
+@media(prefers-reduced-motion:reduce){.stash-now-playing:before{animation:none!important}}
