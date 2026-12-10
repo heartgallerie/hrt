@@ -2873,3 +2873,9 @@ html, body, body *, body *::before, body *::after {
 .site-sidebar-links>a small{margin-left:auto;color:var(--muted);font:9px var(--mono);text-transform:uppercase;letter-spacing:.08em}
 .site-sidebar-footer{margin-top:auto;padding-top:15px;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:var(--muted);font:9px var(--mono);letter-spacing:.06em}
 @media(max-width:600px){.site-sidebar-trigger{width:34px;height:34px}.profile-header .converter-nav-left{gap:10px}}
+
+
+/* Align profile actions and keep Contact first, Edit second. */
+.profile-heading-actions{display:flex;align-items:center;justify-content:flex-start;gap:9px}
+.profile-heading-actions .profile-contact-button{border-radius:999px}
+.profile-heading-actions .profile-main-edit-button{position:relative;top:-3px}
