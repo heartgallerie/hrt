@@ -129,9 +129,15 @@ function SidebarIcon({name}) {
  return <svg className="site-sidebar-icon" viewBox="0 0 24 24" aria-hidden="true">{paths[name]||paths.home}</svg>;
 }
 export function UnifiedHeader({label,crumbs=[],home=false,note,children,headerUsername}){
- const [sidebarOpen,setSidebarOpen]=useState(Boolean(headerUsername)),[sidebarMounted,setSidebarMounted]=useState(Boolean(headerUsername));
+ const desktopProfileSidebar=()=>Boolean(headerUsername)&&window.matchMedia("(min-width: 561px)").matches;
+ const [sidebarOpen,setSidebarOpen]=useState(()=>typeof window!=="undefined"&&desktopProfileSidebar()),[sidebarMounted,setSidebarMounted]=useState(()=>typeof window!=="undefined"&&desktopProfileSidebar());
  const location=useLocation();
- useEffect(()=>{setSidebarOpen(Boolean(headerUsername));setSidebarMounted(Boolean(headerUsername))},[location.pathname,headerUsername]);
+ useEffect(()=>{
+  const syncSidebar=()=>{const shouldOpen=desktopProfileSidebar();setSidebarOpen(shouldOpen);setSidebarMounted(shouldOpen)};
+  syncSidebar();
+  window.addEventListener("resize",syncSidebar);
+  return()=>window.removeEventListener("resize",syncSidebar);
+ },[location.pathname,headerUsername]);
  useEffect(()=>{if(sidebarOpen){setSidebarMounted(true);return}if(!sidebarMounted)return;const timer=window.setTimeout(()=>setSidebarMounted(false),280);return()=>window.clearTimeout(timer)},[sidebarOpen,sidebarMounted]);
  useEffect(()=>{if(!sidebarOpen)return;function close(e){if(e.key==="Escape")setSidebarOpen(false)}window.addEventListener("keydown",close);document.body.classList.add("site-sidebar-open");return()=>{window.removeEventListener("keydown",close);document.body.classList.remove("site-sidebar-open")}},[sidebarOpen]);
  return <header className="site-header converter-header profile-header"><div className="converter-nav-left">
