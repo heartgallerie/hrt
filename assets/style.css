@@ -6112,3 +6112,15 @@ html[data-theme="dark"] body .site-header .wordmark-heart{
   color:#512b34!important;
   box-shadow:0 6px 20px rgba(95,0,18,.14)!important;
 }
+
+
+/* Homepage countdown pill: reduce vertical bulk without changing its layout. */
+.home-page .birthday-banner{
+  min-height:0!important;
+  padding:7px 20px!important;
+}
+.home-page .birthday-cake{font-size:21px!important}
+@media(max-width:560px){
+  .home-page .birthday-banner{padding:6px 15px!important}
+  .home-page .birthday-cake{font-size:19px!important}
+}
