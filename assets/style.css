@@ -3281,3 +3281,30 @@ html, body, body *, body *::before, body *::after {
 [data-theme="red"] .memento-profile-page .site-header .profile-header-username{
   color:#887b7f!important;
 }
+
+
+/* Public profile header spans the full mobile viewport edge to edge. */
+@media(max-width:560px){
+  .memento-profile-page>.site-header.profile-header{
+    width:100%!important;
+    max-width:none!important;
+    margin-left:0!important;
+    margin-right:0!important;
+    padding-left:18px!important;
+    padding-right:18px!important;
+    box-sizing:border-box!important;
+    border-radius:0!important;
+  }
+}
+
+/* Keep profile actions aligned and visually consistent. */
+.memento-profile-page .profile-heading-actions{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.memento-profile-page .profile-edit-profile-button{
+  text-decoration:none;
+}
