@@ -3052,3 +3052,79 @@ html, body, body *, body *::before, body *::after {
   border-color:#f5aab3;
   color:#c51f36;
 }
+
+
+/* Consistent heart-theme header controls across every hrt page. */
+[data-theme="red"] .site-header.profile-header .site-sidebar-trigger,
+[data-theme="red"] .site-header.profile-header .header-theme-control{
+  background:rgba(255,246,247,.22)!important;
+  border:1px solid rgba(255,255,255,.52)!important;
+  color:#fff7f7!important;
+  -webkit-backdrop-filter:blur(16px) saturate(175%)!important;
+  backdrop-filter:blur(16px) saturate(175%)!important;
+  box-shadow:0 5px 22px rgba(95,0,18,.12),inset 0 1px 0 rgba(255,255,255,.32)!important;
+}
+[data-theme="red"] .site-header.profile-header .header-theme-control>button{color:#fff7f7!important}
+[data-theme="red"] .site-header.profile-header .header-theme-control>button:hover,
+[data-theme="red"] .site-header.profile-header .site-sidebar-trigger:hover{background:rgba(255,255,255,.34)!important;border-color:rgba(255,255,255,.78)!important;color:#fff!important}
+[data-theme="red"] .site-header.profile-header .header-theme-control>button.is-active{background:rgba(255,255,255,.38)!important;border-color:rgba(255,255,255,.72)!important;color:#fff!important}
+[data-theme="red"] .site-header.profile-header .site-sidebar{background:rgba(255,247,248,.96)!important;color:#3b1720!important;border:1px solid rgba(255,255,255,.72)!important;box-shadow:18px 0 65px rgba(80,0,15,.2)!important;-webkit-backdrop-filter:blur(24px) saturate(150%);backdrop-filter:blur(24px) saturate(150%)}
+[data-theme="red"] .site-header.profile-header .site-sidebar-heading{border-bottom-color:rgba(110,20,38,.14)!important}
+[data-theme="red"] .site-header.profile-header .site-sidebar-brand strong,
+[data-theme="red"] .site-header.profile-header .site-sidebar-label,
+[data-theme="red"] .site-header.profile-header .site-sidebar-footer{color:#956b73!important}
+[data-theme="red"] .site-header.profile-header .site-sidebar-links>a{color:#5b2934!important}
+[data-theme="red"] .site-header.profile-header .site-sidebar-links>a:hover{background:rgba(220,38,68,.09)!important;border-color:rgba(220,38,68,.14)!important;color:#a51f37!important}
+[data-theme="red"] .site-header.profile-header .site-sidebar-links>a svg.site-sidebar-icon{stroke:#c52b46!important;color:#c52b46!important}
+[data-theme="red"] .site-header.profile-header .site-sidebar-close{background:rgba(220,38,68,.08)!important;border-color:rgba(150,30,50,.18)!important;color:#7f2436!important}
+
+/* Birthday countdown pill. The target is midnight in each visitor's local timezone. */
+.birthday-banner{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:clamp(10px,2vw,20px);width:max-content;max-width:calc(100% - 36px);min-height:62px;margin:25px auto 0;padding:9px 18px;border:1px solid rgba(255,255,255,.48);border-radius:999px;color:#fff;background:linear-gradient(105deg,#ff5d8f,#a66bff,#4c9cff,#31c9b4,#ffbf59,#ff5d8f);background-size:260% 260%;box-shadow:0 10px 34px rgba(176,46,117,.22),inset 0 1px 0 rgba(255,255,255,.45);animation:birthday-gradient 9s ease infinite,birthday-float 4s ease-in-out infinite;overflow:hidden}
+.birthday-banner:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 15%,rgba(255,255,255,.28) 48%,transparent 72%);transform:translateX(-120%);animation:birthday-shimmer 5s ease-in-out infinite;pointer-events:none}
+.birthday-copy,.birthday-countdown,.birthday-sparkle{position:relative;z-index:1}
+.birthday-copy{display:flex;flex-direction:column;gap:3px;min-width:116px}
+.birthday-copy strong{font-size:10px;letter-spacing:.12em;font-weight:850}
+.birthday-copy small{font-size:9px;letter-spacing:.09em;text-transform:uppercase;opacity:.86}
+.birthday-countdown{display:flex;align-items:baseline;gap:5px;font-variant-numeric:tabular-nums}
+.birthday-countdown>b{display:flex;align-items:baseline;gap:2px;font-size:18px;font-weight:850;letter-spacing:-.04em}
+.birthday-countdown>b small{font-size:8px;font-weight:700;opacity:.85}
+.birthday-countdown>i{font-style:normal;font-size:13px;opacity:.75}
+.birthday-sparkle{font-size:18px;text-shadow:0 0 12px #fff}
+@keyframes birthday-gradient{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes birthday-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes birthday-shimmer{0%,65%,100%{transform:translateX(-120%)}82%{transform:translateX(120%)}}
+.home-page .home-main{min-height:calc(100vh - 225px);padding-top:55px}
+.home-page .home-orbit,.home-page .home-main>.eyebrow{display:none!important}
+@media(max-width:560px){.birthday-banner{gap:9px;min-height:54px;padding:8px 12px}.birthday-copy{min-width:96px}.birthday-copy strong{font-size:8px}.birthday-copy small{font-size:8px}.birthday-countdown{gap:3px}.birthday-countdown>b{font-size:15px}.birthday-sparkle{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.birthday-banner,.birthday-banner:before{animation:none!important}}
+
+/* Refreshed account settings overview. */
+.account-settings-redesign{max-width:760px!important}
+.account-settings-redesign .account-settings-heading{margin-bottom:25px}
+.account-settings-redesign .account-settings-identity{padding:19px!important;border-radius:18px!important;background:linear-gradient(135deg,var(--panel),var(--panel-2))!important}
+.account-settings-redesign .account-settings-identity-copy{display:flex;flex-direction:column;gap:4px;min-width:0}
+.account-settings-redesign .account-settings-identity-copy small{font-size:8px;letter-spacing:.13em;color:var(--muted)}
+.account-settings-redesign .account-settings-identity-copy strong{font-size:15px}
+.account-settings-redesign .account-settings-identity-copy>span{font-size:10px;color:var(--muted)}
+.account-settings-redesign .account-settings-group{margin-top:23px}
+.account-settings-redesign .account-settings-item{min-height:68px}
+.account-settings-redesign .account-settings-static{cursor:default}
+.account-settings-redesign .account-settings-static:hover{transform:none!important;background:var(--panel)!important}
+.account-settings-redesign .account-settings-soon{padding:5px 8px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:8px;letter-spacing:.08em}
+.account-settings-redesign .account-danger-group .account-settings-item{border-color:rgba(240,68,88,.2)}
+.account-switcher-list{display:flex;flex-direction:column;gap:7px}
+.account-switcher-row{display:flex;align-items:center;gap:11px;padding:11px 12px;border:1px solid var(--line);border-radius:13px;background:var(--panel)}
+.account-switcher-row.is-current{border-color:rgba(240,68,88,.35);background:color-mix(in srgb,var(--panel) 88%,var(--red) 12%)}
+.account-switcher-avatar{display:grid;place-items:center;width:34px;height:34px;flex:none;border:1px solid var(--line);border-radius:50%;color:var(--red-bright)}
+.account-switcher-avatar svg{width:17px;height:17px}
+.account-switcher-name{display:flex;flex:1;flex-direction:column;gap:3px;min-width:0}
+.account-switcher-name strong{font-size:11px}
+.account-switcher-name small{font-size:9px;color:var(--muted)}
+.account-switcher-row button,.account-switcher-add{border:1px solid var(--line);border-radius:9px;background:var(--panel-2);color:var(--text);padding:8px 11px;font-size:10px;font-weight:700;cursor:pointer}
+.account-switcher-row button:hover,.account-switcher-add:hover{border-color:rgba(240,68,88,.4);color:var(--red-bright)}
+.account-switcher-current{font-size:8px;letter-spacing:.1em;color:var(--red-bright)}
+.account-switcher-add{display:flex;align-items:center;gap:8px;margin-top:9px;padding:10px 13px}
+.account-switcher-add span{font-size:16px}
+.account-switcher-add:disabled,.account-switcher-row button:disabled{opacity:.5;cursor:wait}
+.account-switcher-note,.account-settings-feedback{font-size:10px;line-height:1.6;color:var(--muted)}
+.account-settings-feedback{color:var(--red-bright)}
