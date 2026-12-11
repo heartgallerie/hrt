@@ -5184,6 +5184,7 @@ html, body, body *, body *::before, body *::after {
     justify-content:center!important;
     text-align:left!important;
     transform:translateX(12px)!important;
+    transition:width .34s ease,max-width .34s ease,opacity .22s ease!important;
   }
   .memento-profile-page .site-header .site-sidebar-account-label,
   .memento-profile-page .site-header .site-sidebar-account-name{
@@ -5192,6 +5193,7 @@ html, body, body *, body *::before, body *::after {
   }
   .memento-profile-page .site-header .site-sidebar:hover .site-sidebar-account-copy,
   .memento-profile-page .site-header .site-sidebar:focus-within .site-sidebar-account-copy{
-    transform:none!important;
+    transform:translateX(12px)!important;
+    transition:width .36s ease .1s,max-width .36s ease .1s,opacity .26s ease .12s!important;
   }
 }
