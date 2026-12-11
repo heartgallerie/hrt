@@ -302,7 +302,8 @@ export function PublicProfilePage(){
  const params=useParams(),location=useLocation();
  const routeUsername=params.username||(params.slug?.startsWith("@")?params.slug.slice(1):null)||location.pathname.match(/^\/@([^/]+)/)?.[1]||"heartgallerie";
  const username = String(routeUsername).replace(/^@/, "").toLowerCase();
- const swipeStart=useRef(null);\n const [profile,setProfile]=useState(defaults),[loaded,setLoaded]=useState(false),[error,setError]=useState(""),[banned,setBanned]=useState(false),[tab,setTab]=useState("Socials");
+ const swipeStart=useRef(null);
+ const [profile,setProfile]=useState(defaults),[loaded,setLoaded]=useState(false),[error,setError]=useState(""),[banned,setBanned]=useState(false),[tab,setTab]=useState("Socials");
  const [isOwnProfile,setIsOwnProfile]=useState(false),[avatarLightbox,setAvatarLightbox]=useState(false),[contactOpen,setContactOpen]=useState(false),[profileLinkCopied,setProfileLinkCopied]=useState(false);
  useEffect(()=>{let active=true;setIsOwnProfile(false);if(!isLoggedIn())return()=>{active=false};fetch(API_BASE+"/api/auth/me",{credentials:"include",cache:"no-store"}).then(async response=>{const data=await response.json();if(!response.ok||!data.account)throw new Error("Not signed in");if(active)setIsOwnProfile(String(data.account.username||"").toLowerCase()===username)}).catch(()=>{if(active)setIsOwnProfile(false)});return()=>{active=false}},[username]);
  useEffect(()=>{const previousTitle=document.title;document.title="@"+username+" ♡";return()=>{document.title=previousTitle}},[username]);
