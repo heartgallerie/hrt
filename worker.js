@@ -245,6 +245,24 @@ async function handleAccountApi(request, env, path) {
     return json({ ok: true });
   }
 
+  if (path === "/api/auth/password/update" && request.method === "POST") {
+    if (!sameOrigin(request)) return json({ error: "Invalid request origin." }, 403);
+    const account = await currentAccount(request, env);
+    if (!account) return json({ error: "Please log in again." }, 401);
+    if (account.must_change_password) return json({ error: "Use the temporary-password flow to set your first password." }, 403);
+    const body = await readJson(request);
+    const currentPassword = String(body?.current_password || "");
+    const newPassword = String(body?.password || "");
+    if (!currentPassword || currentPassword.length > 128) return json({ error: "Enter your current password." }, 400);
+    if (newPassword.length < 12 || newPassword.length > 128) return json({ error: "Choose a password between 12 and 128 characters." }, 400);
+    if (await passwordHash(currentPassword, account.password_salt) !== account.password_hash) return json({ error: "Your current password is incorrect." }, 401);
+    const salt = b64url(crypto.getRandomValues(new Uint8Array(16)));
+    const hash = await passwordHash(newPassword, salt);
+    await env.DB.prepare("UPDATE accounts SET password_hash=?, password_salt=?, updated_at=? WHERE id=?")
+      .bind(hash, salt, new Date().toISOString(), account.id).run();
+    return json({ ok: true });
+  }
+
   if (path === "/api/admin/user-management" && request.method === "POST") {
     const admin = await currentAccount(request, env);
     if (!admin || admin.role !== "owner") return json({ error: "Administrator access required." }, 403);
