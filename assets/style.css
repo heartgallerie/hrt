@@ -4896,3 +4896,34 @@ html, body, body *, body *::before, body *::after {
     outline-offset:2px!important;
   }
 }
+
+
+/* Desktop profile: make the empty socials state plain text and remove the topbar. */
+@media(min-width:761px){
+  .memento-profile-page .profile-empty-state{
+    min-height:132px!important;
+    padding:24px!important;
+    border:0!important;
+    outline:0!important;
+    border-radius:0!important;
+    background:transparent!important;
+    box-shadow:none!important;
+  }
+
+  /* Keep the fixed hrt/theme controls and navigation rail; remove the horizontal bar. */
+  .memento-profile-page>.site-header.profile-header{
+    height:0!important;
+    min-height:0!important;
+    margin:0!important;
+    padding:0!important;
+    border:0!important;
+    background:transparent!important;
+    box-shadow:none!important;
+    overflow:visible!important;
+  }
+  .memento-profile-page>.site-header.profile-header>.converter-nav-left,
+  .memento-profile-page>.site-header.profile-header>.wordmark,
+  .memento-profile-page>.site-header.profile-header>.profile-header-actions{
+    display:none!important;
+  }
+}
