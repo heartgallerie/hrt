@@ -4697,3 +4697,53 @@ html, body, body *, body *::before, body *::after {
     transition:opacity .2s ease,transform .3s ease!important;
   }
 }
+
+
+/* Final desktop profile sidebar positioning and expansion timing. */
+@media(min-width:761px){
+  .memento-profile-page .site-header .site-sidebar{
+    transition:width .48s cubic-bezier(.22,1,.36,1),padding .48s cubic-bezier(.22,1,.36,1)!important;
+    will-change:width;
+  }
+  .memento-profile-page .site-header .site-sidebar:hover,
+  .memento-profile-page .site-header .site-sidebar:focus-within{
+    transition:width .48s cubic-bezier(.22,1,.36,1),padding .48s cubic-bezier(.22,1,.36,1)!important;
+  }
+
+  /* Let the rail widen first, then bring the labels in; reverse cleanly on collapse. */
+  .memento-profile-page .site-header .site-sidebar-links>a>span:not(.site-sidebar-icon),
+  .memento-profile-page .site-header .site-sidebar-bottom .site-sidebar-admin-link>span:not(.site-sidebar-icon),
+  .memento-profile-page .site-header .site-sidebar-bottom .site-sidebar-bottom-settings>span:not(.site-sidebar-icon),
+  .memento-profile-page .site-header .site-sidebar-account-copy{
+    transition:max-width .34s ease,width .34s ease,opacity .24s ease,transform .34s ease!important;
+  }
+  .memento-profile-page .site-header .site-sidebar:hover .site-sidebar-links>a>span:not(.site-sidebar-icon),
+  .memento-profile-page .site-header .site-sidebar:focus-within .site-sidebar-links>a>span:not(.site-sidebar-icon),
+  .memento-profile-page .site-header .site-sidebar:hover .site-sidebar-bottom .site-sidebar-admin-link>span:not(.site-sidebar-icon),
+  .memento-profile-page .site-header .site-sidebar:focus-within .site-sidebar-bottom .site-sidebar-admin-link>span:not(.site-sidebar-icon),
+  .memento-profile-page .site-header .site-sidebar:hover .site-sidebar-bottom .site-sidebar-bottom-settings>span:not(.site-sidebar-icon),
+  .memento-profile-page .site-header .site-sidebar:focus-within .site-sidebar-bottom .site-sidebar-bottom-settings>span:not(.site-sidebar-icon),
+  .memento-profile-page .site-header .site-sidebar:hover .site-sidebar-account-copy,
+  .memento-profile-page .site-header .site-sidebar:focus-within .site-sidebar-account-copy{
+    transition:max-width .36s ease .14s,width .36s ease .14s,opacity .28s ease .16s,transform .36s ease .14s!important;
+  }
+
+  /* Pin logout to the bottom edge, below the signed-in profile block. */
+  .memento-profile-page .site-header .site-sidebar{
+    padding-bottom:64px!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-logout{
+    position:absolute!important;
+    left:12px!important;
+    right:12px!important;
+    bottom:14px!important;
+    width:calc(100% - 24px)!important;
+    margin:0!important;
+  }
+  .memento-profile-page .site-header .site-sidebar:hover .site-sidebar-logout,
+  .memento-profile-page .site-header .site-sidebar:focus-within .site-sidebar-logout{
+    width:calc(100% - 36px)!important;
+    left:18px!important;
+    right:18px!important;
+  }
+}
