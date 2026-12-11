@@ -128,6 +128,7 @@ function SidebarIcon({name}) {
   folder:<><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></>,
   settings:<><path d="M19.14 12.94c.04-.3.06-.61.06-.94s-.02-.64-.07-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.61-.22l-2.39.96a7.2 7.2 0 0 0-1.63-.95l-.36-2.54A.5.5 0 0 0 13.87 2h-3.74a.5.5 0 0 0-.5.42L9.27 4.96a7.2 7.2 0 0 0-1.63.95l-2.39-.96a.5.5 0 0 0-.61.22L2.72 8.49a.5.5 0 0 0 .12.64l2.03 1.58a7.7 7.7 0 0 0 0 1.88l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32a.5.5 0 0 0 .61.22l2.39-.96c.5.4 1.05.72 1.63.95l.36 2.54a.5.5 0 0 0 .5.42h3.74a.5.5 0 0 0 .5-.42l.36-2.54c.58-.23 1.13-.55 1.63-.95l2.39.96a.5.5 0 0 0 .61-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58Z"/><circle cx="12" cy="12" r="3.2"/></>,
   login:<><path d="M10 17l5-5-5-5m5 5H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></>,
+  logout:<><path d="M10 17l5-5-5-5m5 5H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></>,
   admin:<><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></>
  };
  return <svg className="site-sidebar-icon" viewBox="0 0 24 24" aria-hidden="true">{paths[name]||paths.home}</svg>;
@@ -136,6 +137,7 @@ export function UnifiedHeader({label,crumbs=[],home=false,note,children,headerUs
  const desktopProfileSidebar=()=>Boolean(headerUsername)&&window.matchMedia("(min-width: 761px)").matches;
  const [sidebarOpen,setSidebarOpen]=useState(()=>typeof window!=="undefined"&&desktopProfileSidebar()),[sidebarMounted,setSidebarMounted]=useState(()=>typeof window!=="undefined"&&desktopProfileSidebar());
  const location=useLocation();
+ const navigate=useNavigate();
  const [sidebarAvatarKey,setSidebarAvatarKey]=useState("");
  const [sidebarDisplayName,setSidebarDisplayName]=useState("");
  const [sidebarIsAdmin,setSidebarIsAdmin]=useState(false);
@@ -150,6 +152,7 @@ export function UnifiedHeader({label,crumbs=[],home=false,note,children,headerUs
  },[location.pathname,headerUsername]);
  useEffect(()=>{if(sidebarOpen){setSidebarMounted(true);return}if(!sidebarMounted)return;const timer=window.setTimeout(()=>setSidebarMounted(false),280);return()=>window.clearTimeout(timer)},[sidebarOpen,sidebarMounted]);
  useEffect(()=>{if(!sidebarOpen)return;function close(e){if(e.key==="Escape")setSidebarOpen(false)}window.addEventListener("keydown",close);document.body.classList.add("site-sidebar-open");return()=>{window.removeEventListener("keydown",close);document.body.classList.remove("site-sidebar-open")}},[sidebarOpen]);
+ async function logoutFromSidebar(){try{await fetch(API_BASE+"/api/auth/logout",{method:"POST",credentials:"include"})}finally{localStorage.removeItem(SESSION_KEY);setSidebarOpen(false);navigate("/@"+headerUsername.replace(/^@/,""))}}
  return <header className="site-header converter-header profile-header"><div className="converter-nav-left">
   <button type="button" className="site-sidebar-trigger" aria-label="Open navigation" aria-expanded={sidebarOpen} onClick={()=>setSidebarOpen(true)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
  </div><Link className={"wordmark"+(headerUsername?" has-header-username":"")} to="/" aria-label="hrt home"><span className="wordmark-main">hrt<svg className="wordmark-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></span>{headerUsername&&<small className="profile-header-username">@{headerUsername.replace(/^@/,"")}</small>}</Link><div className="profile-header-actions">{note&&<span className="header-note">{note}</span>}{children}<ThemeToggle/><ProfileDropdown/></div>
@@ -170,7 +173,7 @@ export function UnifiedHeader({label,crumbs=[],home=false,note,children,headerUs
   <div className="site-sidebar-bottom">
    {sidebarIsAdmin&&<Link className="site-sidebar-admin-link" to="/admin/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="admin"/><span>Admin dashboard</span></Link>}
    {isLoggedIn()?<Link className="site-sidebar-bottom-settings" to="/settings/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="settings"/><span>Settings</span></Link>:<Link className="site-sidebar-bottom-settings" to="/login/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="login"/><span>Sign in</span></Link>}
-   {headerUsername&&<Link className="site-sidebar-account" to={"/@"+headerUsername.replace(/^@/,"")} onClick={()=>setSidebarOpen(false)} aria-label={"Signed in as @"+headerUsername.replace(/^@/,"")}><span className="site-sidebar-account-avatar">{sidebarAvatar?<img src={sidebarAvatar} alt=""/>:<span>{(sidebarDisplayName||headerUsername).slice(0,1).toUpperCase()}</span>}</span><span className="site-sidebar-account-copy"><span className="site-sidebar-account-label">SIGNED IN AS</span><span className="site-sidebar-account-name">@{headerUsername.replace(/^@/,"")}</span></span></Link>}
+   {headerUsername&&<><Link className="site-sidebar-account" to={"/@"+headerUsername.replace(/^@/,"")} onClick={()=>setSidebarOpen(false)} aria-label={"Signed in as @"+headerUsername.replace(/^@/,"")}><span className="site-sidebar-account-avatar">{sidebarAvatar?<img src={sidebarAvatar} alt=""/>:<span>{(sidebarDisplayName||headerUsername).slice(0,1).toUpperCase()}</span>}</span><span className="site-sidebar-account-copy"><span className="site-sidebar-account-label">SIGNED IN AS</span><span className="site-sidebar-account-name">@{headerUsername.replace(/^@/,"")}</span></span></Link>{isLoggedIn()&&<button type="button" className="site-sidebar-logout" onClick={logoutFromSidebar}><SidebarIcon name="logout"/><span>Log out</span></button>}</>}
   </div>
  </aside></>}
  </header>
