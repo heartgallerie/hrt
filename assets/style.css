@@ -4439,3 +4439,120 @@ html, body, body *, body *::before, body *::after {
     opacity:1!important;
   }
 }
+
+
+/* Desktop profile branding is fixed independently of the expanding navigation rail. */
+@media(min-width:761px){
+  .memento-profile-page .site-header .profile-fixed-brand-controls{
+    position:fixed!important;
+    top:25px!important;
+    left:28px!important;
+    z-index:720!important;
+    display:flex!important;
+    align-items:center!important;
+    gap:16px!important;
+    width:max-content!important;
+    min-height:42px!important;
+    opacity:1!important;
+    visibility:visible!important;
+    pointer-events:auto!important;
+  }
+  .memento-profile-page .site-header .profile-fixed-brand-controls .site-sidebar-top-brand{
+    display:flex!important;
+    align-items:center!important;
+    margin:0!important;
+    padding:0!important;
+    white-space:nowrap!important;
+    overflow:visible!important;
+    text-decoration:none!important;
+  }
+  .memento-profile-page .site-header .profile-fixed-brand-controls .site-sidebar-top-brand,
+  .memento-profile-page .site-header .profile-fixed-brand-controls .site-sidebar-top-brand .wordmark-main{
+    color:var(--text)!important;
+    font-size:32px!important;
+    font-weight:700!important;
+    letter-spacing:-.09em!important;
+    line-height:1!important;
+  }
+  .memento-profile-page .site-header .profile-fixed-brand-controls .wordmark-heart{
+    width:16px!important;
+    height:16px!important;
+    margin-left:6px!important;
+    fill:var(--red)!important;
+  }
+  .memento-profile-page .site-header .profile-fixed-brand-controls .sidebar-theme-control{
+    display:inline-flex!important;
+    align-items:center!important;
+    gap:4px!important;
+    margin:0!important;
+    padding:3px 5px!important;
+    border:1px solid var(--line)!important;
+    border-radius:999px!important;
+    background:transparent!important;
+    box-shadow:none!important;
+    opacity:1!important;
+    visibility:visible!important;
+    pointer-events:auto!important;
+  }
+  .memento-profile-page .site-header .profile-fixed-brand-controls .sidebar-theme-control button{
+    display:grid!important;
+    place-items:center!important;
+    width:29px!important;
+    height:29px!important;
+    min-width:29px!important;
+    padding:0!important;
+    border:0!important;
+    border-radius:50%!important;
+    background:transparent!important;
+    box-shadow:none!important;
+  }
+  .memento-profile-page .site-header .profile-fixed-brand-controls .sidebar-theme-control button svg{
+    width:16px!important;
+    height:16px!important;
+    fill:none!important;
+    stroke:currentColor!important;
+    stroke-width:1.8!important;
+  }
+  .memento-profile-page .site-header .profile-fixed-brand-controls .sidebar-theme-control button.is-active,
+  .memento-profile-page .site-header .profile-fixed-brand-controls .sidebar-theme-control button:hover{
+    background:rgba(220,38,63,.12)!important;
+  }
+  .memento-profile-page .site-header .site-sidebar{
+    inset:86px auto 16px 16px!important;
+    padding-top:18px!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-brand-row{
+    display:none!important;
+  }
+  .memento-profile-page .site-header>.wordmark.has-header-username .wordmark-main{
+    display:none!important;
+  }
+  .memento-profile-page .site-header>.wordmark.has-header-username{
+    position:absolute!important;
+    left:50%!important;
+    top:50%!important;
+    transform:translate(-50%,-50%)!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:max-content!important;
+    margin:0!important;
+    padding:0!important;
+    line-height:1!important;
+    text-decoration:none!important;
+  }
+  .memento-profile-page .site-header>.wordmark.has-header-username .profile-header-username{
+    display:block!important;
+    margin:0!important;
+    color:var(--text)!important;
+    font-size:19px!important;
+    font-weight:700!important;
+    letter-spacing:-.025em!important;
+    line-height:1.1!important;
+  }
+}
+@media(max-width:760px){
+  .memento-profile-page .site-header .profile-fixed-brand-controls{
+    display:none!important;
+  }
+}
