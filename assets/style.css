@@ -5995,3 +5995,12 @@ html[data-theme="dark"] body .site-header .wordmark-heart{
   color:#f04458!important;
   fill:#f04458!important;
 }
+
+
+/* Maintenance wordmark: keep the letters white and the heart red. */
+.maintenance-screen .maintenance-mark .maintenance-wordmark{
+  color:#f5eeee!important;
+}
+.maintenance-screen .maintenance-mark .maintenance-heart{
+  fill:#f04458!important;
+}
