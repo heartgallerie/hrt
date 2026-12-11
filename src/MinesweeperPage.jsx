@@ -169,11 +169,9 @@ export function MinesweeperPage() {
   const timeLabel = useMemo(() => String(seconds).padStart(3, "0"), [seconds]);
   const numberLeft = Math.max(0, mode.mines - flags);
   return <div className="mines-page">
-    <UnifiedHeader crumbs={[{ label: "explore", to: "/explore/" }, { label: "heartsweeper" }]} note="a tiny game by heartgallerie" />
+    <UnifiedHeader />
     <main className="mines-shell">
-      <div className="mines-breadcrumb"><Link to="/explore/">explore</Link><span>/</span><span>heartsweeper</span></div>
       <section className="mines-intro">
-        <h1>heart<span>sweeper.</span></h1>
         <p>clear the board, avoid the mines, and try to make the leaderboard.</p>
       </section>
       <div className="mines-layout">
