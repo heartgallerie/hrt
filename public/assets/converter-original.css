@@ -2722,3 +2722,10 @@ html[data-theme="red"] body.converter-page .converter-header>.wordmark,
 html[data-theme="red"] body.converter-page .converter-header>.wordmark .wordmark-main{color:#171114!important}
 html[data-theme="red"] body.converter-page .site-sidebar-top-brand,
 html[data-theme="red"] body.converter-page .site-sidebar-top-brand .wordmark-main{color:#171114!important}
+
+
+/* Keep the converter hrt wordmark white in the light theme. */
+html[data-theme="red"] body.converter-page .converter-header>.wordmark,
+html[data-theme="red"] body.converter-page .converter-header>.wordmark .wordmark-main,
+html[data-theme="red"] body.converter-page .site-sidebar-top-brand,
+html[data-theme="red"] body.converter-page .site-sidebar-top-brand .wordmark-main{color:#fff!important}
