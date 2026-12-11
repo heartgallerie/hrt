@@ -172,7 +172,6 @@ export function MinesweeperPage() {
     <main className="mines-shell">
       <div className="mines-breadcrumb"><Link to="/explore/">explore</Link><span>/</span><span>minesweeper</span></div>
       <section className="mines-intro">
-        <p className="eyebrow">A LITTLE ARCADE MOMENT</p>
         <h1>mine<span>sweeper.</span></h1>
         <p>clear the board, avoid the mines, and try to make the leaderboard.</p>
       </section>
@@ -180,7 +179,7 @@ export function MinesweeperPage() {
         <section className="mines-game-panel">
           <div className="mines-game-top">
             <div className="mines-counter"><FlagIcon/><strong>{String(numberLeft).padStart(3, "0")}</strong></div>
-            <div className="mines-face" aria-label={gameOver ? won ? "Won" : "Lost" : "Playing"}>{gameOver ? won ? "✧" : "×" : "♡"}</div>
+            <div className="mines-face" aria-label={gameOver ? won ? "Won" : "Lost" : "Playing"}>{gameOver ? won ? "✧" : "×" : <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" /></svg>}</div>
             <div className="mines-counter"><ClockIcon/><strong>{timeLabel}</strong></div>
           </div>
           <div className="mines-controls">
