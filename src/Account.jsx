@@ -148,25 +148,21 @@ export function UnifiedHeader({label,crumbs=[],home=false,note,children,headerUs
   <button type="button" className="site-sidebar-trigger" aria-label="Open navigation" aria-expanded={sidebarOpen} onClick={()=>setSidebarOpen(true)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
  </div><Link className={"wordmark"+(headerUsername?" has-header-username":"")} to="/" aria-label="hrt home"><span className="wordmark-main">hrt<svg className="wordmark-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></span>{headerUsername&&<small className="profile-header-username">@{headerUsername.replace(/^@/,"")}</small>}</Link><div className="profile-header-actions">{note&&<span className="header-note">{note}</span>}{children}<ProfileDropdown/></div>
  {sidebarMounted&&<><button type="button" className={`site-sidebar-backdrop ${sidebarOpen?"is-open":""}`} aria-label="Close navigation" onClick={()=>setSidebarOpen(false)}/><aside className={`site-sidebar ${sidebarOpen?"is-open":""}`} role="dialog" aria-modal="true" aria-label="Site navigation">
-  <div className="site-sidebar-heading"><div className="site-sidebar-brand"><Link className="site-sidebar-wordmark" to="/" aria-label="hrt home" onClick={()=>setSidebarOpen(false)}>hrt<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></Link><strong>navigation</strong></div><button type="button" className="site-sidebar-close" aria-label="Close navigation" onClick={()=>setSidebarOpen(false)}>×</button></div>
   <nav className="site-sidebar-links">
-   <span className="site-sidebar-label">MAIN</span>
    <Link to="/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="home"/><span>Home</span></Link>
    <Link to="/explore/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="explore"/><span>Explore</span></Link>
-   <span className="site-sidebar-label">DISCOVER</span>
    <Link to="/tools/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="tools"/><span>Tools</span></Link>
    <Link to="/music/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="music"/><span>Music</span></Link>
    <Link to="/socials/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="socials"/><span>Socials</span></Link>
-   <span className="site-sidebar-label">TOOLS</span>
    <Link to="/convert/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="audio"/><span>heart.mp3</span><small>audio</small></Link>
    <Link to="/go/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="link"/><span>heart go</span><small>links</small></Link>
    <Link to="/file/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="files"/><span>file share</span><small>files</small></Link>
    {isLoggedIn()&&<Link to="/@heartgallerie/stash/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="folder"/><span>stash</span><small>local</small></Link>}
-   <span className="site-sidebar-label">ACCOUNT</span>
-   {isLoggedIn()?<><Link to="/settings/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="settings"/><span>Settings</span></Link></>:<Link to="/login/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="login"/><span>Sign in</span></Link>}
-   {headerUsername&&<Link className="site-sidebar-account" to={"/@"+headerUsername.replace(/^@/,"")} onClick={()=>setSidebarOpen(false)}><span className="site-sidebar-account-avatar">{sidebarAvatar?<img src={sidebarAvatar} alt=""/>:<span>{(sidebarDisplayName||headerUsername).slice(0,1).toUpperCase()}</span>}</span><span className="site-sidebar-account-copy"><span className="site-sidebar-account-label">signed in as</span><span className="site-sidebar-account-name">@{headerUsername.replace(/^@/,"")}</span></span></Link>}
   </nav>
-  <div className="site-sidebar-footer"><span>hrt.us.mw</span><span>made with ♡</span></div>
+  <div className="site-sidebar-bottom">
+   {isLoggedIn()?<Link className="site-sidebar-bottom-settings" to="/settings/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="settings"/><span>Settings</span></Link>:<Link className="site-sidebar-bottom-settings" to="/login/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="login"/><span>Sign in</span></Link>}
+   {headerUsername&&<Link className="site-sidebar-account" to={"/@"+headerUsername.replace(/^@/,"")} onClick={()=>setSidebarOpen(false)}><span className="site-sidebar-account-avatar">{sidebarAvatar?<img src={sidebarAvatar} alt=""/>:<span>{(sidebarDisplayName||headerUsername).slice(0,1).toUpperCase()}</span>}</span><span className="site-sidebar-account-copy"><span className="site-sidebar-account-label">SIGNED IN AS</span><span className="site-sidebar-account-name">@{headerUsername.replace(/^@/,"")}</span></span></Link>}
+  </div>
  </aside></>}
  </header>
 }
