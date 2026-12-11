@@ -3942,3 +3942,43 @@ html, body, body *, body *::before, body *::after {
   stroke:none!important;
   vertical-align:1px!important;
 }
+
+
+/* Final desktop profile sidebar polish: keep it visually open and unboxed. */
+@media(min-width:761px){
+  .memento-profile-page .site-header .site-sidebar{
+    background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-links>a .site-sidebar-icon,
+  .memento-profile-page .site-header .site-sidebar-bottom-settings .site-sidebar-icon{
+    color:#dc263f!important;stroke:#dc263f!important;background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important;
+  }
+  [data-theme="dark"] .memento-profile-page .site-header .site-sidebar-links>a .site-sidebar-icon,
+  .memento-profile-page[data-theme="dark"] .site-header .site-sidebar-links>a .site-sidebar-icon,
+  [data-theme="dark"] .memento-profile-page .site-header .site-sidebar-bottom-settings .site-sidebar-icon,
+  .memento-profile-page[data-theme="dark"] .site-header .site-sidebar-bottom-settings .site-sidebar-icon{
+    color:#dc263f!important;stroke:#dc263f!important;
+  }
+  [data-theme="dark"] .memento-profile-page .site-header .site-sidebar-bottom-settings,
+  .memento-profile-page[data-theme="dark"] .site-header .site-sidebar-bottom-settings{color:#fff!important;}
+  [data-theme="red"] .memento-profile-page .site-header .site-sidebar-bottom-settings,
+  .memento-profile-page[data-theme="red"] .site-header .site-sidebar-bottom-settings{color:#111!important;}
+  .memento-profile-page .site-header .site-sidebar-bottom-settings .site-sidebar-icon{
+    width:21px!important;height:21px!important;padding:0!important;background:transparent!important;fill:none!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-top-brand{
+    display:inline-flex!important;align-items:center!important;align-self:flex-start!important;
+    margin:0 0 22px 8px!important;padding:0!important;border:0!important;border-radius:0!important;
+    background:transparent!important;box-shadow:none!important;color:var(--text)!important;
+    font-size:25px!important;font-weight:700!important;letter-spacing:-.09em!important;
+    line-height:1!important;text-decoration:none!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-top-brand .wordmark-main{
+    display:inline-flex!important;align-items:center!important;color:inherit!important;
+    font-size:25px!important;font-weight:700!important;letter-spacing:-.09em!important;line-height:1!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-top-brand .wordmark-heart{
+    display:inline-block!important;width:12px!important;height:12px!important;margin-left:5px!important;
+    color:var(--red)!important;fill:currentColor!important;stroke:none!important;vertical-align:1px!important;
+  }
+}
