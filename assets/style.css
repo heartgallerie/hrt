@@ -5063,9 +5063,9 @@ html, body, body *, body *::before, body *::after {
   }
   .memento-profile-page .site-header .site-sidebar-account{
     display:grid!important;
-    grid-template-columns:36px minmax(0,1fr)!important;
+    grid-template-columns:34px minmax(0,1fr)!important;
     align-items:center!important;
-    column-gap:10px!important;
+    column-gap:5px!important;
     width:100%!important;
     min-width:0!important;
     margin:8px 0 0!important;
