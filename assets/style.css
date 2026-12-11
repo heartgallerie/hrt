@@ -5888,3 +5888,40 @@ html, body, body *, body *::before, body *::after {
 .site-header[data-theme="red"] .site-sidebar-logout .site-sidebar-icon{
   stroke:#dc263f!important;
 }
+
+
+/* Final sidebar account cleanup: no card behind profile details. */
+.site-header .site-sidebar-account-row,
+.site-header .site-sidebar-account-row .site-sidebar-account,
+.site-header .site-sidebar-account-row .site-sidebar-account:hover,
+.site-header .site-sidebar-account-row .site-sidebar-account:focus-visible{
+  background:transparent!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+}
+.site-header .site-sidebar-account-row{
+  outline:0!important;
+}
+
+/* Light theme logout icon matches the other sidebar navigation icons. */
+[data-theme="red"] .site-header .site-sidebar-logout .site-sidebar-icon,
+.site-header[data-theme="red"] .site-sidebar-logout .site-sidebar-icon{
+  color:#dc263f!important;
+  stroke:#dc263f!important;
+}
+[data-theme="red"] .site-header .site-sidebar-logout .site-sidebar-icon path,
+[data-theme="red"] .site-header .site-sidebar-logout .site-sidebar-icon line,
+[data-theme="red"] .site-header .site-sidebar-logout .site-sidebar-icon polyline,
+[data-theme="red"] .site-header .site-sidebar-logout .site-sidebar-icon circle,
+.site-header[data-theme="red"] .site-sidebar-logout .site-sidebar-icon path,
+.site-header[data-theme="red"] .site-sidebar-logout .site-sidebar-icon line,
+.site-header[data-theme="red"] .site-sidebar-logout .site-sidebar-icon polyline,
+.site-header[data-theme="red"] .site-sidebar-logout .site-sidebar-icon circle{
+  stroke:#dc263f!important;
+}
+[data-theme="red"] .site-header .site-sidebar-logout:hover .site-sidebar-icon,
+[data-theme="red"] .site-header .site-sidebar-logout:focus-visible .site-sidebar-icon,
+.site-header[data-theme="red"] .site-sidebar-logout:hover .site-sidebar-icon,
+.site-header[data-theme="red"] .site-sidebar-logout:focus-visible .site-sidebar-icon{
+  stroke:#fff!important;
+}
