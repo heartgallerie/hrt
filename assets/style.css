@@ -3776,3 +3776,142 @@ html, body, body *, body *::before, body *::after {
     display:none!important;
   }
 }
+
+
+/* Mobile sidebar: restore the matching hrt wordmark and Settings shortcut. */
+@media(max-width:760px){
+  .site-header .site-sidebar-top-brand{
+    display:flex!important;
+    align-items:center!important;
+    align-self:flex-start!important;
+    margin:0 0 22px 8px!important;
+    padding:0!important;
+    color:var(--text)!important;
+    text-decoration:none!important;
+  }
+  .site-header .site-sidebar-top-brand .wordmark-main{
+    display:inline-flex!important;
+    align-items:center!important;
+    font-size:25px!important;
+    font-weight:700!important;
+    letter-spacing:-.09em!important;
+    line-height:1!important;
+  }
+  .site-header .site-sidebar-top-brand .wordmark-heart{
+    display:inline-block!important;
+    width:12px!important;
+    height:12px!important;
+    margin-left:5px!important;
+    color:var(--red)!important;
+    fill:currentColor!important;
+    vertical-align:1px!important;
+  }
+  .site-header .site-sidebar .site-sidebar-bottom{
+    display:flex!important;
+    flex:0 0 auto!important;
+    flex-direction:column!important;
+    gap:5px!important;
+    margin-top:auto!important;
+    padding-top:12px!important;
+    border-top:1px solid var(--line)!important;
+  }
+  .site-header .site-sidebar .site-sidebar-account{
+    display:none!important;
+  }
+}
+
+/* Profile topbar: remove the hard divider and softly fade its surface out below. */
+.site-header.converter-header.profile-header{
+  border-bottom:0!important;
+  background:linear-gradient(to bottom,var(--bg) 0%,color-mix(in srgb,var(--bg) 78%,transparent) 58%,transparent 100%)!important;
+}
+
+/* Public-profile desktop sidebar uses the active page theme, not a fixed light palette. */
+@media(min-width:761px){
+  [data-theme="red"] .memento-profile-page .site-header .site-sidebar,
+  .memento-profile-page[data-theme="red"] .site-header .site-sidebar{
+    background:#fff!important;
+    color:#3b2930!important;
+    --bg:#fff;
+    --panel:#fff;
+    --panel-2:#fff1f3;
+    --line:#eee3e6;
+    --text:#3b2930;
+    --muted:#987f86;
+    --soft:#70565e;
+    --red:#dc263f;
+    --red-bright:#dc263f;
+    border:1px solid #eee7e9!important;
+  }
+  [data-theme="dark"] .memento-profile-page .site-header .site-sidebar,
+  .memento-profile-page[data-theme="dark"] .site-header .site-sidebar{
+    background:#191415!important;
+    color:#f5eeee!important;
+    --bg:#100d0e;
+    --panel:#191415;
+    --panel-2:#281d20;
+    --line:#38292d;
+    --text:#f5eeee;
+    --muted:#a39196;
+    --soft:#d3c3c6;
+    --red:#f04458;
+    --red-bright:#ff7185;
+    border:1px solid #38292d!important;
+  }
+  [data-theme="dark"] .memento-profile-page .site-header .site-sidebar-links>a,
+  .memento-profile-page[data-theme="dark"] .site-header .site-sidebar-links>a,
+  [data-theme="dark"] .memento-profile-page .site-header .site-sidebar-bottom-settings,
+  .memento-profile-page[data-theme="dark"] .site-header .site-sidebar-bottom-settings{
+    color:#f5eeee!important;
+  }
+  [data-theme="red"] .memento-profile-page .site-header .site-sidebar-links>a,
+  .memento-profile-page[data-theme="red"] .site-header .site-sidebar-links>a{
+    color:#5b2934!important;
+  }
+  [data-theme="dark"] .memento-profile-page .site-header .site-sidebar-links>a:hover,
+  .memento-profile-page[data-theme="dark"] .site-header .site-sidebar-links>a:hover{
+    background:#281d20!important;
+    border-color:#493238!important;
+  }
+  [data-theme="red"] .memento-profile-page .site-header .site-sidebar-links>a:hover,
+  .memento-profile-page[data-theme="red"] .site-header .site-sidebar-links>a:hover{
+    background:#fff0f2!important;
+    border-color:#f4dce1!important;
+  }
+  [data-theme="dark"] .memento-profile-page .site-header .site-sidebar-bottom-settings,
+  .memento-profile-page[data-theme="dark"] .site-header .site-sidebar-bottom-settings{
+    color:#ff7185!important;
+  }
+  [data-theme="red"] .memento-profile-page .site-header .site-sidebar-bottom-settings,
+  .memento-profile-page[data-theme="red"] .site-header .site-sidebar-bottom-settings{
+    color:#dc263f!important;
+  }
+  [data-theme="dark"] .memento-profile-page .site-header .site-sidebar-bottom-settings:hover,
+  .memento-profile-page[data-theme="dark"] .site-header .site-sidebar-bottom-settings:hover{
+    background:rgba(255,113,133,.1)!important;
+  }
+  [data-theme="red"] .memento-profile-page .site-header .site-sidebar-bottom-settings:hover,
+  .memento-profile-page[data-theme="red"] .site-header .site-sidebar-bottom-settings:hover{
+    background:rgba(220,38,63,.08)!important;
+  }
+
+  /* Expanded profile actions retain the exact icon-only pill colors. */
+  .memento-profile-page .profile-heading-actions .profile-action-expand:hover,
+  .memento-profile-page .profile-heading-actions .profile-action-expand:focus-visible{
+    background:rgba(240,68,88,.1)!important;
+    border-color:rgba(240,68,88,.28)!important;
+    color:var(--red-bright,#f06b80)!important;
+  }
+  [data-theme="dark"] .memento-profile-page .profile-heading-actions .profile-action-expand:hover,
+  [data-theme="dark"] .memento-profile-page .profile-heading-actions .profile-action-expand:focus-visible{
+    background:rgba(240,68,88,.1)!important;
+    border-color:rgba(240,68,88,.28)!important;
+    color:#ff7185!important;
+  }
+  [data-theme="red"] .memento-profile-page .profile-heading-actions .profile-action-expand:hover,
+  [data-theme="red"] .memento-profile-page .profile-heading-actions .profile-action-expand:focus-visible{
+    background:rgba(240,68,88,.1)!important;
+    border-color:rgba(240,68,88,.28)!important;
+    color:#e23d55!important;
+  }
+}
