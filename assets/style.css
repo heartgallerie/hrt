@@ -2991,3 +2991,8 @@ html, body, body *, body *::before, body *::after {
 .stash-page .stash-folder-stats svg{width:13px;height:13px;flex:none;fill:none;stroke:var(--red-bright,var(--red));stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .stash-page .stash-folder-stats i{font-style:normal;color:var(--muted);opacity:.7}
 .stash-page .stash-folder-stats .stash-folder-slug{margin-left:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.7}
+
+
+/* Consistent outline icons in the site sidebar. */
+.site-sidebar-links>a .site-sidebar-icon{display:block;width:19px;height:19px;flex:0 0 19px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;color:var(--red-bright,var(--red))}
+.site-sidebar-links>a:hover .site-sidebar-icon{color:var(--text)}
