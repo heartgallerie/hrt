@@ -5949,3 +5949,35 @@ html, body, body *, body *::before, body *::after {
   fill:#f04458;
   stroke:none;
 }
+
+/* Keep the hrt wordmark colours consistent in both themes. */
+[data-theme="red"] .wordmark,
+[data-theme="red"] .wordmark-main,
+[data-theme="red"] .site-header .site-sidebar-top-brand,
+.site-header[data-theme="red"] .wordmark,
+.site-header[data-theme="red"] .wordmark-main,
+.site-header[data-theme="red"] .site-sidebar-top-brand{
+  color:var(--text)!important;
+}
+[data-theme="red"] .wordmark-heart,
+.site-header[data-theme="red"] .wordmark-heart{
+  color:var(--red)!important;
+  fill:var(--red)!important;
+  opacity:1!important;
+  filter:none!important;
+}
+[data-theme="dark"] .wordmark,
+[data-theme="dark"] .wordmark-main,
+[data-theme="dark"] .site-header .site-sidebar-top-brand,
+.site-header[data-theme="dark"] .wordmark,
+.site-header[data-theme="dark"] .wordmark-main,
+.site-header[data-theme="dark"] .site-sidebar-top-brand{
+  color:#f5eeee!important;
+}
+[data-theme="dark"] .wordmark-heart,
+.site-header[data-theme="dark"] .wordmark-heart{
+  color:#f04458!important;
+  fill:#f04458!important;
+  opacity:1!important;
+  filter:none!important;
+}
