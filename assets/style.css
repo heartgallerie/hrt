@@ -4124,3 +4124,44 @@ html, body, body *, body *::before, body *::after {
 @media(max-width:760px){
   .site-header .site-sidebar-brand-row>.sidebar-theme-control{display:none!important;}
 }
+
+
+/* Final desktop profile navigation refinements. */
+@media(min-width:761px){
+  .memento-profile-page .site-header .site-sidebar,
+  .memento-profile-page .site-header .site-sidebar::before,
+  .memento-profile-page .site-header .site-sidebar::after{
+    box-shadow:none!important;
+    filter:none!important;
+  }
+  [data-theme="dark"] .memento-profile-page .site-header .site-sidebar,
+  .memento-profile-page[data-theme="dark"] .site-header .site-sidebar{
+    background:var(--bg)!important;
+    background-color:var(--bg)!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-brand-row .sidebar-theme-control{
+    border:1px solid var(--line)!important;
+    outline:1px solid transparent!important;
+    border-radius:999px!important;
+    padding:3px 5px!important;
+    background:transparent!important;
+    box-shadow:none!important;
+  }
+  .memento-profile-page .profile-heading-actions .profile-copy-link-button{
+    border:0!important;
+    outline:0!important;
+    box-shadow:none!important;
+    background:transparent!important;
+  }
+  .memento-profile-page .profile-heading-actions .profile-copy-link-button:hover,
+  .memento-profile-page .profile-heading-actions .profile-copy-link-button:focus,
+  .memento-profile-page .profile-heading-actions .profile-copy-link-button:focus-visible,
+  .memento-profile-page .profile-heading-actions .profile-copy-link-button:active{
+    border:0!important;
+    outline:0!important;
+    box-shadow:none!important;
+  }
+  .memento-profile-page .profile-heading-actions .profile-copy-link-button>svg{
+    transition:transform .15s ease,color .15s ease!important;
+  }
+}
