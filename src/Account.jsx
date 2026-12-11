@@ -132,6 +132,10 @@ export function UnifiedHeader({label,crumbs=[],home=false,note,children,headerUs
  const desktopProfileSidebar=()=>Boolean(headerUsername)&&window.matchMedia("(min-width: 761px)").matches;
  const [sidebarOpen,setSidebarOpen]=useState(()=>typeof window!=="undefined"&&desktopProfileSidebar()),[sidebarMounted,setSidebarMounted]=useState(()=>typeof window!=="undefined"&&desktopProfileSidebar());
  const location=useLocation();
+ const [sidebarAvatarKey,setSidebarAvatarKey]=useState("");
+ const [sidebarDisplayName,setSidebarDisplayName]=useState("");
+ const sidebarAvatar=useImage(sidebarAvatarKey);
+ useEffect(()=>{let active=true;if(!headerUsername){setSidebarAvatarKey("");setSidebarDisplayName("");return()=>{active=false}}fetch(API_BASE+"/api/profile?username="+encodeURIComponent(headerUsername),{credentials:"include",cache:"no-store"}).then(r=>r.ok?r.json():null).then(data=>{if(!active)return;const profile=data?.profile?.profile||{};setSidebarAvatarKey(profile.avatar||"");setSidebarDisplayName(profile.display_name||headerUsername)}).catch(()=>{if(active){setSidebarAvatarKey("");setSidebarDisplayName(headerUsername)}});return()=>{active=false}},[headerUsername]);
  useEffect(()=>{
   const syncSidebar=()=>{const shouldOpen=desktopProfileSidebar();setSidebarOpen(shouldOpen);setSidebarMounted(shouldOpen)};
   syncSidebar();
@@ -160,6 +164,7 @@ export function UnifiedHeader({label,crumbs=[],home=false,note,children,headerUs
    {isLoggedIn()&&<Link to="/@heartgallerie/stash/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="folder"/><span>stash</span><small>local</small></Link>}
    <span className="site-sidebar-label">ACCOUNT</span>
    {isLoggedIn()?<><Link to="/settings/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="settings"/><span>Settings</span></Link></>:<Link to="/login/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="login"/><span>Sign in</span></Link>}
+   {headerUsername&&<Link className="site-sidebar-account" to={"/@"+headerUsername.replace(/^@/,"")} onClick={()=>setSidebarOpen(false)}><span className="site-sidebar-account-avatar">{sidebarAvatar?<img src={sidebarAvatar} alt=""/>:<span>{(sidebarDisplayName||headerUsername).slice(0,1).toUpperCase()}</span>}</span><span className="site-sidebar-account-name">{sidebarDisplayName||headerUsername}</span></Link>}
   </nav>
   <div className="site-sidebar-footer"><span>hrt.us.mw</span><span>made with ♡</span></div>
  </aside></>}
