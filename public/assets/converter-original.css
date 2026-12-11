@@ -2729,3 +2729,8 @@ html[data-theme="red"] body.converter-page .converter-header>.wordmark,
 html[data-theme="red"] body.converter-page .converter-header>.wordmark .wordmark-main,
 html[data-theme="red"] body.converter-page .site-sidebar-top-brand,
 html[data-theme="red"] body.converter-page .site-sidebar-top-brand .wordmark-main{color:#fff!important}
+
+
+/* The sidebar wordmark is black in the light theme; keep the heart red. */
+html[data-theme="red"] body.converter-page .site-sidebar .site-sidebar-top-brand,
+html[data-theme="red"] body.converter-page .site-sidebar .site-sidebar-top-brand .wordmark-main{color:#171114!important}
