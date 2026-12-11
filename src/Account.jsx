@@ -58,7 +58,7 @@ function ThemeToggle(){
  </div>
 }
 function ProfileDropdown(){
- const [open,setOpen]=useState(false),[accountUsername,setAccountUsername]=useState(""),[menuAvatarKey,setMenuAvatarKey]=useState(""),[menuFrameKey,setMenuFrameKey]=useState(""),[isAdmin,setIsAdmin]=useState(false),[copied,setCopied]=useState(false);
+ const [open,setOpen]=useState(false),[accountUsername,setAccountUsername]=useState(""),[menuAvatarKey,setMenuAvatarKey]=useState(""),[menuFrameKey,setMenuFrameKey]=useState(""),[isAdmin,setIsAdmin]=useState(false);
  const { username: routeUsername } = useParams();
  const loggedIn=isLoggedIn(),avatar=useImage(menuAvatarKey),menuFrame=useImage(menuFrameKey),navigate=useNavigate();
  const [savedAccounts,setSavedAccounts]=useState(()=>{try{const v=JSON.parse(localStorage.getItem("hrt_saved_accounts_v1")||"[]");return Array.isArray(v)?v:[]}catch{return []}}),[switchingAccount,setSwitchingAccount]=useState(false),[switchMessage,setSwitchMessage]=useState("");
@@ -86,7 +86,7 @@ function ProfileDropdown(){
 
   <button type="button" className="profile-menu-trigger" aria-label="Account menu" aria-expanded={open} onClick={()=>setOpen(v=>!v)}><span className="profile-menu-trigger-avatar">{loggedIn&&avatar?<img src={avatar} alt=""/>:<MenuIcon name="profile"/>}</span></button>
   {open&&<><button className="profile-menu-backdrop" aria-label="Close menu" onClick={()=>setOpen(false)}/><nav className="profile-menu-panel" aria-label="Account menu">
-   <Link className="profile-menu-head" to={"/@"+currentUsername} onClick={()=>setOpen(false)}>
+   <Link className="profile-menu-head" to={loggedIn?"/@"+currentUsername:"/login/"} onClick={()=>setOpen(false)}>
     <div className="profile-menu-head-avatar">{loggedIn&&avatar?<img src={avatar} alt=""/>:<MenuIcon name="profile"/>}</div>
     <div className="profile-menu-head-copy"><span>{loggedIn?"signed in as":"welcome to hrt"}</span><strong>{loggedIn?"@"+(accountUsername||"…"):"guest"}</strong></div>
     <svg className="profile-menu-head-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
@@ -95,7 +95,7 @@ function ProfileDropdown(){
    <div className="profile-menu-links">
     <button type="button" className="profile-menu-copy-link" onClick={copyProfileLink}><MenuIcon name="copy"/><span>{copied?"Copied link!":"Copy profile link"}</span></button>
     {loggedIn&&<Link to="/settings/profile/" onClick={()=>setOpen(false)}><MenuIcon name="edit"/><span>Edit profile</span></Link>}
-    <Link to="/settings/" onClick={()=>setOpen(false)}><MenuIcon name="settings"/><span>Settings</span></Link>
+    {loggedIn&&<Link to="/settings/" onClick={()=>setOpen(false)}><MenuIcon name="settings"/><span>Settings</span></Link>}
     {isAdmin&&<Link to="/admin/" onClick={()=>setOpen(false)}><MenuIcon name="admin"/><span>Admin dashboard</span></Link>}
    </div>
    {loggedIn&&<><div className="profile-menu-account-switcher">{savedAccounts.filter(name=>name!==currentUsername).map(name=><button type="button" key={name} disabled={switchingAccount} onClick={()=>switchSavedAccount(name)}><span className="profile-menu-switcher-avatar"><MenuIcon name="profile"/></span><span>@{name}</span><small>switch</small></button>)}{switchMessage&&<small className="profile-menu-switcher-message">{switchMessage}</small>}</div><div className="profile-menu-divider"/></>}
