@@ -2379,3 +2379,75 @@ body.converter-page .profile-header .profile-menu-links .profile-menu-copy-link:
 body.converter-page .profile-header .profile-menu-links .profile-menu-copy-link .profile-menu-icon{width:16px;height:16px;flex:none;color:var(--muted)}
 body.converter-page .profile-header .profile-menu-trigger-avatar{width:36px;height:36px}
 body.converter-page .profile-header .profile-menu-trigger-frame{inset:auto!important;top:50%!important;left:50%!important;width:42px!important;height:42px!important;transform:translate(-50%,-50%)!important;object-fit:contain!important}
+
+
+/* Current site header and navigation styling shared with the main hrt pages. */
+.site-sidebar-trigger{width:36px;height:36px;flex:none;display:grid;place-items:center;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--soft);cursor:pointer;transition:background .18s,border-color .18s,color .18s}
+.site-sidebar-trigger:hover{border-color:rgba(240,68,88,.45);background:var(--panel-2);color:var(--text)}
+.site-sidebar-trigger svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.site-sidebar-backdrop{position:fixed;inset:0;z-index:500;background:rgba(5,3,5,.58);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);border:0;padding:0;cursor:default}
+.site-sidebar{position:fixed;z-index:501;inset:0 auto 0 0;width:min(340px,calc(100vw - 42px));padding:27px 22px 20px;background:var(--panel);border-right:1px solid var(--line);box-shadow:18px 0 65px rgba(0,0,0,.28);display:flex;flex-direction:column;overflow-y:auto;animation:site-sidebar-in .22s ease-out}
+@keyframes site-sidebar-in{from{transform:translateX(-18px);opacity:.7}to{transform:translateX(0);opacity:1}}
+.site-sidebar-heading{display:flex;align-items:flex-start;justify-content:space-between;padding:4px 1px 25px;border-bottom:1px solid var(--line)}
+.site-sidebar-eyebrow,.site-sidebar-label{display:block;color:var(--muted);font:9px var(--mono);letter-spacing:.13em}
+.site-sidebar-heading strong{display:block;margin-top:8px;font-size:25px;letter-spacing:-.06em}
+.site-sidebar-heading strong span{color:var(--red-bright,var(--red))}
+.site-sidebar-close{width:34px;height:34px;border:1px solid var(--line);border-radius:10px;background:var(--panel-2);color:var(--soft);font-size:24px;line-height:1;cursor:pointer}
+.site-sidebar-links{display:flex;flex-direction:column;gap:4px;padding:20px 0;overflow-y:auto}
+.site-sidebar-label{margin:15px 8px 6px}
+.site-sidebar-label:first-child{margin-top:0}
+.site-sidebar-links>a{min-height:43px;display:flex;align-items:center;gap:12px;padding:0 10px;border-radius:10px;color:var(--soft);font-size:13px;transition:background .16s,color .16s}
+.site-sidebar-links>a:hover{background:var(--panel-2);color:var(--text)}
+.site-sidebar-icon{width:22px;flex:none;text-align:center;color:var(--red-bright,var(--red));font-size:17px}
+.site-sidebar{padding:24px 18px 18px;gap:0}
+.site-sidebar-heading{align-items:center;padding:2px 2px 19px}
+.site-sidebar-brand{display:flex;align-items:center;gap:12px}
+.site-sidebar-brand-mark{display:grid;grid-auto-flow:column;align-items:center;gap:2px;font-size:25px;font-weight:850;letter-spacing:-.09em;color:var(--text)}
+.site-sidebar-brand-mark span{color:var(--red-bright,var(--red));font-size:15px;align-self:start;margin-top:1px}
+.site-sidebar-brand strong{margin:0;padding-left:12px;border-left:1px solid var(--line);font-size:13px;font-weight:650;letter-spacing:-.02em;color:var(--soft)}
+.site-sidebar-close{width:32px;height:32px;border-radius:50%;font-size:21px}
+.site-sidebar-links{gap:3px;padding:15px 0}
+.site-sidebar-label{margin:17px 9px 5px;font-size:8px;letter-spacing:.16em}
+.site-sidebar-links>a{min-height:41px;gap:11px;padding:0 11px;border:1px solid transparent;border-radius:11px;font-size:12px}
+.site-sidebar-links>a:hover{border-color:var(--line);background:var(--panel-2)}
+.site-sidebar-icon{width:21px;font-size:16px}
+.site-sidebar-footer{padding:13px 3px 2px;font-size:8px}
+@media(max-width:600px){.site-sidebar{padding:21px 16px 16px}.site-sidebar-heading{padding-bottom:17px}}
+
+
+/* Sidebar wordmark matches the main hrt logo. */
+.site-sidebar-links>a .site-sidebar-icon{display:block;width:19px;height:19px;flex:0 0 19px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;color:var(--red-bright,var(--red))}
+.site-sidebar-links>a:hover .site-sidebar-icon{color:var(--text)}
+
+
+/* Ensure sidebar SVGs render as visible red outline icons, never filled black shapes. */
+.site-sidebar-links>a svg.site-sidebar-icon{fill:none!important;stroke:var(--red-bright,#f06b80)!important;color:var(--red-bright,#f06b80)!important;opacity:1}
+.site-sidebar-links>a:hover svg.site-sidebar-icon{stroke:var(--text)!important;color:var(--text)!important}
+.site-sidebar-links>a svg.site-sidebar-icon *{fill:none}
+
+
+/* Smooth sidebar open and close, including the backdrop fade. */
+.site-sidebar-backdrop{opacity:0;pointer-events:none;transition:opacity .24s ease}
+.site-sidebar-backdrop.is-open{opacity:1;pointer-events:auto}
+.site-sidebar{animation:none;transform:translateX(calc(-100% - 24px));opacity:0;transition:transform .28s cubic-bezier(.22,.8,.25,1),opacity .22s ease;will-change:transform,opacity}
+.site-header.converter-header.profile-header{position:relative}
+.site-header.converter-header.profile-header>.wordmark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;margin:0;white-space:nowrap}
+.site-header.converter-header.profile-header>.converter-nav-left{position:relative;z-index:2;flex:none}
+.site-header.converter-header.profile-header>.profile-header-actions{position:relative;z-index:2;margin-left:auto}
+.site-header.converter-header.profile-header .header-breadcrumb{display:none!important}
+@media(max-width:460px){.site-header.converter-header.profile-header>.wordmark{font-size:22px}}
+
+/* Converter header layout follows the centered, breadcrumb-free site header. */
+body.converter-page .site-header.converter-header.profile-header{position:relative;z-index:120;height:76px;min-height:76px;justify-content:space-between}
+body.converter-page .site-header.converter-header.profile-header>.wordmark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;margin:0;white-space:nowrap}
+body.converter-page .site-header.converter-header.profile-header>.converter-nav-left{position:relative;z-index:2;flex:none}
+body.converter-page .site-header.converter-header.profile-header>.profile-header-actions{position:relative;z-index:2;margin-left:auto}
+body.converter-page .site-header.converter-header.profile-header .header-breadcrumb{display:none!important}
+body.converter-page .site-sidebar-backdrop{opacity:0;pointer-events:none;transition:opacity .24s ease}
+body.converter-page .site-sidebar-backdrop.is-open{opacity:1;pointer-events:auto}
+body.converter-page .site-sidebar{transform:translateX(calc(-100% - 24px));opacity:0;transition:transform .28s cubic-bezier(.22,.8,.25,1),opacity .22s ease;will-change:transform,opacity}
+body.converter-page .site-sidebar.is-open{transform:translateX(0);opacity:1}
+body.converter-page.site-sidebar-open{overflow:hidden}
+@media(max-width:600px){body.converter-page .site-header.converter-header.profile-header{height:68px;min-height:68px}}
+@media(max-width:460px){body.converter-page .site-header.converter-header.profile-header>.wordmark{font-size:22px}}
+@media(prefers-reduced-motion:reduce){body.converter-page .site-sidebar,body.converter-page .site-sidebar-backdrop{transition:none!important}}
