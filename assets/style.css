@@ -5178,12 +5178,12 @@ html, body, body *, body *::before, body *::after {
     stroke:#e23d55!important;
   }
 
-  /* Pull the signed-in label toward the avatar in both rail states. */
+  /* Pull the signed-in label further toward the avatar in both rail states. */
   .memento-profile-page .site-header .site-sidebar-account-copy{
-    transform:translateX(-8px)!important;
+    transform:translateX(-20px)!important;
   }
   .memento-profile-page .site-header .site-sidebar:hover .site-sidebar-account-copy,
   .memento-profile-page .site-header .site-sidebar:focus-within .site-sidebar-account-copy{
-    transform:translateX(-8px)!important;
+    transform:translateX(-20px)!important;
   }
 }
