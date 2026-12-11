@@ -4069,3 +4069,49 @@ html, body, body *, body *::before, body *::after {
     width:124px!important;min-width:124px!important;
   }
 }
+
+
+/* Desktop profile navigation is unboxed page content: remove every sidebar surface layer. */
+@media(min-width:761px){
+  .memento-profile-page .site-header .site-sidebar,
+  .memento-profile-page .site-header .site-sidebar::before,
+  .memento-profile-page .site-header .site-sidebar::after{
+    background:transparent!important;background-color:transparent!important;background-image:none!important;
+    border:0!important;outline:0!important;box-shadow:none!important;border-radius:0!important;
+    backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-brand-row{
+    display:flex!important;align-items:center!important;gap:18px!important;
+    margin:0 0 26px 8px!important;padding:0!important;background:transparent!important;
+    border:0!important;box-shadow:none!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-brand-row .site-sidebar-top-brand{
+    margin:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-brand-row .sidebar-theme-control{
+    display:inline-flex!important;align-items:center!important;gap:4px!important;
+    margin:0!important;padding:3px!important;background:transparent!important;border:0!important;box-shadow:none!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-brand-row .sidebar-theme-control button{
+    width:29px!important;height:29px!important;min-width:29px!important;display:grid!important;place-items:center!important;
+    padding:0!important;border:0!important;border-radius:50%!important;background:transparent!important;box-shadow:none!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-brand-row .sidebar-theme-control button svg{
+    width:16px!important;height:16px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-brand-row .sidebar-theme-control button.is-active,
+  .memento-profile-page .site-header .site-sidebar-brand-row .sidebar-theme-control button:hover{background:rgba(220,38,63,.12)!important;}
+  .memento-profile-page .profile-heading-actions .profile-copy-link-button{
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;
+    width:42px!important;min-width:42px!important;height:42px!important;min-height:42px!important;
+    padding:0!important;overflow:hidden!important;white-space:nowrap!important;
+    transition:background .18s ease,border-color .18s ease,color .18s ease!important;
+  }
+  .memento-profile-page .profile-heading-actions .profile-copy-link-button:hover,
+  .memento-profile-page .profile-heading-actions .profile-copy-link-button:focus-visible{width:42px!important;min-width:42px!important;}
+  .memento-profile-page .profile-heading-actions .profile-copy-link-button>span{display:none!important;}
+  .memento-profile-page .profile-heading-actions .profile-copy-link-button>svg{
+    width:17px!important;height:17px!important;min-width:17px!important;flex:0 0 17px!important;
+    fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important;
+  }
+}
