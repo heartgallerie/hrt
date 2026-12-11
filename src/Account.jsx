@@ -114,16 +114,17 @@ function SidebarIcon({name}) {
  return <svg className="site-sidebar-icon" viewBox="0 0 24 24" aria-hidden="true">{paths[name]||paths.home}</svg>;
 }
 export function UnifiedHeader({label,crumbs=[],home=false,note,children}){
- const [sidebarOpen,setSidebarOpen]=useState(false);
+ const [sidebarOpen,setSidebarOpen]=useState(false),[sidebarMounted,setSidebarMounted]=useState(false);
  const location=useLocation();
  useEffect(()=>{setSidebarOpen(false)},[location.pathname]);
+ useEffect(()=>{if(sidebarOpen){setSidebarMounted(true);return}if(!sidebarMounted)return;const timer=window.setTimeout(()=>setSidebarMounted(false),280);return()=>window.clearTimeout(timer)},[sidebarOpen,sidebarMounted]);
  useEffect(()=>{if(!sidebarOpen)return;function close(e){if(e.key==="Escape")setSidebarOpen(false)}window.addEventListener("keydown",close);document.body.classList.add("site-sidebar-open");return()=>{window.removeEventListener("keydown",close);document.body.classList.remove("site-sidebar-open")}},[sidebarOpen]);
  return <header className="site-header converter-header profile-header"><div className="converter-nav-left">
   <button type="button" className="site-sidebar-trigger" aria-label="Open navigation" aria-expanded={sidebarOpen} onClick={()=>setSidebarOpen(true)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
   <Link className="wordmark" to="/" aria-label="hrt home">hrt<svg className="wordmark-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></Link>
   <nav className="breadcrumb header-breadcrumb">{home?<span>h<span className="home-heart">♡</span>me</span>:<><Link to="/">home</Link>{crumbs.map((c,i)=><span className="crumb-part" key={i}><span className="slash">/</span>{c.to?<Link to={c.to}>{c.label}</Link>:c.label}</span>)}{label&&!crumbs.length&&<span className="crumb-part"><span className="slash">/</span>{label}</span>}</>}</nav>
  </div><div className="profile-header-actions">{note&&<span className="header-note">{note}</span>}{children}<ProfileDropdown/></div>
- {sidebarOpen&&<><button type="button" className="site-sidebar-backdrop" aria-label="Close navigation" onClick={()=>setSidebarOpen(false)}/><aside className="site-sidebar" role="dialog" aria-modal="true" aria-label="Site navigation">
+ {sidebarMounted&&<><button type="button" className={`site-sidebar-backdrop ${sidebarOpen?"is-open":""}`} aria-label="Close navigation" onClick={()=>setSidebarOpen(false)}/><aside className={`site-sidebar ${sidebarOpen?"is-open":""}`} role="dialog" aria-modal="true" aria-label="Site navigation">
   <div className="site-sidebar-heading"><div className="site-sidebar-brand"><Link className="site-sidebar-wordmark" to="/" aria-label="hrt home" onClick={()=>setSidebarOpen(false)}>hrt<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></Link><strong>navigation</strong></div><button type="button" className="site-sidebar-close" aria-label="Close navigation" onClick={()=>setSidebarOpen(false)}>×</button></div>
   <nav className="site-sidebar-links">
    <span className="site-sidebar-label">MAIN</span>
