@@ -3169,3 +3169,37 @@ html, body, body *, body *::before, body *::after {
 @media(prefers-reduced-motion:reduce){
  .birthday-banner,.birthday-banner:before{animation:none!important}
 }
+
+
+/* Stack and center the birthday banner content. */
+.birthday-banner{
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:5px!important;
+  min-height:0!important;
+  padding:15px 25px!important;
+  text-align:center!important;
+}
+.birthday-cake{font-size:22px!important}
+.birthday-copy{
+  align-items:center!important;
+  justify-content:center!important;
+  width:100%!important;
+  min-width:0!important;
+  text-align:center!important;
+}
+.birthday-copy strong{font-size:11px!important;letter-spacing:.12em!important}
+.birthday-countdown{justify-content:center!important;width:100%!important;gap:7px!important}
+.birthday-countdown>b{font-size:26px!important}
+.birthday-countdown>b small{font-size:12px!important}
+.birthday-countdown>i{font-size:17px!important}
+@media(max-width:560px){
+  .birthday-banner{gap:4px!important;padding:13px 20px!important}
+  .birthday-cake{font-size:20px!important}
+  .birthday-copy strong{font-size:9px!important}
+  .birthday-countdown{gap:5px!important}
+  .birthday-countdown>b{font-size:21px!important}
+  .birthday-countdown>b small{font-size:10px!important}
+  .birthday-countdown>i{font-size:14px!important}
+}
