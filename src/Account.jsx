@@ -54,12 +54,27 @@ function ProfileDropdown(){
  const { username: routeUsername } = useParams();
  const loggedIn=isLoggedIn(),avatar=useImage(menuAvatarKey),menuFrame=useImage(menuFrameKey),navigate=useNavigate();
  const [theme,setTheme]=useState(()=>localStorage.getItem("hrt-theme")||"red");
+ const [savedAccounts,setSavedAccounts]=useState(()=>{try{const v=JSON.parse(localStorage.getItem("hrt_saved_accounts_v1")||"[]");return Array.isArray(v)?v:[]}catch{return []}}),[switchingAccount,setSwitchingAccount]=useState(false),[switchMessage,setSwitchMessage]=useState("");
  useEffect(()=>{document.documentElement.dataset.theme=theme;localStorage.setItem("hrt-theme",theme);const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=theme==="red"?"#dc2626":"#100d0e"},[theme]);
+ useEffect(()=>{if(open){try{const v=JSON.parse(localStorage.getItem("hrt_saved_accounts_v1")||"[]");if(Array.isArray(v))setSavedAccounts(v)}catch{}}},[open]);
  const currentUsername=(loggedIn&&accountUsername)||routeUsername||window.location.pathname.match(/^\/@([^/]+)/)?.[1]||"heartgallerie";
  
  useEffect(()=>{let active=true;if(!loggedIn){setAccountUsername("");setMenuAvatarKey("");setMenuFrameKey("");setIsAdmin(false);return}fetch(API_BASE+"/api/auth/me",{credentials:"include",cache:"no-store"}).then(async response=>{const data=await response.json();if(!response.ok||!data.account)throw new Error("Not signed in");if(!active)return;setAccountUsername(data.account.username);setIsAdmin(data.account.role==="owner");return fetch(API_BASE+"/api/profile?username="+encodeURIComponent(data.account.username),{credentials:"include",cache:"no-store"})}).then(async response=>{if(!response?.ok)return null;return response.json()}).then(data=>{if(active){setMenuAvatarKey(data?.profile?.profile?.avatar||"");setMenuFrameKey(data?.profile?.profile?.avatar_frame||"")}}).catch(()=>{if(active){setAccountUsername("");setMenuAvatarKey("");setMenuFrameKey("");setIsAdmin(false)}});return()=>{active=false}},[loggedIn]);
  useEffect(()=>{if(!open)return;function close(e){if(e.key==="Escape")setOpen(false)}window.addEventListener("keydown",close);return()=>window.removeEventListener("keydown",close)},[open]);
  async function copyProfileLink(){const profileOrigin=window.location.origin.replace(/^(https?:\/\/)stream\./,"$1");const url=profileOrigin+"/@"+currentUsername;try{await navigator.clipboard.writeText(url);setCopied(true);window.setTimeout(()=>setCopied(false),1800)}catch{window.prompt("Copy your profile link:",url)}}
+
+ async function switchSavedAccount(username){
+  if(username===currentUsername)return;
+  const password=window.prompt("Enter the password for @"+username+":");if(password===null)return;
+  setSwitchingAccount(true);setSwitchMessage("Signing in…");
+  try{const response=await fetch(API_BASE+"/api/auth/login",{method:"POST",headers:{"content-type":"application/json"},credentials:"include",body:JSON.stringify({username,password})});const data=await response.json();if(!response.ok||!data.account)throw new Error(data.error||"Couldn't switch accounts.");localStorage.setItem(SESSION_KEY,"true");setSwitchMessage("Switched account.");setOpen(false);navigate(data.account.must_change_password?"/password/change/":"/settings/")}catch(error){setSwitchMessage(error.message||"Couldn't switch accounts.")}finally{setSwitchingAccount(false)}
+ }
+ async function addSavedAccount(){
+  const username=window.prompt("Username for the account to add:");if(!username)return;
+  const password=window.prompt("Password for @"+username.replace(/^@/,"")+":");if(password===null)return;
+  setSwitchingAccount(true);setSwitchMessage("Signing in…");
+  try{const response=await fetch(API_BASE+"/api/auth/login",{method:"POST",headers:{"content-type":"application/json"},credentials:"include",body:JSON.stringify({username:username.trim().replace(/^@/,""),password})});const data=await response.json();if(!response.ok||!data.account)throw new Error(data.error||"Couldn't add that account.");localStorage.setItem(SESSION_KEY,"true");const next=[...new Set([...savedAccounts,data.account.username])];localStorage.setItem("hrt_saved_accounts_v1",JSON.stringify(next));setSavedAccounts(next);setOpen(false);navigate(data.account.must_change_password?"/password/change/":"/settings/")}catch(error){setSwitchMessage(error.message||"Couldn't add account.")}finally{setSwitchingAccount(false)}
+ }
  async function logout(){try{await fetch(API_BASE + "/api/auth/logout",{method:"POST",credentials:"include"})}finally{localStorage.removeItem(SESSION_KEY);setOpen(false);navigate("/@"+currentUsername)}}
  return <div className="profile-menu">
   <div className="header-theme-control" role="group" aria-label="Colour theme">
@@ -80,7 +95,7 @@ function ProfileDropdown(){
     <Link to="/settings/" onClick={()=>setOpen(false)}><MenuIcon name="settings"/><span>Settings</span></Link>
     {isAdmin&&<Link to="/admin/" onClick={()=>setOpen(false)}><MenuIcon name="admin"/><span>Admin dashboard</span></Link>}
    </div>
-   <div className="profile-menu-divider"/>
+   {loggedIn&&<><div className="profile-menu-account-switcher"><span className="profile-menu-switcher-label">ACCOUNTS</span>{savedAccounts.filter(name=>name!==currentUsername).map(name=><button type="button" key={name} disabled={switchingAccount} onClick={()=>switchSavedAccount(name)}><span className="profile-menu-switcher-avatar"><MenuIcon name="profile"/></span><span>@{name}</span><small>switch</small></button>)}<button type="button" className="profile-menu-add-account" disabled={switchingAccount} onClick={addSavedAccount}>＋ add account</button>{switchMessage&&<small className="profile-menu-switcher-message">{switchMessage}</small>}</div><div className="profile-menu-divider"/></>}
    {loggedIn?<button type="button" className="profile-menu-logout" onClick={logout}><MenuIcon name="logout"/><span>Log out</span></button>:<Link to="/login/" onClick={()=>setOpen(false)}><MenuIcon name="login"/><span>Sign in</span></Link>}
   </nav></>}
  </div>
