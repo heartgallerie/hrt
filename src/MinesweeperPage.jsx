@@ -42,7 +42,7 @@ function revealFrom(board, start, mode) {
   return next;
 }
 function ClockIcon(){return <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>}
-function FlagIcon(){return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4m0 0c5-4 8 4 14 0v11c-6 4-9-4-14 0"/></svg>}
+function FlagIcon(){return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4m0 0c5-4 8 4 14 0v11c-6 4-9-4-14 0"/></svg>}\nfunction BombIcon(){return <svg className="mine-bomb-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.8 5.2 18 2m-2.8 3.2 3.1 1.1" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/><path d="M13.1 6.2a8 8 0 1 0 4.7 4.7" fill="currentColor"/><path d="m8.2 9.1 1.1 1.1m3.8-3.1.8 1.3" stroke="#fff" strokeWidth="1.3" strokeLinecap="round"/></svg>}
 export function MinesweeperPage() {
   const [difficulty, setDifficulty] = useState("easy");
   const mode = MODES[difficulty];
@@ -168,11 +168,11 @@ export function MinesweeperPage() {
   const timeLabel = useMemo(() => String(seconds).padStart(3, "0"), [seconds]);
   const numberLeft = Math.max(0, mode.mines - flags);
   return <div className="mines-page">
-    <UnifiedHeader crumbs={[{ label: "explore", to: "/explore/" }, { label: "minesweeper" }]} note="a tiny game by heartgallerie" />
+    <UnifiedHeader crumbs={[{ label: "explore", to: "/explore/" }, { label: "heartsweeper" }]} note="a tiny game by heartgallerie" />
     <main className="mines-shell">
-      <div className="mines-breadcrumb"><Link to="/explore/">explore</Link><span>/</span><span>minesweeper</span></div>
+      <div className="mines-breadcrumb"><Link to="/explore/">explore</Link><span>/</span><span>heartsweeper</span></div>
       <section className="mines-intro">
-        <h1>mine<span>sweeper.</span></h1>
+        <h1>heart<span>sweeper.</span></h1>
         <p>clear the board, avoid the mines, and try to make the leaderboard.</p>
       </section>
       <div className="mines-layout">
@@ -191,14 +191,14 @@ export function MinesweeperPage() {
             <div className={"mines-board " + (difficulty === "hard" ? "expert" : "")} style={{ "--cols": mode.cols }} role="grid" aria-label={mode.label + " minesweeper board"}>
               {board.map((cell, index) => <button
                 type="button" role="gridcell" key={index}
-                className={"mine-cell" + (cell.revealed ? " revealed" : "") + (cell.count ? " number-" + cell.count : "") + (cell.flagged ? " flagged" : "") + (cell.mine && cell.revealed ? " mine" : "")}
+                className={"mine-cell" + (cell.revealed ? " revealed" : "") + (cell.count ? " number-" + cell.count : "") + (cell.flagged ? " flagged" : "") + (cell.mine && cell.revealed ? " mine exploded" : "")}
                 aria-label={cell.revealed ? cell.mine ? "Mine" : cell.count ? cell.count + " nearby mines" : "Empty" : cell.flagged ? "Flagged cell" : "Hidden cell"}
-                onClick={() => clickCell(index)}
+                style={{ "--reveal-delay": `${Math.min(index % mode.cols, 14) * 22}ms` }}\n                onClick={() => clickCell(index)}
                 onMouseDown={event => { if (event.buttons === 3) { event.preventDefault(); chordCell(index); } }}
                 onDoubleClick={event => { event.preventDefault(); chordCell(index); }}
                 onContextMenu={event => { event.preventDefault(); toggleFlag(index); }}
                 disabled={gameOver}
-              >{cell.revealed ? cell.mine ? "✹" : cell.count || "" : cell.flagged ? "⚑" : ""}</button>)}
+              >{cell.revealed ? cell.mine ? <BombIcon/> : cell.count || "" : cell.flagged ? "⚑" : ""}</button>)}
             </div>
           </div>
           <div className="mines-game-bottom">
@@ -212,7 +212,7 @@ export function MinesweeperPage() {
           <div className="mines-leaderboard-tabs">{Object.entries(MODES).map(([key, value]) => <button type="button" key={key} className={tab === key ? "active" : ""} onClick={() => setTab(key)}>{value.label}</button>)}</div>
           {leaderboardLoading ? <div className="mines-empty">loading scores…</div> : scores.length ? <ol className="mines-score-list">{scores.map((score, i) => <li key={score.username}><span className="mines-rank">{String(i + 1).padStart(2, "0")}</span><span className="mines-player">@{score.username}</span><strong>{score.seconds}s</strong></li>)}</ol> : <div className="mines-empty">no scores yet. be the first.</div>}
           <p className="mines-board-note">Best time per account. Scores are shared across hrt.</p>
-          {!account && <Link className="mines-signin-link" to="/login/?next=%2Fminesweeper%2F">sign in to save your score <span>↗</span></Link>}
+          {!account && <Link className="mines-signin-link" to="/login/?next=%2Fheartsweeper%2F">sign in to save your score <span>↗</span></Link>}
         </aside>
       </div>
       <p className="mines-help">left click to reveal · right click to flag · left + right click a number to chord</p>
