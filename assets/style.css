@@ -3002,3 +3002,15 @@ html, body, body *, body *::before, body *::after {
 .site-sidebar-links>a svg.site-sidebar-icon{fill:none!important;stroke:var(--red-bright,#f06b80)!important;color:var(--red-bright,#f06b80)!important;opacity:1}
 .site-sidebar-links>a:hover svg.site-sidebar-icon{stroke:var(--text)!important;color:var(--text)!important}
 .site-sidebar-links>a svg.site-sidebar-icon *{fill:none}
+
+
+/* Smooth sidebar open and close, including the backdrop fade. */
+.site-sidebar-backdrop{opacity:0;pointer-events:none;transition:opacity .24s ease}
+.site-sidebar-backdrop.is-open{opacity:1;pointer-events:auto}
+.site-sidebar{animation:none;transform:translateX(calc(-100% - 24px));opacity:0;transition:transform .28s cubic-bezier(.22,.8,.25,1),opacity .22s ease;will-change:transform,opacity}
+.site-sidebar.is-open{transform:translateX(0);opacity:1}
+@media(prefers-reduced-motion:reduce){.site-sidebar,.site-sidebar-backdrop{transition:none!important}}
+
+/* Re-run the page entrance fade on every route change. */
+.route-page-enter{animation:hrt-route-fade-in .32s ease both}
+@media(prefers-reduced-motion:reduce){.route-page-enter{animation:none}}
