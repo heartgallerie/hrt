@@ -6049,3 +6049,7 @@ html[data-theme="dark"] body .site-header .wordmark-heart{
 .admin-blocked-empty p{margin:0;color:var(--ad-text);font-size:10px;font-weight:600}
 .admin-blocked-empty small{color:var(--ad-dim);font-size:9px}
 @media(max-width:640px){.admin-page-section>.admin-control-card{padding:18px}.admin-maintenance-action{align-items:flex-start}.admin-blocked-input-wrap{gap:7px;padding-left:10px}.admin-blocked-input-wrap button{padding:0 10px;font-size:9px}}
+
+.admin-control-card>.admin-control-copy{display:block}
+.admin-control-card>.admin-control-top{display:flex;align-items:center;justify-content:space-between}
+.admin-control-card>.admin-maintenance-action{align-items:center}
