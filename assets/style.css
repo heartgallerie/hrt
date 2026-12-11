@@ -4025,7 +4025,6 @@ html, body, body *, body *::before, body *::after {
 /* Desktop profile nav: no panel surface; unify icon color and lift dark-theme contrast. */
 @media(min-width:761px){
   .memento-profile-page .site-header .site-sidebar,
-  .memento-profile-page .site-header .site-sidebar *,
   .memento-profile-page .site-header .site-sidebar::before,
   .memento-profile-page .site-header .site-sidebar::after{
     background-color:transparent!important;
