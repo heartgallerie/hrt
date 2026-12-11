@@ -4927,3 +4927,42 @@ html, body, body *, body *::before, body *::after {
     display:none!important;
   }
 }
+
+
+/* Desktop profile logout: polished filled accent action. */
+@media(min-width:761px){
+  .memento-profile-page .site-header .site-sidebar-logout{
+    min-height:0!important;
+    padding:0 13px!important;
+    border:1px solid rgba(220,38,38,.34)!important;
+    border-radius:12px!important;
+    background:rgba(220,38,38,.09)!important;
+    color:#f06a75!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.035)!important;
+    font-size:12px!important;
+    font-weight:600!important;
+    letter-spacing:.01em!important;
+    transition:max-height .3s ease,opacity .2s ease,visibility .2s ease,border-color .2s ease,background .2s ease,color .2s ease,transform .2s ease,box-shadow .2s ease!important;
+  }
+  .memento-profile-page .site-header .site-sidebar:hover .site-sidebar-logout,
+  .memento-profile-page .site-header .site-sidebar:focus-within .site-sidebar-logout{
+    min-height:43px!important;
+    max-height:43px!important;
+    border-color:rgba(220,38,38,.5)!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-logout .site-sidebar-icon{
+    width:18px!important;
+    height:18px!important;
+    flex:0 0 18px!important;
+    stroke-width:2!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-logout:hover,
+  .memento-profile-page .site-header .site-sidebar .site-sidebar-logout:focus-visible{
+    color:#fff!important;
+    border-color:#dc2626!important;
+    background:linear-gradient(135deg,#dc2626,#b91c1c)!important;
+    box-shadow:0 6px 18px rgba(220,38,38,.2),inset 0 1px 0 rgba(255,255,255,.16)!important;
+    transform:translateY(-1px)!important;
+    outline:none!important;
+  }
+}
