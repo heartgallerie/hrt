@@ -6350,3 +6350,41 @@ html[data-theme="dark"] body .site-header .wordmark-heart{
 @media(prefers-reduced-motion:reduce){
   .mine-cell.revealed:not(.mine),.mine-cell.exploded{animation:none!important}
 }
+
+
+/* Heartsweeper control and counter refinements */
+.mines-game-top{align-items:center}
+.mines-counter{
+  min-width:94px;
+  min-height:46px;
+  justify-content:center;
+  gap:8px;
+  padding:6px 10px;
+  border:1px solid #4a3439;
+  border-radius:9px;
+  background:#171115;
+  color:#f04458;
+}
+.mines-counter strong{
+  min-width:3ch;
+  color:#ff5268;
+  font-family:"Courier New",monospace;
+  font-size:23px;
+  font-weight:700;
+  letter-spacing:2px;
+  font-variant-numeric:tabular-nums;
+  text-shadow:0 0 8px #f0445855;
+}
+.mines-counter svg{width:16px;height:16px;stroke:#f04458;stroke-width:1.8;fill:none}
+.mines-game-bottom{
+  justify-content:space-between;
+  padding-top:13px;
+}
+.mines-game-bottom>button:first-child{margin-right:auto}
+.mines-game-bottom .mines-flag-toggle{margin-left:auto}
+.mines-help{line-height:1.8}
+.mines-help br{display:block}
+@media(max-width:480px){
+  .mines-counter{min-width:82px;min-height:42px;padding:5px 7px}
+  .mines-counter strong{font-size:20px}
+}
