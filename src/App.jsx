@@ -23,7 +23,7 @@ function MaintenanceGate({children}){
    else setState(data.account?.role==="owner"?"open":"maintenance");
   }).catch(()=>setState("open"));
  },[location.pathname]);
- if(state==="maintenance")return <main className="maintenance-screen"><div className="maintenance-mark">hrt<span>♡</span></div><p className="eyebrow">A LITTLE PAUSE</p><h1>we'll be right back.</h1><p>hrt is currently undergoing maintenance. Please check back soon.</p></main>;
+ if(state==="maintenance")return <main className="maintenance-screen"><div className="maintenance-mark"><span className="maintenance-wordmark">hrt</span><svg className="maintenance-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></div><h1>we'll be right back.</h1><p>hrt is currently undergoing maintenance. Please check back soon.</p></main>;
  return children;
 }
 function RequireAuth(){
