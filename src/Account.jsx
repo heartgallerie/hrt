@@ -67,7 +67,7 @@ function ProfileDropdown(){
  
  useEffect(()=>{let active=true;if(!loggedIn){setAccountUsername("");setMenuAvatarKey("");setMenuFrameKey("");setIsAdmin(false);return}fetch(API_BASE+"/api/auth/me",{credentials:"include",cache:"no-store"}).then(async response=>{const data=await response.json();if(!response.ok||!data.account)throw new Error("Not signed in");if(!active)return;setAccountUsername(data.account.username);setIsAdmin(data.account.role==="owner");return fetch(API_BASE+"/api/profile?username="+encodeURIComponent(data.account.username),{credentials:"include",cache:"no-store"})}).then(async response=>{if(!response?.ok)return null;return response.json()}).then(data=>{if(active){setMenuAvatarKey(data?.profile?.profile?.avatar||"");setMenuFrameKey(data?.profile?.profile?.avatar_frame||"")}}).catch(()=>{if(active){setAccountUsername("");setMenuAvatarKey("");setMenuFrameKey("");setIsAdmin(false)}});return()=>{active=false}},[loggedIn]);
  useEffect(()=>{if(!open)return;function close(e){if(e.key==="Escape")setOpen(false)}window.addEventListener("keydown",close);return()=>window.removeEventListener("keydown",close)},[open]);
- async function copyProfileLink(){const profileOrigin=window.location.origin.replace(/^(https?:\/\/)stream\./,"$1");const url=profileOrigin+"/@"+currentUsername;try{await navigator.clipboard.writeText(url);setCopied(true);window.setTimeout(()=>setCopied(false),1800)}catch{window.prompt("Copy your profile link:",url)}}
+
 
  async function switchSavedAccount(username){
   if(username===currentUsername)return;
@@ -93,7 +93,6 @@ function ProfileDropdown(){
    </Link>
    <div className="profile-menu-divider"/>
    <div className="profile-menu-links">
-    <button type="button" className="profile-menu-copy-link" onClick={copyProfileLink}><MenuIcon name="copy"/><span>{copied?"Copied link!":"Copy profile link"}</span></button>
     {loggedIn&&<Link to="/settings/profile/" onClick={()=>setOpen(false)}><MenuIcon name="edit"/><span>Edit profile</span></Link>}
     {loggedIn&&<Link to="/settings/" onClick={()=>setOpen(false)}><MenuIcon name="settings"/><span>Settings</span></Link>}
     {isAdmin&&<Link to="/admin/" onClick={()=>setOpen(false)}><MenuIcon name="admin"/><span>Admin dashboard</span></Link>}
