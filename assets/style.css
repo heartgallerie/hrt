@@ -3079,7 +3079,7 @@ html, body, body *, body *::before, body *::after {
 [data-theme="red"] .site-header.profile-header .site-sidebar-close{background:rgba(220,38,68,.08)!important;border-color:rgba(150,30,50,.18)!important;color:#7f2436!important}
 
 /* Birthday countdown pill. The target is midnight in each visitor's local timezone. */
-.birthday-banner{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:clamp(10px,2vw,20px);width:max-content;max-width:calc(100% - 36px);min-height:62px;margin:25px auto 0;padding:9px 18px;border:1px solid rgba(255,255,255,.48);border-radius:999px;color:#fff;background:linear-gradient(105deg,#ff5d8f,#a66bff,#4c9cff,#31c9b4,#ffbf59,#ff5d8f);background-size:260% 260%;box-shadow:0 10px 34px rgba(176,46,117,.22),inset 0 1px 0 rgba(255,255,255,.45);animation:birthday-gradient 9s ease infinite,birthday-float 4s ease-in-out infinite;overflow:hidden}
+.birthday-banner{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:clamp(10px,2vw,20px);width:max-content;max-width:calc(100% - 36px);min-height:48px;margin:25px auto 0;padding:6px 16px;border:1px solid rgba(255,255,255,.48);border-radius:999px;color:#fff;background:linear-gradient(105deg,#ff5d8f,#a66bff,#4c9cff,#31c9b4,#ffbf59,#ff5d8f);background-size:260% 260%;box-shadow:0 10px 34px rgba(176,46,117,.22),inset 0 1px 0 rgba(255,255,255,.45);animation:birthday-gradient 9s ease infinite,birthday-float 4s ease-in-out infinite;overflow:hidden}
 .birthday-banner:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 15%,rgba(255,255,255,.28) 48%,transparent 72%);transform:translateX(-120%);animation:birthday-shimmer 5s ease-in-out infinite;pointer-events:none}
 .birthday-copy,.birthday-countdown,.birthday-sparkle{position:relative;z-index:1}
 .birthday-copy{display:flex;flex-direction:column;gap:3px;min-width:116px}
@@ -3095,7 +3095,7 @@ html, body, body *, body *::before, body *::after {
 @keyframes birthday-shimmer{0%,65%,100%{transform:translateX(-120%)}82%{transform:translateX(120%)}}
 .home-page .home-main{min-height:calc(100vh - 225px);padding-top:55px}
 .home-page .home-orbit,.home-page .home-main>.eyebrow{display:none!important}
-@media(max-width:560px){.birthday-banner{gap:9px;min-height:54px;padding:8px 12px}.birthday-copy{min-width:96px}.birthday-copy strong{font-size:8px}.birthday-copy small{font-size:8px}.birthday-countdown{gap:3px}.birthday-countdown>b{font-size:15px}.birthday-sparkle{font-size:14px}}
+@media(max-width:560px){.birthday-banner{gap:9px;min-height:44px;padding:5px 12px}.birthday-copy{min-width:96px}.birthday-copy strong{font-size:8px}.birthday-copy small{font-size:8px}.birthday-countdown{gap:3px}.birthday-countdown>b{font-size:15px}.birthday-sparkle{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.birthday-banner,.birthday-banner:before{animation:none!important}}
 
 /* Refreshed account settings overview. */
