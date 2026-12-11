@@ -2451,3 +2451,25 @@ body.converter-page.site-sidebar-open{overflow:hidden}
 @media(max-width:600px){body.converter-page .site-header.converter-header.profile-header{height:68px;min-height:68px}}
 @media(max-width:460px){body.converter-page .site-header.converter-header.profile-header>.wordmark{font-size:22px}}
 @media(prefers-reduced-motion:reduce){body.converter-page .site-sidebar,body.converter-page .site-sidebar-backdrop{transition:none!important}}
+
+
+/* Light-surface header controls for the red (heart) theme. */
+[data-theme="red"] body.converter-page .profile-header .header-theme-control,
+[data-theme="red"] body.converter-page .profile-header .site-sidebar-trigger{
+  background:rgba(255,245,245,.94);
+  border-color:rgba(255,255,255,.72);
+  color:#8f1728;
+  box-shadow:0 2px 10px rgba(100,0,12,.10),inset 0 1px 0 rgba(255,255,255,.8);
+}
+[data-theme="red"] body.converter-page .profile-header .header-theme-control>button{color:#9d2636}
+[data-theme="red"] body.converter-page .profile-header .header-theme-control>button:hover,
+[data-theme="red"] body.converter-page .profile-header .site-sidebar-trigger:hover{
+  background:#fff;
+  border-color:#fff;
+  color:#6f1020;
+}
+[data-theme="red"] body.converter-page .profile-header .header-theme-control>button.is-active{
+  background:#ffe1e4;
+  border-color:#f5aab3;
+  color:#c51f36;
+}
