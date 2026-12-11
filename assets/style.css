@@ -3560,3 +3560,74 @@ html, body, body *, body *::before, body *::after {
     text-transform:uppercase!important;
   }
 }
+
+
+/* Desktop profile sidebar sizing, alignment and icon fixes. */
+@media(min-width:761px){
+  .memento-profile-page .site-header .site-sidebar{
+    box-shadow:none!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-links{
+    justify-content:center!important;
+    gap:7px!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-links>a{
+    min-height:49px!important;
+    padding:0 13px!important;
+    gap:13px!important;
+    border-radius:12px!important;
+    font-size:13px!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-links>a small{
+    display:none!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-links>a .site-sidebar-icon{
+    width:23px!important;
+    height:23px!important;
+    flex:0 0 23px!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-bottom{
+    gap:7px!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-bottom-settings{
+    min-height:48px!important;
+    padding:0 13px!important;
+    gap:13px!important;
+    font-size:13px!important;
+    color:var(--red-bright,#f04458)!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-bottom-settings .site-sidebar-icon{
+    width:23px!important;
+    height:23px!important;
+    flex:0 0 23px!important;
+    color:var(--red-bright,#f04458)!important;
+    stroke:var(--red-bright,#f04458)!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-account{
+    min-height:56px!important;
+    padding:8px 11px!important;
+    gap:11px!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-account-avatar{
+    width:37px!important;
+    height:37px!important;
+    flex:0 0 37px!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-account-name{
+    font-size:13px!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-account-label{
+    font-size:9px!important;
+  }
+
+  /* Keep profile occupation and location readable in both themes. */
+  .memento-profile-page .profile-meta,
+  .memento-profile-page .profile-meta span{
+    color:#dc263f!important;
+  }
+  .memento-profile-page .profile-meta svg{
+    color:#dc263f!important;
+    stroke:#dc263f!important;
+    opacity:1!important;
+  }
+}
