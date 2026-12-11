@@ -13,35 +13,54 @@
 <body class="converter-page">
   <header class="site-header converter-header profile-header">
     <div class="converter-nav-left">
-      <a class="wordmark" href="/" aria-label="hrt home">hrt<svg class="wordmark-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></a>
-      <nav class="breadcrumb header-breadcrumb" aria-label="Breadcrumb"><a href="/">home</a><span class="crumb-part"><span class="slash">/</span><a href="/explore/">explore</a></span><span class="crumb-part"><span class="slash">/</span><a href="/tools/">tools</a></span><span class="crumb-part"><span class="slash">/</span>convert</span></nav>
+      <button type="button" class="site-sidebar-trigger" id="site-sidebar-trigger" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
     </div>
+    <a class="wordmark" href="/" aria-label="hrt home">hrt<svg class="wordmark-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></a>
     <div class="profile-header-actions">
       <div class="profile-menu" id="profile-menu">
         <div class="header-theme-control" role="group" aria-label="Colour theme">
           <button type="button" data-theme-choice="dark" aria-label="Dark theme" title="Dark theme"><svg viewBox="0 0 24 24"><path d="M19.2 15.1A8.2 8.2 0 0 1 8.9 4.8 8.4 8.4 0 1 0 19.2 15.1Z"/></svg></button>
           <button type="button" data-theme-choice="red" aria-label="Heart theme" title="Heart theme"><svg viewBox="0 0 24 24"><path d="M20.3 5.9a5 5 0 0 0-7.1 0L12 7.1l-1.2-1.2a5 5 0 0 0-7.1 7.1l1.2 1.2L12 21l7.1-6.8 1.2-1.2a5 5 0 0 0 0-7.1Z"/></svg></button>
         </div>
-          <button type="button" class="profile-menu-trigger" id="profile-menu-trigger" aria-label="Account menu" aria-expanded="false"><span class="profile-menu-trigger-avatar" id="profile-menu-trigger-avatar"><svg class="profile-menu-icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.5-4 3.2-6 7.5-6s7 2 7.5 6"/></svg></span></button>
-          <button type="button" class="profile-menu-backdrop" id="profile-menu-backdrop" aria-label="Close menu" hidden></button>
-          <nav class="profile-menu-panel" id="profile-menu-panel" aria-label="Account menu" hidden>
-            <a class="profile-menu-head" id="profile-menu-head" href="/@heartgallerie">
-              <span class="profile-menu-head-avatar" id="profile-menu-head-avatar"><svg class="profile-menu-icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.5-4 3.2-6 7.5-6s7 2 7.5 6"/></svg></span>
-              <span class="profile-menu-head-copy"><span id="profile-menu-status">welcome to hrt</span><strong id="profile-menu-username">guest</strong></span>
-              <svg class="profile-menu-head-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-            </a>
-            <div class="profile-menu-divider"></div>
-            <div class="profile-menu-links">
-              <button type="button" class="profile-menu-copy-link" id="copy-profile-link"><svg class="profile-menu-icon" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy profile link</span></button>
-              <a href="/settings/profile/" id="profile-menu-edit"><svg class="profile-menu-icon" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg><span>Edit profile</span></a>
-              <a href="/settings/"><svg class="profile-menu-icon" viewBox="0 0 24 24"><path d="M12 3.2 14 3.7l.7 2.1 1.8 1.1 2.2-.4 1.3 2.2-1.4 1.8v2l1.4 1.8-1.3 2.2-2.2-.4-1.8 1.1-.7 2.1-2 .5-2-.5-.7-2.1-1.8-1.1-2.2.4-1.3-2.2 1.4-1.8v-2L4 8.7l1.3-2.2 2.2.4 1.8-1.1.7-2.1Z"/><circle cx="12" cy="12" r="3"/></svg><span>Settings</span></a>
-              <a href="/admin/" id="profile-menu-admin" hidden><svg class="profile-menu-icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg><span>Admin dashboard</span></a>
-            </div>
-            <div class="profile-menu-divider"></div>
-            <button type="button" class="profile-menu-logout" id="profile-menu-logout"><svg class="profile-menu-icon" viewBox="0 0 24 24"><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg><span>Sign in</span></button>
-          </nav>
+        <button type="button" class="profile-menu-trigger" id="profile-menu-trigger" aria-label="Account menu" aria-expanded="false"><span class="profile-menu-trigger-avatar" id="profile-menu-trigger-avatar"><svg class="profile-menu-icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.5-4 3.2-6 7.5-6s7 2 7.5 6"/></svg></span></button>
+        <button type="button" class="profile-menu-backdrop" id="profile-menu-backdrop" aria-label="Close menu" hidden></button>
+        <nav class="profile-menu-panel" id="profile-menu-panel" aria-label="Account menu" hidden>
+          <a class="profile-menu-head" id="profile-menu-head" href="/@heartgallerie">
+            <span class="profile-menu-head-avatar" id="profile-menu-head-avatar"><svg class="profile-menu-icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.5-4 3.2-6 7.5-6s7 2 7.5 6"/></svg></span>
+            <span class="profile-menu-head-copy"><span id="profile-menu-status">welcome to hrt</span><strong id="profile-menu-username">guest</strong></span>
+            <svg class="profile-menu-head-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+          </a>
+          <div class="profile-menu-divider"></div>
+          <div class="profile-menu-links">
+            <button type="button" class="profile-menu-copy-link" id="copy-profile-link"><svg class="profile-menu-icon" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy profile link</span></button>
+            <a href="/settings/profile/" id="profile-menu-edit"><svg class="profile-menu-icon" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg><span>Edit profile</span></a>
+            <a href="/settings/"><svg class="profile-menu-icon" viewBox="0 0 24 24"><path d="M12 3.2 14 3.7l.7 2.1 1.8 1.1 2.2-.4 1.3 2.2-1.4 1.8v2l1.4 1.8-1.3 2.2-2.2-.4-1.8 1.1-.7 2.1-2 .5-2-.5-.7-2.1-1.8-1.1-2.2.4-1.3-2.2 1.4-1.8v-2L4 8.7l1.3-2.2 2.2.4 1.8-1.1.7-2.1Z"/><circle cx="12" cy="12" r="3"/></svg><span>Settings</span></a>
+            <a href="/admin/" id="profile-menu-admin" hidden><svg class="profile-menu-icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg><span>Admin dashboard</span></a>
+          </div>
+          <div class="profile-menu-divider"></div>
+          <button type="button" class="profile-menu-logout" id="profile-menu-logout"><svg class="profile-menu-icon" viewBox="0 0 24 24"><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg><span>Sign in</span></button>
+        </nav>
       </div>
     </div>
+    <button type="button" class="site-sidebar-backdrop" id="site-sidebar-backdrop" aria-label="Close navigation"></button>
+    <aside class="site-sidebar" id="site-sidebar" aria-label="Site navigation">
+      <div class="site-sidebar-heading"><div class="site-sidebar-brand"><a class="site-sidebar-wordmark" href="/">hrt<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></a><strong>navigation</strong></div><button type="button" class="site-sidebar-close" id="site-sidebar-close" aria-label="Close navigation">×</button></div>
+      <nav class="site-sidebar-links">
+        <span class="site-sidebar-label">MAIN</span>
+        <a href="/"><svg class="site-sidebar-icon" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg><span>Home</span></a>
+        <a href="/explore/"><svg class="site-sidebar-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5M11 7v8M7 11h8"/></svg><span>Explore</span></a>
+        <span class="site-sidebar-label">DISCOVER</span>
+        <a href="/tools/"><svg class="site-sidebar-icon" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg><span>Tools</span></a>
+        <a href="/music/"><svg class="site-sidebar-icon" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-3-3c1.7 0 3 1.3 3 3Zm12-2a3 3 0 1 1-3-3c1.7 0 3 1.3 3 3Z"/></svg><span>Music</span></a>
+        <a href="/socials/"><svg class="site-sidebar-icon" viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="m8.5 10.5 7-3M8.5 13.5l7 3"/></svg><span>Socials</span></a>
+        <span class="site-sidebar-label">TOOLS</span>
+        <a href="/convert/"><svg class="site-sidebar-icon" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-3-3c1.7 0 3 1.3 3 3Zm12-2a3 3 0 1 1-3-3c1.7 0 3 1.3 3 3Z"/></svg><span>heart.mp3</span><small>audio</small></a>
+        <a href="/go/"><svg class="site-sidebar-icon" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.1 0l3-3A5 5 0 0 0 13 2.9l-1.7 1.7M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.7-1.7"/></svg><span>heart go</span><small>links</small></a>
+        <a href="/file/"><svg class="site-sidebar-icon" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v6h5M8 14h8M8 17h8"/></svg><span>file share</span><small>files</small></a>
+        <a href="/login/" id="site-sidebar-account"><svg class="site-sidebar-icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.5-4 3.2-6 7.5-6s7 2 7.5 6"/></svg><span>Sign in</span></a>
+      </nav>
+      <div class="site-sidebar-footer"><span>hrt.us.mw</span><span>made with ♡</span></div>
+    </aside>
   </header>
   <main class="converter-main">
     <section class="converter-heading">
@@ -137,7 +156,7 @@
       document.addEventListener("click",e=>{if(!menu.contains(e.target))close();});
       const api="https://hrt.anziolangeveldtiscool.workers.dev",loggedIn=localStorage.getItem("hrt_profile_session")==="true";
       fetch(api+"/api/auth/me",{credentials:"include",cache:"no-store"}).then(async response=>{const data=await response.json();if(!response.ok||!data.account)throw new Error("Sign in required");document.documentElement.style.visibility="visible";}).catch(()=>{const next=location.pathname+location.search+location.hash;location.replace("/login/?next="+encodeURIComponent(next));});
-      const status=document.getElementById("profile-menu-status"),username=document.getElementById("profile-menu-username"),head=document.getElementById("profile-menu-head"),headAvatar=document.getElementById("profile-menu-head-avatar"),triggerAvatar=document.getElementById("profile-menu-trigger-avatar"),edit=document.getElementById("profile-menu-edit"),admin=document.getElementById("profile-menu-admin"),logout=document.getElementById("profile-menu-logout"),copy=document.getElementById("copy-profile-link");
+      const sidebarAccount=document.getElementById("site-sidebar-account");const status=document.getElementById("profile-menu-status"),username=document.getElementById("profile-menu-username"),head=document.getElementById("profile-menu-head"),headAvatar=document.getElementById("profile-menu-head-avatar"),triggerAvatar=document.getElementById("profile-menu-trigger-avatar"),edit=document.getElementById("profile-menu-edit"),admin=document.getElementById("profile-menu-admin"),logout=document.getElementById("profile-menu-logout"),copy=document.getElementById("copy-profile-link");
       let currentUsername="heartgallerie";
       const fallback='<svg class="profile-menu-icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.5-4 3.2-6 7.5-6s7 2 7.5 6"/></svg>';
       const setAvatar=(node,url)=>{node.innerHTML=url?'<img src="'+url.replace(/&/g,"&amp;").replace(/"/g,"&quot;")+'" alt="">':fallback;};
@@ -146,7 +165,7 @@
         status.textContent="signed in as";username.textContent="@…";logout.querySelector("span").textContent="Log out";
         fetch(api+"/api/auth/me",{credentials:"include",cache:"no-store"}).then(r=>r.json().then(data=>({ok:r.ok,data}))).then(({ok,data})=>{
           if(!ok||!data.account)throw new Error("not signed in");
-          currentUsername=data.account.username||"heartgallerie";username.textContent="@"+currentUsername;head.href="/@"+currentUsername;admin.hidden=data.account.role!=="owner";
+          currentUsername=data.account.username||"heartgallerie";username.textContent="@"+currentUsername;head.href="/@"+currentUsername;admin.hidden=data.account.role!=="owner";if(sidebarAccount){sidebarAccount.href="/settings/";sidebarAccount.querySelector("span").textContent="Settings";}
           return fetch(api+"/api/profile?username="+encodeURIComponent(currentUsername),{credentials:"include",cache:"no-store"});
         }).then(r=>r.ok?r.json():null).then(data=>{
           const profile=data?.profile?.profile||{},avatar=profile.avatar||"";
