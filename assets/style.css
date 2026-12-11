@@ -2996,3 +2996,9 @@ html, body, body *, body *::before, body *::after {
 /* Consistent outline icons in the site sidebar. */
 .site-sidebar-links>a .site-sidebar-icon{display:block;width:19px;height:19px;flex:0 0 19px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;color:var(--red-bright,var(--red))}
 .site-sidebar-links>a:hover .site-sidebar-icon{color:var(--text)}
+
+
+/* Ensure sidebar SVGs render as visible red outline icons, never filled black shapes. */
+.site-sidebar-links>a svg.site-sidebar-icon{fill:none!important;stroke:var(--red-bright,#f06b80)!important;color:var(--red-bright,#f06b80)!important;opacity:1}
+.site-sidebar-links>a:hover svg.site-sidebar-icon{stroke:var(--text)!important;color:var(--text)!important}
+.site-sidebar-links>a svg.site-sidebar-icon *{fill:none}
