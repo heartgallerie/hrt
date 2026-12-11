@@ -6388,3 +6388,42 @@ html[data-theme="dark"] body .site-header .wordmark-heart{
   .mines-counter{min-width:82px;min-height:42px;padding:5px 7px}
   .mines-counter strong{font-size:20px}
 }
+
+
+/* Larger Heartsweeper tile numbers */
+.mine-cell{font-size:18px}
+.mines-board.expert .mine-cell{font-size:clamp(12px,1.05vw,15px)}
+@media(max-width:760px){
+  .mine-cell{font-size:16px}
+  .mines-board.expert .mine-cell{font-size:13px}
+}
+@media(max-width:380px){
+  .mine-cell{font-size:15px}
+  .mines-board.expert .mine-cell{font-size:12px}
+}
+
+/* Keep the birthday countdown centered independently of the cake icon. */
+.birthday-banner{
+  position:relative;
+  justify-content:center!important;
+}
+.birthday-cake{
+  position:absolute!important;
+  left:22px;
+  top:50%;
+  transform:translateY(-50%);
+}
+.birthday-info{
+  width:100%;
+  min-width:0;
+  align-items:center!important;
+  text-align:center!important;
+}
+.birthday-copy,.birthday-countdown{
+  width:100%!important;
+  justify-content:center!important;
+  text-align:center!important;
+}
+@media(max-width:560px){
+  .birthday-cake{left:14px}
+}
