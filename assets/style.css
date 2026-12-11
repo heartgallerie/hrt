@@ -3318,7 +3318,7 @@ html, body, body *, body *::before, body *::after {
 }
 
 
-/* Desktop public-profile layout: persistent navigation rail, no drawer overlay. */
+/* Desktop public-profile layout: persistent navigation rail, fixed light palette, no drawer overlay. */
 @media(min-width:761px){
   .memento-profile-page .site-header .site-sidebar-trigger,
   .memento-profile-page .site-header .site-sidebar-close{
@@ -3334,6 +3334,16 @@ html, body, body *, body *::before, body *::after {
     -webkit-backdrop-filter:none!important;
     backdrop-filter:none!important;
     background:#fff!important;
+    color:#3b2930!important;
+    --bg:#fff;
+    --panel:#fff;
+    --panel-2:#fff5f6;
+    --line:#eee3e6;
+    --text:#3b2930;
+    --muted:#987f86;
+    --soft:#70565e;
+    --red:#dc263f;
+    --red-bright:#dc263f;
     box-shadow:0 8px 30px rgba(30,12,18,.07)!important;
     border:1px solid #eee7e9!important;
     border-radius:18px!important;
@@ -3341,9 +3351,18 @@ html, body, body *, body *::before, body *::after {
     width:280px!important;
     padding:24px 18px 18px!important;
   }
-  [data-theme="red"] .memento-profile-page .site-header .site-sidebar{
-    background:#fff!important;
-    -webkit-backdrop-filter:none!important;
-    backdrop-filter:none!important;
+  .memento-profile-page .site-header .site-sidebar-heading{border-bottom-color:#eee3e6!important}
+  .memento-profile-page .site-header .site-sidebar-brand strong,
+  .memento-profile-page .site-header .site-sidebar-label,
+  .memento-profile-page .site-header .site-sidebar-footer{color:#987f86!important}
+  .memento-profile-page .site-header .site-sidebar-links>a{color:#5b2934!important}
+  .memento-profile-page .site-header .site-sidebar-links>a:hover{background:#fff0f2!important;border-color:#f4dce1!important;color:#a51f37!important}
+  .memento-profile-page .site-header .site-sidebar-links>a svg.site-sidebar-icon{stroke:#c52b46!important;color:#c52b46!important}
+  .memento-profile-page .site-header .site-sidebar-wordmark{color:#3b2930!important}
+  .memento-profile-page .site-header .site-sidebar-wordmark svg{fill:#dc263f!important}
+  .memento-profile-page .site-header .site-sidebar-close{background:#fff5f6!important;border-color:#f0dfe3!important;color:#7f2436!important}
+  .memento-profile-page .site-header .header-theme-control>button:hover{
+    background:rgba(220,38,63,.12)!important;
+    color:#9f1d35!important;
   }
 }
