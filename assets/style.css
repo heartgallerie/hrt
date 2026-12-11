@@ -3308,3 +3308,11 @@ html, body, body *, body *::before, body *::after {
 .memento-profile-page .profile-edit-profile-button{
   text-decoration:none;
 }
+
+
+/* Profile editing is a desktop-only header action. */
+@media(max-width:760px){
+  .memento-profile-page .profile-edit-profile-button{
+    display:none!important;
+  }
+}
