@@ -27,15 +27,14 @@ function MaintenanceGate({children}){
  return children;
 }
 function RequireAuth(){
- const location=useLocation(),[status,setStatus]=useState("checking");
+ const location=useLocation();
  useEffect(()=>{
   let active=true;
   fetch(AUTH_API+"/api/auth/me",{credentials:"include",cache:"no-store"})
-   .then(async response=>{const data=await response.json();if(!response.ok||!data.account)throw new Error("Sign in required");if(active)setStatus("allowed");})
-   .catch(()=>{if(active){const next=location.pathname+location.search+location.hash;window.location.replace("/login/?next="+encodeURIComponent(next));}});
+   .then(async response=>{const data=await response.json();if(!response.ok||!data.account)throw new Error("Sign in required");})
+   .catch(()=>{if(active){const next=window.location.pathname+window.location.search+window.location.hash;window.location.replace("/login/?next="+encodeURIComponent(next));}});
   return()=>{active=false};
  },[location.pathname,location.search,location.hash]);
- if(status!=="allowed")return <div className="auth-gate-loading" role="status">checking your account…</div>;
  return <Outlet/>;
 }
 function Header({crumbs=[],note,home=false}) {
