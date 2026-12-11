@@ -4321,7 +4321,7 @@ html, body, body *, body *::before, body *::after {
   .memento-profile-page .site-header .site-sidebar-links>a,
   .memento-profile-page .site-header .site-sidebar-bottom .site-sidebar-admin-link,
   .memento-profile-page .site-header .site-sidebar-bottom .site-sidebar-bottom-settings{
-    transform:translateX(-6px)!important;
+    transform:translateX(-10px)!important;
   }
 
   /* Admin dashboard uses the exact same dimensions and typography as nav links. */
