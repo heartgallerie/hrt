@@ -164,7 +164,7 @@ export function UnifiedHeader({label,crumbs=[],home=false,note,children,headerUs
    {isLoggedIn()&&<Link to="/@heartgallerie/stash/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="folder"/><span>stash</span><small>local</small></Link>}
    <span className="site-sidebar-label">ACCOUNT</span>
    {isLoggedIn()?<><Link to="/settings/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="settings"/><span>Settings</span></Link></>:<Link to="/login/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="login"/><span>Sign in</span></Link>}
-   {headerUsername&&<Link className="site-sidebar-account" to={"/@"+headerUsername.replace(/^@/,"")} onClick={()=>setSidebarOpen(false)}><span className="site-sidebar-account-avatar">{sidebarAvatar?<img src={sidebarAvatar} alt=""/>:<span>{(sidebarDisplayName||headerUsername).slice(0,1).toUpperCase()}</span>}</span><span className="site-sidebar-account-name">{sidebarDisplayName||headerUsername}</span></Link>}
+   {headerUsername&&<Link className="site-sidebar-account" to={"/@"+headerUsername.replace(/^@/,"")} onClick={()=>setSidebarOpen(false)}><span className="site-sidebar-account-avatar">{sidebarAvatar?<img src={sidebarAvatar} alt=""/>:<span>{(sidebarDisplayName||headerUsername).slice(0,1).toUpperCase()}</span>}</span><span className="site-sidebar-account-copy"><span className="site-sidebar-account-label">signed in as</span><span className="site-sidebar-account-name">@{headerUsername.replace(/^@/,"")}</span></span></Link>}
   </nav>
   <div className="site-sidebar-footer"><span>hrt.us.mw</span><span>made with ♡</span></div>
  </aside></>}
