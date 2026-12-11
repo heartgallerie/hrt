@@ -5305,3 +5305,73 @@ html, body, body *, body *::before, body *::after {
   width:100%!important;min-height:0!important;margin:0!important;padding:24px!important;
   text-align:center!important;
 }
+
+
+/* Keep profile metadata icons consistent across desktop and mobile. */
+.memento-profile-page .profile-meta svg{
+  width:14px!important;
+  height:14px!important;
+  flex:0 0 14px!important;
+  opacity:1!important;
+  color:#e23d55!important;
+  stroke:#e23d55!important;
+}
+[data-theme="dark"] .memento-profile-page .profile-meta svg{
+  color:#ff7185!important;
+  stroke:#ff7185!important;
+}
+
+/* Give the sidebar settings and logout actions their full, usable height. */
+.memento-profile-page .site-header .site-sidebar-bottom-settings,
+.memento-profile-page .site-header .site-sidebar-logout{
+  box-sizing:border-box!important;
+  min-width:0!important;
+  min-height:44px!important;
+  padding:0 12px!important;
+  line-height:1.2!important;
+}
+.memento-profile-page .site-header .site-sidebar-bottom-settings>span:not(.site-sidebar-icon),
+.memento-profile-page .site-header .site-sidebar-logout>span:not(.site-sidebar-icon){
+  display:block!important;
+  width:auto!important;
+  max-width:none!important;
+  white-space:nowrap!important;
+}
+@media(max-width:760px){
+  .memento-profile-page .site-header .site-sidebar-bottom-settings,
+  .memento-profile-page .site-header .site-sidebar-logout{
+    display:grid!important;
+    grid-template-columns:24px minmax(0,1fr)!important;
+    align-items:center!important;
+    justify-content:stretch!important;
+    width:100%!important;
+    min-height:46px!important;
+    max-height:none!important;
+    margin:4px 0!important;
+    padding:0 13px!important;
+    column-gap:12px!important;
+    opacity:1!important;
+    visibility:visible!important;
+    overflow:visible!important;
+    pointer-events:auto!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-bottom-settings>.site-sidebar-icon,
+  .memento-profile-page .site-header .site-sidebar-logout>.site-sidebar-icon{
+    grid-column:1!important;
+    width:21px!important;
+    height:21px!important;
+    flex:0 0 21px!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-bottom-settings>span:not(.site-sidebar-icon),
+  .memento-profile-page .site-header .site-sidebar-logout>span:not(.site-sidebar-icon){
+    grid-column:2!important;
+    opacity:1!important;
+    transform:none!important;
+  }
+}
+
+/* Restore the soft pink light-theme surface on the profile top bar. */
+[data-theme="red"] .memento-profile-page .site-header.converter-header.profile-header{
+  background:linear-gradient(to bottom,#fff7f8 0%,color-mix(in srgb,#fff7f8 78%,transparent) 58%,transparent 100%)!important;
+  border-bottom:0!important;
+}
