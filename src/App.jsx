@@ -12,16 +12,16 @@ const AUTH_API = "https://hrt.anziolangeveldtiscool.workers.dev";
 function MaintenanceGate({children}){
  const location=useLocation(),[state,setState]=useState("checking"),checked=useRef(false);
  useEffect(()=>{
-  let active=true;
-  if(location.pathname.startsWith("/login")||location.pathname.startsWith("/password/change")){setState("open");return()=>{active=false}}
-  if(checked.current)return()=>{active=false};
+  if(location.pathname.startsWith("/login")||location.pathname.startsWith("/password/change")){setState("open");return}
+  if(checked.current)return;
   checked.current=true;
   fetch(AUTH_API+"/api/site-status",{credentials:"include",cache:"no-store"}).then(async response=>{
-   const status=await response.json();if(!response.ok||!status.maintenance){if(active)setState("open");return}
+   const status=await response.json();if(window.location.pathname.startsWith("/login")||window.location.pathname.startsWith("/password/change")){setState("open");return}
+   if(!response.ok||!status.maintenance){setState("open");return}
    const auth=await fetch(AUTH_API+"/api/auth/me",{credentials:"include",cache:"no-store"});const data=await auth.json();
-   if(active)setState(data.account?.role==="owner"?"open":"maintenance");
-  }).catch(()=>{if(active)setState("open")});
-  return()=>{active=false};
+   if(window.location.pathname.startsWith("/login")||window.location.pathname.startsWith("/password/change"))setState("open");
+   else setState(data.account?.role==="owner"?"open":"maintenance");
+  }).catch(()=>setState("open"));
  },[location.pathname]);
  if(state==="maintenance")return <main className="maintenance-screen"><div className="maintenance-mark">hrt<span>♡</span></div><p className="eyebrow">A LITTLE PAUSE</p><h1>we'll be right back.</h1><p>hrt is currently undergoing maintenance. Please check back soon.</p></main>;
  return children;
