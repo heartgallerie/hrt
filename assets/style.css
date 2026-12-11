@@ -4115,3 +4115,12 @@ html, body, body *, body *::before, body *::after {
     fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important;
   }
 }
+
+
+/* The theme control moves into the profile navigation only on desktop. */
+@media(min-width:761px){
+  .memento-profile-page .profile-header-actions>.sidebar-theme-control{display:none!important;}
+}
+@media(max-width:760px){
+  .site-header .site-sidebar-brand-row>.sidebar-theme-control{display:none!important;}
+}
