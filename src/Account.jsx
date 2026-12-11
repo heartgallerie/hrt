@@ -161,11 +161,11 @@ export function UnifiedHeader({label,crumbs=[],home=false,note,children,headerUs
    <Link to="/go/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="link"/><span>heart go</span><small>links</small></Link>
    <Link to="/file/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="files"/><span>file share</span><small>files</small></Link>
    {isLoggedIn()&&<Link to="/@heartgallerie/stash/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="folder"/><span>stash</span><small>local</small></Link>}
-   {sidebarIsAdmin&&<Link to="/admin/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="admin"/><span>Admin dashboard</span></Link>}
+   {sidebarIsAdmin&&<Link className="site-sidebar-admin-link" to="/admin/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="admin"/><span>Admin dashboard</span></Link>}
   </nav>
   <div className="site-sidebar-bottom">
    {isLoggedIn()?<Link className="site-sidebar-bottom-settings" to="/settings/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="settings"/><span>Settings</span></Link>:<Link className="site-sidebar-bottom-settings" to="/login/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="login"/><span>Sign in</span></Link>}
-   {headerUsername&&<div className="site-sidebar-account" aria-label={"Signed in as @"+headerUsername.replace(/^@/,"")}><span className="site-sidebar-account-avatar">{sidebarAvatar?<img src={sidebarAvatar} alt=""/>:<span>{(sidebarDisplayName||headerUsername).slice(0,1).toUpperCase()}</span>}</span><span className="site-sidebar-account-copy"><span className="site-sidebar-account-label">SIGNED IN AS</span><span className="site-sidebar-account-name">@{headerUsername.replace(/^@/,"")}</span></span></div>}
+   {headerUsername&&<Link className="site-sidebar-account" to={"/@"+headerUsername.replace(/^@/,"")} onClick={()=>setSidebarOpen(false)} aria-label={"Signed in as @"+headerUsername.replace(/^@/,"")}><span className="site-sidebar-account-avatar">{sidebarAvatar?<img src={sidebarAvatar} alt=""/>:<span>{(sidebarDisplayName||headerUsername).slice(0,1).toUpperCase()}</span>}</span><span className="site-sidebar-account-copy"><span className="site-sidebar-account-label">SIGNED IN AS</span><span className="site-sidebar-account-name">@{headerUsername.replace(/^@/,"")}</span></span></Link>}
   </div>
  </aside></>}
  </header>
