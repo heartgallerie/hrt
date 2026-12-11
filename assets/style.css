@@ -3762,3 +3762,9 @@ html, body, body *, body *::before, body *::after {
     border-color:#e23d55!important;
   }
 }
+
+/* The new brand mark and admin shortcut belong to the desktop sidebar only. */
+@media(max-width:760px){
+  .site-header .site-sidebar-top-brand,
+  .site-header .site-sidebar-admin-link{display:none!important}
+}
