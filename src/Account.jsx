@@ -95,7 +95,7 @@ function ProfileDropdown(){
     <Link to="/settings/" onClick={()=>setOpen(false)}><MenuIcon name="settings"/><span>Settings</span></Link>
     {isAdmin&&<Link to="/admin/" onClick={()=>setOpen(false)}><MenuIcon name="admin"/><span>Admin dashboard</span></Link>}
    </div>
-   {loggedIn&&<><div className="profile-menu-account-switcher"><span className="profile-menu-switcher-label">ACCOUNTS</span>{savedAccounts.filter(name=>name!==currentUsername).map(name=><button type="button" key={name} disabled={switchingAccount} onClick={()=>switchSavedAccount(name)}><span className="profile-menu-switcher-avatar"><MenuIcon name="profile"/></span><span>@{name}</span><small>switch</small></button>)}<button type="button" className="profile-menu-add-account" disabled={switchingAccount} onClick={addSavedAccount}>＋ add account</button>{switchMessage&&<small className="profile-menu-switcher-message">{switchMessage}</small>}</div><div className="profile-menu-divider"/></>}
+   {loggedIn&&<><div className="profile-menu-account-switcher">{savedAccounts.filter(name=>name!==currentUsername).map(name=><button type="button" key={name} disabled={switchingAccount} onClick={()=>switchSavedAccount(name)}><span className="profile-menu-switcher-avatar"><MenuIcon name="profile"/></span><span>@{name}</span><small>switch</small></button>)}{switchMessage&&<small className="profile-menu-switcher-message">{switchMessage}</small>}</div><div className="profile-menu-divider"/></>}
    {loggedIn?<button type="button" className="profile-menu-logout" onClick={logout}><MenuIcon name="logout"/><span>Log out</span></button>:<Link to="/login/" onClick={()=>setOpen(false)}><MenuIcon name="login"/><span>Sign in</span></Link>}
   </nav></>}
  </div>
