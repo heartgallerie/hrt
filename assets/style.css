@@ -3496,3 +3496,67 @@ html, body, body *, body *::before, body *::after {
     border-color:rgba(255,255,255,.24)!important;
   }
 }
+
+
+/* Desktop profile sidebar: simplified navigation and bottom-pinned account actions. */
+@media(min-width:761px){
+  .memento-profile-page .site-header .site-sidebar{
+    display:flex!important;
+    flex-direction:column!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-links{
+    flex:1 1 auto!important;
+    min-height:0!important;
+    padding-top:0!important;
+    padding-bottom:12px!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-bottom{
+    display:flex!important;
+    flex:0 0 auto!important;
+    flex-direction:column!important;
+    gap:5px!important;
+    margin-top:auto!important;
+    padding-top:12px!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-bottom-settings{
+    min-height:41px;
+    display:flex;
+    align-items:center;
+    gap:11px;
+    padding:0 11px;
+    border:1px solid transparent;
+    border-radius:11px;
+    color:var(--text);
+    font-size:12px;
+    text-decoration:none;
+    transition:background .16s ease,color .16s ease;
+  }
+  .memento-profile-page .site-header .site-sidebar-bottom-settings:hover{
+    background:rgba(220,38,63,.08);
+    color:var(--red-bright);
+  }
+  .memento-profile-page .site-header .site-sidebar-bottom-settings .site-sidebar-icon{
+    width:21px;
+    height:21px;
+    flex:0 0 21px;
+  }
+  .memento-profile-page .site-header .site-sidebar-account{
+    min-height:48px!important;
+    margin-top:0!important;
+    padding:7px 9px!important;
+    border:0!important;
+    border-radius:11px!important;
+    background:transparent!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-account:hover{
+    border:0!important;
+    background:rgba(220,38,63,.08)!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-account-label{
+    font-size:9px!important;
+    font-weight:700!important;
+    letter-spacing:.11em!important;
+    line-height:1.2!important;
+    text-transform:uppercase!important;
+  }
+}
