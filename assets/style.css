@@ -3023,3 +3023,10 @@ html, body, body *, body *::before, body *::after {
 .site-header.converter-header.profile-header>.profile-header-actions{position:relative;z-index:2;margin-left:auto}
 .site-header.converter-header.profile-header .header-breadcrumb{display:none!important}
 @media(max-width:460px){.site-header.converter-header.profile-header>.wordmark{font-size:22px}}
+
+
+/* Username beneath the centered logo on public profile pages */
+.site-header.converter-header.profile-header>.wordmark.has-header-username{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;line-height:1}
+.site-header.converter-header.profile-header>.wordmark.has-header-username .wordmark-main{display:inline-flex;align-items:center;justify-content:center;line-height:1}
+.site-header.converter-header.profile-header>.wordmark.has-header-username .profile-header-username{display:block;margin:0;color:var(--muted);font-size:9px;font-weight:600;letter-spacing:.035em;line-height:1.1}
+@media(max-width:460px){.site-header.converter-header.profile-header>.wordmark.has-header-username .profile-header-username{font-size:8px}}
