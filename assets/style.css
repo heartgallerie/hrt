@@ -5183,7 +5183,7 @@ html, body, body *, body *::before, body *::after {
     align-items:flex-start!important;
     justify-content:center!important;
     text-align:left!important;
-    transform:translateX(5px)!important;
+    transform:translateX(12px)!important;
   }
   .memento-profile-page .site-header .site-sidebar-account-label,
   .memento-profile-page .site-header .site-sidebar-account-name{
