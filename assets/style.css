@@ -4231,3 +4231,77 @@ html, body, body *, body *::before, body *::after {
     line-height:1.6!important;
   }
 }
+
+
+/* Desktop profile sidebar: admin shortcut matches the regular navigation links. */
+@media(min-width:761px){
+  .memento-profile-page .site-header .site-sidebar-bottom .site-sidebar-admin-link{
+    min-height:41px!important;
+    display:flex!important;
+    align-items:center!important;
+    gap:11px!important;
+    padding:0 11px!important;
+    border:1px solid transparent!important;
+    border-radius:11px!important;
+    background:transparent!important;
+    color:var(--soft)!important;
+    font-size:12px!important;
+    font-weight:400!important;
+    line-height:normal!important;
+    text-decoration:none!important;
+    transition:background .16s ease,color .16s ease,border-color .16s ease!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-bottom .site-sidebar-admin-link:hover,
+  .memento-profile-page .site-header .site-sidebar-bottom .site-sidebar-admin-link:focus-visible{
+    border-color:var(--line)!important;
+    background:var(--panel-2)!important;
+    color:var(--text)!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-bottom .site-sidebar-admin-link .site-sidebar-icon{
+    display:block!important;
+    width:18px!important;
+    height:18px!important;
+    flex:0 0 18px!important;
+    fill:none!important;
+    stroke:currentColor!important;
+    stroke-width:1.8!important;
+    stroke-linecap:round!important;
+    stroke-linejoin:round!important;
+    color:#dc263f!important;
+  }
+  [data-theme="dark"] .memento-profile-page .site-header .site-sidebar-bottom .site-sidebar-admin-link .site-sidebar-icon,
+  .memento-profile-page[data-theme="dark"] .site-header .site-sidebar-bottom .site-sidebar-admin-link .site-sidebar-icon{
+    color:#f35b70!important;
+  }
+
+  /* Higher-specificity theme overrides were reintroducing a panel border. */
+  [data-theme="red"] .memento-profile-page .site-header .site-sidebar,
+  .memento-profile-page[data-theme="red"] .site-header .site-sidebar,
+  [data-theme="dark"] .memento-profile-page .site-header .site-sidebar,
+  .memento-profile-page[data-theme="dark"] .site-header .site-sidebar{
+    background:transparent!important;
+    background-color:transparent!important;
+    background-image:none!important;
+    border:0!important;
+    border-right:0!important;
+    outline:0!important;
+    box-shadow:none!important;
+    border-radius:0!important;
+    filter:none!important;
+    backdrop-filter:none!important;
+    -webkit-backdrop-filter:none!important;
+  }
+  [data-theme="red"] .memento-profile-page .site-header .site-sidebar::before,
+  [data-theme="red"] .memento-profile-page .site-header .site-sidebar::after,
+  .memento-profile-page[data-theme="red"] .site-header .site-sidebar::before,
+  .memento-profile-page[data-theme="red"] .site-header .site-sidebar::after,
+  [data-theme="dark"] .memento-profile-page .site-header .site-sidebar::before,
+  [data-theme="dark"] .memento-profile-page .site-header .site-sidebar::after,
+  .memento-profile-page[data-theme="dark"] .site-header .site-sidebar::before,
+  .memento-profile-page[data-theme="dark"] .site-header .site-sidebar::after{
+    background:transparent!important;
+    border:0!important;
+    outline:0!important;
+    box-shadow:none!important;
+  }
+}
