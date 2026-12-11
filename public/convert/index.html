@@ -177,5 +177,31 @@
     })();
   </script>
 
+
+  <script>
+    (() => {
+      const header=document.querySelector(".converter-header");
+      const trigger=document.getElementById("site-sidebar-trigger");
+      const sidebar=document.getElementById("site-sidebar");
+      const backdrop=document.getElementById("site-sidebar-backdrop");
+      const closeButton=document.getElementById("site-sidebar-close");
+      if(!header||!trigger||!sidebar||!backdrop)return;
+      const setOpen=open=>{
+        sidebar.classList.toggle("is-open",open);
+        backdrop.classList.toggle("is-open",open);
+        document.body.classList.toggle("site-sidebar-open",open);
+        trigger.setAttribute("aria-expanded",String(open));
+        trigger.setAttribute("aria-label",open?"Close navigation":"Open navigation");
+        sidebar.setAttribute("aria-hidden",String(!open));
+      };
+      trigger.addEventListener("click",()=>setOpen(!sidebar.classList.contains("is-open")));
+      closeButton?.addEventListener("click",()=>setOpen(false));
+      backdrop.addEventListener("click",()=>setOpen(false));
+      sidebar.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>setOpen(false)));
+      document.addEventListener("keydown",event=>{if(event.key==="Escape"&&sidebar.classList.contains("is-open")){setOpen(false);trigger.focus();}});
+      setOpen(false);
+    })();
+  </script>
+
 </body>
 </html>
