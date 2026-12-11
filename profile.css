@@ -939,3 +939,18 @@
 .memento-profile-page .profile-avatar-stack > .profile-status-bubble:not(.has-media) .profile-status-text {
   text-align: center;
 }
+
+
+/* Desktop-only: make the empty socials state span the full tab width and centre it. */
+@media(min-width:761px){
+  .memento-profile-page .profile-socials-grid:has(>.profile-empty-state){
+    display:flex!important;
+    justify-content:center!important;
+    width:100%!important;
+  }
+  .memento-profile-page .profile-socials-grid>.profile-empty-state{
+    width:min(100%,560px)!important;
+    margin:0 auto!important;
+    text-align:center!important;
+  }
+}
