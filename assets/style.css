@@ -5246,3 +5246,62 @@ html, body, body *, body *::before, body *::after {
     display:none!important;
   }
 }
+
+
+/* Final profile sidebar icon alignment and theme-consistent icon colours. */
+.memento-profile-page .site-header .site-sidebar-bottom-settings,
+.memento-profile-page .site-header .site-sidebar-logout{
+  display:grid!important;
+  grid-template-columns:24px minmax(0,1fr)!important;
+  align-items:center!important;
+  column-gap:12px!important;
+  text-align:left!important;
+}
+.memento-profile-page .site-header .site-sidebar-bottom-settings>.site-sidebar-icon,
+.memento-profile-page .site-header .site-sidebar-logout>.site-sidebar-icon{
+  position:static!important;
+  display:block!important;
+  grid-column:1!important;
+  justify-self:center!important;
+  align-self:center!important;
+  width:21px!important;
+  height:21px!important;
+  min-width:21px!important;
+  margin:0!important;
+  padding:0!important;
+  transform:none!important;
+  fill:none!important;
+  stroke:currentColor!important;
+  color:#dc263f!important;
+}
+.memento-profile-page .site-header .site-sidebar-bottom-settings>span:not(.site-sidebar-icon),
+.memento-profile-page .site-header .site-sidebar-logout>span:not(.site-sidebar-icon){
+  grid-column:2!important;
+  min-width:0!important;
+  margin:0!important;
+  text-align:left!important;
+}
+[data-theme="dark"] .memento-profile-page .site-header .site-sidebar-bottom-settings>.site-sidebar-icon,
+[data-theme="dark"] .memento-profile-page .site-header .site-sidebar-logout>.site-sidebar-icon,
+.memento-profile-page[data-theme="dark"] .site-header .site-sidebar-bottom-settings>.site-sidebar-icon,
+.memento-profile-page[data-theme="dark"] .site-header .site-sidebar-logout>.site-sidebar-icon{
+  color:#ff7185!important;
+}
+[data-theme="red"] .memento-profile-page .site-header .site-sidebar-bottom-settings>.site-sidebar-icon,
+[data-theme="red"] .memento-profile-page .site-header .site-sidebar-logout>.site-sidebar-icon,
+.memento-profile-page[data-theme="red"] .site-header .site-sidebar-bottom-settings>.site-sidebar-icon,
+.memento-profile-page[data-theme="red"] .site-header .site-sidebar-logout>.site-sidebar-icon{
+  color:#dc263f!important;
+}
+
+/* Centre the empty socials message within the available profile section. */
+.memento-profile-page .profile-tab-transition{touch-action:pan-y}
+.memento-profile-page .profile-socials-grid:has(.profile-empty-state){
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;min-height:clamp(260px,45vh,480px)!important;
+}
+.memento-profile-page .profile-empty-state{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;min-height:0!important;margin:0!important;padding:24px!important;
+  text-align:center!important;
+}
