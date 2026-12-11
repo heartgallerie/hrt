@@ -198,7 +198,7 @@ export function MinesweeperPage() {
                 onMouseDown={event => { if (event.buttons === 3) { event.preventDefault(); chordCell(index); } }}
                 onDoubleClick={event => { event.preventDefault(); chordCell(index); }}
                 onContextMenu={event => { event.preventDefault(); toggleFlag(index); }}
-                disabled={gameOver || cell.revealed}
+                disabled={gameOver}
               >{cell.revealed ? cell.mine ? "✹" : cell.count || "" : cell.flagged ? "⚑" : ""}</button>)}
             </div>
           </div>
