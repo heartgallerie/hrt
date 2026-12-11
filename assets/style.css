@@ -5776,3 +5776,71 @@ html, body, body *, body *::before, body *::after {
 .site-header.site-sidebar-shared[data-theme="red"] .site-sidebar-logout .site-sidebar-icon{
   stroke:currentColor!important;
 }
+
+
+/* Keep the settings action visually inside the account card. */
+.site-header .site-sidebar-account-row{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) 34px!important;
+  align-items:center!important;
+  gap:4px!important;
+  width:100%!important;
+  min-width:0!important;
+  padding:4px 7px 4px 4px!important;
+  border:1px solid var(--line)!important;
+  border-radius:13px!important;
+  background:var(--panel-2)!important;
+  box-sizing:border-box!important;
+}
+.site-header .site-sidebar-account-row .site-sidebar-account{
+  min-width:0!important;
+  margin:0!important;
+  padding:3px 4px!important;
+  border:0!important;
+  border-radius:9px!important;
+  background:transparent!important;
+}
+.site-header .site-sidebar-account-row .site-sidebar-account-settings{
+  display:grid!important;
+  place-items:center!important;
+  width:32px!important;
+  height:36px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:9px!important;
+  background:transparent!important;
+  color:var(--text)!important;
+  cursor:pointer!important;
+}
+.site-header .site-sidebar-account-row .site-sidebar-account-settings:hover,
+.site-header .site-sidebar-account-row .site-sidebar-account-settings:focus-visible{
+  background:var(--panel)!important;
+  color:var(--red)!important;
+  outline:none!important;
+}
+.site-header .site-sidebar-account-row .site-sidebar-account-settings .site-sidebar-icon{
+  width:19px!important;
+  height:19px!important;
+}
+.site-header .site-sidebar-logout .site-sidebar-icon{
+  stroke:#b91c1c!important;
+}
+.site-header .site-sidebar-logout:hover .site-sidebar-icon,
+.site-header .site-sidebar-logout:focus-visible .site-sidebar-icon{
+  stroke:#fff!important;
+}
+[data-theme="red"] .site-header .site-sidebar-logout .site-sidebar-icon{
+  stroke:#b91c1c!important;
+}
+[data-theme="red"] .site-header .site-sidebar-logout:hover .site-sidebar-icon,
+[data-theme="red"] .site-header .site-sidebar-logout:focus-visible .site-sidebar-icon{
+  stroke:#fff!important;
+}
+/* Keep the sidebar wordmark heart fully saturated in the light theme. */
+[data-theme="red"] .site-header .site-sidebar-top-brand .wordmark-heart,
+.site-header[data-theme="red"] .site-sidebar-top-brand .wordmark-heart{
+  fill:#dc263f!important;
+  color:#dc263f!important;
+  opacity:1!important;
+  filter:none!important;
+}
