@@ -3028,5 +3028,5 @@ html, body, body *, body *::before, body *::after {
 /* Username beneath the centered logo on public profile pages */
 .site-header.converter-header.profile-header>.wordmark.has-header-username{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;line-height:1}
 .site-header.converter-header.profile-header>.wordmark.has-header-username .wordmark-main{display:inline-flex;align-items:center;justify-content:center;line-height:1}
-.site-header.converter-header.profile-header>.wordmark.has-header-username .profile-header-username{display:block;margin:0;color:var(--muted);font-size:9px;font-weight:600;letter-spacing:.035em;line-height:1.1}
-@media(max-width:460px){.site-header.converter-header.profile-header>.wordmark.has-header-username .profile-header-username{font-size:8px}}
+.site-header.converter-header.profile-header>.wordmark.has-header-username .profile-header-username{display:block;margin:0;color:var(--muted);font-size:12px;font-weight:650;letter-spacing:.025em;line-height:1.15}
+@media(max-width:460px){.site-header.converter-header.profile-header>.wordmark.has-header-username .profile-header-username{font-size:11px}}
