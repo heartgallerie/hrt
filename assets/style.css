@@ -6053,3 +6053,27 @@ html[data-theme="dark"] body .site-header .wordmark-heart{
 .admin-control-card>.admin-control-copy{display:block}
 .admin-control-card>.admin-control-top{display:flex;align-items:center;justify-content:space-between}
 .admin-control-card>.admin-maintenance-action{align-items:center}
+
+/* Quiet admin dashboard loading shell while access is verified */
+.admin-access-loading{pointer-events:none}
+.admin-access-loading .admin-loading-brand{height:28px;width:82px;margin:2px 12px 54px;border-radius:7px;background:#ffffff0b}
+.admin-access-loading .admin-loading-nav{display:grid;gap:10px;padding:0 5px}
+.admin-access-loading .admin-loading-nav span{height:42px;border-radius:9px;background:#ffffff08}
+.admin-access-loading .admin-loading-title{display:grid;gap:9px}
+.admin-access-loading .admin-loading-title span{width:105px;height:8px;border-radius:5px;background:#ffffff0b}
+.admin-access-loading .admin-loading-title i{width:150px;height:15px;border-radius:5px;background:#ffffff0d}
+.admin-access-loading .admin-loading-avatar{width:34px;height:34px;border-radius:50%;background:#ffffff0c}
+.admin-access-loading .admin-loading-line{display:block;height:9px;margin-bottom:12px;border-radius:6px;background:#ffffff0b}
+.admin-access-loading .admin-loading-line.short{width:90px}
+.admin-access-loading .admin-loading-line.heading{width:260px;height:28px;background:#ffffff10}
+.admin-access-loading .admin-loading-line.medium{width:210px}
+.admin-access-loading .admin-loading-card{display:flex;flex-direction:column;justify-content:space-between}
+.admin-access-loading .admin-loading-card>span{width:75px;height:9px;border-radius:5px;background:#ffffff0b}
+.admin-access-loading .admin-loading-card>b{width:45px;height:26px;border-radius:5px;background:#ffffff10}
+.admin-access-loading .admin-loading-panel{display:grid;align-content:center;gap:14px}
+.admin-access-loading .admin-loading-panel>span{height:10px;width:75%;border-radius:5px;background:#ffffff0a}
+.admin-access-loading .admin-loading-panel>span:nth-child(2){width:90%}
+.admin-access-loading .admin-loading-panel>span:nth-child(3){width:55%}
+@keyframes admin-skeleton-pulse{0%,100%{opacity:.55}50%{opacity:1}}
+.admin-access-loading .admin-loading-brand,.admin-access-loading .admin-loading-nav span,.admin-access-loading .admin-loading-title span,.admin-access-loading .admin-loading-title i,.admin-access-loading .admin-loading-avatar,.admin-access-loading .admin-loading-line,.admin-access-loading .admin-loading-card>span,.admin-access-loading .admin-loading-card>b,.admin-access-loading .admin-loading-panel>span{animation:admin-skeleton-pulse 1.5s ease-in-out infinite}
+@media(max-width:680px){.admin-access-loading .admin-sidebar{display:none}.admin-access-loading .admin-main{padding:0 17px}.admin-access-loading .admin-welcome{padding:29px 0 22px}.admin-access-loading .admin-loading-line.heading{width:210px}}
