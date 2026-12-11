@@ -343,33 +343,80 @@ function ImageCropDialog({file,field,onCancel,onApply}){
 }
 export function AccountSettingsPage(){
  const navigate=useNavigate();
- const [account,setAccount]=useState(null),[loading,setLoading]=useState(true);
+ const [account,setAccount]=useState(null),[loading,setLoading]=useState(true),[savedAccounts,setSavedAccounts]=useState([]),[accountMessage,setAccountMessage]=useState(""),[busy,setBusy]=useState(false);
+ const storageKey="hrt_saved_accounts_v1";
  useEffect(()=>{
   let active=true;
+  try{const saved=JSON.parse(localStorage.getItem(storageKey)||"[]");if(Array.isArray(saved))setSavedAccounts(saved.filter(x=>typeof x==="string"))}catch{}
   if(!isLoggedIn()){navigate("/login/?next=/settings/",{replace:true});return}
   fetch(API_BASE+"/api/auth/me",{credentials:"include",cache:"no-store"})
-   .then(async response=>{const data=await response.json();if(!response.ok||!data.account)throw new Error("Please sign in again.");if(active)setAccount(data.account)})
+   .then(async response=>{const data=await response.json();if(!response.ok||!data.account)throw new Error("Please sign in again.");if(active){setAccount(data.account);setSavedAccounts(previous=>{const next=[...new Set([...previous,data.account.username])];localStorage.setItem(storageKey,JSON.stringify(next));return next})}})
    .catch(()=>{localStorage.removeItem(SESSION_KEY);if(active)navigate("/login/?next=/settings/",{replace:true})})
    .finally(()=>{if(active)setLoading(false)});
   return()=>{active=false};
  },[navigate]);
+ function persistAccounts(next){setSavedAccounts(next);localStorage.setItem(storageKey,JSON.stringify(next))}
+ async function authenticateAndSwitch(username,password){
+  setBusy(true);setAccountMessage("Signing in…");
+  try{
+   const response=await fetch(API_BASE+"/api/auth/login",{method:"POST",headers:{"content-type":"application/json"},credentials:"include",body:JSON.stringify({username:username.trim().replace(/^@/,""),password})});
+   const data=await response.json();
+   if(!response.ok||!data.account)throw new Error(data.error||"Couldn't sign in to that account.");
+   localStorage.setItem(SESSION_KEY,"true");
+   const next=[...new Set([...savedAccounts,data.account.username])];persistAccounts(next);
+   setAccount(data.account);setAccountMessage("Switched to @"+data.account.username+".");
+   if(data.account.must_change_password)navigate("/password/change/");
+   else navigate("/settings/");
+  }catch(error){setAccountMessage(error.message||"Couldn't sign in.")}finally{setBusy(false)}
+ }
+ async function addAccount(){
+  const username=window.prompt("Username for the account to add:");
+  if(!username)return;
+  const password=window.prompt("Password for @"+username.replace(/^@/,"")+":");
+  if(password===null)return;
+  await authenticateAndSwitch(username,password);
+ }
+ async function switchAccount(username){
+  if(username===account?.username)return;
+  const password=window.prompt("Enter the password for @"+username+":");
+  if(password===null)return;
+  await authenticateAndSwitch(username,password);
+ }
  async function logout(){try{await fetch(API_BASE+"/api/auth/logout",{method:"POST",credentials:"include"})}finally{localStorage.removeItem(SESSION_KEY);navigate("/@"+(account?.username||"heartgallerie"))}}
  return <div className="profile-page account-settings-page">
   <AccountHeader label="settings"/>
-  <main className="account-settings-shell">
-   <div className="account-settings-heading"><p>YOUR ACCOUNT</p><h1>settings<span>♡</span></h1><span>Manage your account and your hrt profile.</span></div>
+  <main className="account-settings-shell account-settings-redesign">
+   <div className="account-settings-heading"><p>YOUR ACCOUNT</p><h1>settings<span>♡</span></h1><span>Manage sign-in, security and your hrt profile.</span></div>
    <section className="account-settings-card account-settings-identity">
     <div className="account-settings-avatar"><MenuIcon name="profile"/></div>
-    <div><small>SIGNED IN AS</small><strong>{loading?"loading…":"@"+(account?.username||"")}</strong><span>{account?.role==="owner"?"Owner account":"Member account"}</span></div>
+    <div className="account-settings-identity-copy"><small>ACTIVE ACCOUNT</small><strong>{loading?"loading…":"@"+(account?.username||"")}</strong><span>{account?.role==="owner"?"Owner account":"Member account"}</span></div>
     <Link to={"/@"+(account?.username||"heartgallerie")}>View profile <span>↗</span></Link>
    </section>
    <section className="account-settings-group">
     <p className="account-settings-eyebrow">PROFILE</p>
-    <Link className="account-settings-item" to="/settings/profile/"><span className="account-settings-item-icon"><MenuIcon name="edit"/></span><span><strong>Edit profile</strong><small>Change your avatar, banner, bio, socials and profile appearance.</small></span><b>›</b></Link>
+    <Link className="account-settings-item" to="/settings/profile/"><span className="account-settings-item-icon"><MenuIcon name="edit"/></span><span><strong>Edit profile</strong><small>Avatar, banner, bio, socials and profile appearance.</small></span><b>›</b></Link>
    </section>
    <section className="account-settings-group">
-    <p className="account-settings-eyebrow">ACCOUNT & SECURITY</p>
+    <p className="account-settings-eyebrow">ACCOUNT DETAILS</p>
+    <div className="account-settings-item account-settings-static"><span className="account-settings-item-icon"><MenuIcon name="profile"/></span><span><strong>Email address</strong><small>Email linking and verification are not available yet.</small></span><b className="account-settings-soon">SOON</b></div>
+    <div className="account-settings-item account-settings-static"><span className="account-settings-item-icon"><MenuIcon name="edit"/></span><span><strong>Username</strong><small>@{account?.username||"username"} · Username changes are currently disabled.</small></span><b className="account-settings-soon">LOCKED</b></div>
+   </section>
+   <section className="account-settings-group">
+    <p className="account-settings-eyebrow">PASSWORD & SECURITY</p>
     <Link className="account-settings-item" to="/password/change/"><span className="account-settings-item-icon"><MenuIcon name="settings"/></span><span><strong>Change password</strong><small>Update the password you use to sign in.</small></span><b>›</b></Link>
+   </section>
+   <section className="account-settings-group account-switcher-group">
+    <p className="account-settings-eyebrow">ACCOUNT SWITCHER</p>
+    <div className="account-switcher-list">
+     {savedAccounts.map(username=><div className={"account-switcher-row"+(username===account?.username?" is-current":"")} key={username}><span className="account-switcher-avatar"><MenuIcon name="profile"/></span><span className="account-switcher-name"><strong>@{username}</strong><small>{username===account?.username?"Currently signed in":"Saved on this device"}</small></span>{username===account?.username?<b className="account-switcher-current">CURRENT</b>:<button type="button" disabled={busy} onClick={()=>switchAccount(username)}>Switch</button>}</div>)}
+    </div>
+    <button className="account-switcher-add" type="button" disabled={busy} onClick={addAccount}><span>＋</span> Add an account</button>
+    <p className="account-switcher-note">Only usernames are saved here. Passwords are never stored; you’ll enter the password whenever you switch accounts. This list is local to this browser.</p>
+    {accountMessage&&<p className="account-settings-feedback" role="status">{accountMessage}</p>}
+   </section>
+   <section className="account-settings-group account-danger-group">
+    <p className="account-settings-eyebrow">DANGER ZONE</p>
+    <div className="account-settings-item account-settings-static"><span className="account-settings-item-icon"><MenuIcon name="logout"/></span><span><strong>Delete account</strong><small>Permanent account deletion is not available yet.</small></span><b className="account-settings-soon">UNAVAILABLE</b></div>
    </section>
    <div className="account-settings-footer"><button type="button" onClick={logout}>Log out <MenuIcon name="logout"/></button></div>
   </main>
