@@ -129,7 +129,7 @@ function SidebarIcon({name}) {
  return <svg className="site-sidebar-icon" viewBox="0 0 24 24" aria-hidden="true">{paths[name]||paths.home}</svg>;
 }
 export function UnifiedHeader({label,crumbs=[],home=false,note,children,headerUsername}){
- const desktopProfileSidebar=()=>Boolean(headerUsername)&&window.matchMedia("(min-width: 561px)").matches;
+ const desktopProfileSidebar=()=>Boolean(headerUsername)&&window.matchMedia("(min-width: 761px)").matches;
  const [sidebarOpen,setSidebarOpen]=useState(()=>typeof window!=="undefined"&&desktopProfileSidebar()),[sidebarMounted,setSidebarMounted]=useState(()=>typeof window!=="undefined"&&desktopProfileSidebar());
  const location=useLocation();
  useEffect(()=>{
