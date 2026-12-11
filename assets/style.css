@@ -3128,3 +3128,16 @@ html, body, body *, body *::before, body *::after {
 .account-switcher-add:disabled,.account-switcher-row button:disabled{opacity:.5;cursor:wait}
 .account-switcher-note,.account-settings-feedback{font-size:10px;line-height:1.6;color:var(--muted)}
 .account-settings-feedback{color:var(--red-bright)}
+
+/* Account switcher section inside the profile dropdown. */
+.profile-menu-account-switcher{display:flex;flex-direction:column;gap:5px;padding:2px 0 5px}
+.profile-menu-switcher-label{padding:0 10px 4px;color:var(--muted);font-size:8px;font-weight:800;letter-spacing:.14em}
+.profile-menu-account-switcher>button{display:flex;align-items:center;gap:9px;width:100%;min-height:36px;padding:6px 9px;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--soft);font:inherit;font-size:10px;text-align:left;cursor:pointer}
+.profile-menu-account-switcher>button:hover{background:var(--panel-2);border-color:var(--line);color:var(--text)}
+.profile-menu-account-switcher>button:disabled{opacity:.5;cursor:wait}
+.profile-menu-switcher-avatar{display:grid;place-items:center;width:25px;height:25px;flex:none;border:1px solid var(--line);border-radius:50%;color:var(--red-bright)}
+.profile-menu-switcher-avatar svg{width:14px;height:14px}
+.profile-menu-account-switcher>button>span:nth-child(2){flex:1;min-width:0}
+.profile-menu-account-switcher>button>small{color:var(--muted);font-size:8px}
+.profile-menu-account-switcher>.profile-menu-add-account{justify-content:center;border:1px dashed var(--line);color:var(--red-bright);font-weight:700}
+.profile-menu-switcher-message{padding:3px 9px;color:var(--red-bright);font-size:9px;line-height:1.4}
