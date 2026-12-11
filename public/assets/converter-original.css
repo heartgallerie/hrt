@@ -2667,3 +2667,58 @@ body.converter-page .url-input-wrap .icon-button svg{
   body.converter-page .url-symbol{width:33px!important;height:33px!important;flex-basis:33px!important}
   body.converter-page .url-input-wrap .icon-button{width:36px!important;height:36px!important;flex-basis:36px!important}
 }
+
+
+
+/* Match the shared site sidebar used by the main hrt pages. */
+body.converter-page .site-sidebar{
+  inset:14px auto 14px 14px!important;
+  width:min(300px,calc(100vw - 28px))!important;
+  padding:20px 16px 16px!important;
+  border:1px solid var(--line)!important;
+  border-radius:20px!important;
+  background:var(--panel)!important;
+  box-shadow:0 22px 75px rgba(0,0,0,.38)!important;
+  gap:0!important;
+}
+body.converter-page .site-sidebar-brand-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:2px 2px 17px;border-bottom:1px solid var(--line);
+}
+body.converter-page .site-sidebar-top-brand{
+  display:inline-flex;align-items:center;color:var(--text)!important;
+  font-size:25px;font-weight:850;letter-spacing:-.09em;line-height:1;text-decoration:none;
+}
+body.converter-page .site-sidebar-top-brand .wordmark-main{color:inherit!important}
+body.converter-page .site-sidebar-top-brand .wordmark-heart{width:13px;height:13px;margin-left:2px;fill:var(--red-bright)!important;stroke:none}
+body.converter-page .site-sidebar-links{display:flex;flex-direction:column;gap:3px;padding:15px 0;overflow-y:auto}
+body.converter-page .site-sidebar-links>a{
+  min-height:41px;display:flex;align-items:center;gap:11px;padding:0 11px;
+  border:1px solid transparent;border-radius:11px;color:var(--soft);
+  font-size:12px;text-decoration:none;transition:background .16s,border-color .16s,color .16s;
+}
+body.converter-page .site-sidebar-links>a:hover{border-color:var(--line);background:var(--panel-2);color:var(--text)}
+body.converter-page .site-sidebar-links>a .site-sidebar-icon,
+body.converter-page .site-sidebar-bottom .site-sidebar-icon{
+  display:block;width:19px;height:19px;flex:0 0 19px;fill:none;
+  stroke:var(--red-bright);stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;
+}
+body.converter-page .site-sidebar-bottom{margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+body.converter-page .site-sidebar-bottom-settings{
+  display:flex;align-items:center;gap:11px;min-height:41px;padding:0 11px;
+  border:1px solid transparent;border-radius:11px;color:var(--soft);
+  font-size:12px;text-decoration:none;
+}
+body.converter-page .site-sidebar-bottom-settings:hover{border-color:var(--line);background:var(--panel-2);color:var(--text)}
+body.converter-page .site-sidebar-close{
+  width:32px;height:32px;border:1px solid var(--line);border-radius:50%;
+  background:var(--panel-2);color:var(--soft);font-size:21px;line-height:1;cursor:pointer;
+}
+@media(max-width:600px){
+ body.converter-page .site-sidebar{inset:10px auto 10px 10px!important;width:min(300px,calc(100vw - 20px))!important;border-radius:19px!important;padding:18px 14px 14px!important}
+}
+/* Light theme uses dark lettering for the hrt wordmark; the heart stays red. */
+html[data-theme="red"] body.converter-page .converter-header>.wordmark,
+html[data-theme="red"] body.converter-page .converter-header>.wordmark .wordmark-main{color:#171114!important}
+html[data-theme="red"] body.converter-page .site-sidebar-top-brand,
+html[data-theme="red"] body.converter-page .site-sidebar-top-brand .wordmark-main{color:#171114!important}
