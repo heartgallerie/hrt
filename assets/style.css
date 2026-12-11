@@ -3141,3 +3141,31 @@ html, body, body *, body *::before, body *::after {
 .profile-menu-account-switcher>button>small{color:var(--muted);font-size:8px}
 .profile-menu-account-switcher>.profile-menu-add-account{justify-content:center;border:1px dashed var(--line);color:var(--red-bright);font-weight:700}
 .profile-menu-switcher-message{padding:3px 9px;color:var(--red-bright);font-size:9px;line-height:1.4}
+
+
+/* Birthday banner: calmer motion, cake icon and clearer time units. */
+.birthday-banner{
+  animation:birthday-gradient 28s ease-in-out infinite,birthday-float 14s ease-in-out infinite!important;
+}
+.birthday-banner:before{animation:birthday-shimmer 13s ease-in-out infinite!important}
+.birthday-cake{position:relative;z-index:1;display:grid;place-items:center;flex:none;font-size:23px;line-height:1}
+.birthday-copy{min-width:0!important}
+.birthday-copy strong{font-size:11px!important;letter-spacing:.1em}
+.birthday-copy small{display:none!important}
+.birthday-countdown{gap:6px!important}
+.birthday-countdown>b{font-size:25px!important;gap:3px!important}
+.birthday-countdown>b small{font-size:12px!important;font-weight:750!important}
+.birthday-countdown>i{font-size:17px!important}
+@media(max-width:560px){
+ .birthday-banner{gap:10px!important}
+ .birthday-cake{font-size:20px}
+ .birthday-copy{min-width:0!important}
+ .birthday-copy strong{font-size:9px!important}
+ .birthday-countdown{gap:4px!important}
+ .birthday-countdown>b{font-size:20px!important}
+ .birthday-countdown>b small{font-size:10px!important}
+ .birthday-countdown>i{font-size:14px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .birthday-banner,.birthday-banner:before{animation:none!important}
+}
