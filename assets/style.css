@@ -6200,3 +6200,21 @@ html[data-theme="dark"] body .site-header .wordmark-heart{
 .mines-help{margin:16px 0 0;text-align:center;color:var(--muted);font-size:10px}
 @media(max-width:760px){.mines-shell{width:calc(100% - 32px);padding-top:22px}.mines-layout{grid-template-columns:1fr}.mines-leaderboard{order:2}.mines-intro{padding:29px 0 23px}.mines-game-panel{padding:13px;border-radius:18px}.mines-leaderboard{padding:16px}.mine-cell{width:31px;height:31px;font-size:12px}.mines-board{grid-template-columns:repeat(var(--cols),minmax(0,31px));gap:2px}.mines-board-wrap.wide{margin:0 -3px}.mines-board.expert{margin:0}.mines-controls{align-items:flex-start;flex-wrap:wrap}.mines-difficulties{max-width:100%}.mines-difficulties button{padding:8px 9px;font-size:9px}}
 @media(max-width:380px){.mine-cell{width:28px;height:28px}.mines-board{grid-template-columns:repeat(var(--cols),minmax(0,28px))}.mines-difficulties button{padding:7px 8px}.mines-flag-toggle{font-size:9px}}
+
+
+/* Classic Minesweeper revealed tiles and fixed number colors. */
+.mine-cell.revealed:not(.mine){
+  background:#c7cbd0!important;
+  border-color:#aeb4bb!important;
+  color:#60666d!important;
+  box-shadow:inset 1px 1px 0 #ffffff70!important;
+}
+.mine-cell.revealed.number-1{color:#0000ff!important}
+.mine-cell.revealed.number-2{color:#008000!important}
+.mine-cell.revealed.number-3{color:#ff0000!important}
+.mine-cell.revealed.number-4{color:#000080!important}
+.mine-cell.revealed.number-5{color:#800000!important}
+.mine-cell.revealed.number-6{color:#008080!important}
+.mine-cell.revealed.number-7{color:#202020!important}
+.mine-cell.revealed.number-8{color:#777777!important}
+.mine-cell.revealed.mine{background:#6d1e2b!important;border-color:#a62c40!important;color:#fff!important}
