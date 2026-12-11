@@ -4305,3 +4305,38 @@ html, body, body *, body *::before, body *::after {
     box-shadow:none!important;
   }
 }
+
+
+/* Desktop profile page alignment refinements. */
+@media(min-width:761px){
+  /* Centre the empty socials message within the profile content area. */
+  .memento-profile-page .profile-empty-state{
+    width:min(100%,560px)!important;
+    justify-self:center!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+  }
+
+  /* Nudge the sidebar navigation and bottom shortcuts slightly left together. */
+  .memento-profile-page .site-header .site-sidebar-links>a,
+  .memento-profile-page .site-header .site-sidebar-bottom .site-sidebar-admin-link,
+  .memento-profile-page .site-header .site-sidebar-bottom .site-sidebar-bottom-settings{
+    transform:translateX(-6px)!important;
+  }
+
+  /* Admin dashboard uses the exact same dimensions and typography as nav links. */
+  .memento-profile-page .site-header .site-sidebar-bottom .site-sidebar-admin-link{
+    min-height:49px!important;
+    gap:13px!important;
+    padding:0 13px!important;
+    border-radius:12px!important;
+    font-size:13px!important;
+    font-weight:400!important;
+    line-height:normal!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-bottom .site-sidebar-admin-link .site-sidebar-icon{
+    width:23px!important;
+    height:23px!important;
+    flex:0 0 23px!important;
+  }
+}
