@@ -5981,3 +5981,17 @@ html, body, body *, body *::before, body *::after {
   opacity:1!important;
   filter:none!important;
 }
+
+/* Dark theme logo lettering must stay white, including profile and sidebar variants. */
+html[data-theme="dark"] body .site-header .wordmark,
+html[data-theme="dark"] body .site-header .wordmark .wordmark-main,
+html[data-theme="dark"] body .site-header .site-sidebar-top-brand,
+html[data-theme="dark"] body .site-header .site-sidebar-top-brand .wordmark-main,
+html[data-theme="dark"] body .site-header .profile-fixed-brand-controls .site-sidebar-top-brand,
+html[data-theme="dark"] body .site-header .profile-fixed-brand-controls .site-sidebar-top-brand .wordmark-main{
+  color:#f5eeee!important;
+}
+html[data-theme="dark"] body .site-header .wordmark-heart{
+  color:#f04458!important;
+  fill:#f04458!important;
+}
