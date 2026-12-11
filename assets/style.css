@@ -3014,3 +3014,12 @@ html, body, body *, body *::before, body *::after {
 /* Re-run the page entrance fade on every route change. */
 .route-page-enter{animation:hrt-route-fade-in .32s ease both}
 @media(prefers-reduced-motion:reduce){.route-page-enter{animation:none}}
+
+
+/* Simplified site header: no breadcrumb trail, centered hrt wordmark. */
+.site-header.converter-header.profile-header{position:relative}
+.site-header.converter-header.profile-header>.wordmark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;margin:0;white-space:nowrap}
+.site-header.converter-header.profile-header>.converter-nav-left{position:relative;z-index:2;flex:none}
+.site-header.converter-header.profile-header>.profile-header-actions{position:relative;z-index:2;margin-left:auto}
+.site-header.converter-header.profile-header .header-breadcrumb{display:none!important}
+@media(max-width:460px){.site-header.converter-header.profile-header>.wordmark{font-size:22px}}
