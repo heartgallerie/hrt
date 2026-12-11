@@ -6141,3 +6141,62 @@ html[data-theme="dark"] body .site-header .wordmark-heart{
 .home-page .birthday-banner::before{
   transform:translateX(-120%)!important;
 }
+
+/* Minesweeper */
+.mines-page{min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--text)}
+.mines-shell{width:min(1120px,calc(100% - 56px));margin:0 auto;flex:1;padding:30px 0 65px}
+.mines-breadcrumb{display:flex;gap:10px;align-items:center;color:var(--muted);font:10px var(--mono);text-transform:uppercase;letter-spacing:.1em}
+.mines-breadcrumb a:hover{color:var(--red)}
+.mines-intro{padding:36px 0 30px}
+.mines-intro .eyebrow{margin:0 0 13px}
+.mines-intro h1{margin:0;font-size:clamp(48px,7vw,76px);line-height:.95;letter-spacing:-.085em;font-weight:650}
+.mines-intro h1 span{color:var(--red)}
+.mines-intro>p:last-child{margin:13px 0 0;color:var(--muted);font-size:13px}
+.mines-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(270px,.8fr);gap:18px;align-items:start}
+.mines-game-panel,.mines-leaderboard{min-width:0;border:1px solid var(--line);border-radius:22px;background:var(--panel);padding:18px}
+.mines-game-top{display:flex;align-items:center;justify-content:space-between;padding:1px 2px 16px}
+.mines-counter{display:flex;align-items:center;gap:8px;color:var(--red);font:12px var(--mono)}
+.mines-counter svg,.mines-flag-toggle svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.mines-counter strong{font-size:17px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums}
+.mines-face{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;background:var(--panel-2);color:var(--red);font-size:21px}
+.mines-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
+.mines-difficulties{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--panel-2)}
+.mines-difficulties button,.mines-leaderboard-tabs button{border:0;border-radius:999px;padding:8px 11px;background:transparent;color:var(--muted);font-size:10px;cursor:pointer}
+.mines-difficulties button.active,.mines-leaderboard-tabs button.active{background:var(--red);color:#fff}
+.mines-flag-toggle{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:8px 11px;background:transparent;color:var(--muted);font-size:10px;cursor:pointer;white-space:nowrap}
+.mines-flag-toggle.active{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,transparent);color:var(--red)}
+.mines-board-wrap{overflow-x:auto;padding:3px 0 8px}
+.mines-board{width:max-content;max-width:100%;margin:0 auto;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,34px));gap:3px;touch-action:manipulation}
+.mines-board.expert{max-width:none;margin:0}
+.mine-cell{width:34px;height:34px;display:grid;place-items:center;border:1px solid #563b40;border-radius:7px;background:linear-gradient(145deg,#39252a,#281b1f);color:var(--red);font-size:14px;font-weight:800;cursor:pointer;box-shadow:inset 0 1px 0 #ffffff0d;user-select:none}
+.mine-cell:hover:not(:disabled){border-color:var(--red);filter:brightness(1.12)}
+.mine-cell.revealed{border-color:var(--line);background:var(--panel-2);box-shadow:none;cursor:default}
+.mine-cell.mine{background:#6d1e2b;border-color:#a62c40;color:#fff}
+.mine-cell.flagged{color:var(--red-bright)}
+.mine-cell:nth-child(odd).revealed:not(.mine){background:color-mix(in srgb,var(--panel-2) 88%,var(--text))}
+.mine-cell.revealed:nth-child(9n+1){color:#5b9bd5}.mine-cell.revealed:nth-child(9n+2){color:#55a879}.mine-cell.revealed:nth-child(9n+3){color:#d16c68}.mine-cell.revealed:nth-child(9n+4){color:#8f79c9}.mine-cell.revealed:nth-child(9n+5){color:#c28b45}
+.mines-result{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:0 0 13px;padding:11px 13px;border:1px solid var(--line);border-radius:12px;font-size:11px}
+.mines-result span{color:var(--muted)}.mines-result.won{border-color:#357b57;background:#163323}.mines-result.lost{border-color:#813242;background:#351820}
+.mines-game-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:13px;color:var(--muted);font-size:10px}
+.mines-game-bottom button{border:0;border-radius:999px;padding:9px 14px;background:var(--red);color:white;font-size:11px;font-weight:700;cursor:pointer}
+.mines-game-bottom button span{margin-left:8px;font-size:15px}
+.mines-score-message{margin:12px 0 0;color:var(--red);font-size:11px}
+.mines-leaderboard-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mines-leaderboard-heading .eyebrow{margin:0 0 8px;font-size:8px}
+.mines-leaderboard-heading h2{margin:0;font-size:25px;letter-spacing:-.06em}
+.mines-leaderboard-heading h2 span{color:var(--red)}
+.mines-live-dot{display:flex;align-items:center;gap:6px;color:#4db77a;font:9px var(--mono);letter-spacing:.08em}
+.mines-live-dot:before{content:"";width:6px;height:6px;border-radius:50%;background:#4db77a;box-shadow:0 0 9px #4db77a80}
+.mines-leaderboard-tabs{display:flex;gap:3px;padding:4px;margin:17px 0 9px;border-radius:999px;background:var(--panel-2)}
+.mines-leaderboard-tabs button{flex:1;padding:8px 5px;font-size:9px}
+.mines-score-list{list-style:none;padding:0;margin:0}
+.mines-score-list li{display:flex;align-items:center;gap:10px;padding:12px 3px;border-bottom:1px solid var(--line);font-size:11px}
+.mines-rank{width:22px;color:var(--muted);font:10px var(--mono)}
+.mines-player{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mines-score-list li strong{color:var(--red);font:700 12px var(--mono)}
+.mines-empty{display:grid;place-items:center;min-height:150px;color:var(--muted);font-size:11px;text-align:center}
+.mines-board-note{margin:14px 0 0;color:var(--muted);font-size:9px;line-height:1.6}
+.mines-signin-link{display:flex;align-items:center;justify-content:space-between;margin-top:16px;padding:12px 13px;border:1px solid var(--line);border-radius:11px;color:var(--red);font-size:10px}
+.mines-help{margin:16px 0 0;text-align:center;color:var(--muted);font-size:10px}
+@media(max-width:760px){.mines-shell{width:calc(100% - 32px);padding-top:22px}.mines-layout{grid-template-columns:1fr}.mines-leaderboard{order:2}.mines-intro{padding:29px 0 23px}.mines-game-panel{padding:13px;border-radius:18px}.mines-leaderboard{padding:16px}.mine-cell{width:31px;height:31px;font-size:12px}.mines-board{grid-template-columns:repeat(var(--cols),minmax(0,31px));gap:2px}.mines-board-wrap.wide{margin:0 -3px}.mines-board.expert{margin:0}.mines-controls{align-items:flex-start;flex-wrap:wrap}.mines-difficulties{max-width:100%}.mines-difficulties button{padding:8px 9px;font-size:9px}}
+@media(max-width:380px){.mine-cell{width:28px;height:28px}.mines-board{grid-template-columns:repeat(var(--cols),minmax(0,28px))}.mines-difficulties button{padding:7px 8px}.mines-flag-toggle{font-size:9px}}
