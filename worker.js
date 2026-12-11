@@ -1,4 +1,4 @@
-const RESERVED = new Set(["api", "g", "go", "tools", "convert", "assets", "admin", "about", "contact", "index", "favicon", "login", "settings", "media", "stream"]);
+const RESERVED = new Set(["api", "g", "go", "tools", "convert", "assets", "admin", "about", "contact", "index", "favicon", "login", "settings", "media", "stream", "minesweeper"]);
 const TYPES = new Set(["track", "album", "playlist", "artist", "episode", "show", "audiobook"]);
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const PROFILE_USERNAME = "heartgallerie";
@@ -92,6 +92,34 @@ async function handleAccountApi(request, env, path) {
   if (path === "/api/site-status" && request.method === "GET") {
     const setting = await env.DB.prepare("SELECT value FROM site_settings WHERE key='maintenance_mode'").first();
     return json({ maintenance: setting?.value === "1" });
+  }
+
+  if (path.startsWith("/api/minesweeper/")) {
+    await env.DB.prepare("CREATE TABLE IF NOT EXISTS minesweeper_scores (account_id TEXT NOT NULL, difficulty TEXT NOT NULL, seconds INTEGER NOT NULL, achieved_at TEXT NOT NULL, PRIMARY KEY (account_id, difficulty))").run();
+    const difficulty = new URL(request.url).searchParams.get("difficulty") || "";
+    if (path === "/api/minesweeper/leaderboard" && request.method === "GET") {
+      if (!["easy", "medium", "hard"].includes(difficulty)) return json({ error: "Choose a valid difficulty." }, 400);
+      const result = await env.DB.prepare("SELECT a.username, s.seconds, s.achieved_at FROM minesweeper_scores s JOIN accounts a ON a.id=s.account_id WHERE s.difficulty=? AND a.status='active' AND a.claim_status='claimed' ORDER BY s.seconds ASC, s.achieved_at ASC LIMIT 25").bind(difficulty).all();
+      return json({ scores: result.results || [] });
+    }
+    if (path === "/api/minesweeper/score" && request.method === "POST") {
+      const account = await currentAccount(request, env);
+      if (!account) return json({ error: "Sign in to save a leaderboard score." }, 401);
+      const body = await readJson(request);
+      const level = String(body?.difficulty || "");
+      const seconds = Number(body?.seconds);
+      const minimum = { easy: 8, medium: 18, hard: 30 };
+      if (!Object.hasOwn(minimum, level) || !Number.isInteger(seconds) || seconds < minimum[level] || seconds > 7200) {
+        return json({ error: "That score doesn't look valid. Please finish a new game and try again." }, 400);
+      }
+      const previous = await env.DB.prepare("SELECT seconds FROM minesweeper_scores WHERE account_id=? AND difficulty=?").bind(account.id, level).first();
+      if (previous && Number(previous.seconds) <= seconds) return json({ updated: false, best_seconds: previous.seconds });
+      const achievedAt = new Date().toISOString();
+      await env.DB.prepare("INSERT INTO minesweeper_scores (account_id,difficulty,seconds,achieved_at) VALUES (?,?,?,?) ON CONFLICT(account_id,difficulty) DO UPDATE SET seconds=excluded.seconds, achieved_at=excluded.achieved_at")
+        .bind(account.id, level, seconds, achievedAt).run();
+      return json({ updated: true, best_seconds: seconds });
+    }
+    return json({ error: "Not found." }, 404);
   }
   if (path === "/api/admin/control" && (request.method === "GET" || request.method === "POST")) {
     const admin = await currentAccount(request, env);
