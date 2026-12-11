@@ -6414,13 +6414,15 @@ html[data-theme="dark"] body .site-header .wordmark-heart{
   transform:translateY(-50%);
 }
 .birthday-info{
-  width:100%;
+  width:auto!important;
   min-width:0;
+  margin-left:42px;
+  flex:1 1 auto;
   align-items:center!important;
   text-align:center!important;
 }
 .birthday-copy,.birthday-countdown{
-  width:100%!important;
+  width:auto!important;
   justify-content:center!important;
   text-align:center!important;
 }
