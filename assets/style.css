@@ -5160,9 +5160,30 @@ html, body, body *, body *::before, body *::after {
   [data-theme="dark"] .memento-profile-page .profile-meta span,
   [data-theme="dark"] .memento-profile-page .profile-meta svg,
   [data-theme="red"] .memento-profile-page .profile-meta,
-  [data-theme="red"] .memento-profile-page .profile-meta span,
-  [data-theme="red"] .memento-profile-page .profile-meta svg{
+  [data-theme="red"] .memento-profile-page .profile-meta span{
     color:var(--text-muted,#a99ca1)!important;
-    stroke:var(--text-muted,#a99ca1)!important;
+  }
+
+  /* Restore the original accent colour on metadata icons only. */
+  .memento-profile-page .profile-meta svg{
+    color:#dc263f!important;
+    stroke:#dc263f!important;
+  }
+  [data-theme="dark"] .memento-profile-page .profile-meta svg{
+    color:#ff7185!important;
+    stroke:#ff7185!important;
+  }
+  [data-theme="red"] .memento-profile-page .profile-meta svg{
+    color:#e23d55!important;
+    stroke:#e23d55!important;
+  }
+
+  /* Pull the signed-in label toward the avatar in both rail states. */
+  .memento-profile-page .site-header .site-sidebar-account-copy{
+    transform:translateX(-8px)!important;
+  }
+  .memento-profile-page .site-header .site-sidebar:hover .site-sidebar-account-copy,
+  .memento-profile-page .site-header .site-sidebar:focus-within .site-sidebar-account-copy{
+    transform:translateX(-8px)!important;
   }
 }
