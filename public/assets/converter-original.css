@@ -2525,3 +2525,38 @@ body.converter-page .site-footer.converter-footer{
     padding-right:18px!important;
   }
 }
+
+
+/* Final converter bar alignment: controls at the outer edges, no divider rules. */
+body.converter-page .site-header.converter-header{
+  border-bottom:0!important;
+}
+body.converter-page .site-header.converter-header>.converter-nav-left{
+  margin-right:auto!important;
+}
+body.converter-page .site-header.converter-header>.profile-header-actions{
+  margin-left:auto!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+}
+body.converter-page .site-header.converter-header .profile-menu{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  gap:10px!important;
+}
+body.converter-page .site-footer.converter-footer{
+  border-top:0!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+}
+body.converter-page .site-footer.converter-footer>span:first-child{
+  margin-right:auto!important;
+}
+body.converter-page .site-footer.converter-footer>span:last-child{
+  margin-left:auto!important;
+  text-align:right!important;
+}
