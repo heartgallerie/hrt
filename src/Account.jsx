@@ -97,6 +97,22 @@ function ProfileSkeleton(){
   </div>
  </section>
 }
+function SidebarIcon({name}) {
+ const paths={
+  home:<><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></>,
+  explore:<><circle cx="12" cy="12" r="9"/><path d="m15.8 8.2-2.5 5.1-5.1 2.5 2.5-5.1Z"/></>,
+  tools:<><rect x="4" y="4" width="6" height="6" rx="1.3"/><rect x="14" y="4" width="6" height="6" rx="1.3"/><rect x="4" y="14" width="6" height="6" rx="1.3"/><rect x="14" y="14" width="6" height="6" rx="1.3"/></>,
+  music:<><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></>,
+  socials:<><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4m-6.6 7.4 6.6 4.4"/></>,
+  audio:<><path d="M3 10v4m4-7v10m4-13v16m4-13v10m4-7v4"/></>,
+  link:<><path d="M10 13a5 5 0 0 0 7.1 0l3-3A5 5 0 0 0 13 2.9l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3A5 5 0 0 0 11 21.1l1.7-1.7"/></>,
+  files:<><path d="M14 2H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8m-8 4h8"/></>,
+  folder:<><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></>,
+  settings:<><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.8-.6a8 8 0 0 1-1.8 1l-.4 1.9h-2.8l-.4-1.9a8 8 0 0 1-1.8-1l-1.8.6-1.4-2.4 1.4-1.1a7 7 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.8.6a8 8 0 0 1 1.8-1l.4-1.9h2.8l.4 1.9a8 8 0 0 1 1.8 1l1.8-.6 1.4 2.4-1.4 1.1a7 7 0 0 1 0 2Z"/></>,
+  login:<><path d="M10 17l5-5-5-5m5 5H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></>
+ };
+ return <svg className="site-sidebar-icon" viewBox="0 0 24 24" aria-hidden="true">{paths[name]||paths.home}</svg>;
+}
 export function UnifiedHeader({label,crumbs=[],home=false,note,children}){
  const [sidebarOpen,setSidebarOpen]=useState(false);
  const location=useLocation();
@@ -111,19 +127,19 @@ export function UnifiedHeader({label,crumbs=[],home=false,note,children}){
   <div className="site-sidebar-heading"><div className="site-sidebar-brand"><Link className="site-sidebar-wordmark" to="/" aria-label="hrt home" onClick={()=>setSidebarOpen(false)}>hrt<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></Link><strong>navigation</strong></div><button type="button" className="site-sidebar-close" aria-label="Close navigation" onClick={()=>setSidebarOpen(false)}>×</button></div>
   <nav className="site-sidebar-links">
    <span className="site-sidebar-label">MAIN</span>
-   <Link to="/" onClick={()=>setSidebarOpen(false)}><span className="site-sidebar-icon">⌂</span><span>Home</span></Link>
-   <Link to="/explore/" onClick={()=>setSidebarOpen(false)}><span className="site-sidebar-icon">⌘</span><span>Explore</span></Link>
+   <Link to="/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="home"/><span>Home</span></Link>
+   <Link to="/explore/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="explore"/><span>Explore</span></Link>
    <span className="site-sidebar-label">DISCOVER</span>
-   <Link to="/tools/" onClick={()=>setSidebarOpen(false)}><span className="site-sidebar-icon">✳</span><span>Tools</span></Link>
-   <Link to="/music/" onClick={()=>setSidebarOpen(false)}><span className="site-sidebar-icon">♫</span><span>Music</span></Link>
-   <Link to="/socials/" onClick={()=>setSidebarOpen(false)}><span className="site-sidebar-icon">↗</span><span>Socials</span></Link>
+   <Link to="/tools/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="tools"/><span>Tools</span></Link>
+   <Link to="/music/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="music"/><span>Music</span></Link>
+   <Link to="/socials/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="socials"/><span>Socials</span></Link>
    <span className="site-sidebar-label">TOOLS</span>
-   <Link to="/convert/" onClick={()=>setSidebarOpen(false)}><span className="site-sidebar-icon">♫</span><span>heart.mp3</span><small>audio</small></Link>
-   <Link to="/go/" onClick={()=>setSidebarOpen(false)}><span className="site-sidebar-icon">↗</span><span>heart go</span><small>links</small></Link>
-   <Link to="/file/" onClick={()=>setSidebarOpen(false)}><span className="site-sidebar-icon">↥</span><span>file share</span><small>files</small></Link>
-   {isLoggedIn()&&<Link to="/@heartgallerie/stash/" onClick={()=>setSidebarOpen(false)}><span className="site-sidebar-icon">▤</span><span>stash</span><small>local</small></Link>}
+   <Link to="/convert/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="audio"/><span>heart.mp3</span><small>audio</small></Link>
+   <Link to="/go/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="link"/><span>heart go</span><small>links</small></Link>
+   <Link to="/file/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="files"/><span>file share</span><small>files</small></Link>
+   {isLoggedIn()&&<Link to="/@heartgallerie/stash/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="folder"/><span>stash</span><small>local</small></Link>}
    <span className="site-sidebar-label">ACCOUNT</span>
-   {isLoggedIn()?<><Link to="/settings/" onClick={()=>setSidebarOpen(false)}><span className="site-sidebar-icon">⚙</span><span>Settings</span></Link></>:<Link to="/login/" onClick={()=>setSidebarOpen(false)}><span className="site-sidebar-icon">↪</span><span>Sign in</span></Link>}
+   {isLoggedIn()?<><Link to="/settings/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="settings"/><span>Settings</span></Link></>:<Link to="/login/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="login"/><span>Sign in</span></Link>}
   </nav>
   <div className="site-sidebar-footer"><span>hrt.us.mw</span><span>made with ♡</span></div>
  </aside></>}
