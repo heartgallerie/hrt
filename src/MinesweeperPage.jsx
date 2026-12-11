@@ -193,7 +193,8 @@ export function MinesweeperPage() {
                 type="button" role="gridcell" key={index}
                 className={"mine-cell" + (cell.revealed ? " revealed" : "") + (cell.count ? " number-" + cell.count : "") + (cell.flagged ? " flagged" : "") + (cell.mine && cell.revealed ? " mine exploded" : "")}
                 aria-label={cell.revealed ? cell.mine ? "Mine" : cell.count ? cell.count + " nearby mines" : "Empty" : cell.flagged ? "Flagged cell" : "Hidden cell"}
-                style={{ "--reveal-delay": `${Math.min(index % mode.cols, 14) * 22}ms` }}\n                onClick={() => clickCell(index)}
+                style={{ "--reveal-delay": `${Math.min(index % mode.cols, 14) * 22}ms` }}
+                onClick={() => clickCell(index)}
                 onMouseDown={event => { if (event.buttons === 3) { event.preventDefault(); chordCell(index); } }}
                 onDoubleClick={event => { event.preventDefault(); chordCell(index); }}
                 onContextMenu={event => { event.preventDefault(); toggleFlag(index); }}
