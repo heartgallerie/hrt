@@ -3203,3 +3203,71 @@ html, body, body *, body *::before, body *::after {
   .birthday-countdown>b small{font-size:10px!important}
   .birthday-countdown>i{font-size:14px!important}
 }
+
+
+/* Birthday banner: cake at left, with date centered above the timer. */
+.birthday-banner{
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:13px!important;
+  padding:13px 22px!important;
+}
+.birthday-info{
+  position:relative;
+  z-index:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+  min-width:0;
+  text-align:center;
+}
+.birthday-copy{align-items:center!important;width:100%;text-align:center!important}
+.birthday-countdown{justify-content:center!important;width:100%!important}
+.birthday-cake{font-size:24px!important}
+@media(max-width:560px){
+  .birthday-banner{gap:9px!important;padding:11px 16px!important}
+  .birthday-cake{font-size:21px!important}
+}
+
+/* The heart/light theme uses a clean white canvas on public profile pages. */
+[data-theme="red"] .memento-profile-page{
+  --bg:#fff;
+  --panel:#fff;
+  --panel-2:#f7f5f6;
+  --line:#e9e3e5;
+  --text:#21191b;
+  --muted:#796d71;
+  --soft:#493d41;
+  --red:#dc2626;
+  --red-bright:#d92f49;
+  color-scheme:light;
+  min-height:100vh;
+  background:#fff!important;
+  color:#21191b!important;
+}
+[data-theme="red"] .memento-profile-page .site-header{
+  border-bottom-color:#eee7e9!important;
+  color:#21191b!important;
+}
+[data-theme="red"] .memento-profile-page .site-header .wordmark,
+[data-theme="red"] .memento-profile-page .site-header .profile-header-username{
+  color:#21191b!important;
+}
+[data-theme="red"] .memento-profile-page .site-header .site-sidebar-trigger,
+[data-theme="red"] .memento-profile-page .site-header .header-theme-control{
+  background:rgba(255,255,255,.82)!important;
+  border-color:rgba(35,20,25,.12)!important;
+  color:#49343a!important;
+  box-shadow:0 3px 14px rgba(40,10,20,.07),inset 0 1px 0 #fff!important;
+}
+[data-theme="red"] .memento-profile-page .site-header .header-theme-control>button{
+  color:#6e535a!important;
+}
+[data-theme="red"] .memento-profile-page .site-header .header-theme-control>button.is-active{
+  background:#ffe7eb!important;
+  border-color:#f4c1ca!important;
+  color:#c52b46!important;
+}
