@@ -171,9 +171,6 @@ export function MinesweeperPage() {
   return <div className="mines-page">
     <UnifiedHeader />
     <main className="mines-shell">
-      <section className="mines-intro">
-        <p>clear the board, avoid the mines, and try to make the leaderboard.</p>
-      </section>
       <div className="mines-layout">
         <section className="mines-game-panel">
           <div className="mines-game-top">
@@ -183,7 +180,6 @@ export function MinesweeperPage() {
           </div>
           <div className="mines-controls">
             <div className="mines-difficulties">{Object.entries(MODES).map(([key, value]) => <button key={key} type="button" className={difficulty === key ? "active" : ""} onClick={() => reset(key)}>{value.label}</button>)}</div>
-            <button className={"mines-flag-toggle " + (placingFlags ? "active" : "")} type="button" onClick={() => setPlacingFlags(v => !v)}><FlagIcon/> {placingFlags ? "flag mode on" : "flag mode"}</button>
           </div>
           {gameOver && <div className={"mines-result " + (won ? "won" : "lost")}><strong>{won ? "board cleared ♡" : "that's a mine."}</strong><span>{won ? "Finished in " + seconds + " seconds." : "No worries — give it another go."}</span></div>}
           <div className={"mines-board-wrap " + (difficulty === "hard" ? "wide" : "")}>
@@ -202,8 +198,8 @@ export function MinesweeperPage() {
             </div>
           </div>
           <div className="mines-game-bottom">
-            <span>{account ? "signed in as @" + account.username : "playing as guest"}</span>
             <button type="button" onClick={() => reset()}>new game <span>↻</span></button>
+            <button className={"mines-flag-toggle " + (placingFlags ? "active" : "")} type="button" onClick={() => setPlacingFlags(v => !v)}><FlagIcon/> {placingFlags ? "flag mode on" : "flag mode"}</button>
           </div>
           {scoreMessage && <p className="mines-score-message" role="status">{scoreMessage}</p>}
         </section>
@@ -215,7 +211,7 @@ export function MinesweeperPage() {
           {!account && <Link className="mines-signin-link" to="/login/?next=%2Fheartsweeper%2F">sign in to save your score <span>↗</span></Link>}
         </aside>
       </div>
-      <p className="mines-help">left click to reveal · right click to flag · left + right click a number to chord</p>
+      <p className="mines-help">clear the board, avoid the mines, and try to make the leaderboard.<br/>left click to reveal · right click to flag · left + right click a number to chord</p>
     </main>
     <footer className="site-footer"><span>hrt.us.mw</span><span>♡</span></footer>
   </div>;
