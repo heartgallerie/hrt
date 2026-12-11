@@ -151,17 +151,17 @@ export function UnifiedHeader({label,crumbs=[],home=false,note,children,headerUs
   <button type="button" className="site-sidebar-trigger" aria-label="Open navigation" aria-expanded={sidebarOpen} onClick={()=>setSidebarOpen(true)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
  </div><Link className={"wordmark"+(headerUsername?" has-header-username":"")} to="/" aria-label="hrt home"><span className="wordmark-main">hrt<svg className="wordmark-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></span>{headerUsername&&<small className="profile-header-username">@{headerUsername.replace(/^@/,"")}</small>}</Link><div className="profile-header-actions">{note&&<span className="header-note">{note}</span>}{children}<ProfileDropdown/></div>
  {sidebarMounted&&<><button type="button" className={`site-sidebar-backdrop ${sidebarOpen?"is-open":""}`} aria-label="Close navigation" onClick={()=>setSidebarOpen(false)}/><aside className={`site-sidebar ${sidebarOpen?"is-open":""}`} role="dialog" aria-modal="true" aria-label="Site navigation">
-  <Link className="site-sidebar-top-brand" to="/" onClick={()=>setSidebarOpen(false)} aria-label="hrt home"><span>hrt</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></Link>
+  <Link className="site-sidebar-top-brand" to="/" onClick={()=>setSidebarOpen(false)} aria-label="hrt home"><span className="wordmark-main">hrt<svg className="wordmark-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></span></Link>
   <nav className="site-sidebar-links">
    <Link to="/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="home"/><span>Home</span></Link>
    <Link to="/explore/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="explore"/><span>Explore</span></Link>
    <Link to="/tools/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="tools"/><span>Tools</span></Link>
    <Link to="/music/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="music"/><span>Music</span></Link>
    <Link to="/socials/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="socials"/><span>Socials</span></Link>
-   <Link to="/convert/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="audio"/><span>heart.mp3</span><small>audio</small></Link>
-   <Link to="/go/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="link"/><span>heart go</span><small>links</small></Link>
-   <Link to="/file/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="files"/><span>file share</span><small>files</small></Link>
-   {isLoggedIn()&&<Link to="/@heartgallerie/stash/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="folder"/><span>stash</span><small>local</small></Link>}
+   <Link to="/convert/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="audio"/><span>heart.mp3</span></Link>
+   <Link to="/go/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="link"/><span>heart go</span></Link>
+   <Link to="/file/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="files"/><span>file share</span></Link>
+   {isLoggedIn()&&<Link to="/@heartgallerie/stash/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="folder"/><span>stash</span></Link>}
    {sidebarIsAdmin&&<Link className="site-sidebar-admin-link" to="/admin/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="admin"/><span>Admin dashboard</span></Link>}
   </nav>
   <div className="site-sidebar-bottom">
