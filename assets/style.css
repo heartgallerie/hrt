@@ -5925,3 +5925,27 @@ html, body, body *, body *::before, body *::after {
 .site-header[data-theme="red"] .site-sidebar-logout:focus-visible .site-sidebar-icon{
   stroke:#fff!important;
 }
+
+
+/* Updated maintenance screen branding to match the current hrt wordmark. */
+.maintenance-screen .maintenance-mark{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  margin:0 0 42px;
+  font-family:Inter,system-ui,sans-serif;
+  font-size:34px;
+  font-weight:750;
+  letter-spacing:-.095em;
+  line-height:1;
+}
+.maintenance-screen .maintenance-wordmark{display:block}
+.maintenance-screen .maintenance-heart{
+  display:block;
+  width:15px;
+  height:15px;
+  margin:3px 0 0 1px;
+  fill:#f04458;
+  stroke:none;
+}
