@@ -146,6 +146,25 @@ export function MinesweeperPage() {
     setBoard(next);
   }
 
+  function chordCell(index) {
+    const cell = board[index];
+    if (gameOver || !cell?.revealed || !cell.count) return;
+    const neighbors = around(index, mode.rows, mode.cols);
+    const flaggedNeighbors = neighbors.filter(i => board[i].flagged).length;
+    if (flaggedNeighbors !== cell.count) return;
+    const targets = neighbors.filter(i => !board[i].flagged && !board[i].revealed);
+    if (!targets.length) return;
+    if (targets.some(i => board[i].mine)) {
+      setBoard(board.map((item, i) => item.mine ? { ...item, revealed: true } : item));
+      setGameOver(true); setWon(false);
+      return;
+    }
+    let next = board;
+    for (const target of targets) next = revealFrom(next, target, mode);
+    setBoard(next);
+    finish(next, seconds);
+  }
+
   const timeLabel = useMemo(() => String(seconds).padStart(3, "0"), [seconds]);
   const numberLeft = Math.max(0, mode.mines - flags);
   return <div className="mines-page">
@@ -173,9 +192,11 @@ export function MinesweeperPage() {
             <div className={"mines-board " + (difficulty === "hard" ? "expert" : "")} style={{ "--cols": mode.cols }} role="grid" aria-label={mode.label + " minesweeper board"}>
               {board.map((cell, index) => <button
                 type="button" role="gridcell" key={index}
-                className={"mine-cell" + (cell.revealed ? " revealed" : "") + (cell.flagged ? " flagged" : "") + (cell.mine && cell.revealed ? " mine" : "")}
+                className={"mine-cell" + (cell.revealed ? " revealed" : "") + (cell.count ? " number-" + cell.count : "") + (cell.flagged ? " flagged" : "") + (cell.mine && cell.revealed ? " mine" : "")}
                 aria-label={cell.revealed ? cell.mine ? "Mine" : cell.count ? cell.count + " nearby mines" : "Empty" : cell.flagged ? "Flagged cell" : "Hidden cell"}
                 onClick={() => clickCell(index)}
+                onMouseDown={event => { if (event.buttons === 3) { event.preventDefault(); chordCell(index); } }}
+                onDoubleClick={event => { event.preventDefault(); chordCell(index); }}
                 onContextMenu={event => { event.preventDefault(); toggleFlag(index); }}
                 disabled={gameOver || cell.revealed}
               >{cell.revealed ? cell.mine ? "✹" : cell.count || "" : cell.flagged ? "⚑" : ""}</button>)}
@@ -195,7 +216,7 @@ export function MinesweeperPage() {
           {!account && <Link className="mines-signin-link" to="/login/?next=%2Fminesweeper%2F">sign in to save your score <span>↗</span></Link>}
         </aside>
       </div>
-      <p className="mines-help">left click to reveal · right click or flag mode to mark a mine</p>
+      <p className="mines-help">left click to reveal · right click to flag · left + right click a number to chord</p>
     </main>
     <footer className="site-footer"><span>hrt.us.mw</span><span>♡</span></footer>
   </div>;
