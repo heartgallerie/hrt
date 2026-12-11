@@ -5197,3 +5197,52 @@ html, body, body *, body *::before, body *::after {
     transition:width .36s ease .1s,max-width .36s ease .1s,opacity .26s ease .12s!important;
   }
 }
+
+
+/* Sidebar controls: reliable settings action and consistent logout styling. */
+.memento-profile-page .site-header .site-sidebar-bottom-settings{
+  appearance:none!important;
+  -webkit-appearance:none!important;
+  border:1px solid transparent!important;
+  background:transparent!important;
+  color:var(--soft)!important;
+  font:inherit!important;
+  text-decoration:none!important;
+  cursor:pointer!important;
+}
+.memento-profile-page .site-header .site-sidebar-bottom-settings:hover,
+.memento-profile-page .site-header .site-sidebar-bottom-settings:focus-visible{
+  background:var(--panel-2)!important;
+  color:var(--text)!important;
+  outline:none!important;
+}
+.memento-profile-page .site-header .site-sidebar-logout{
+  box-sizing:border-box!important;
+  border:1px solid rgba(220,38,38,.3)!important;
+  border-radius:11px!important;
+  background:rgba(220,38,38,.085)!important;
+  color:#e96b78!important;
+  font-weight:600!important;
+  cursor:pointer!important;
+  transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease,box-shadow .18s ease!important;
+}
+.memento-profile-page .site-header .site-sidebar-logout:hover,
+.memento-profile-page .site-header .site-sidebar-logout:focus-visible{
+  border-color:rgba(220,38,38,.58)!important;
+  background:linear-gradient(135deg,#dc2626,#b91c1c)!important;
+  color:#fff!important;
+  box-shadow:0 6px 18px rgba(220,38,38,.2),inset 0 1px 0 rgba(255,255,255,.16)!important;
+  transform:translateY(-1px)!important;
+  outline:none!important;
+}
+.memento-profile-page .site-header .site-sidebar-logout:active{
+  transform:translateY(0)!important;
+  box-shadow:none!important;
+}
+
+/* The profile-heading copy action is intentionally desktop-only. */
+@media(max-width:760px){
+  .memento-profile-page .profile-heading-actions .profile-copy-link-button{
+    display:none!important;
+  }
+}
