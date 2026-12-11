@@ -3631,3 +3631,134 @@ html, body, body *, body *::before, body *::after {
     opacity:1!important;
   }
 }
+
+
+/* Desktop-only profile sidebar and action-button polish. */
+@media(min-width:761px){
+  .memento-profile-page .site-header .site-sidebar-top-brand{
+    display:flex!important;
+    align-items:center!important;
+    align-self:flex-start!important;
+    gap:3px!important;
+    margin:0 0 12px 9px!important;
+    padding:0!important;
+    color:var(--text)!important;
+    font-size:27px!important;
+    font-weight:850!important;
+    letter-spacing:-.09em!important;
+    line-height:1!important;
+    text-decoration:none!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-top-brand svg{
+    width:19px!important;
+    height:19px!important;
+    fill:currentColor!important;
+    stroke:none!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-account{
+    cursor:default!important;
+    user-select:none!important;
+    pointer-events:none!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-bottom-settings,
+  .memento-profile-page .site-header .site-sidebar-bottom-settings:hover{
+    color:#fff!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-bottom-settings .site-sidebar-icon{
+    color:inherit!important;
+    stroke:currentColor!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-links>a .site-sidebar-icon{
+    color:inherit!important;
+    stroke:currentColor!important;
+    fill:none!important;
+  }
+  [data-theme="dark"] .memento-profile-page .site-header .site-sidebar-links>a .site-sidebar-icon,
+  [data-theme="dark"] .memento-profile-page .site-header .site-sidebar-bottom-settings .site-sidebar-icon,
+  [data-theme="dark"] .memento-profile-page .site-header .site-sidebar-top-brand{
+    color:#fff!important;
+    stroke:#fff!important;
+  }
+  [data-theme="dark"] .memento-profile-page .site-header .site-sidebar-links>a,
+  [data-theme="dark"] .memento-profile-page .site-header .site-sidebar-bottom-settings{
+    color:#fff!important;
+  }
+  [data-theme="red"] .memento-profile-page .site-header .site-sidebar-links>a .site-sidebar-icon,
+  [data-theme="red"] .memento-profile-page .site-header .site-sidebar-bottom-settings .site-sidebar-icon,
+  [data-theme="red"] .memento-profile-page .site-header .site-sidebar-top-brand{
+    color:#dc263f!important;
+    stroke:#dc263f!important;
+  }
+  [data-theme="red"] .memento-profile-page .site-header .site-sidebar-bottom-settings{
+    color:#dc263f!important;
+  }
+  [data-theme="dark"] .memento-profile-page .profile-meta,
+  [data-theme="dark"] .memento-profile-page .profile-meta span,
+  [data-theme="dark"] .memento-profile-page .profile-meta svg{
+    color:#ff7185!important;
+    stroke:#ff7185!important;
+  }
+  [data-theme="red"] .memento-profile-page .profile-meta,
+  [data-theme="red"] .memento-profile-page .profile-meta span,
+  [data-theme="red"] .memento-profile-page .profile-meta svg{
+    color:#e23d55!important;
+    stroke:#e23d55!important;
+  }
+  .memento-profile-page .profile-heading-actions .profile-action-expand{
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    gap:9px!important;
+    width:42px!important;
+    min-width:42px!important;
+    height:42px!important;
+    min-height:42px!important;
+    padding:0 12px!important;
+    overflow:hidden!important;
+    white-space:nowrap!important;
+    transition:width .22s ease,min-width .22s ease,background .18s ease,border-color .18s ease,color .18s ease!important;
+  }
+  .memento-profile-page .profile-heading-actions .profile-action-expand>svg{
+    width:17px!important;
+    height:17px!important;
+    min-width:17px!important;
+    flex:0 0 17px!important;
+  }
+  .memento-profile-page .profile-heading-actions .profile-action-expand>span{
+    display:inline-block!important;
+    max-width:0!important;
+    overflow:hidden!important;
+    opacity:0!important;
+    transition:max-width .22s ease,opacity .16s ease!important;
+  }
+  .memento-profile-page .profile-heading-actions .profile-action-expand:hover,
+  .memento-profile-page .profile-heading-actions .profile-action-expand:focus-visible{
+    width:124px!important;
+    min-width:124px!important;
+  }
+  .memento-profile-page .profile-heading-actions .profile-action-expand:hover>span,
+  .memento-profile-page .profile-heading-actions .profile-action-expand:focus-visible>span{
+    max-width:100px!important;
+    opacity:1!important;
+  }
+  [data-theme="dark"] .memento-profile-page .profile-heading-actions .profile-action-expand{
+    color:#ff7185!important;
+    border-color:rgba(255,113,133,.28)!important;
+  }
+  [data-theme="dark"] .memento-profile-page .profile-heading-actions .profile-action-expand:hover,
+  [data-theme="dark"] .memento-profile-page .profile-heading-actions .profile-action-expand:focus-visible{
+    color:#fff!important;
+    background:#e94760!important;
+    border-color:#ff7185!important;
+  }
+  [data-theme="red"] .memento-profile-page .profile-heading-actions .profile-action-expand{
+    color:#e23d55!important;
+    border-color:rgba(226,61,85,.25)!important;
+  }
+  [data-theme="red"] .memento-profile-page .profile-heading-actions .profile-action-expand:hover,
+  [data-theme="red"] .memento-profile-page .profile-heading-actions .profile-action-expand:focus-visible{
+    color:#fff!important;
+    background:#e23d55!important;
+    border-color:#e23d55!important;
+  }
+}
