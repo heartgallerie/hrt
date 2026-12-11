@@ -4747,3 +4747,152 @@ html, body, body *, body *::before, body *::after {
     right:18px!important;
   }
 }
+
+
+/* Desktop profile rail: use one stable icon alignment so collapse never snaps. */
+@media(min-width:761px){
+  .memento-profile-page .site-header .site-sidebar{
+    width:88px!important;
+    padding-left:12px!important;
+    padding-right:12px!important;
+    padding-bottom:64px!important;
+    transition:width .46s cubic-bezier(.22,1,.36,1)!important;
+    will-change:width;
+  }
+  .memento-profile-page .site-header .site-sidebar:hover,
+  .memento-profile-page .site-header .site-sidebar:focus-within{
+    width:280px!important;
+    padding-left:12px!important;
+    padding-right:12px!important;
+  }
+
+  /* Keep each icon anchored; only the label reveals beside it. */
+  .memento-profile-page .site-header .site-sidebar-links>a,
+  .memento-profile-page .site-header .site-sidebar-bottom .site-sidebar-admin-link,
+  .memento-profile-page .site-header .site-sidebar-bottom .site-sidebar-bottom-settings{
+    display:flex!important;
+    justify-content:flex-start!important;
+    align-items:center!important;
+    gap:13px!important;
+    padding-left:20px!important;
+    padding-right:10px!important;
+    overflow:hidden!important;
+    transition:background-color .18s ease!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-links>a>span:not(.site-sidebar-icon),
+  .memento-profile-page .site-header .site-sidebar-bottom .site-sidebar-admin-link>span:not(.site-sidebar-icon),
+  .memento-profile-page .site-header .site-sidebar-bottom .site-sidebar-bottom-settings>span:not(.site-sidebar-icon){
+    display:inline-block!important;
+    flex:0 0 auto!important;
+    width:auto!important;
+    max-width:0!important;
+    margin:0!important;
+    overflow:hidden!important;
+    opacity:0!important;
+    transform:translateX(-4px)!important;
+    white-space:nowrap!important;
+    transition:max-width .3s ease,width .3s ease,opacity .2s ease,transform .3s ease!important;
+  }
+  .memento-profile-page .site-header .site-sidebar:hover .site-sidebar-links>a>span:not(.site-sidebar-icon),
+  .memento-profile-page .site-header .site-sidebar:focus-within .site-sidebar-links>a>span:not(.site-sidebar-icon),
+  .memento-profile-page .site-header .site-sidebar:hover .site-sidebar-bottom .site-sidebar-admin-link>span:not(.site-sidebar-icon),
+  .memento-profile-page .site-header .site-sidebar:focus-within .site-sidebar-bottom .site-sidebar-admin-link>span:not(.site-sidebar-icon),
+  .memento-profile-page .site-header .site-sidebar:hover .site-sidebar-bottom .site-sidebar-bottom-settings>span:not(.site-sidebar-icon),
+  .memento-profile-page .site-header .site-sidebar:focus-within .site-sidebar-bottom .site-sidebar-bottom-settings>span:not(.site-sidebar-icon){
+    max-width:190px!important;
+    opacity:1!important;
+    transform:translateX(0)!important;
+    transition:max-width .34s ease .12s,width .34s ease .12s,opacity .26s ease .14s,transform .34s ease .12s!important;
+  }
+
+  .memento-profile-page .site-header .site-sidebar-account{
+    justify-content:flex-start!important;
+    padding-left:8px!important;
+    padding-right:8px!important;
+    gap:10px!important;
+    overflow:hidden!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-account-copy{
+    display:flex!important;
+    flex:0 0 auto!important;
+    width:auto!important;
+    max-width:0!important;
+    overflow:hidden!important;
+    opacity:0!important;
+    transform:translateX(-4px)!important;
+    transition:max-width .3s ease,opacity .2s ease,transform .3s ease!important;
+  }
+  .memento-profile-page .site-header .site-sidebar:hover .site-sidebar-account-copy,
+  .memento-profile-page .site-header .site-sidebar:focus-within .site-sidebar-account-copy{
+    max-width:190px!important;
+    opacity:1!important;
+    transform:translateX(0)!important;
+    transition:max-width .34s ease .12s,opacity .26s ease .14s,transform .34s ease .12s!important;
+  }
+
+  /* Logout is a distinct red outlined action, still pinned to the bottom. */
+  .memento-profile-page .site-header .site-sidebar-logout{
+    position:absolute!important;
+    left:12px!important;
+    right:12px!important;
+    bottom:14px!important;
+    width:auto!important;
+    min-height:0!important;
+    max-height:0!important;
+    margin:0!important;
+    padding:0 13px!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    gap:13px!important;
+    overflow:hidden!important;
+    border:1px solid transparent!important;
+    border-radius:11px!important;
+    background:transparent!important;
+    color:#ef4444!important;
+    font:inherit!important;
+    font-size:13px!important;
+    text-align:left!important;
+    white-space:nowrap!important;
+    opacity:0!important;
+    visibility:hidden!important;
+    pointer-events:none!important;
+    transition:max-height .3s ease,opacity .2s ease,visibility .2s ease,border-color .2s ease,background-color .2s ease!important;
+  }
+  .memento-profile-page .site-header .site-sidebar:hover .site-sidebar-logout,
+  .memento-profile-page .site-header .site-sidebar:focus-within .site-sidebar-logout{
+    min-height:41px!important;
+    max-height:41px!important;
+    opacity:1!important;
+    visibility:visible!important;
+    pointer-events:auto!important;
+    border-color:#dc2626!important;
+    transition:max-height .3s ease .1s,opacity .24s ease .12s,visibility .24s ease .12s,border-color .2s ease,background-color .2s ease!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-logout .site-sidebar-icon{
+    display:block!important;
+    width:23px!important;
+    height:23px!important;
+    flex:0 0 23px!important;
+    fill:none!important;
+    stroke:currentColor!important;
+    stroke-width:1.8!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-logout>span:not(.site-sidebar-icon){
+    display:inline-block!important;
+    flex:0 0 auto!important;
+    width:auto!important;
+    max-width:190px!important;
+    opacity:1!important;
+    transform:none!important;
+    transition:opacity .2s ease .12s!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-logout:hover,
+  .memento-profile-page .site-header .site-sidebar-logout:focus-visible{
+    color:#ff6677!important;
+    border-color:#ef4444!important;
+    background:rgba(220,38,38,.12)!important;
+    outline:2px solid rgba(239,68,68,.22)!important;
+    outline-offset:2px!important;
+  }
+}
