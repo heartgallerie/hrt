@@ -5867,3 +5867,24 @@ html, body, body *, body *::before, body *::after {
   background:transparent!important;
   box-shadow:none!important;
 }
+
+
+/* Light theme: keep sidebar settings and logout icons consistent with navigation icons. */
+[data-theme="red"] .site-header .site-sidebar-account-row .site-sidebar-account-settings,
+.site-header[data-theme="red"] .site-sidebar-account-row .site-sidebar-account-settings{
+  background:transparent!important;
+  color:#dc263f!important;
+}
+[data-theme="red"] .site-header .site-sidebar-account-row .site-sidebar-account-settings:hover,
+[data-theme="red"] .site-header .site-sidebar-account-row .site-sidebar-account-settings:focus-visible,
+.site-header[data-theme="red"] .site-sidebar-account-row .site-sidebar-account-settings:hover,
+.site-header[data-theme="red"] .site-sidebar-account-row .site-sidebar-account-settings:focus-visible{
+  background:transparent!important;
+  color:#dc263f!important;
+}
+[data-theme="red"] .site-header .site-sidebar-account-row .site-sidebar-account-settings .site-sidebar-icon,
+.site-header[data-theme="red"] .site-sidebar-account-row .site-sidebar-account-settings .site-sidebar-icon,
+[data-theme="red"] .site-header .site-sidebar-logout .site-sidebar-icon,
+.site-header[data-theme="red"] .site-sidebar-logout .site-sidebar-icon{
+  stroke:#dc263f!important;
+}
