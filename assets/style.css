@@ -6077,3 +6077,38 @@ html[data-theme="dark"] body .site-header .wordmark-heart{
 @keyframes admin-skeleton-pulse{0%,100%{opacity:.55}50%{opacity:1}}
 .admin-access-loading .admin-loading-brand,.admin-access-loading .admin-loading-nav span,.admin-access-loading .admin-loading-title span,.admin-access-loading .admin-loading-title i,.admin-access-loading .admin-loading-avatar,.admin-access-loading .admin-loading-line,.admin-access-loading .admin-loading-card>span,.admin-access-loading .admin-loading-card>b,.admin-access-loading .admin-loading-panel>span{animation:admin-skeleton-pulse 1.5s ease-in-out infinite}
 @media(max-width:680px){.admin-access-loading .admin-sidebar{display:none}.admin-access-loading .admin-main{padding:0 17px}.admin-access-loading .admin-welcome{padding:29px 0 22px}.admin-access-loading .admin-loading-line.heading{width:210px}}
+
+
+/* Public profile desktop sidebar keeps its original separate Settings row. */
+@media(min-width:761px){
+  .memento-profile-page .site-header .site-sidebar-account-row{
+    display:block!important;
+    grid-template-columns:none!important;
+    gap:0!important;
+    padding:0!important;
+    border:0!important;
+    border-radius:0!important;
+    background:transparent!important;
+    box-shadow:none!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-account-row .site-sidebar-account{
+    display:grid!important;
+    grid-template-columns:34px minmax(0,1fr)!important;
+    align-items:center!important;
+    width:100%!important;
+    min-width:0!important;
+    margin:8px 0 0!important;
+    padding:5px 0!important;
+    border:0!important;
+    border-radius:0!important;
+    background:transparent!important;
+  }
+}
+
+/* Light heart theme: readable, softly tinted profile badge tooltips. */
+[data-theme="red"] .memento-profile-page .profile-badge-tooltip{
+  border-color:rgba(220,38,63,.2)!important;
+  background:rgba(255,247,248,.97)!important;
+  color:#512b34!important;
+  box-shadow:0 6px 20px rgba(95,0,18,.14)!important;
+}
