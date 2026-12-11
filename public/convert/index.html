@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="/assets/converter-original.css">
 </head>
 <body class="converter-page">
-  <header class="site-header converter-header profile-header">
+  <header class="site-header converter-header profile-header site-sidebar-shared">
     <div class="converter-nav-left">
       <button type="button" class="site-sidebar-trigger" id="site-sidebar-trigger" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
     </div>
@@ -43,23 +43,24 @@
       </div>
     </div>
     <button type="button" class="site-sidebar-backdrop" id="site-sidebar-backdrop" aria-label="Close navigation"></button>
-    <aside class="site-sidebar" id="site-sidebar" aria-label="Site navigation">
-      <div class="site-sidebar-heading"><div class="site-sidebar-brand"><a class="site-sidebar-wordmark" href="/">hrt<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></a><strong>navigation</strong></div><button type="button" class="site-sidebar-close" id="site-sidebar-close" aria-label="Close navigation">×</button></div>
-      <nav class="site-sidebar-links">
-        <span class="site-sidebar-label">MAIN</span>
+    <aside class="site-sidebar" id="site-sidebar" aria-label="Site navigation" aria-hidden="true">
+      <div class="site-sidebar-brand-row">
+        <a class="site-sidebar-top-brand" href="/" aria-label="hrt home"><span class="wordmark-main">hrt<svg class="wordmark-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></span></a>
+        <button type="button" class="site-sidebar-close" id="site-sidebar-close" aria-label="Close navigation">×</button>
+      </div>
+      <nav class="site-sidebar-links" aria-label="Main navigation">
         <a href="/"><svg class="site-sidebar-icon" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg><span>Home</span></a>
         <a href="/explore/"><svg class="site-sidebar-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5M11 7v8M7 11h8"/></svg><span>Explore</span></a>
-        <span class="site-sidebar-label">DISCOVER</span>
         <a href="/tools/"><svg class="site-sidebar-icon" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg><span>Tools</span></a>
         <a href="/music/"><svg class="site-sidebar-icon" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-3-3c1.7 0 3 1.3 3 3Zm12-2a3 3 0 1 1-3-3c1.7 0 3 1.3 3 3Z"/></svg><span>Music</span></a>
         <a href="/socials/"><svg class="site-sidebar-icon" viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="m8.5 10.5 7-3M8.5 13.5l7 3"/></svg><span>Socials</span></a>
-        <span class="site-sidebar-label">TOOLS</span>
-        <a href="/convert/"><svg class="site-sidebar-icon" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-3-3c1.7 0 3 1.3 3 3Zm12-2a3 3 0 1 1-3-3c1.7 0 3 1.3 3 3Z"/></svg><span>heart.mp3</span><small>audio</small></a>
-        <a href="/go/"><svg class="site-sidebar-icon" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.1 0l3-3A5 5 0 0 0 13 2.9l-1.7 1.7M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.7-1.7"/></svg><span>heart go</span><small>links</small></a>
-        <a href="/file/"><svg class="site-sidebar-icon" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v6h5M8 14h8M8 17h8"/></svg><span>file share</span><small>files</small></a>
-        <a href="/login/" id="site-sidebar-account"><svg class="site-sidebar-icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.5-4 3.2-6 7.5-6s7 2 7.5 6"/></svg><span>Sign in</span></a>
+        <a href="/convert/"><svg class="site-sidebar-icon" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-3-3c1.7 0 3 1.3 3 3Zm12-2a3 3 0 1 1-3-3c1.7 0 3 1.3 3 3Z"/></svg><span>heart.mp3</span></a>
+        <a href="/go/"><svg class="site-sidebar-icon" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.1 0l3-3A5 5 0 0 0 13 2.9l-1.7 1.7M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.7-1.7"/></svg><span>heart go</span></a>
+        <a href="/file/"><svg class="site-sidebar-icon" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v6h5M8 14h8M8 17h8"/></svg><span>file share</span></a>
       </nav>
-      <div class="site-sidebar-footer"><span>hrt.us.mw</span><span>made with ♡</span></div>
+      <div class="site-sidebar-bottom">
+        <a href="/login/" id="site-sidebar-account" class="site-sidebar-bottom-settings"><svg class="site-sidebar-icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.5-4 3.2-6 7.5-6s7 2 7.5 6"/></svg><span>Sign in</span></a>
+      </div>
     </aside>
   </header>
   <main class="converter-main">
