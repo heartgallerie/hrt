@@ -55,7 +55,7 @@ function ProfileDropdown(){
  const loggedIn=isLoggedIn(),avatar=useImage(menuAvatarKey),menuFrame=useImage(menuFrameKey),navigate=useNavigate();
  const [theme,setTheme]=useState(()=>localStorage.getItem("hrt-theme")||"red");
  const [savedAccounts,setSavedAccounts]=useState(()=>{try{const v=JSON.parse(localStorage.getItem("hrt_saved_accounts_v1")||"[]");return Array.isArray(v)?v:[]}catch{return []}}),[switchingAccount,setSwitchingAccount]=useState(false),[switchMessage,setSwitchMessage]=useState("");
- useEffect(()=>{document.documentElement.dataset.theme=theme;localStorage.setItem("hrt-theme",theme);const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=theme==="red"?"#dc2626":"#100d0e"},[theme]);
+ useEffect(()=>{document.documentElement.dataset.theme=theme;localStorage.setItem("hrt-theme",theme);const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=theme==="red"?"#fff7f8":"#100d0e"},[theme]);
  useEffect(()=>{if(open){try{const v=JSON.parse(localStorage.getItem("hrt_saved_accounts_v1")||"[]");if(Array.isArray(v))setSavedAccounts(v)}catch{}}},[open]);
  const currentUsername=(loggedIn&&accountUsername)||routeUsername||window.location.pathname.match(/^\/@([^/]+)/)?.[1]||"heartgallerie";
  
