@@ -4556,3 +4556,49 @@ html, body, body *, body *::before, body *::after {
     display:none!important;
   }
 }
+
+
+/* Desktop profile rail: slower label reveal with matching fade in/out. */
+@media(min-width:761px){
+  .memento-profile-page .site-header .site-sidebar{
+    transition:width .38s cubic-bezier(.2,.75,.25,1),padding .38s ease!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-links>a>span:not(.site-sidebar-icon),
+  .memento-profile-page .site-header .site-sidebar-bottom .site-sidebar-admin-link>span:not(.site-sidebar-icon),
+  .memento-profile-page .site-header .site-sidebar-bottom .site-sidebar-bottom-settings>span:not(.site-sidebar-icon){
+    transition:max-width .38s ease,width .38s ease,opacity .28s ease,transform .38s ease!important;
+  }
+  .memento-profile-page .site-header .site-sidebar:hover .site-sidebar-links>a>span:not(.site-sidebar-icon),
+  .memento-profile-page .site-header .site-sidebar:focus-within .site-sidebar-links>a>span:not(.site-sidebar-icon),
+  .memento-profile-page .site-header .site-sidebar:hover .site-sidebar-bottom .site-sidebar-admin-link>span:not(.site-sidebar-icon),
+  .memento-profile-page .site-header .site-sidebar:focus-within .site-sidebar-bottom .site-sidebar-admin-link>span:not(.site-sidebar-icon),
+  .memento-profile-page .site-header .site-sidebar:hover .site-sidebar-bottom .site-sidebar-bottom-settings>span:not(.site-sidebar-icon),
+  .memento-profile-page .site-header .site-sidebar:focus-within .site-sidebar-bottom .site-sidebar-bottom-settings>span:not(.site-sidebar-icon){
+    transition:max-width .4s ease .1s,width .4s ease .1s,opacity .34s ease .12s,transform .4s ease .1s!important;
+  }
+
+  /* Keep the account copy in the layout so it can fade instead of display-toggling. */
+  .memento-profile-page .site-header .site-sidebar-account-copy{
+    display:flex!important;
+    max-width:0!important;
+    width:0!important;
+    overflow:hidden!important;
+    opacity:0!important;
+    transform:translateX(-5px)!important;
+    transition:max-width .38s ease,width .38s ease,opacity .28s ease,transform .38s ease!important;
+  }
+  .memento-profile-page .site-header .site-sidebar:hover .site-sidebar-account-copy,
+  .memento-profile-page .site-header .site-sidebar:focus-within .site-sidebar-account-copy{
+    display:flex!important;
+    max-width:190px!important;
+    width:auto!important;
+    opacity:1!important;
+    transform:translateX(0)!important;
+    transition:max-width .4s ease .1s,width .4s ease .1s,opacity .34s ease .12s,transform .4s ease .1s!important;
+  }
+
+  /* The fixed brand controls are the only desktop logo; remove the topbar wordmark. */
+  .memento-profile-page .site-header>.wordmark.has-header-username{
+    display:none!important;
+  }
+}
