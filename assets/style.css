@@ -6124,3 +6124,20 @@ html[data-theme="dark"] body .site-header .wordmark-heart{
   .home-page .birthday-banner{padding:6px 15px!important}
   .home-page .birthday-cake{font-size:19px!important}
 }
+
+
+/* Keep the homepage countdown completely still: no floating, shimmer, or animated gradient. */
+.home-page .birthday-banner,
+.home-page .birthday-banner::before,
+.home-page .birthday-banner *{
+  animation:none!important;
+  transition:none!important;
+}
+.home-page .birthday-banner{
+  transform:none!important;
+  background-position:0 50%!important;
+  will-change:auto!important;
+}
+.home-page .birthday-banner::before{
+  transform:translateX(-120%)!important;
+}
