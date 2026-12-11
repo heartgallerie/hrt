@@ -6271,3 +6271,69 @@ html[data-theme="dark"] body .site-header .wordmark-heart{
     grid-row:2;
   }
 }
+
+
+/* Heartsweeper layout and reveal effects */
+.mines-intro{
+  text-align:center;
+}
+.mines-intro h1{
+  text-align:center;
+}
+.mines-intro>p:last-child{
+  margin-left:auto;
+  margin-right:auto;
+}
+.mines-layout{
+  grid-template-columns:minmax(0,1fr) 310px;
+  align-items:start;
+}
+.mines-game-panel{
+  min-width:0;
+}
+.mines-board{
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+.mines-board.expert{
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+.mines-board-wrap{
+  display:flex;
+  justify-content:center;
+}
+.mine-cell.revealed:not(.mine){
+  animation:heartsweeper-reveal .24s ease-out both;
+  animation-delay:var(--reveal-delay,0ms);
+}
+.mine-cell.exploded{
+  animation:heartsweeper-explosion .52s cubic-bezier(.2,.8,.2,1) both;
+  z-index:1;
+}
+.mine-bomb-icon{
+  display:block;
+  width:20px;
+  height:20px;
+  filter:drop-shadow(0 1px 1px #0006);
+}
+@keyframes heartsweeper-reveal{
+  from{transform:scale(.72);opacity:.25}
+  to{transform:scale(1);opacity:1}
+}
+@keyframes heartsweeper-explosion{
+  0%{transform:scale(.75) rotate(-12deg);filter:brightness(1)}
+  35%{transform:scale(1.24) rotate(9deg);filter:brightness(1.8)}
+  65%{transform:scale(.94) rotate(-5deg);filter:brightness(1.35)}
+  100%{transform:scale(1);filter:brightness(1)}
+}
+@media(max-width:760px){
+  .mines-layout{grid-template-columns:minmax(0,1fr)}
+  .mines-leaderboard{order:2}
+  .mines-board-wrap{justify-content:flex-start}
+  .mines-board{margin-left:auto!important;margin-right:auto!important}
+  .mines-board.expert{margin-left:0!important;margin-right:0!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .mine-cell.revealed:not(.mine),.mine-cell.exploded{animation:none!important}
+}
