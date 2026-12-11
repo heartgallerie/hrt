@@ -3768,3 +3768,11 @@ html, body, body *, body *::before, body *::after {
   .site-header .site-sidebar-top-brand,
   .site-header .site-sidebar-admin-link{display:none!important}
 }
+
+
+/* The profile sidebar's Settings and signed-in account area is desktop-only. */
+@media(max-width:760px){
+  .site-header .site-sidebar .site-sidebar-bottom{
+    display:none!important;
+  }
+}
