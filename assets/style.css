@@ -3915,3 +3915,30 @@ html, body, body *, body *::before, body *::after {
     color:#e23d55!important;
   }
 }
+
+
+/* Sidebar wordmark matches the centered header logo at every breakpoint. */
+.site-header .site-sidebar-top-brand{
+  gap:0!important;
+  font-size:25px!important;
+  font-weight:700!important;
+  letter-spacing:-.09em!important;
+  line-height:1!important;
+}
+.site-header .site-sidebar-top-brand .wordmark-main{
+  display:inline-flex!important;
+  align-items:center!important;
+  font-size:25px!important;
+  font-weight:700!important;
+  letter-spacing:-.09em!important;
+  line-height:1!important;
+}
+.site-header .site-sidebar-top-brand .wordmark-heart{
+  width:12px!important;
+  height:12px!important;
+  margin-left:5px!important;
+  color:var(--red)!important;
+  fill:currentColor!important;
+  stroke:none!important;
+  vertical-align:1px!important;
+}
