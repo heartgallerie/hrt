@@ -3271,3 +3271,13 @@ html, body, body *, body *::before, body *::after {
   border-color:#f4c1ca!important;
   color:#c52b46!important;
 }
+
+
+/* Public profile light theme: match the header to the navigation panel. */
+[data-theme="red"] .memento-profile-page .site-header{
+  background:#fff7f8!important;
+  border-bottom:1px solid #eee7e9!important;
+}
+[data-theme="red"] .memento-profile-page .site-header .profile-header-username{
+  color:#887b7f!important;
+}
