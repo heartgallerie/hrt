@@ -5065,11 +5065,11 @@ html, body, body *, body *::before, body *::after {
     display:grid!important;
     grid-template-columns:34px minmax(0,1fr)!important;
     align-items:center!important;
-    column-gap:5px!important;
+    column-gap:0!important;
     width:100%!important;
     min-width:0!important;
     margin:8px 0 0!important;
-    padding:5px 4px!important;
+    padding:5px 0!important;
     overflow:hidden!important;
   }
   .memento-profile-page .site-header .site-sidebar-account-avatar{
