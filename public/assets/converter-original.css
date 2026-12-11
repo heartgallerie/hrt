@@ -2495,3 +2495,33 @@ body.converter-page.site-sidebar-open{overflow:hidden}
 [data-theme="red"] body.converter-page .site-header.profile-header .site-sidebar-links>a:hover{background:rgba(220,38,68,.09)!important;border-color:rgba(220,38,68,.14)!important;color:#a51f37!important}
 [data-theme="red"] body.converter-page .site-header.profile-header .site-sidebar-links>a svg.site-sidebar-icon{stroke:#c52b46!important;color:#c52b46!important}
 [data-theme="red"] body.converter-page .site-header.profile-header .site-sidebar-close{background:rgba(220,38,68,.08)!important;border-color:rgba(150,30,50,.18)!important;color:#7f2436!important}
+
+
+/* Converter bars span the viewport; their contents keep the site's centered gutters. */
+body.converter-page .site-header.converter-header,
+body.converter-page .site-footer.converter-footer{
+  width:100%!important;
+  max-width:none!important;
+  margin-left:0!important;
+  margin-right:0!important;
+  padding-left:max(28px,calc((100vw - 1120px)/2))!important;
+  padding-right:max(28px,calc((100vw - 1120px)/2))!important;
+  box-sizing:border-box!important;
+}
+body.converter-page .site-header.converter-header{
+  flex:0 0 auto;
+}
+body.converter-page .converter-main{
+  flex:1 0 auto;
+}
+body.converter-page .site-footer.converter-footer{
+  flex:0 0 auto;
+  margin-top:0!important;
+}
+@media(max-width:700px){
+  body.converter-page .site-header.converter-header,
+  body.converter-page .site-footer.converter-footer{
+    padding-left:18px!important;
+    padding-right:18px!important;
+  }
+}
