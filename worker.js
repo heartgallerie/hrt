@@ -527,7 +527,7 @@ export default {
         }
       }
 
-      if (path.startsWith("/api/auth/") || path.startsWith("/api/admin/") || path.startsWith("/api/invitations/") || path === "/api/profile" || path === "/api/media" || path === "/api/site-status" || path.startsWith("/media/")) {
+      if (path.startsWith("/api/auth/") || path.startsWith("/api/admin/") || path.startsWith("/api/invitations/") || path === "/api/profile" || path === "/api/media" || path === "/api/site-status" || path.startsWith("/api/minesweeper/") || path.startsWith("/media/")) {
         const passwordChangeAllowed = ["/api/auth/login", "/api/auth/bootstrap", "/api/auth/logout", "/api/auth/me", "/api/auth/password/change", "/api/invitations/validate", "/api/invitations/claim"].includes(path);
         // Public profile reads do not need an authenticated-session lookup.
         if (path.startsWith("/api/") && !passwordChangeAllowed && !(path === "/api/profile" && request.method === "GET")) {
