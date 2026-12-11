@@ -5178,12 +5178,20 @@ html, body, body *, body *::before, body *::after {
     stroke:#e23d55!important;
   }
 
-  /* Pull the signed-in label further toward the avatar in both rail states. */
+  /* Left-align the signed-in label and username; remove the positional offset. */
   .memento-profile-page .site-header .site-sidebar-account-copy{
-    transform:translateX(-20px)!important;
+    align-items:flex-start!important;
+    justify-content:center!important;
+    text-align:left!important;
+    transform:none!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-account-label,
+  .memento-profile-page .site-header .site-sidebar-account-name{
+    width:100%!important;
+    text-align:left!important;
   }
   .memento-profile-page .site-header .site-sidebar:hover .site-sidebar-account-copy,
   .memento-profile-page .site-header .site-sidebar:focus-within .site-sidebar-account-copy{
-    transform:translateX(-20px)!important;
+    transform:none!important;
   }
 }
