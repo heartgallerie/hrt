@@ -42,7 +42,8 @@ function revealFrom(board, start, mode) {
   return next;
 }
 function ClockIcon(){return <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>}
-function FlagIcon(){return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4m0 0c5-4 8 4 14 0v11c-6 4-9-4-14 0"/></svg>}\nfunction BombIcon(){return <svg className="mine-bomb-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.8 5.2 18 2m-2.8 3.2 3.1 1.1" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/><path d="M13.1 6.2a8 8 0 1 0 4.7 4.7" fill="currentColor"/><path d="m8.2 9.1 1.1 1.1m3.8-3.1.8 1.3" stroke="#fff" strokeWidth="1.3" strokeLinecap="round"/></svg>}
+function FlagIcon(){return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4m0 0c5-4 8 4 14 0v11c-6 4-9-4-14 0"/></svg>}
+function BombIcon(){return <svg className="mine-bomb-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.8 5.2 18 2m-2.8 3.2 3.1 1.1" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/><path d="M13.1 6.2a8 8 0 1 0 4.7 4.7" fill="currentColor"/><path d="m8.2 9.1 1.1 1.1m3.8-3.1.8 1.3" stroke="#fff" strokeWidth="1.3" strokeLinecap="round"/></svg>}
 export function MinesweeperPage() {
   const [difficulty, setDifficulty] = useState("easy");
   const mode = MODES[difficulty];
