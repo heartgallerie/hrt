@@ -3366,3 +3366,32 @@ html, body, body *, body *::before, body *::after {
     color:#9f1d35!important;
   }
 }
+
+
+/* Final desktop profile navigation refinements. */
+@media(min-width:761px){
+  .memento-profile-page .site-header .site-sidebar{
+    background:transparent!important;
+    border:0!important;
+    box-shadow:none!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-heading{
+    display:none!important;
+    border:0!important;
+    padding:0!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-brand,
+  .memento-profile-page .site-header .site-sidebar-wordmark,
+  .memento-profile-page .site-header .site-sidebar-brand>strong{
+    display:none!important;
+  }
+}
+/* Keep the moon/sun icon red on hover in the light profile theme. */
+[data-theme="red"] .memento-profile-page .site-header .header-theme-control>button:hover,
+[data-theme="red"] .memento-profile-page .site-header .header-theme-control>button:hover svg{
+  color:#dc263f!important;
+  stroke:#dc263f!important;
+}
+[data-theme="red"] .memento-profile-page .site-header .header-theme-control>button:hover{
+  background:rgba(220,38,63,.12)!important;
+}
