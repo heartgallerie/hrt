@@ -3030,3 +3030,25 @@ html, body, body *, body *::before, body *::after {
 .site-header.converter-header.profile-header>.wordmark.has-header-username .wordmark-main{display:inline-flex;align-items:center;justify-content:center;line-height:1}
 .site-header.converter-header.profile-header>.wordmark.has-header-username .profile-header-username{display:block;margin:0;color:var(--muted);font-size:12px;font-weight:650;letter-spacing:.025em;line-height:1.15}
 @media(max-width:460px){.site-header.converter-header.profile-header>.wordmark.has-header-username .profile-header-username{font-size:11px}}
+
+
+/* Light-surface header controls for the red (heart) theme. */
+[data-theme="red"] .profile-header .header-theme-control,
+[data-theme="red"] .profile-header .site-sidebar-trigger{
+  background:rgba(255,245,245,.94);
+  border-color:rgba(255,255,255,.72);
+  color:#8f1728;
+  box-shadow:0 2px 10px rgba(100,0,12,.10),inset 0 1px 0 rgba(255,255,255,.8);
+}
+[data-theme="red"] .profile-header .header-theme-control>button{color:#9d2636}
+[data-theme="red"] .profile-header .header-theme-control>button:hover,
+[data-theme="red"] .profile-header .site-sidebar-trigger:hover{
+  background:#fff;
+  border-color:#fff;
+  color:#6f1020;
+}
+[data-theme="red"] .profile-header .header-theme-control>button.is-active{
+  background:#ffe1e4;
+  border-color:#f5aab3;
+  color:#c51f36;
+}
