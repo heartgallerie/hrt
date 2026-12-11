@@ -5844,3 +5844,26 @@ html, body, body *, body *::before, body *::after {
   opacity:1!important;
   filter:none!important;
 }
+
+
+/* Keep the signed-in account details and settings action unboxed in the sidebar. */
+.site-header .site-sidebar-account-row{
+  padding:0!important;
+  border:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.site-header .site-sidebar-account-row .site-sidebar-account,
+.site-header .site-sidebar-account-row .site-sidebar-account:hover,
+.site-header .site-sidebar-account-row .site-sidebar-account:focus-visible{
+  border:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.site-header .site-sidebar-account-row .site-sidebar-account-settings,
+.site-header .site-sidebar-account-row .site-sidebar-account-settings:hover,
+.site-header .site-sidebar-account-row .site-sidebar-account-settings:focus-visible{
+  border:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
