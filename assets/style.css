@@ -7104,3 +7104,22 @@ html[data-theme="light"] body .site-header .site-sidebar-account-row .site-sideb
     will-change:auto;
   }
 }
+
+/* Full-page birthday countdown. */
+.birthday-banner{cursor:pointer;text-decoration:none;color:inherit}
+.birthday-banner:hover{transform:translateY(-1px)}
+.countdown-page{min-height:calc(100vh - 150px);display:grid;place-items:center;padding:54px 24px 80px;box-sizing:border-box}
+.countdown-inner{width:min(900px,100%);display:flex;flex-direction:column;align-items:center;text-align:center}
+.countdown-cake{font-size:42px;margin-bottom:22px;filter:drop-shadow(0 5px 16px rgba(240,68,88,.18))}
+.countdown-inner .eyebrow{margin:0 0 14px;color:var(--muted);letter-spacing:.16em;font-size:10px}
+.countdown-inner h1{margin:0;font-size:clamp(38px,7vw,76px);line-height:1.05;letter-spacing:-.065em;color:var(--text)}
+.countdown-inner h1 span{color:var(--red)}
+.countdown-date{margin:18px 0 36px;color:var(--muted);font-size:15px}
+.countdown-units{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;width:min(760px,100%)}
+.countdown-unit{min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:1px solid var(--line);border-radius:20px;background:var(--panel);box-shadow:0 12px 34px rgba(0,0,0,.06)}
+.countdown-unit strong{font-size:clamp(38px,7vw,66px);line-height:1;font-weight:750;letter-spacing:-.06em;font-variant-numeric:tabular-nums;color:var(--text)}
+.countdown-unit span{font-size:11px;text-transform:uppercase;letter-spacing:.15em;color:var(--muted)}
+.countdown-finished{font-size:90px;color:var(--red)}
+.countdown-home-link{margin-top:38px}
+@media(max-width:600px){.countdown-page{min-height:calc(100vh - 130px);padding:42px 18px 60px}.countdown-units{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.countdown-unit{min-height:125px;border-radius:16px}.countdown-cake{font-size:36px}}
+@media(prefers-reduced-motion:reduce){.birthday-banner{transition:none!important}}
