@@ -5590,7 +5590,7 @@ html, body, body *, body *::before, body *::after {
 @media(max-width:600px){
   .site-header.site-sidebar-shared .site-sidebar{
     inset:10px auto 10px 10px!important;
-    width:min(290px,calc(100vw - 20px))!important;
+    width:min(260px,calc(100vw - 20px))!important;
     padding:21px 16px 16px!important;
     border-radius:19px!important;
   }
