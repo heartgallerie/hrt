@@ -6877,3 +6877,13 @@ html[data-theme="dark"] body .site-header .wordmark-heart{
     display:none!important;
   }
 }
+
+/* Frosted-glass surface for every mobile navigation drawer, in all themes. */
+@media(max-width:760px){
+  html body .site-header .site-sidebar{
+    background:color-mix(in srgb,var(--panel) 78%,transparent)!important;
+    -webkit-backdrop-filter:blur(24px) saturate(155%)!important;
+    backdrop-filter:blur(24px) saturate(155%)!important;
+    border-color:color-mix(in srgb,var(--line) 78%,transparent)!important;
+  }
+}
