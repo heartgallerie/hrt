@@ -2887,12 +2887,3 @@ html[data-theme="red"] body.converter-page .site-sidebar .site-sidebar-top-brand
   background:#dc2626!important;
   background-image:none!important;
 }
-
-
-/* Image wordmarks for the standalone converter header and navigation drawer. */
-.converter-brand-image{display:none;width:76px;height:auto;max-height:30px;object-fit:contain}
-html[data-theme="red"] .converter-brand-image-light,html[data-theme="light"] .converter-brand-image-light{display:block}
-html[data-theme="dark"] .converter-brand-image-dark{display:block}
-.site-header.converter-header>.wordmark{display:flex;align-items:center;justify-content:center}
-body.converter-page .site-sidebar-top-brand .wordmark-main{display:inline-flex;align-items:center;justify-content:center;font-size:0;letter-spacing:0}
-body.converter-page .site-sidebar-top-brand .converter-brand-image{width:76px;max-height:30px}
