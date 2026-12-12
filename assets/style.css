@@ -6472,3 +6472,15 @@ html[data-theme="dark"] body .site-header .wordmark-heart{
     color:#171717!important;
   }
 }
+
+/* Mobile profile-page branding uses a real logo image instead of live text. */
+.profile-brand-image{display:none}
+@media(max-width:760px){
+  .memento-profile-page .site-header .site-sidebar-top-brand .wordmark-main{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:auto!important;height:auto!important;font-size:0!important;letter-spacing:0!important}
+  .memento-profile-page .site-header .site-sidebar-top-brand .profile-brand-text,.memento-profile-page .site-header .site-sidebar-top-brand .wordmark-heart{display:none!important}
+  .memento-profile-page .site-header .site-sidebar-top-brand .profile-brand-image{display:block!important;width:76px!important;height:auto!important;max-height:30px!important;object-fit:contain!important}
+  [data-theme="red"] .memento-profile-page .site-header .site-sidebar-top-brand .profile-brand-image-light,[data-theme="light"] .memento-profile-page .site-header .site-sidebar-top-brand .profile-brand-image-light{display:block!important}
+  [data-theme="red"] .memento-profile-page .site-header .site-sidebar-top-brand .profile-brand-image-dark,[data-theme="light"] .memento-profile-page .site-header .site-sidebar-top-brand .profile-brand-image-dark{display:none!important}
+  [data-theme="dark"] .memento-profile-page .site-header .site-sidebar-top-brand .profile-brand-image-light{display:none!important}
+  [data-theme="dark"] .memento-profile-page .site-header .site-sidebar-top-brand .profile-brand-image-dark{display:block!important}
+}
