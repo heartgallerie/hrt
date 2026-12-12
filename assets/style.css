@@ -6540,7 +6540,7 @@ html[data-theme="dark"] body .site-header .wordmark-heart{
 @media(max-width:760px){
   .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar{
     inset:10px auto 10px 10px!important;
-    width:min(320px,calc(100vw - 20px))!important;
+    width:min(230px,calc(100vw - 20px))!important;
     padding:21px 16px 16px!important;
     gap:0!important;
     overflow-x:hidden!important;
