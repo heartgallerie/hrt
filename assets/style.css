@@ -6484,3 +6484,16 @@ html[data-theme="dark"] body .site-header .wordmark-heart{
   [data-theme="dark"] .memento-profile-page .site-header .site-sidebar-top-brand .profile-brand-image-light{display:none!important}
   [data-theme="dark"] .memento-profile-page .site-header .site-sidebar-top-brand .profile-brand-image-dark{display:block!important}
 }
+
+
+/* Use the image-based hrt wordmark consistently across shared navigation. */
+.profile-brand-image{display:none!important}
+.wordmark-main .profile-brand-text,.wordmark-main .wordmark-heart{display:none!important}
+.wordmark-main .profile-brand-image{display:none!important;width:76px!important;height:auto!important;max-height:30px!important;object-fit:contain!important}
+html[data-theme="red"] .wordmark-main .profile-brand-image-light,html[data-theme="light"] .wordmark-main .profile-brand-image-light{display:block!important}
+html[data-theme="dark"] .wordmark-main .profile-brand-image-dark{display:block!important}
+.admin-brand{gap:12px!important}
+.admin-brand>img{display:block;width:76px;height:auto;max-height:30px;object-fit:contain}
+.admin-brand small{margin:0 0 0 2px!important}
+.maintenance-mark{display:flex;align-items:center;justify-content:center;margin-bottom:42px}
+.maintenance-mark img{display:block;width:96px;height:auto;max-height:34px;object-fit:contain}
