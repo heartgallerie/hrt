@@ -7034,3 +7034,26 @@ html[data-theme="dark"] body .site-header .wordmark-heart{
     box-shadow:none!important;
   }
 }
+
+
+/* Light theme correction: the visible outline belongs to the account row wrapper. */
+html[data-theme="light"] body .site-header .site-sidebar-account-row,
+body[data-theme="light"] .site-header .site-sidebar-account-row,
+[data-theme="light"] .site-header[data-theme="light"] .site-sidebar-account-row,
+html[data-theme="light"] .site-header .site-sidebar-account-row{
+  border:0!important;
+  outline:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+html[data-theme="light"] body .site-header .site-sidebar-account-row .site-sidebar-account,
+html[data-theme="light"] body .site-header .site-sidebar-account-row .site-sidebar-account-settings,
+body[data-theme="light"] .site-header .site-sidebar-account-row .site-sidebar-account,
+body[data-theme="light"] .site-header .site-sidebar-account-row .site-sidebar-account-settings,
+html[data-theme="light"] body .site-header .site-sidebar-account-row .site-sidebar-account:hover,
+html[data-theme="light"] body .site-header .site-sidebar-account-row .site-sidebar-account:focus,
+html[data-theme="light"] body .site-header .site-sidebar-account-row .site-sidebar-account:focus-visible{
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
