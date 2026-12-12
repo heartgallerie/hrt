@@ -6429,3 +6429,17 @@ html[data-theme="dark"] body .site-header .wordmark-heart{
 @media(max-width:560px){
   .birthday-cake{left:14px}
 }
+
+/* Light theme desktop sidebar wordmark needs dark lettering on the white panel. */
+@media(min-width:681px){
+  html[data-theme="red"] body .site-header .site-sidebar-top-brand,
+  html[data-theme="red"] body .site-header .site-sidebar-top-brand .wordmark-main,
+  html[data-theme="light"] body .site-header .site-sidebar-top-brand,
+  html[data-theme="light"] body .site-header .site-sidebar-top-brand .wordmark-main,
+  .site-header[data-theme="red"] .site-sidebar-top-brand,
+  .site-header[data-theme="red"] .site-sidebar-top-brand .wordmark-main,
+  .site-header[data-theme="light"] .site-sidebar-top-brand,
+  .site-header[data-theme="light"] .site-sidebar-top-brand .wordmark-main{
+    color:#171717!important;
+  }
+}
