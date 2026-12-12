@@ -7146,3 +7146,30 @@ body[data-theme="light"] .countdown-unit span,
 .countdown-home-icon svg{width:19px;height:19px}
 .countdown-home-icon:hover{transform:translateY(-2px);border-color:var(--red);color:var(--red)}
 @media(prefers-reduced-motion:reduce){.countdown-home-icon{transition:none}}
+
+
+/* Countdown: lift the heading and give the light (heart/red) theme its own surfaces. */
+.countdown-page{padding-top:14px!important}
+.countdown-cake{margin-bottom:12px!important}
+.countdown-inner h1{margin-top:0!important}
+.countdown-home-icon{background:var(--panel)!important;color:var(--text)!important;border-color:var(--line)!important}
+html[data-theme="red"] .countdown-unit,
+html[data-theme="red"] .countdown-home-icon{
+  background:#fff!important;
+  color:#21191b!important;
+  border-color:#eadfe2!important;
+  box-shadow:0 12px 34px rgba(55,20,28,.07)!important;
+}
+html[data-theme="red"] .countdown-unit strong{color:#21191b!important}
+html[data-theme="red"] .countdown-unit span{color:#796d71!important}
+html[data-theme="red"] .countdown-home-icon:hover{color:#dc2626!important;border-color:#dc2626!important}
+html[data-theme="dark"] .countdown-unit{
+  background:var(--panel)!important;
+  border-color:var(--line)!important;
+  box-shadow:0 12px 34px rgba(0,0,0,.16)!important;
+}
+html[data-theme="dark"] .countdown-unit strong,
+html[data-theme="dark"] .countdown-home-icon{color:var(--text)!important}
+html[data-theme="dark"] .countdown-unit span{color:var(--muted)!important}
+html[data-theme="dark"] .countdown-home-icon{background:var(--panel)!important;border-color:var(--line)!important}
+@media(max-width:600px){.countdown-page{padding-top:12px!important}}
