@@ -6825,3 +6825,46 @@ html[data-theme="dark"] body .site-header .wordmark-heart{
     fill:currentColor!important;
   }
 }
+
+
+/* Final fix: the visible hrt letters live inside .profile-brand-text. */
+@media(max-width:760px){
+  .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-brand-row .site-sidebar-top-brand .wordmark-main{
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    width:auto!important;
+    height:auto!important;
+    overflow:visible!important;
+    font-size:29px!important;
+    font-weight:750!important;
+    letter-spacing:-.09em!important;
+    line-height:1!important;
+    color:var(--text)!important;
+  }
+  .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-brand-row .site-sidebar-top-brand .profile-brand-text{
+    display:inline!important;
+    visibility:visible!important;
+    width:auto!important;
+    height:auto!important;
+    overflow:visible!important;
+    font-size:29px!important;
+    font-weight:750!important;
+    letter-spacing:-.09em!important;
+    line-height:1!important;
+    color:var(--text)!important;
+    opacity:1!important;
+  }
+  .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-brand-row .site-sidebar-top-brand .wordmark-heart{
+    display:inline-block!important;
+    flex:0 0 15px!important;
+    width:15px!important;
+    height:15px!important;
+    margin-left:5px!important;
+    color:var(--red)!important;
+    fill:currentColor!important;
+  }
+  .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-brand-row .site-sidebar-top-brand .profile-brand-image{
+    display:none!important;
+  }
+}
