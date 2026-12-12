@@ -7078,3 +7078,29 @@ html[data-theme="light"] body .site-header .site-sidebar-account-row .site-sideb
     background:transparent!important;
   }
 }
+
+
+/* Homepage creator credit emerges softly on initial page load. */
+.home-credit-card{
+  opacity:0;
+  filter:blur(12px);
+  transform:translate3d(0,12px,0) scale(.88);
+  transform-origin:center;
+  animation:home-credit-emerge 1.25s cubic-bezier(.2,.75,.25,1) .18s both;
+  will-change:opacity,filter,transform;
+}
+@keyframes home-credit-emerge{
+  0%{opacity:0;filter:blur(12px);transform:translate3d(0,12px,0) scale(.88)}
+  48%{opacity:.72;filter:blur(4px);transform:translate3d(0,-2px,0) scale(1.035)}
+  72%{opacity:.94;filter:blur(1px);transform:translate3d(0,0,0) scale(.99)}
+  100%{opacity:1;filter:blur(0);transform:translate3d(0,0,0) scale(1)}
+}
+@media(prefers-reduced-motion:reduce){
+  .home-credit-card{
+    animation:none;
+    opacity:1;
+    filter:none;
+    transform:none;
+    will-change:auto;
+  }
+}
