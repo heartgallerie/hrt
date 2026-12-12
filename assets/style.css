@@ -6491,9 +6491,9 @@ html[data-theme="dark"] body .site-header .wordmark-heart{
 
 
 /* Homepage creator credit: label above a compact profile row. */
-.home-foot{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:85px;color:#fff;font:10px var(--mono)}
-.home-credit-label{color:#fff;align-self:flex-start;margin-left:35px;text-align:center}
-.home-credit-row{display:inline-flex;align-items:center;gap:7px;min-height:30px}
+.home-foot{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:85px;color:#fff;font:10px var(--mono);text-align:center}
+.home-credit-label{color:#fff;text-align:center}
+.home-credit-row{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:30px}
 .home-credit-row>a{font-size:13px;font-weight:700;text-decoration-line:underline;text-decoration-style:dotted;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:currentColor;color:#fff}
 .home-credit-row>a:hover{text-decoration-style:solid}
 .home-creator-avatar{width:28px;height:28px;flex:0 0 28px;display:block;object-fit:cover;border-radius:50%;border:1px solid rgba(255,255,255,.22)}
