@@ -6503,3 +6503,34 @@ html[data-theme="dark"] body .site-header .wordmark-heart{
 .home-verified-badge{width:17px;height:17px;flex:0 0 17px;filter:drop-shadow(0 0 3px rgba(255,65,101,.62)) drop-shadow(0 0 7px rgba(239,51,79,.38))}
 .home-hellokitty-badge{width:18px;height:18px;flex:0 0 18px;object-fit:contain;filter:drop-shadow(0 0 3px rgba(255,145,195,.72)) drop-shadow(0 0 7px rgba(255,105,180,.48))}
 @media(max-width:760px){.home-foot{margin-top:65px}}
+
+
+/* Homepage creator credit sits in its own centered block, independent of the hero content. */
+.home-foot{
+  display:flex;
+  width:100%;
+  box-sizing:border-box;
+  justify-content:center;
+  align-items:center;
+  margin:85px auto 0;
+  padding:0 16px;
+}
+.home-credit-card{
+  display:flex;
+  width:max-content;
+  max-width:100%;
+  box-sizing:border-box;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  padding:13px 20px;
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:16px;
+  background:rgba(255,255,255,.075);
+  box-shadow:0 8px 26px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.07);
+  text-align:center;
+}
+.home-credit-label{display:block;width:100%;text-align:center}
+.home-credit-row{max-width:100%;flex-wrap:wrap}
+@media(max-width:760px){.home-foot{margin:65px auto 0}.home-credit-card{padding:12px 16px}}
