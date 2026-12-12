@@ -7057,3 +7057,24 @@ html[data-theme="light"] body .site-header .site-sidebar-account-row .site-sideb
   outline:0!important;
   box-shadow:none!important;
 }
+
+
+/* Override the mobile shared-sidebar card rule that explicitly re-adds the profile border. */
+@media(max-width:760px){
+  html[data-theme="red"] body .site-header.site-sidebar-shared .site-sidebar-account-row .site-sidebar-account,
+  html[data-theme="red"] body .site-header.site-sidebar-shared .site-sidebar-account-row .site-sidebar-account:hover,
+  html[data-theme="red"] body .site-header.site-sidebar-shared .site-sidebar-account-row .site-sidebar-account:active,
+  html[data-theme="red"] body .site-header.site-sidebar-shared .site-sidebar-account-row .site-sidebar-account:focus,
+  html[data-theme="red"] body .site-header.site-sidebar-shared .site-sidebar-account-row .site-sidebar-account:focus-visible,
+  html[data-theme="light"] body .site-header.site-sidebar-shared .site-sidebar-account-row .site-sidebar-account,
+  html[data-theme="light"] body .site-header.site-sidebar-shared .site-sidebar-account-row .site-sidebar-account:hover,
+  html[data-theme="light"] body .site-header.site-sidebar-shared .site-sidebar-account-row .site-sidebar-account:active,
+  html[data-theme="light"] body .site-header.site-sidebar-shared .site-sidebar-account-row .site-sidebar-account:focus,
+  html[data-theme="light"] body .site-header.site-sidebar-shared .site-sidebar-account-row .site-sidebar-account:focus-visible{
+    border:0!important;
+    border-color:transparent!important;
+    outline:0!important;
+    box-shadow:none!important;
+    background:transparent!important;
+  }
+}
