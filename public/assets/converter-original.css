@@ -2734,3 +2734,119 @@ html[data-theme="red"] body.converter-page .site-sidebar-top-brand .wordmark-mai
 /* The sidebar wordmark is black in the light theme; keep the heart red. */
 html[data-theme="red"] body.converter-page .site-sidebar .site-sidebar-top-brand,
 html[data-theme="red"] body.converter-page .site-sidebar .site-sidebar-top-brand .wordmark-main{color:#171114!important}
+
+
+/* Mobile converter drawer: mirror the shared hrt navigation panel. */
+@media(max-width:760px){
+  body.converter-page .site-header.site-sidebar-shared .site-sidebar{
+    inset:10px auto 10px 10px!important;
+    width:min(320px,calc(100vw - 20px))!important;
+    padding:22px 16px 16px!important;
+    gap:0!important;
+    overflow-x:hidden!important;
+    border:1px solid var(--line)!important;
+    border-radius:20px!important;
+    background:var(--panel)!important;
+    color:var(--text)!important;
+    box-shadow:0 22px 75px rgba(0,0,0,.3)!important;
+  }
+  body.converter-page .site-header.site-sidebar-shared .site-sidebar-brand-row{
+    display:flex!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    min-height:40px!important;
+    margin:0 0 22px!important;
+    padding:0 7px!important;
+    border:0!important;
+    background:transparent!important;
+  }
+  body.converter-page .site-header.site-sidebar-shared .site-sidebar-top-brand{
+    display:inline-flex!important;
+    align-items:center!important;
+    color:var(--text)!important;
+    font-size:29px!important;
+    font-weight:750!important;
+    letter-spacing:-.09em!important;
+    line-height:1!important;
+    text-decoration:none!important;
+  }
+  body.converter-page .site-header.site-sidebar-shared .site-sidebar-top-brand .wordmark-main{
+    color:inherit!important;
+  }
+  body.converter-page .site-header.site-sidebar-shared .site-sidebar-top-brand .wordmark-heart{
+    width:15px!important;
+    height:15px!important;
+    margin-left:5px!important;
+    color:var(--red)!important;
+    fill:currentColor!important;
+  }
+  body.converter-page .site-header.site-sidebar-shared .site-sidebar-close{
+    width:30px!important;
+    height:30px!important;
+    display:grid!important;
+    place-items:center!important;
+    padding:0!important;
+    border:1px solid var(--line)!important;
+    border-radius:50%!important;
+    background:var(--panel-2)!important;
+    color:var(--soft)!important;
+    font-size:20px!important;
+    line-height:1!important;
+  }
+  body.converter-page .site-header.site-sidebar-shared .site-sidebar-links{
+    flex:1 1 auto!important;
+    min-height:0!important;
+    gap:5px!important;
+    padding:0!important;
+  }
+  body.converter-page .site-header.site-sidebar-shared .site-sidebar-links>a{
+    display:flex!important;
+    align-items:center!important;
+    gap:12px!important;
+    min-height:45px!important;
+    padding:0 12px!important;
+    border:1px solid transparent!important;
+    border-radius:12px!important;
+    color:var(--soft)!important;
+    font-size:13px!important;
+    text-decoration:none!important;
+  }
+  body.converter-page .site-header.site-sidebar-shared .site-sidebar-links>a:hover{
+    border-color:var(--line)!important;
+    background:var(--panel-2)!important;
+    color:var(--text)!important;
+  }
+  body.converter-page .site-header.site-sidebar-shared .site-sidebar-links>a .site-sidebar-icon,
+  body.converter-page .site-header.site-sidebar-shared .site-sidebar-bottom .site-sidebar-icon{
+    display:block!important;
+    width:21px!important;
+    height:21px!important;
+    flex:0 0 21px!important;
+    fill:none!important;
+    stroke:var(--red-bright,var(--red))!important;
+    stroke-width:1.8!important;
+  }
+  body.converter-page .site-header.site-sidebar-shared .site-sidebar-bottom{
+    display:flex!important;
+    flex:0 0 auto!important;
+    flex-direction:column!important;
+    gap:6px!important;
+    margin-top:auto!important;
+    padding-top:13px!important;
+    border-top:1px solid var(--line)!important;
+  }
+  body.converter-page .site-header.site-sidebar-shared .site-sidebar-bottom-settings{
+    display:grid!important;
+    grid-template-columns:22px minmax(0,1fr)!important;
+    align-items:center!important;
+    column-gap:12px!important;
+    width:100%!important;
+    min-height:44px!important;
+    padding:0 12px!important;
+    border:1px solid transparent!important;
+    border-radius:12px!important;
+    color:var(--soft)!important;
+    font-size:13px!important;
+    font-weight:600!important;
+  }
+}
