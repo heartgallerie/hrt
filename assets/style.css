@@ -6457,3 +6457,18 @@ html[data-theme="dark"] body .site-header .wordmark-heart{
     justify-content:flex-end!important;
   }
 }
+
+
+/* Light theme mobile sidebar wordmark needs dark lettering on the white panel. */
+@media(max-width:680px){
+  html[data-theme="red"] body .site-header .site-sidebar-top-brand,
+  html[data-theme="red"] body .site-header .site-sidebar-top-brand .wordmark-main,
+  html[data-theme="light"] body .site-header .site-sidebar-top-brand,
+  html[data-theme="light"] body .site-header .site-sidebar-top-brand .wordmark-main,
+  .site-header[data-theme="red"] .site-sidebar-top-brand,
+  .site-header[data-theme="red"] .site-sidebar-top-brand .wordmark-main,
+  .site-header[data-theme="light"] .site-sidebar-top-brand,
+  .site-header[data-theme="light"] .site-sidebar-top-brand .wordmark-main{
+    color:#171717!important;
+  }
+}
