@@ -6488,10 +6488,18 @@ html[data-theme="dark"] body .site-header .wordmark-heart{
 .home-foot a:hover{text-decoration-style:solid}
 
 
-/* Profile badges beside the homepage creator credit. */
-.home-foot{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
-.home-foot>a{margin-left:2px}
-.home-creator-badges{display:inline-flex;align-items:center;gap:4px;margin-left:2px;vertical-align:middle}
-.home-owner-badge{width:16px;height:16px;filter:drop-shadow(0 0 2px rgba(255,190,55,.4))}
-.home-verified-badge{width:15px;height:15px;filter:drop-shadow(0 0 2px rgba(239,51,79,.45))}
-.home-hellokitty-badge{width:16px;height:16px;object-fit:contain;filter:drop-shadow(0 0 2px rgba(255,145,195,.45))}
+
+
+/* Homepage creator credit: label above a compact profile row. */
+.home-foot{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:85px;color:#fff;font:10px var(--mono)}
+.home-credit-label{color:#fff}
+.home-credit-row{display:inline-flex;align-items:center;gap:7px;min-height:30px}
+.home-credit-row>a{font-weight:700;text-decoration-line:underline;text-decoration-style:dotted;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:currentColor;color:#fff}
+.home-credit-row>a:hover{text-decoration-style:solid}
+.home-creator-avatar{width:28px;height:28px;flex:0 0 28px;display:block;object-fit:cover;border-radius:50%;border:1px solid rgba(255,255,255,.22)}
+.home-creator-avatar-fallback{display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.12);font:700 13px Inter,sans-serif}
+.home-creator-badges{display:inline-flex;align-items:center;gap:5px;margin-left:1px}
+.home-owner-badge{width:17px;height:17px;flex:0 0 17px;filter:drop-shadow(0 0 3px rgba(255,190,55,.55)) drop-shadow(0 0 6px rgba(255,174,35,.3))}
+.home-verified-badge{width:17px;height:17px;flex:0 0 17px;filter:drop-shadow(0 0 3px rgba(255,65,101,.62)) drop-shadow(0 0 7px rgba(239,51,79,.38))}
+.home-hellokitty-badge{width:18px;height:18px;flex:0 0 18px;object-fit:contain;filter:drop-shadow(0 0 3px rgba(255,145,195,.72)) drop-shadow(0 0 7px rgba(255,105,180,.48))}
+@media(max-width:760px){.home-foot{margin-top:65px}}
