@@ -2850,3 +2850,40 @@ html[data-theme="red"] body.converter-page .site-sidebar .site-sidebar-top-brand
     font-weight:600!important;
   }
 }
+
+
+/* Mobile converter header now uses the same compact page gutter and alignment as hrt. */
+@media(max-width:700px){
+  body.converter-page .site-header.converter-header{
+    width:calc(100% - 36px)!important;
+    max-width:1120px!important;
+    height:68px!important;
+    min-height:68px!important;
+    margin:0 auto!important;
+    padding:0!important;
+    border-bottom:1px solid rgba(255,255,255,.07)!important;
+    box-sizing:border-box!important;
+  }
+  body.converter-page .site-header.converter-header.profile-header>.converter-nav-left{
+    left:0!important;
+    right:auto!important;
+  }
+  body.converter-page .site-header.converter-header.profile-header>.profile-header-actions{
+    right:0!important;
+    left:auto!important;
+  }
+  body.converter-page .site-header.converter-header.profile-header>.wordmark{
+    font-size:25px!important;
+  }
+}
+@media(max-width:460px){
+  body.converter-page .site-header.converter-header.profile-header>.wordmark{
+    font-size:22px!important;
+  }
+}
+
+/* Heart theme on the converter uses a flat red page background, not a gradient. */
+[data-theme="red"] body.converter-page{
+  background:#dc2626!important;
+  background-image:none!important;
+}
