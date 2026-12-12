@@ -6497,3 +6497,8 @@ html[data-theme="dark"] .wordmark-main .profile-brand-image-dark{display:block!i
 .admin-brand small{margin:0 0 0 2px!important}
 .maintenance-mark{display:flex;align-items:center;justify-content:center;margin-bottom:42px}
 .maintenance-mark img{display:block;width:96px;height:auto;max-height:34px;object-fit:contain}
+
+
+/* Make the homepage creator credit read clearly as a link. */
+.home-foot a{font-weight:700;text-decoration-line:underline;text-decoration-style:dotted;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:currentColor}
+.home-foot a:hover{text-decoration-style:solid}
