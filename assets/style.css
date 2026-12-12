@@ -6443,3 +6443,17 @@ html[data-theme="dark"] body .site-header .wordmark-heart{
     color:#171717!important;
   }
 }
+
+/* Home header: keep the theme switch and account avatar at the far right.
+   Only change the wordmark colour in the light theme; typography stays shared. */
+@media(min-width:761px){
+  .site-header.home-header>.profile-header-actions{
+    position:absolute!important;
+    top:50%!important;
+    right:0!important;
+    left:auto!important;
+    margin:0!important;
+    transform:translateY(-50%)!important;
+    justify-content:flex-end!important;
+  }
+}
