@@ -6546,9 +6546,16 @@ html[data-theme="dark"] body .site-header .wordmark-heart{
     overflow-x:hidden!important;
     border:1px solid var(--line)!important;
     border-radius:19px!important;
-    background:var(--panel)!important;
+    background:rgba(25,20,21,.82)!important;
+    -webkit-backdrop-filter:blur(24px) saturate(160%)!important;
+    backdrop-filter:blur(24px) saturate(160%)!important;
     color:var(--text)!important;
     box-shadow:0 22px 75px rgba(0,0,0,.3)!important;
+  }
+  @supports (background:color-mix(in srgb,black,transparent)){
+    .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar{
+      background:color-mix(in srgb,var(--panel) 78%,transparent)!important;
+    }
   }
   .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-brand-row{
     display:flex!important;
@@ -6777,7 +6784,9 @@ html[data-theme="dark"] body .site-header .wordmark-heart{
 /* Match the shared drawer's soft pink heart-theme surface on profile pages. */
 @media(max-width:760px){
   [data-theme="red"] .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar{
-    background:#fff7f8!important;
+    background:rgba(255,247,248,.8)!important;
+    -webkit-backdrop-filter:blur(24px) saturate(150%)!important;
+    backdrop-filter:blur(24px) saturate(150%)!important;
     border-color:#f0dfe2!important;
     color:#38292e!important;
     box-shadow:0 18px 55px rgba(91,42,53,.13),0 2px 8px rgba(91,42,53,.05)!important;
