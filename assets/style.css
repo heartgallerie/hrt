@@ -6985,3 +6985,26 @@ html[data-theme="dark"] body .site-header .wordmark-heart{
     stroke:var(--red-bright,var(--red))!important;
   }
 }
+
+
+/* Light theme sidebar: remove the dark account outline and footer divider. */
+[data-theme="red"] .site-header .site-sidebar-account-row,
+.site-header[data-theme="red"] .site-sidebar-account-row{
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
+[data-theme="red"] .site-header .site-sidebar-account-row .site-sidebar-account,
+[data-theme="red"] .site-header .site-sidebar-account-row .site-sidebar-account-settings,
+.site-header[data-theme="red"] .site-sidebar-account-row .site-sidebar-account,
+.site-header[data-theme="red"] .site-sidebar-account-row .site-sidebar-account-settings{
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
+[data-theme="red"] .site-header .site-sidebar-bottom,
+[data-theme="red"] .site-header .site-sidebar-footer,
+.site-header[data-theme="red"] .site-sidebar-bottom,
+.site-header[data-theme="red"] .site-sidebar-footer{
+  border-top:0!important;
+}
