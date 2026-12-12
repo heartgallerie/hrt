@@ -7008,3 +7008,29 @@ html[data-theme="dark"] body .site-header .wordmark-heart{
 .site-header[data-theme="red"] .site-sidebar-footer{
   border-top:0!important;
 }
+
+
+/* Remove the remaining dark ring from the signed-in profile link in light themes. */
+@media(max-width:760px){
+  [data-theme="red"] .site-header .site-sidebar-account-row > .site-sidebar-account,
+  [data-theme="light"] .site-header .site-sidebar-account-row > .site-sidebar-account,
+  .site-header[data-theme="red"] .site-sidebar-account-row > .site-sidebar-account,
+  .site-header[data-theme="light"] .site-sidebar-account-row > .site-sidebar-account,
+  [data-theme="red"] .site-header .site-sidebar-account-row > .site-sidebar-account:focus,
+  [data-theme="red"] .site-header .site-sidebar-account-row > .site-sidebar-account:focus-visible,
+  [data-theme="light"] .site-header .site-sidebar-account-row > .site-sidebar-account:focus,
+  [data-theme="light"] .site-header .site-sidebar-account-row > .site-sidebar-account:focus-visible{
+    border:0!important;
+    outline:0!important;
+    box-shadow:none!important;
+    -webkit-tap-highlight-color:transparent!important;
+  }
+  [data-theme="red"] .site-header .site-sidebar-account-row > .site-sidebar-account::before,
+  [data-theme="red"] .site-header .site-sidebar-account-row > .site-sidebar-account::after,
+  [data-theme="light"] .site-header .site-sidebar-account-row > .site-sidebar-account::before,
+  [data-theme="light"] .site-header .site-sidebar-account-row > .site-sidebar-account::after{
+    border:0!important;
+    outline:0!important;
+    box-shadow:none!important;
+  }
+}
