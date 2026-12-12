@@ -954,3 +954,27 @@
     text-align:center!important;
   }
 }
+
+
+/* Light/heart theme colours for the public-profile loading skeleton. */
+[data-theme="red"] .profile-skeleton .skeleton-banner,
+[data-theme="light"] .profile-skeleton .skeleton-banner{background:#f5e8ea}
+[data-theme="red"] .profile-skeleton .skeleton-avatar,
+[data-theme="light"] .profile-skeleton .skeleton-avatar{background:#f0dadd}
+[data-theme="red"] .profile-skeleton .skeleton-edit,
+[data-theme="light"] .profile-skeleton .skeleton-edit{background:#f0e1e3}
+[data-theme="red"] .profile-skeleton .skeleton-line,
+[data-theme="red"] .profile-skeleton .skeleton-pills i,
+[data-theme="red"] .profile-skeleton .skeleton-tabs i,
+[data-theme="red"] .profile-skeleton .skeleton-socials i,
+[data-theme="light"] .profile-skeleton .skeleton-line,
+[data-theme="light"] .profile-skeleton .skeleton-pills i,
+[data-theme="light"] .profile-skeleton .skeleton-tabs i,
+[data-theme="light"] .profile-skeleton .skeleton-socials i{
+ background:linear-gradient(100deg,#f2e4e6 20%,#fff7f8 38%,#f2e4e6 56%);
+ background-size:220% 100%;
+}
+[data-theme="red"] .profile-skeleton .skeleton-tabs,
+[data-theme="light"] .profile-skeleton .skeleton-tabs{border-bottom-color:#ead5d9}
+[data-theme="red"] .profile-skeleton .skeleton-socials i,
+[data-theme="light"] .profile-skeleton .skeleton-socials i{border-color:#ead5d9}
