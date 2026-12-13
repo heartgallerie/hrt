@@ -8219,3 +8219,20 @@ html body .site-header.home-header .profile-menu-panel{
     }
   }
 }
+
+/* Homepage account dropdown: use the light-theme surface and contrast from the profile-page menu. */
+html[data-theme="red"] body .site-header.home-header .profile-menu-panel,
+body[data-theme="red"] .site-header.home-header .profile-menu-panel,
+html[data-theme="light"] body .site-header.home-header .profile-menu-panel,
+body[data-theme="light"] .site-header.home-header .profile-menu-panel{
+  background:color-mix(in srgb,var(--panel) 92%,transparent)!important;
+  border:1px solid var(--line)!important;
+  box-shadow:0 18px 48px rgba(73,31,40,.14),inset 0 1px 0 rgba(255,255,255,.72)!important;
+  color:var(--text)!important;
+}
+html[data-theme="red"] body .site-header.home-header .profile-menu-panel .profile-menu-head:hover,
+body[data-theme="red"] .site-header.home-header .profile-menu-panel .profile-menu-head:hover,
+html[data-theme="light"] body .site-header.home-header .profile-menu-panel .profile-menu-head:hover,
+body[data-theme="light"] .site-header.home-header .profile-menu-panel .profile-menu-head:hover{
+  background:rgba(80,35,45,.045)!important;
+}
