@@ -20,8 +20,17 @@ function parseLines(value){return String(value||"").split("\n").map(x=>x.trim())
 function safeUrl(value){try{const u=new URL(value);return ["http:","https:"].includes(u.protocol)?u.href:""}catch{return ""}}
 function ProfileBioMention({username,label}){
  const [preview,setPreview]=useState(null),[open,setOpen]=useState(false);
- const requestStarted=useRef(false),active=useRef(false),previewRef=useRef(null),touchRef=useRef(false);
+ const requestStarted=useRef(false),active=useRef(false),previewRef=useRef(null),touchRef=useRef(false),wrapRef=useRef(null);
  const avatar=useImage(preview?.avatar||"");
+ useEffect(()=>{
+  if(!open||typeof window==="undefined"||!window.matchMedia("(hover: none), (pointer: coarse)").matches)return;
+  function closeOnOutsideTap(event){
+   if(event.target instanceof Element&&event.target.closest(".profile-mention-preview"))return;
+   active.current=false;touchRef.current=false;setOpen(false);
+  }
+  document.addEventListener("pointerdown",closeOnOutsideTap);
+  return ()=>document.removeEventListener("pointerdown",closeOnOutsideTap);
+ },[open]);
  useEffect(()=>{
   let cancelled=false;
   (async()=>{
@@ -58,7 +67,7 @@ function ProfileBioMention({username,label}){
  }
  function hidePreview(){if(touchRef.current)return;active.current=false;setOpen(false)}
  const mention=preview?<Link className="profile-bio-mention" to={"/@"+username} onClick={handleMentionClick}>@{label}</Link>:<span className="profile-bio-mention-pending">@{label}</span>;
- return <span className="profile-mention-wrap" onPointerEnter={event=>{if(event.pointerType!=="touch")showPreview()}} onPointerLeave={hidePreview} onFocus={showPreview} onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget))hidePreview()}}>
+ return <span ref={wrapRef} className="profile-mention-wrap" onPointerEnter={event=>{if(event.pointerType!=="touch")showPreview()}} onPointerLeave={hidePreview} onFocus={showPreview} onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget))hidePreview()}}>
   {mention}
   {open&&preview&&<Link className="profile-mention-preview" to={"/@"+username} aria-label={"View @"+username+" profile"}>
    <span className="profile-mention-preview-identity">
