@@ -8526,3 +8526,19 @@ body[data-theme="dark"] .profile-mention-preview:after{
   }
 }
 
+/* Keep the mention preview glass tinted by the active theme. */
+.profile-mention-preview:before{
+  background:color-mix(in srgb,var(--panel,#191516) 48%,transparent)!important;
+}
+.profile-mention-preview:after{
+  background:color-mix(in srgb,var(--panel,#191516) 48%,transparent)!important;
+}
+html[data-theme="dark"] .profile-mention-preview:before,
+body[data-theme="dark"] .profile-mention-preview:before{
+  background:rgba(25,20,21,.3)!important;
+}
+html[data-theme="dark"] .profile-mention-preview:after,
+body[data-theme="dark"] .profile-mention-preview:after{
+  background:rgba(25,20,21,.3)!important;
+}
+
