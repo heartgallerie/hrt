@@ -43,7 +43,6 @@ function ProfileBioMention({username,label}){
     <span className="profile-mention-preview-avatar">{avatar?<img src={avatar} alt=""/>:<span>{(preview.display_name||username).slice(0,1).toUpperCase()}</span>}</span>
     <span className="profile-mention-preview-copy"><strong>{preview.display_name||username}</strong><small>@{username}</small></span>
    </span>
-   <span className="profile-mention-preview-mention">@{label}</span>
   </span>}
  </span>;
 }
