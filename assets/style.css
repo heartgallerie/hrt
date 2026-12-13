@@ -7470,3 +7470,40 @@ body[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-tools-su
     transition:width .36s ease,max-width .36s ease,opacity .26s ease,transform .36s ease!important;
   }
 }
+
+/* Make only the Tools toggle use the exact spacing and alignment of the sidebar links. */
+.site-header.site-sidebar-shared .site-sidebar-links>.site-sidebar-tools-toggle{
+  box-sizing:border-box!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  width:100%!important;
+  min-height:41px!important;
+  height:41px!important;
+  gap:11px!important;
+  margin:0!important;
+  padding:0 11px!important;
+  border:1px solid transparent!important;
+  border-radius:11px!important;
+  font-family:inherit!important;
+  font-size:12px!important;
+  font-weight:600!important;
+  line-height:normal!important;
+  text-align:left!important;
+}
+.site-header.site-sidebar-shared .site-sidebar-links>.site-sidebar-tools-toggle>.site-sidebar-icon{
+  display:block!important;
+  width:19px!important;
+  height:19px!important;
+  min-width:19px!important;
+  flex:0 0 19px!important;
+  margin:0!important;
+}
+.site-header.site-sidebar-shared .site-sidebar-links>.site-sidebar-tools-toggle>span{
+  display:block!important;
+  flex:0 1 auto!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  line-height:inherit!important;
+}
