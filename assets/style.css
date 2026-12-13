@@ -5240,10 +5240,25 @@ html, body, body *, body *::before, body *::after {
   box-shadow:none!important;
 }
 
-/* The profile-heading copy action is intentionally desktop-only. */
+/* Keep the profile link-copy action available on mobile as well. */
 @media(max-width:760px){
   .memento-profile-page .profile-heading-actions .profile-copy-link-button{
-    display:none!important;
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:42px!important;
+    min-width:42px!important;
+    height:42px!important;
+    min-height:42px!important;
+    padding:0!important;
+    opacity:1!important;
+    visibility:visible!important;
+  }
+  .memento-profile-page .profile-heading-actions .profile-copy-link-button>svg{
+    width:17px!important;
+    height:17px!important;
+    min-width:17px!important;
+    flex:0 0 17px!important;
   }
 }
 
