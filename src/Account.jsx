@@ -18,19 +18,46 @@ async function imageRequest(mode,key,value){const db=await openImageDb();return 
 function useImage(key){const [url,setUrl]=useState("");useEffect(()=>{let active=true,created="";if(typeof key==="string"&&/^https?:\/\//i.test(key)){setUrl(key);return()=>{active=false;setUrl("")}}if(key)imageRequest("readonly",key).then(blob=>{if(blob){created=URL.createObjectURL(blob);if(active)setUrl(created)}}).catch(()=>{});return()=>{active=false;if(created)URL.revokeObjectURL(created);setUrl("")}},[key]);return url}
 function parseLines(value){return String(value||"").split("\n").map(x=>x.trim()).filter(Boolean).map(line=>{const i=line.indexOf("|");return i<0?null:[line.slice(0,i).trim(),line.slice(i+1).trim()]}).filter(x=>x&&x[0]&&x[1])}
 function safeUrl(value){try{const u=new URL(value);return ["http:","https:"].includes(u.protocol)?u.href:""}catch{return ""}}
+function ProfileBioMention({username,label}){
+ const [preview,setPreview]=useState(null),[open,setOpen]=useState(false);
+ const requestStarted=useRef(false),active=useRef(false);
+ const avatar=useImage(preview?.avatar||"");
+ async function showPreview(){
+  active.current=true;
+  if(preview){setOpen(true);return}
+  if(requestStarted.current)return;
+  requestStarted.current=true;
+  try{
+   const response=await fetch(API_BASE+"/api/profile?username="+encodeURIComponent(username),{credentials:"include"});
+   if(!response.ok)throw new Error("Profile not found");
+   const data=await response.json(),account=data?.profile?.profile;
+   if(!account)throw new Error("Profile not found");
+   if(active.current){setPreview(account);setOpen(true)}
+  }catch{if(active.current)setOpen(false)}
+ }
+ function hidePreview(){active.current=false;setOpen(false)}
+ return <span className="profile-mention-wrap" onPointerEnter={showPreview} onPointerLeave={hidePreview} onFocus={showPreview} onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget))hidePreview()}}>
+  <Link className="profile-bio-mention" to={"/@"+username}>@{label}</Link>
+  {open&&preview&&<span className="profile-mention-preview" role="tooltip">
+   <span className="profile-mention-preview-identity">
+    <span className="profile-mention-preview-avatar">{avatar?<img src={avatar} alt=""/>:<span>{(preview.display_name||username).slice(0,1).toUpperCase()}</span>}</span>
+    <span className="profile-mention-preview-copy"><strong>{preview.display_name||username}</strong><small>@{username}</small></span>
+   </span>
+   <span className="profile-mention-preview-mention">@{label}</span>
+  </span>}
+ </span>;
+}
 function renderBioMentions(value){
  const text=String(value||"");
- const pattern=/(^|[\s([{])@([a-z0-9_]{1,24})(?![a-z0-9_])/gi;
+ const pattern=/(^|[\\s([{])@([a-z0-9_]{1,24})(?![a-z0-9_])/gi;
  const parts=[];
  let last=0,match;
  while((match=pattern.exec(text))){
-  const start=match.index;
-  const prefix=match[1]||"";
-  const mentionStart=start+prefix.length;
+  const start=match.index,prefix=match[1]||"",mentionStart=start+prefix.length;
   if(start>last)parts.push(text.slice(last,start));
   if(prefix)parts.push(prefix);
   const mentioned=match[2].toLowerCase();
-  parts.push(<Link className="profile-bio-mention" to={"/@"+mentioned} key={mentionStart}>@{match[2]}</Link>);
+  parts.push(<ProfileBioMention username={mentioned} label={match[2]} key={mentionStart}/>);
   last=pattern.lastIndex;
  }
  if(!parts.length)return text;
