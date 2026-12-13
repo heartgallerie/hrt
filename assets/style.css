@@ -7850,3 +7850,72 @@ body[data-theme="light"] .memento-profile-page .site-header.profile-sidebar-uniq
     justify-content:flex-end!important;
   }
 }
+
+/* Normal shared sidebar: use the light palette for every hover/focus state in light and heart themes. */
+html[data-theme="red"] .site-header.site-sidebar-shared .site-sidebar-links>a:not(.site-sidebar-tools-submenu>a):hover,
+html[data-theme="red"] .site-header.site-sidebar-shared .site-sidebar-links>a:not(.site-sidebar-tools-submenu>a):focus-visible,
+body[data-theme="red"] .site-header.site-sidebar-shared .site-sidebar-links>a:not(.site-sidebar-tools-submenu>a):hover,
+body[data-theme="red"] .site-header.site-sidebar-shared .site-sidebar-links>a:not(.site-sidebar-tools-submenu>a):focus-visible,
+html[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-links>a:not(.site-sidebar-tools-submenu>a):hover,
+html[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-links>a:not(.site-sidebar-tools-submenu>a):focus-visible,
+body[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-links>a:not(.site-sidebar-tools-submenu>a):hover,
+body[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-links>a:not(.site-sidebar-tools-submenu>a):focus-visible,
+html[data-theme="red"] .site-header.site-sidebar-shared .site-sidebar-admin-link:hover,
+html[data-theme="red"] .site-header.site-sidebar-shared .site-sidebar-admin-link:focus-visible,
+html[data-theme="red"] .site-header.site-sidebar-shared .site-sidebar-bottom-settings:hover,
+html[data-theme="red"] .site-header.site-sidebar-shared .site-sidebar-bottom-settings:focus-visible,
+body[data-theme="red"] .site-header.site-sidebar-shared .site-sidebar-admin-link:hover,
+body[data-theme="red"] .site-header.site-sidebar-shared .site-sidebar-admin-link:focus-visible,
+body[data-theme="red"] .site-header.site-sidebar-shared .site-sidebar-bottom-settings:hover,
+body[data-theme="red"] .site-header.site-sidebar-shared .site-sidebar-bottom-settings:focus-visible,
+html[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-admin-link:hover,
+html[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-admin-link:focus-visible,
+html[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-bottom-settings:hover,
+html[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-bottom-settings:focus-visible,
+body[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-admin-link:hover,
+body[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-admin-link:focus-visible,
+body[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-bottom-settings:hover,
+body[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-bottom-settings:focus-visible,
+html[data-theme="red"] .site-header.site-sidebar-shared .site-sidebar-links .site-sidebar-tools-toggle:hover,
+html[data-theme="red"] .site-header.site-sidebar-shared .site-sidebar-links .site-sidebar-tools-toggle:focus-visible,
+html[data-theme="red"] .site-header.site-sidebar-shared .site-sidebar-links .site-sidebar-tools-toggle.is-expanded,
+html[data-theme="red"] .site-header.site-sidebar-shared .site-sidebar-tools-submenu>a:hover,
+html[data-theme="red"] .site-header.site-sidebar-shared .site-sidebar-tools-submenu>a:focus-visible,
+body[data-theme="red"] .site-header.site-sidebar-shared .site-sidebar-links .site-sidebar-tools-toggle:hover,
+body[data-theme="red"] .site-header.site-sidebar-shared .site-sidebar-links .site-sidebar-tools-toggle:focus-visible,
+body[data-theme="red"] .site-header.site-sidebar-shared .site-sidebar-links .site-sidebar-tools-toggle.is-expanded,
+body[data-theme="red"] .site-header.site-sidebar-shared .site-sidebar-tools-submenu>a:hover,
+body[data-theme="red"] .site-header.site-sidebar-shared .site-sidebar-tools-submenu>a:focus-visible,
+html[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-links .site-sidebar-tools-toggle:hover,
+html[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-links .site-sidebar-tools-toggle:focus-visible,
+html[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-links .site-sidebar-tools-toggle.is-expanded,
+html[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-tools-submenu>a:hover,
+html[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-tools-submenu>a:focus-visible,
+body[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-links .site-sidebar-tools-toggle:hover,
+body[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-links .site-sidebar-tools-toggle:focus-visible,
+body[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-links .site-sidebar-tools-toggle.is-expanded,
+body[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-tools-submenu>a:hover,
+body[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-tools-submenu>a:focus-visible{
+  color:#3b2930!important;
+  background:#fff1f3!important;
+  border-color:#eee3e6!important;
+}
+html[data-theme="red"] .site-header.site-sidebar-shared .site-sidebar-links>a:hover .site-sidebar-icon,
+html[data-theme="red"] .site-header.site-sidebar-shared .site-sidebar-links>a:focus-visible .site-sidebar-icon,
+html[data-theme="red"] .site-header.site-sidebar-shared .site-sidebar-admin-link:hover .site-sidebar-icon,
+html[data-theme="red"] .site-header.site-sidebar-shared .site-sidebar-bottom-settings:hover .site-sidebar-icon,
+html[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-links>a:hover .site-sidebar-icon,
+html[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-links>a:focus-visible .site-sidebar-icon,
+html[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-admin-link:hover .site-sidebar-icon,
+html[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-bottom-settings:hover .site-sidebar-icon,
+body[data-theme="red"] .site-header.site-sidebar-shared .site-sidebar-links>a:hover .site-sidebar-icon,
+body[data-theme="red"] .site-header.site-sidebar-shared .site-sidebar-links>a:focus-visible .site-sidebar-icon,
+body[data-theme="red"] .site-header.site-sidebar-shared .site-sidebar-admin-link:hover .site-sidebar-icon,
+body[data-theme="red"] .site-header.site-sidebar-shared .site-sidebar-bottom-settings:hover .site-sidebar-icon,
+body[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-links>a:hover .site-sidebar-icon,
+body[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-links>a:focus-visible .site-sidebar-icon,
+body[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-admin-link:hover .site-sidebar-icon,
+body[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-bottom-settings:hover .site-sidebar-icon{
+  color:#a51f37!important;
+  stroke:#a51f37!important;
+}
