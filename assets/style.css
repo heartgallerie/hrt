@@ -8236,3 +8236,24 @@ html[data-theme="light"] body .site-header.home-header .profile-menu-panel .prof
 body[data-theme="light"] .site-header.home-header .profile-menu-panel .profile-menu-head:hover{
   background:rgba(80,35,45,.045)!important;
 }
+
+/* Force the homepage dropdown's light-theme glass blur; later theme rules may otherwise flatten it. */
+html[data-theme="red"] body .site-header.home-header .profile-menu-panel,
+body[data-theme="red"] .site-header.home-header .profile-menu-panel,
+html[data-theme="light"] body .site-header.home-header .profile-menu-panel,
+body[data-theme="light"] .site-header.home-header .profile-menu-panel{
+  -webkit-backdrop-filter:blur(24px) saturate(160%)!important;
+  backdrop-filter:blur(24px) saturate(160%)!important;
+  background:color-mix(in srgb,var(--panel) 76%,transparent)!important;
+  isolation:isolate!important;
+}
+@media(max-width:600px){
+  html[data-theme="red"] body .site-header.home-header .profile-menu-panel,
+  body[data-theme="red"] .site-header.home-header .profile-menu-panel,
+  html[data-theme="light"] body .site-header.home-header .profile-menu-panel,
+  body[data-theme="light"] .site-header.home-header .profile-menu-panel{
+    -webkit-backdrop-filter:blur(26px) saturate(165%)!important;
+    backdrop-filter:blur(26px) saturate(165%)!important;
+    background:color-mix(in srgb,var(--panel) 72%,transparent)!important;
+  }
+}
