@@ -8562,3 +8562,62 @@ body[data-theme="dark"] .profile-mention-preview:after{
     display:none!important;
   }
 }
+
+
+/* Final Shop header layout: keep brand + section + cart on the left; account controls on the right. */
+html body .site-header.shop-header{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+}
+html body .site-header.shop-header>.wordmark{
+  position:relative!important;
+  inset:auto!important;
+  left:auto!important;
+  right:auto!important;
+  top:auto!important;
+  bottom:auto!important;
+  transform:none!important;
+  flex:0 0 auto!important;
+  margin:0 0 0 12px!important;
+  order:2!important;
+}
+html body .site-header.shop-header>.converter-nav-left{
+  position:relative!important;
+  flex:0 0 auto!important;
+  order:1!important;
+}
+html body .site-header.shop-header>.shop-header-section-label{
+  position:relative!important;
+  flex:0 0 auto!important;
+  order:3!important;
+  margin-left:12px!important;
+}
+html body .site-header.shop-header>.shop-header-cart{
+  position:relative!important;
+  flex:0 0 auto!important;
+  order:4!important;
+  margin-left:12px!important;
+}
+html body .site-header.shop-header>.profile-header-actions{
+  position:absolute!important;
+  top:50%!important;
+  right:28px!important;
+  left:auto!important;
+  bottom:auto!important;
+  transform:translateY(-50%)!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  width:auto!important;
+  margin:0!important;
+  order:5!important;
+}
+html body .site-header.shop-header>.profile-header-actions>.profile-menu{display:flex!important;order:1!important}
+html body .site-header.shop-header>.profile-header-actions>.theme-toggle{order:2!important}
+@media(max-width:760px){
+  html body .site-header.shop-header>.wordmark{margin-left:9px!important}
+  html body .site-header.shop-header>.shop-header-section-label{margin-left:8px!important}
+  html body .site-header.shop-header>.shop-header-cart{margin-left:8px!important}
+  html body .site-header.shop-header>.profile-header-actions{right:18px!important}
+}
