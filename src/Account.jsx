@@ -139,7 +139,7 @@ function ShopCartButton(){
  useEffect(()=>{if(!open)return;function close(e){if(e.key==="Escape")setOpen(false)}window.addEventListener("keydown",close);return()=>window.removeEventListener("keydown",close)},[open]);
  return <div className="shop-header-cart">
   <button type="button" className="shop-header-cart-trigger" aria-label="Shopping cart" aria-expanded={open} onClick={()=>setOpen(value=>!value)}>
-   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>
+   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 3.5h2l2.2 12a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.5L21 8H5.2"/><circle cx="9.5" cy="20" r="1.25"/><circle cx="18" cy="20" r="1.25"/></svg>
   </button>
   {open&&<><button type="button" className="shop-header-cart-backdrop" aria-label="Close shopping cart" onClick={()=>setOpen(false)}/><section className="shop-header-cart-panel" aria-label="Shopping cart">
    <div className="shop-header-cart-heading"><strong>your cart</strong><button type="button" aria-label="Close shopping cart" onClick={()=>setOpen(false)}>×</button></div>
