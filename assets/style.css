@@ -7507,3 +7507,46 @@ body[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-tools-su
   padding:0!important;
   line-height:inherit!important;
 }
+
+/* Use the Tools button as the shared baseline for every primary sidebar navigation item. */
+.site-header.site-sidebar-shared .site-sidebar-links>a:not(.site-sidebar-tools-submenu>a){
+  box-sizing:border-box!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  width:100%!important;
+  min-height:41px!important;
+  height:41px!important;
+  gap:11px!important;
+  margin:0!important;
+  padding:0 11px!important;
+  border:1px solid transparent!important;
+  border-radius:11px!important;
+  font-family:var(--sans)!important;
+  font-size:12px!important;
+  font-weight:600!important;
+  line-height:normal!important;
+  text-align:left!important;
+  color:var(--soft)!important;
+  transition:background .18s ease,border-color .18s ease,color .18s ease!important;
+}
+.site-header.site-sidebar-shared .site-sidebar-links>a:not(.site-sidebar-tools-submenu>a)>.site-sidebar-icon{
+  display:block!important;
+  width:19px!important;
+  height:19px!important;
+  min-width:19px!important;
+  flex:0 0 19px!important;
+  margin:0!important;
+  color:var(--red-bright,var(--red))!important;
+}
+.site-header.site-sidebar-shared .site-sidebar-links>a:not(.site-sidebar-tools-submenu>a):hover,
+.site-header.site-sidebar-shared .site-sidebar-links>a:not(.site-sidebar-tools-submenu>a):focus-visible{
+  border-color:var(--line)!important;
+  background:var(--panel-2)!important;
+  color:var(--text)!important;
+  outline:none!important;
+}
+.site-header.site-sidebar-shared .site-sidebar-links>a:not(.site-sidebar-tools-submenu>a):hover>.site-sidebar-icon,
+.site-header.site-sidebar-shared .site-sidebar-links>a:not(.site-sidebar-tools-submenu>a):focus-visible>.site-sidebar-icon{
+  color:var(--text)!important;
+}
