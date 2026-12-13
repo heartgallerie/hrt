@@ -125,6 +125,8 @@ function SidebarIcon({name}) {
   link:<><path d="M10 13a5 5 0 0 0 7.1 0l3-3A5 5 0 0 0 13 2.9l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3A5 5 0 0 0 11 21.1l1.7-1.7"/></>,
   files:<><path d="M14 2H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8m-8 4h8"/></>,
   folder:<><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></>,
+  shop:<><path d="M4 8h16l-1.2 12H5.2L4 8Z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></>,
+  events:<><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h3m-3 3h6"/></>,
   settings:<><path d="M19.14 12.94c.04-.3.06-.61.06-.94s-.02-.64-.07-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.61-.22l-2.39.96a7.2 7.2 0 0 0-1.63-.95l-.36-2.54A.5.5 0 0 0 13.87 2h-3.74a.5.5 0 0 0-.5.42L9.27 4.96a7.2 7.2 0 0 0-1.63.95l-2.39-.96a.5.5 0 0 0-.61.22L2.72 8.49a.5.5 0 0 0 .12.64l2.03 1.58a7.7 7.7 0 0 0 0 1.88l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32a.5.5 0 0 0 .61.22l2.39-.96c.5.4 1.05.72 1.63.95l.36 2.54a.5.5 0 0 0 .5.42h3.74a.5.5 0 0 0 .5-.42l.36-2.54c.58-.23 1.13-.55 1.63-.95l2.39.96a.5.5 0 0 0 .61-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58Z"/><circle cx="12" cy="12" r="3.2"/></>,
   login:<><path d="M10 17l5-5-5-5m5 5H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></>,
   logout:<><path d="M10 17l5-5-5-5m5 5H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></>,
@@ -170,6 +172,8 @@ export function UnifiedHeader({label,crumbs=[],home=false,note,children,headerUs
    </div>
    <Link to="/music/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="music"/><span>Music</span></Link>
    <Link to="/socials/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="socials"/><span>Socials</span></Link>
+   <Link to="/shop/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="shop"/><span>Shop</span></Link>
+   <Link to="/events/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="events"/><span>Events</span></Link>
    {isLoggedIn()&&<Link to="/@heartgallerie/stash/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="folder"/><span>stash</span></Link>}
   </nav>
   <div className="site-sidebar-bottom">
