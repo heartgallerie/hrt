@@ -8448,3 +8448,9 @@ html body .site-header.profile-sidebar-unique .converter-nav-left .site-sidebar-
     flex:0 0 17px!important;
   }
 }
+
+
+/* Bio mentions resolve as soon as the profile loads; keep badges beside the display name. */
+.profile-mention-preview-name{display:flex;align-items:center;gap:5px;min-width:0;max-width:100%}
+.profile-mention-preview-name>strong{min-width:0}
+.profile-mention-preview-name .profile-mention-preview-badges{display:inline-flex;align-items:center;gap:4px;margin:0;flex:0 0 auto}
