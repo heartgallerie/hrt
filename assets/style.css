@@ -8113,3 +8113,18 @@ body[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-bottom-s
   .shop-header>.wordmark{margin-left:9px!important}
   .shop-header-section-label{margin-left:8px;font-size:10px}
 }
+
+
+/* Refine the Shop topbar spacing and keep its menu trigger completely unboxed. */
+.shop-header-section-label{margin-left:4px!important}
+@media(max-width:760px){.shop-header-section-label{margin-left:3px!important}}
+.shop-header .site-sidebar-trigger,
+.shop-header .site-sidebar-trigger:hover,
+.shop-header .site-sidebar-trigger:focus-visible,
+.shop-header .site-sidebar-trigger:active{
+  border:0!important;
+  outline-offset:2px;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.shop-header .site-sidebar-trigger:hover{color:var(--red-bright)!important}
