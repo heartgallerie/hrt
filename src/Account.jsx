@@ -22,6 +22,19 @@ function ProfileBioMention({username,label}){
  const [preview,setPreview]=useState(null),[open,setOpen]=useState(false);
  const requestStarted=useRef(false),active=useRef(false),previewRef=useRef(null),touchRef=useRef(false);
  const avatar=useImage(preview?.avatar||"");
+ useEffect(()=>{
+  let cancelled=false;
+  (async()=>{
+   try{
+    const response=await fetch(API_BASE+"/api/profile?username="+encodeURIComponent(username),{credentials:"include"});
+    if(!response.ok)throw new Error("Profile not found");
+    const data=await response.json(),account=data?.profile?.profile;
+    if(!account)throw new Error("Profile not found");
+    if(!cancelled){previewRef.current=account;setPreview(account)}
+   }catch{if(!cancelled)previewRef.current=false}
+  })();
+  return ()=>{cancelled=true};
+ },[username]);
  async function showPreview(){
   active.current=true;
   if(previewRef.current){setOpen(true);return}
@@ -45,12 +58,12 @@ function ProfileBioMention({username,label}){
   {open&&preview&&<Link className="profile-mention-preview" to={"/@"+username} aria-label={"View @"+username+" profile"}>
    <span className="profile-mention-preview-identity">
     <span className="profile-mention-preview-avatar">{avatar?<img src={avatar} alt=""/>:<span>{(preview.display_name||username).slice(0,1).toUpperCase()}</span>}</span>
-    <span className="profile-mention-preview-copy"><strong>{preview.display_name||username}</strong><small>@{username}</small></span>
+    <span className="profile-mention-preview-copy"><span className="profile-mention-preview-name"><strong>{preview.display_name||username}</strong>
     <span className="profile-mention-preview-badges" aria-label="Profile badges">
      {preview.show_owner_badge!==false&&<span className="profile-mention-preview-badge profile-mention-owner" title="Owner"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 7.4 11l4.6-7 4.6 7L21 7.5l-2 11H5l-2-11Z" fill="#f6bd3c" stroke="#ffd978" strokeWidth="1.1" strokeLinejoin="round"/><path d="M5.2 21h13.6" stroke="#e7a52c" strokeWidth="1.8" strokeLinecap="round"/><circle cx="3" cy="7" r="1.7" fill="#ffe7a0"/><circle cx="12" cy="4" r="1.7" fill="#ffe7a0"/><circle cx="21" cy="7" r="1.7" fill="#ffe7a0"/></svg></span>}
      {preview.show_verified_badge!==false&&<span className="profile-mention-preview-badge profile-mention-verified" title="Verified profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8.5-5.2-8.5-11.3A4.7 4.7 0 0 1 12 6.8a4.7 4.7 0 0 1 8.5 2.9C20.5 15.8 12 21 12 21Z" fill="#ef334f"/><path d="m8.4 12.2 2.2 2.2 5-5" fill="none" stroke="#fff" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"/></svg></span>}
      {preview.show_hellokitty_badge!==false&&<img className="profile-mention-preview-badge profile-mention-hellokitty" src="https://raw.githubusercontent.com/heartgallerie/memento/web-prototype/custom-emojis/hello-kitty-fbnujaer33.png" alt="Hello Kitty" title="Hello Kitty"/>}
-    </span>
+    </span></span><small>@{username}</small></span>
    </span>
   </Link>}
  </span>;
