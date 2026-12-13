@@ -8381,3 +8381,15 @@ html body .site-header.profile-sidebar-unique .converter-nav-left .site-sidebar-
   transform:translate(-50%,-5px) rotate(45deg);
   box-shadow:2px 2px 0 0 color-mix(in srgb,var(--line,rgba(255,255,255,.13)) 70%,transparent);
 }
+
+
+/* Mention badges sit inline beside the display name in the preview. */
+.profile-mention-preview-identity{gap:9px}
+.profile-mention-preview-badges{display:inline-flex;align-items:center;gap:4px;min-height:18px;margin:0 0 0 1px;flex:0 0 auto}
+.profile-mention-preview-badge{width:15px;height:15px;flex:0 0 15px}
+.profile-mention-preview{color:var(--text,#f5eeee);text-decoration:none!important;cursor:pointer;pointer-events:auto}
+.profile-mention-preview:hover{color:var(--text,#f5eeee);text-decoration:none!important}
+.profile-bio-mention-pending{color:inherit!important;font:inherit!important;text-decoration:none!important;background:none!important;-webkit-text-fill-color:currentColor!important;animation:none!important}
+@media(hover:none),(pointer:coarse){
+  .profile-mention-preview{pointer-events:auto;touch-action:manipulation}
+}
