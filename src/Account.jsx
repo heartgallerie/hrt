@@ -141,6 +141,7 @@ export function UnifiedHeader({label,crumbs=[],home=false,note,children,headerUs
  const [sidebarDisplayName,setSidebarDisplayName]=useState("");
  const [sidebarAccountUsername,setSidebarAccountUsername]=useState("");
  const [sidebarIsAdmin,setSidebarIsAdmin]=useState(false);
+ const [toolsExpanded,setToolsExpanded]=useState(()=>["/convert/","/go/","/file/"].some(path=>window.location.pathname.startsWith(path)));
  const sidebarAvatar=useImage(sidebarAvatarKey);
  useEffect(()=>{let active=true;if(!isLoggedIn()){setSidebarIsAdmin(false);setSidebarAccountUsername("");setSidebarAvatarKey("");setSidebarDisplayName("");return()=>{active=false}}setSidebarAvatarKey("");setSidebarDisplayName("");fetch(API_BASE+"/api/auth/me",{credentials:"include",cache:"no-store"}).then(r=>r.ok?r.json():null).then(async data=>{if(!active)return;const account=data?.account;const accountUsername=account?.username||"";setSidebarIsAdmin(account?.role==="owner");setSidebarAccountUsername(accountUsername);if(accountUsername){const response=await fetch(API_BASE+"/api/profile?username="+encodeURIComponent(accountUsername),{credentials:"include",cache:"no-store"});const profileData=response.ok?await response.json():null;if(active){const profile=profileData?.profile?.profile||{};setSidebarAvatarKey(profile.avatar||"");setSidebarDisplayName(profile.display_name||accountUsername)}}else{setSidebarAvatarKey("");setSidebarDisplayName("")}}).catch(()=>{if(active){setSidebarIsAdmin(false);setSidebarAccountUsername("");setSidebarAvatarKey("");setSidebarDisplayName("")}});return()=>{active=false}},[headerUsername]);
  useEffect(()=>{
@@ -161,12 +162,14 @@ export function UnifiedHeader({label,crumbs=[],home=false,note,children,headerUs
   <nav className="site-sidebar-links">
    <Link to="/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="home"/><span>Home</span></Link>
    <Link to="/explore/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="explore"/><span>Explore</span></Link>
-   <Link to="/tools/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="tools"/><span>Tools</span></Link>
+   <button type="button" className={`site-sidebar-tools-toggle ${toolsExpanded?"is-expanded":""}`} aria-expanded={toolsExpanded} onClick={()=>setToolsExpanded(value=>!value)}><SidebarIcon name="tools"/><span>Tools</span><svg className="site-sidebar-tools-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>
+   <div className={`site-sidebar-tools-submenu ${toolsExpanded?"is-expanded":""}`} aria-hidden={!toolsExpanded}>
+    <Link tabIndex={toolsExpanded?0:-1} to="/convert/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="audio"/><span>heart.mp3</span></Link>
+    <Link tabIndex={toolsExpanded?0:-1} to="/go/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="link"/><span>heart go</span></Link>
+    <Link tabIndex={toolsExpanded?0:-1} to="/file/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="files"/><span>file share</span></Link>
+   </div>
    <Link to="/music/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="music"/><span>Music</span></Link>
    <Link to="/socials/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="socials"/><span>Socials</span></Link>
-   <Link to="/convert/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="audio"/><span>heart.mp3</span></Link>
-   <Link to="/go/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="link"/><span>heart go</span></Link>
-   <Link to="/file/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="files"/><span>file share</span></Link>
    {isLoggedIn()&&<Link to="/@heartgallerie/stash/" onClick={()=>setSidebarOpen(false)}><SidebarIcon name="folder"/><span>stash</span></Link>}
   </nav>
   <div className="site-sidebar-bottom">
