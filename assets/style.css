@@ -8065,3 +8065,15 @@ body[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-bottom-s
     margin-left:10px!important;
   }
 }
+
+
+/* Restore the Shop wordmark to the centered topbar position and omit its account control. */
+.shop-header>.wordmark{
+  position:absolute!important;
+  left:50%!important;
+  top:50%!important;
+  margin:0!important;
+  transform:translate(-50%,-50%)!important;
+  flex:initial!important;
+}
+.shop-header>.profile-header-actions>.profile-menu{display:none!important}
