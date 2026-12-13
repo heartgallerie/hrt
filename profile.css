@@ -144,7 +144,7 @@
 .memento-profile-page .profile-heading-actions .profile-edit-button,.memento-profile-page .profile-socials-button { display:flex; align-items:center; gap:6px; margin-top:12px; padding:8px 13px; border:1px solid var(--line); border-radius:999px; background:var(--panel); color:var(--text); font:600 10px var(--sans); text-decoration:none; cursor:pointer; }
 .memento-profile-page .profile-heading-actions .profile-edit-button:hover,.memento-profile-page .profile-socials-button:hover { border-color:var(--red); color:var(--red-bright); }
 .memento-profile-page .profile-fields { display:grid; gap:0; min-width:0; }
-.memento-profile-page .profile-name-display { display:flex; align-items:center; gap:7px; margin:0; color:var(--text); font:600 22px var(--sans); letter-spacing:-.035em; overflow-wrap:anywhere; }
+.memento-profile-page .profile-name-display { display:flex; align-items:center; gap:7px; margin:0; color:var(--text); font:700 22px var(--sans); letter-spacing:-.035em; overflow-wrap:anywhere; }
 .memento-profile-page .profile-handle-display { display:block; margin-top:1px; color:var(--muted); font:11px var(--mono); overflow-wrap:anywhere; }
 .memento-profile-page .profile-pronouns { color:var(--muted); font-size:10px; }
 .memento-profile-page .profile-bio { max-width:100%; margin:14px 0 0; color:var(--text); font:12px/1.55 var(--sans); white-space:pre-wrap; overflow-wrap:anywhere; }
