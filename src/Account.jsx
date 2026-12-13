@@ -20,11 +20,11 @@ function parseLines(value){return String(value||"").split("\n").map(x=>x.trim())
 function safeUrl(value){try{const u=new URL(value);return ["http:","https:"].includes(u.protocol)?u.href:""}catch{return ""}}
 function ProfileBioMention({username,label}){
  const [preview,setPreview]=useState(null),[open,setOpen]=useState(false);
- const requestStarted=useRef(false),active=useRef(false);
+ const requestStarted=useRef(false),active=useRef(false),previewRef=useRef(null),touchRef=useRef(false);
  const avatar=useImage(preview?.avatar||"");
  async function showPreview(){
   active.current=true;
-  if(preview){setOpen(true);return}
+  if(previewRef.current){setOpen(true);return}
   if(requestStarted.current)return;
   requestStarted.current=true;
   try{
@@ -32,23 +32,27 @@ function ProfileBioMention({username,label}){
    if(!response.ok)throw new Error("Profile not found");
    const data=await response.json(),account=data?.profile?.profile;
    if(!account)throw new Error("Profile not found");
-   setPreview(account);if(active.current)setOpen(true)
-  }catch{if(active.current)setOpen(false)}
+   previewRef.current=account;setPreview(account);if(active.current)setOpen(true);
+  }catch{previewRef.current=false;setOpen(false)}
  }
- function hidePreview(){active.current=false;setOpen(false)}
- return <span className="profile-mention-wrap" onPointerEnter={showPreview} onPointerLeave={hidePreview} onFocus={showPreview} onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget))hidePreview()}}>
-  <Link className="profile-bio-mention" to={"/@"+username}>@{label}</Link>
-  {open&&preview&&<span className="profile-mention-preview" role="tooltip">
+ function handleMentionClick(event){
+  if(!previewRef.current){event.preventDefault();touchRef.current=true;showPreview();return}
+ }
+ function hidePreview(){if(touchRef.current)return;active.current=false;setOpen(false)}
+ const mention=preview?<Link className="profile-bio-mention" to={"/@"+username} onClick={handleMentionClick}>@{label}</Link>:<span className="profile-bio-mention-pending">@{label}</span>;
+ return <span className="profile-mention-wrap" onPointerEnter={event=>{if(event.pointerType!=="touch")showPreview()}} onPointerLeave={hidePreview} onFocus={showPreview} onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget))hidePreview()}}>
+  {mention}
+  {open&&preview&&<Link className="profile-mention-preview" to={"/@"+username} aria-label={"View @"+username+" profile"}>
    <span className="profile-mention-preview-identity">
     <span className="profile-mention-preview-avatar">{avatar?<img src={avatar} alt=""/>:<span>{(preview.display_name||username).slice(0,1).toUpperCase()}</span>}</span>
     <span className="profile-mention-preview-copy"><strong>{preview.display_name||username}</strong><small>@{username}</small></span>
+    <span className="profile-mention-preview-badges" aria-label="Profile badges">
+     {preview.show_owner_badge!==false&&<span className="profile-mention-preview-badge profile-mention-owner" title="Owner"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 7.4 11l4.6-7 4.6 7L21 7.5l-2 11H5l-2-11Z" fill="#f6bd3c" stroke="#ffd978" strokeWidth="1.1" strokeLinejoin="round"/><path d="M5.2 21h13.6" stroke="#e7a52c" strokeWidth="1.8" strokeLinecap="round"/><circle cx="3" cy="7" r="1.7" fill="#ffe7a0"/><circle cx="12" cy="4" r="1.7" fill="#ffe7a0"/><circle cx="21" cy="7" r="1.7" fill="#ffe7a0"/></svg></span>}
+     {preview.show_verified_badge!==false&&<span className="profile-mention-preview-badge profile-mention-verified" title="Verified profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8.5-5.2-8.5-11.3A4.7 4.7 0 0 1 12 6.8a4.7 4.7 0 0 1 8.5 2.9C20.5 15.8 12 21 12 21Z" fill="#ef334f"/><path d="m8.4 12.2 2.2 2.2 5-5" fill="none" stroke="#fff" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"/></svg></span>}
+     {preview.show_hellokitty_badge!==false&&<img className="profile-mention-preview-badge profile-mention-hellokitty" src="https://raw.githubusercontent.com/heartgallerie/memento/web-prototype/custom-emojis/hello-kitty-fbnujaer33.png" alt="Hello Kitty" title="Hello Kitty"/>}
+    </span>
    </span>
-   <span className="profile-mention-preview-badges" aria-label="Profile badges">
-    {preview.show_owner_badge!==false&&<span className="profile-mention-preview-badge profile-mention-owner" title="Owner"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 7.4 11l4.6-7 4.6 7L21 7.5l-2 11H5l-2-11Z" fill="#f6bd3c" stroke="#ffd978" strokeWidth="1.1" strokeLinejoin="round"/><path d="M5.2 21h13.6" stroke="#e7a52c" strokeWidth="1.8" strokeLinecap="round"/><circle cx="3" cy="7" r="1.7" fill="#ffe7a0"/><circle cx="12" cy="4" r="1.7" fill="#ffe7a0"/><circle cx="21" cy="7" r="1.7" fill="#ffe7a0"/></svg></span>}
-    {preview.show_verified_badge!==false&&<span className="profile-mention-preview-badge profile-mention-verified" title="Verified profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8.5-5.2-8.5-11.3A4.7 4.7 0 0 1 12 6.8a4.7 4.7 0 0 1 8.5 2.9C20.5 15.8 12 21 12 21Z" fill="#ef334f"/><path d="m8.4 12.2 2.2 2.2 5-5" fill="none" stroke="#fff" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"/></svg></span>}
-    {preview.show_hellokitty_badge!==false&&<img className="profile-mention-preview-badge profile-mention-hellokitty" src="https://raw.githubusercontent.com/heartgallerie/memento/web-prototype/custom-emojis/hello-kitty-fbnujaer33.png" alt="Hello Kitty" title="Hello Kitty"/>}
-   </span>
-  </span>}
+  </Link>}
  </span>;
 }
 function renderBioMentions(value){
