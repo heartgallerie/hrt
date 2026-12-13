@@ -49,7 +49,12 @@ function ProfileBioMention({username,label}){
   }catch{previewRef.current=false;setOpen(false)}
  }
  function handleMentionClick(event){
-  if(!previewRef.current){event.preventDefault();touchRef.current=true;showPreview();return}
+  const isTouch=typeof window!=="undefined"&&window.matchMedia("(hover: none), (pointer: coarse)").matches;
+  if(isTouch){
+   event.preventDefault();
+   touchRef.current=true;
+   showPreview();
+  }
  }
  function hidePreview(){if(touchRef.current)return;active.current=false;setOpen(false)}
  const mention=preview?<Link className="profile-bio-mention" to={"/@"+username} onClick={handleMentionClick}>@{label}</Link>:<span className="profile-bio-mention-pending">@{label}</span>;
