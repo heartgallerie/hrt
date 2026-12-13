@@ -8193,3 +8193,29 @@ html[data-theme="red"] body .site-header.shop-header .converter-nav-left .site-s
 @media(max-width:760px){
   .shop-header-section-label{margin-left:10px!important}
 }
+
+
+/* Homepage account dropdown: use the same glass blur as the profile-page dropdown. */
+html body .site-header.home-header .profile-menu-panel{
+  background:rgba(25,20,21,.9)!important;
+  -webkit-backdrop-filter:blur(24px) saturate(160%)!important;
+  backdrop-filter:blur(24px) saturate(160%)!important;
+  isolation:isolate;
+}
+@supports (background:color-mix(in srgb,black,transparent)){
+  html body .site-header.home-header .profile-menu-panel{
+    background:color-mix(in srgb,var(--panel) 76%,transparent)!important;
+  }
+}
+@media(max-width:600px){
+  html body .site-header.home-header .profile-menu-panel{
+    background:rgba(25,20,21,.88)!important;
+    -webkit-backdrop-filter:blur(26px) saturate(165%)!important;
+    backdrop-filter:blur(26px) saturate(165%)!important;
+  }
+  @supports (background:color-mix(in srgb,black,transparent)){
+    html body .site-header.home-header .profile-menu-panel{
+      background:color-mix(in srgb,var(--panel) 72%,transparent)!important;
+    }
+  }
+}
