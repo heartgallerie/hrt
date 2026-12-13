@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
 import { UnifiedHeader } from "./Account.jsx";
 
-function PageFrame({crumb, note, children}) {
+function PageFrame({crumb, note, children, shopCart=false}) {
   return <>
-    <UnifiedHeader crumbs={[{label:"explore",to:"/explore/"},{label:crumb}]}/>
+    <UnifiedHeader crumbs={[{label:"explore",to:"/explore/"},{label:crumb}]} showCart={shopCart}/>
     {children}
     <footer className="site-footer"><span>hrt.us.mw</span><span>♡</span></footer>
   </>;
@@ -14,7 +14,7 @@ function PageLink({href, children}) {
 }
 
 export function ShopPage() {
-  return <PageFrame crumb="shop">
+  return <PageFrame crumb="shop" shopCart>
     <main className="page-shell shop-events-page">
       <section className="shop-events-hero">
         <p className="eyebrow">THE HRT STORE</p>
