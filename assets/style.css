@@ -7193,3 +7193,65 @@ html[data-theme="dark"] .countdown-home-icon{background:var(--panel)!important;b
 .site-sidebar-tools-submenu>a:hover{background:var(--panel-2);color:var(--red)}
 .site-sidebar-tools-submenu>a svg{width:18px;height:18px;flex:0 0 18px;color:var(--red);fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 @media(prefers-reduced-motion:reduce){.site-sidebar-tools-chevron,.site-sidebar-tools-submenu,.site-sidebar-tools-submenu>a,.site-sidebar-links .site-sidebar-tools-toggle{transition:none}}
+
+
+/* Match the Tools parent and its submenu items to the existing sidebar links in both themes. */
+.site-sidebar-links .site-sidebar-tools-toggle{
+  box-sizing:border-box;
+  min-height:41px;
+  gap:11px;
+  padding:0 11px;
+  border:1px solid transparent;
+  border-radius:11px;
+  color:var(--soft);
+  font-family:inherit;
+  font-size:12px;
+  font-weight:inherit;
+  line-height:normal;
+}
+.site-sidebar-links .site-sidebar-tools-toggle>svg:first-child{
+  width:19px;height:19px;flex:0 0 19px;
+  color:var(--red-bright,var(--red));
+  stroke:currentColor;stroke-width:1.65;
+}
+.site-sidebar-links .site-sidebar-tools-toggle:hover,
+.site-sidebar-links .site-sidebar-tools-toggle.is-expanded{
+  border-color:var(--line);
+  background:var(--panel-2);
+  color:var(--text);
+}
+.site-sidebar-tools-submenu>a{
+  box-sizing:border-box;
+  min-height:0;
+  height:0;
+  gap:11px;
+  padding-left:42px;
+  padding-right:11px;
+  border:1px solid transparent;
+  border-radius:11px;
+  color:var(--soft);
+  font-family:inherit;
+  font-size:12px;
+  font-weight:inherit;
+  line-height:normal;
+}
+.site-sidebar-tools-submenu.is-expanded>a{
+  height:41px;
+  min-height:41px;
+  padding-top:0;
+  padding-bottom:0;
+}
+.site-sidebar-tools-submenu>a svg{
+  width:19px;height:19px;flex:0 0 19px;
+  color:var(--red-bright,var(--red));
+  stroke:currentColor;stroke-width:1.65;
+}
+.site-sidebar-tools-submenu>a:hover{
+  border-color:var(--line);
+  background:var(--panel-2);
+  color:var(--text);
+}
+html[data-theme="red"] .site-sidebar-links .site-sidebar-tools-toggle,
+html[data-theme="red"] .site-sidebar-tools-submenu>a{color:var(--soft)}
+html[data-theme="dark"] .site-sidebar-links .site-sidebar-tools-toggle,
+html[data-theme="dark"] .site-sidebar-tools-submenu>a{color:var(--soft)}
