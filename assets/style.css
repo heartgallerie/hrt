@@ -8356,3 +8356,11 @@ html body .site-header.profile-sidebar-unique .converter-nav-left .site-sidebar-
   -webkit-backdrop-filter:blur(28px) saturate(165%)!important;
   backdrop-filter:blur(28px) saturate(165%)!important;
 }
+
+
+/* Keep the preview pointer visually identical to the dark or heart theme card. */
+.profile-mention-preview:after{
+  background:inherit!important;
+  border-right-color:inherit!important;
+  border-bottom-color:inherit!important;
+}
