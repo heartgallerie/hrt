@@ -8171,3 +8171,25 @@ html body .site-header.shop-header .converter-nav-left .site-sidebar-trigger::af
   background:none!important;
   box-shadow:none!important;
 }
+
+
+/* Shop header: match the menu trigger to the heart theme's page red, and give the section label more breathing room. */
+html[data-theme="red"] body .site-header.shop-header .converter-nav-left .site-sidebar-trigger,
+body[data-theme="red"] .site-header.shop-header .converter-nav-left .site-sidebar-trigger{
+  background:#dc2626!important;
+  background-color:#dc2626!important;
+  border:1px solid #dc2626!important;
+  color:#fff!important;
+  box-shadow:none!important;
+}
+html[data-theme="red"] body .site-header.shop-header .converter-nav-left .site-sidebar-trigger:hover,
+html[data-theme="red"] body .site-header.shop-header .converter-nav-left .site-sidebar-trigger:focus-visible{
+  background:#c91f27!important;
+  background-color:#c91f27!important;
+  border-color:#c91f27!important;
+  color:#fff!important;
+}
+.shop-header-section-label{margin-left:12px!important}
+@media(max-width:760px){
+  .shop-header-section-label{margin-left:10px!important}
+}
