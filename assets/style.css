@@ -7255,3 +7255,55 @@ html[data-theme="red"] .site-sidebar-links .site-sidebar-tools-toggle,
 html[data-theme="red"] .site-sidebar-tools-submenu>a{color:var(--soft)}
 html[data-theme="dark"] .site-sidebar-links .site-sidebar-tools-toggle,
 html[data-theme="dark"] .site-sidebar-tools-submenu>a{color:var(--soft)}
+
+
+/* Light/heart theme: keep the Tools dropdown visually identical to the light sidebar links. */
+html[data-theme="red"] .site-header.site-sidebar-shared .site-sidebar-links .site-sidebar-tools-toggle,
+html[data-theme="red"] .site-header.site-sidebar-shared .site-sidebar-tools-submenu>a,
+body[data-theme="red"] .site-header.site-sidebar-shared .site-sidebar-links .site-sidebar-tools-toggle,
+body[data-theme="red"] .site-header.site-sidebar-shared .site-sidebar-tools-submenu>a,
+html[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-links .site-sidebar-tools-toggle,
+html[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-tools-submenu>a,
+body[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-links .site-sidebar-tools-toggle,
+body[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-tools-submenu>a{
+  color:#70565e!important;
+  background:transparent!important;
+  border-color:transparent!important;
+  font-family:inherit!important;
+  font-size:12px!important;
+  font-weight:600!important;
+}
+html[data-theme="red"] .site-header.site-sidebar-shared .site-sidebar-tools-toggle>svg:first-child,
+html[data-theme="red"] .site-header.site-sidebar-shared .site-sidebar-tools-submenu>a svg,
+body[data-theme="red"] .site-header.site-sidebar-shared .site-sidebar-tools-toggle>svg:first-child,
+body[data-theme="red"] .site-header.site-sidebar-shared .site-sidebar-tools-submenu>a svg,
+html[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-tools-toggle>svg:first-child,
+html[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-tools-submenu>a svg,
+body[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-tools-toggle>svg:first-child,
+body[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-tools-submenu>a svg{
+  color:#dc263f!important;
+  stroke:currentColor!important;
+}
+html[data-theme="red"] .site-header.site-sidebar-shared .site-sidebar-tools-chevron,
+body[data-theme="red"] .site-header.site-sidebar-shared .site-sidebar-tools-chevron,
+html[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-tools-chevron,
+body[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-tools-chevron{
+  color:#987f86!important;
+  stroke:currentColor!important;
+}
+html[data-theme="red"] .site-header.site-sidebar-shared .site-sidebar-links .site-sidebar-tools-toggle:hover,
+html[data-theme="red"] .site-header.site-sidebar-shared .site-sidebar-links .site-sidebar-tools-toggle.is-expanded,
+html[data-theme="red"] .site-header.site-sidebar-shared .site-sidebar-tools-submenu>a:hover,
+body[data-theme="red"] .site-header.site-sidebar-shared .site-sidebar-links .site-sidebar-tools-toggle:hover,
+body[data-theme="red"] .site-header.site-sidebar-shared .site-sidebar-links .site-sidebar-tools-toggle.is-expanded,
+body[data-theme="red"] .site-header.site-sidebar-shared .site-sidebar-tools-submenu>a:hover,
+html[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-links .site-sidebar-tools-toggle:hover,
+html[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-links .site-sidebar-tools-toggle.is-expanded,
+html[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-tools-submenu>a:hover,
+body[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-links .site-sidebar-tools-toggle:hover,
+body[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-links .site-sidebar-tools-toggle.is-expanded,
+body[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-tools-submenu>a:hover{
+  color:#3b2930!important;
+  background:#fff1f3!important;
+  border-color:#eee3e6!important;
+}
