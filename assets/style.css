@@ -8333,3 +8333,26 @@ html body .site-header.profile-sidebar-unique .converter-nav-left .site-sidebar-
 @keyframes profile-mention-preview-in{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,4px)}}
 @media(max-width:600px){.profile-mention-preview{width:205px}}
 @media(prefers-reduced-motion:reduce){.profile-mention-preview-mention,.profile-bio-mention:hover{animation:none!important}}
+
+
+/* Mention preview: keep the previewed username static and strengthen the glass blur. */
+.profile-mention-preview .profile-mention-preview-mention{
+  color:var(--mention-gradient-base,#e5a0aa)!important;
+  background:none!important;
+  background-image:none!important;
+  background-clip:border-box!important;
+  -webkit-background-clip:border-box!important;
+  -webkit-text-fill-color:currentColor!important;
+  animation:none!important;
+}
+.profile-mention-preview{
+  background:color-mix(in srgb,var(--panel,#191516) 62%,transparent)!important;
+  -webkit-backdrop-filter:blur(28px) saturate(165%)!important;
+  backdrop-filter:blur(28px) saturate(165%)!important;
+  isolation:isolate;
+}
+.profile-mention-preview:after{
+  background:color-mix(in srgb,var(--panel,#191516) 62%,transparent)!important;
+  -webkit-backdrop-filter:blur(28px) saturate(165%)!important;
+  backdrop-filter:blur(28px) saturate(165%)!important;
+}
