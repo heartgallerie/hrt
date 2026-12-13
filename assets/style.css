@@ -8454,3 +8454,18 @@ html body .site-header.profile-sidebar-unique .converter-nav-left .site-sidebar-
 .profile-mention-preview-name{display:flex;align-items:center;gap:5px;min-width:0;max-width:100%}
 .profile-mention-preview-name>strong{min-width:0}
 .profile-mention-preview-name .profile-mention-preview-badges{display:inline-flex;align-items:center;gap:4px;margin:0;flex:0 0 auto}
+
+
+/* Restore the dark-theme glass effect on bio mention previews. */
+html[data-theme="dark"] .profile-mention-preview,
+body[data-theme="dark"] .profile-mention-preview{
+  background:rgba(25,20,21,.42)!important;
+  -webkit-backdrop-filter:blur(30px) saturate(170%)!important;
+  backdrop-filter:blur(30px) saturate(170%)!important;
+}
+html[data-theme="dark"] .profile-mention-preview:after,
+body[data-theme="dark"] .profile-mention-preview:after{
+  background:rgba(25,20,21,.42)!important;
+  -webkit-backdrop-filter:blur(30px) saturate(170%)!important;
+  backdrop-filter:blur(30px) saturate(170%)!important;
+}
