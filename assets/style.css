@@ -7307,3 +7307,140 @@ body[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-tools-su
   background:#fff1f3!important;
   border-color:#eee3e6!important;
 }
+
+
+/* Desktop profile sidebar: make the Tools dropdown follow the same collapsed/expanded button layout as every other navigation item. */
+@media(min-width:761px){
+  .memento-profile-page .site-header .site-sidebar-links>.site-sidebar-tools-toggle{
+    box-sizing:border-box!important;
+    display:grid!important;
+    grid-template-columns:24px minmax(0,1fr) 16px!important;
+    align-items:center!important;
+    column-gap:12px!important;
+    width:100%!important;
+    min-width:0!important;
+    min-height:44px!important;
+    margin:0!important;
+    padding:0 10px!important;
+    overflow:hidden!important;
+    position:relative!important;
+    text-align:left!important;
+    border:1px solid transparent!important;
+    border-radius:10px!important;
+    background:transparent!important;
+    color:var(--soft)!important;
+    font:inherit!important;
+    cursor:pointer!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-links>.site-sidebar-tools-toggle>.site-sidebar-icon,
+  .memento-profile-page .site-header .site-sidebar-tools-submenu>a>.site-sidebar-icon{
+    display:block!important;
+    width:22px!important;
+    height:22px!important;
+    min-width:22px!important;
+    margin:0!important;
+    justify-self:center!important;
+    align-self:center!important;
+    color:var(--red-bright,var(--red))!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-links>.site-sidebar-tools-toggle>span:not(.site-sidebar-icon){
+    display:block!important;
+    min-width:0!important;
+    width:0!important;
+    max-width:0!important;
+    margin:0!important;
+    padding:0!important;
+    overflow:hidden!important;
+    opacity:0!important;
+    white-space:nowrap!important;
+    transform:translateX(-5px)!important;
+    transition:width .34s ease,max-width .34s ease,opacity .22s ease,transform .34s ease!important;
+  }
+  .memento-profile-page .site-header .site-sidebar:hover .site-sidebar-links>.site-sidebar-tools-toggle>span:not(.site-sidebar-icon),
+  .memento-profile-page .site-header .site-sidebar:focus-within .site-sidebar-links>.site-sidebar-tools-toggle>span:not(.site-sidebar-icon){
+    width:auto!important;
+    max-width:190px!important;
+    opacity:1!important;
+    transform:translateX(0)!important;
+    transition:width .36s ease .1s,max-width .36s ease .1s,opacity .26s ease .12s,transform .36s ease .1s!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-links>.site-sidebar-tools-toggle .site-sidebar-tools-chevron{
+    width:16px!important;
+    height:16px!important;
+    margin:0 2px 0 0!important;
+    justify-self:end!important;
+    opacity:0!important;
+    transition:opacity .2s ease,transform .2s ease!important;
+  }
+  .memento-profile-page .site-header .site-sidebar:hover .site-sidebar-links>.site-sidebar-tools-toggle .site-sidebar-tools-chevron,
+  .memento-profile-page .site-header .site-sidebar:focus-within .site-sidebar-links>.site-sidebar-tools-toggle .site-sidebar-tools-chevron{
+    opacity:1!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-links>.site-sidebar-tools-toggle:hover,
+  .memento-profile-page .site-header .site-sidebar-links>.site-sidebar-tools-toggle.is-expanded{
+    border-color:var(--line)!important;
+    background:var(--panel-2)!important;
+    color:var(--text)!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-tools-submenu{
+    display:grid!important;
+    grid-template-rows:0fr!important;
+    min-width:0!important;
+    opacity:0!important;
+    overflow:hidden!important;
+    pointer-events:none!important;
+    transition:grid-template-rows .22s ease,opacity .18s ease!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-tools-submenu.is-expanded{
+    grid-template-rows:1fr!important;
+    opacity:1!important;
+    pointer-events:auto!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-tools-submenu>a{
+    box-sizing:border-box!important;
+    display:grid!important;
+    grid-template-columns:24px minmax(0,1fr)!important;
+    align-items:center!important;
+    column-gap:12px!important;
+    width:100%!important;
+    min-width:0!important;
+    min-height:0!important;
+    height:0!important;
+    margin:0!important;
+    padding:0 10px!important;
+    overflow:hidden!important;
+    border:1px solid transparent!important;
+    border-radius:10px!important;
+    color:var(--soft)!important;
+    font:inherit!important;
+    text-align:left!important;
+    text-decoration:none!important;
+    transition:height .22s ease,padding .22s ease,background .16s ease,color .16s ease,border-color .16s ease!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-tools-submenu.is-expanded>a{
+    min-height:41px!important;
+    height:41px!important;
+    padding:0 10px!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-tools-submenu>a>span:not(.site-sidebar-icon){
+    display:block!important;
+    min-width:0!important;
+    width:0!important;
+    max-width:0!important;
+    overflow:hidden!important;
+    opacity:0!important;
+    white-space:nowrap!important;
+    transition:width .34s ease,max-width .34s ease,opacity .22s ease!important;
+  }
+  .memento-profile-page .site-header .site-sidebar:hover .site-sidebar-tools-submenu>a>span:not(.site-sidebar-icon),
+  .memento-profile-page .site-header .site-sidebar:focus-within .site-sidebar-tools-submenu>a>span:not(.site-sidebar-icon){
+    width:auto!important;
+    max-width:190px!important;
+    opacity:1!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-tools-submenu>a:hover{
+    border-color:var(--line)!important;
+    background:var(--panel-2)!important;
+    color:var(--text)!important;
+  }
+}
