@@ -7813,3 +7813,40 @@ body[data-theme="light"] .memento-profile-page .site-header.profile-sidebar-uniq
 body[data-theme="light"] .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-links>.site-sidebar-tools-toggle.is-expanded,
 body[data-theme="light"] .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-tools-submenu>a:hover,
 body[data-theme="light"] .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-tools-submenu>a:focus-visible{color:#3b2930!important}
+
+/* Homepage desktop topbar: spread navigation, wordmark and account controls across the viewport. */
+@media(min-width:761px){
+  .site-header.home-header{
+    position:relative!important;
+    box-sizing:border-box!important;
+    width:100%!important;
+    max-width:none!important;
+    margin:0!important;
+    padding:0 28px!important;
+  }
+  .site-header.home-header>.converter-nav-left{
+    position:relative!important;
+    z-index:2!important;
+    margin:0!important;
+    flex:0 0 auto!important;
+  }
+  .site-header.home-header>.converter-nav-left>.site-sidebar-trigger{
+    margin-left:0!important;
+  }
+  .site-header.home-header>.wordmark{
+    position:absolute!important;
+    left:50%!important;
+    top:50%!important;
+    margin:0!important;
+    transform:translate(-50%,-50%)!important;
+  }
+  .site-header.home-header>.profile-header-actions{
+    position:absolute!important;
+    top:50%!important;
+    right:28px!important;
+    left:auto!important;
+    margin:0!important;
+    transform:translateY(-50%)!important;
+    justify-content:flex-end!important;
+  }
+}
