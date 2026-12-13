@@ -8542,3 +8542,23 @@ body[data-theme="dark"] .profile-mention-preview:after{
   background:rgba(25,20,21,.3)!important;
 }
 
+
+
+/* Desktop Shop header: account avatar, cart, then theme toggle. */
+@media(min-width:761px){
+  .shop-header>.profile-header-actions>.profile-menu{
+    display:flex!important;
+    order:1!important;
+  }
+  .shop-header>.profile-header-actions>.shop-header-cart{
+    order:2!important;
+  }
+  .shop-header>.profile-header-actions>.theme-toggle{
+    order:3!important;
+  }
+}
+@media(max-width:760px){
+  .shop-header>.profile-header-actions>.profile-menu{
+    display:none!important;
+  }
+}
