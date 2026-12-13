@@ -8149,3 +8149,25 @@ body[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-bottom-s
   content:none!important;
   display:none!important;
 }
+
+
+/* Final Shop-only reset: the light theme's header control styles must not fill the menu button. */
+html body .site-header.shop-header .converter-nav-left .site-sidebar-trigger,
+html body .site-header.shop-header .converter-nav-left .site-sidebar-trigger:hover,
+html body .site-header.shop-header .converter-nav-left .site-sidebar-trigger:focus,
+html body .site-header.shop-header .converter-nav-left .site-sidebar-trigger:focus-visible,
+html body .site-header.shop-header .converter-nav-left .site-sidebar-trigger:active{
+  border:0!important;
+  background:none!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  outline:0!important;
+}
+html body .site-header.shop-header .converter-nav-left .site-sidebar-trigger::before,
+html body .site-header.shop-header .converter-nav-left .site-sidebar-trigger::after{
+  content:none!important;
+  display:none!important;
+  background:none!important;
+  box-shadow:none!important;
+}
