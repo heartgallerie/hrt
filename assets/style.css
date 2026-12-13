@@ -7173,3 +7173,23 @@ html[data-theme="dark"] .countdown-home-icon{color:var(--text)!important}
 html[data-theme="dark"] .countdown-unit span{color:var(--muted)!important}
 html[data-theme="dark"] .countdown-home-icon{background:var(--panel)!important;border-color:var(--line)!important}
 @media(max-width:600px){.countdown-page{padding-top:12px!important}}
+
+/* Expandable tools group in the shared sidebar. */
+.site-sidebar-links .site-sidebar-tools-toggle{
+  width:100%;min-height:45px;display:flex;align-items:center;gap:12px;
+  padding:0 12px;border:0;border-radius:13px;background:transparent;
+  color:var(--text);font:inherit;font-size:13px;font-weight:600;text-align:left;
+  cursor:pointer;transition:background .18s,color .18s;
+}
+.site-sidebar-links .site-sidebar-tools-toggle>svg:first-child{width:20px;height:20px;flex:0 0 20px;color:var(--red);fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.site-sidebar-tools-chevron{width:16px;height:16px;margin-left:auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.site-sidebar-tools-toggle.is-expanded .site-sidebar-tools-chevron{transform:rotate(180deg)}
+.site-sidebar-links .site-sidebar-tools-toggle:hover,
+.site-sidebar-links .site-sidebar-tools-toggle.is-expanded{background:var(--panel-2);color:var(--red)}
+.site-sidebar-tools-submenu{display:grid;grid-template-rows:0fr;opacity:0;overflow:hidden;pointer-events:none;transition:grid-template-rows .22s ease,opacity .18s ease}
+.site-sidebar-tools-submenu.is-expanded{grid-template-rows:1fr;opacity:1;pointer-events:auto}
+.site-sidebar-tools-submenu>a{min-height:0;height:0;overflow:hidden;display:flex;align-items:center;gap:12px;padding:0 12px 0 44px;border-radius:12px;color:var(--muted);font-size:12px;font-weight:550;text-decoration:none;transition:background .18s,color .18s,height .22s,padding .22s}
+.site-sidebar-tools-submenu.is-expanded>a{height:40px;padding-top:0;padding-bottom:0}
+.site-sidebar-tools-submenu>a:hover{background:var(--panel-2);color:var(--red)}
+.site-sidebar-tools-submenu>a svg{width:18px;height:18px;flex:0 0 18px;color:var(--red);fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media(prefers-reduced-motion:reduce){.site-sidebar-tools-chevron,.site-sidebar-tools-submenu,.site-sidebar-tools-submenu>a,.site-sidebar-links .site-sidebar-tools-toggle{transition:none}}
