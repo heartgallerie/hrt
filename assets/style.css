@@ -8393,3 +8393,58 @@ html body .site-header.profile-sidebar-unique .converter-nav-left .site-sidebar-
 @media(hover:none),(pointer:coarse){
   .profile-mention-preview{pointer-events:auto;touch-action:manipulation}
 }
+
+
+/* Mobile profile copy-link icon: align it with the action row and remove its pill styling. */
+@media(max-width:760px){
+  .memento-profile-page .profile-heading-row{
+    align-items:flex-start!important;
+  }
+  .memento-profile-page .profile-heading-actions{
+    display:flex!important;
+    align-items:center!important;
+    justify-content:flex-end!important;
+    gap:8px!important;
+    margin-left:auto!important;
+    min-width:0!important;
+    align-self:flex-start!important;
+  }
+  .memento-profile-page .profile-heading-actions .profile-copy-link-button{
+    position:relative!important;
+    inset:auto!important;
+    align-self:center!important;
+    flex:0 0 30px!important;
+    width:30px!important;
+    min-width:30px!important;
+    max-width:30px!important;
+    height:30px!important;
+    min-height:30px!important;
+    max-height:30px!important;
+    margin:0!important;
+    padding:0!important;
+    border:0!important;
+    border-radius:0!important;
+    outline:0!important;
+    background:transparent!important;
+    background-color:transparent!important;
+    box-shadow:none!important;
+    transform:none!important;
+  }
+  .memento-profile-page .profile-heading-actions .profile-copy-link-button:hover,
+  .memento-profile-page .profile-heading-actions .profile-copy-link-button:focus,
+  .memento-profile-page .profile-heading-actions .profile-copy-link-button:focus-visible,
+  .memento-profile-page .profile-heading-actions .profile-copy-link-button:active{
+    border:0!important;
+    outline:0!important;
+    background:transparent!important;
+    background-color:transparent!important;
+    box-shadow:none!important;
+    transform:none!important;
+  }
+  .memento-profile-page .profile-heading-actions .profile-copy-link-button>svg{
+    width:17px!important;
+    height:17px!important;
+    min-width:17px!important;
+    flex:0 0 17px!important;
+  }
+}
