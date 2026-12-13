@@ -7568,3 +7568,77 @@ body[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-links>a:
 body[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-links>a:not(.site-sidebar-tools-submenu>a):focus-visible{
   color:#3b2930!important;
 }
+
+/* Profile sidebar: align the main navigation items with the custom Tools button. */
+@media(min-width:761px){
+  .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-links>a:not(.site-sidebar-tools-submenu>a){
+    box-sizing:border-box!important;
+    display:grid!important;
+    grid-template-columns:24px minmax(0,1fr)!important;
+    align-items:center!important;
+    column-gap:12px!important;
+    width:100%!important;
+    min-width:0!important;
+    min-height:44px!important;
+    height:44px!important;
+    margin:0!important;
+    padding:0 10px!important;
+    border:1px solid transparent!important;
+    border-radius:10px!important;
+    color:var(--soft)!important;
+    font-family:var(--sans)!important;
+    font-size:12px!important;
+    font-weight:600!important;
+    line-height:1.2!important;
+    text-align:left!important;
+    transition:background .16s ease,border-color .16s ease,color .16s ease!important;
+  }
+  .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-links>a:not(.site-sidebar-tools-submenu>a)>.site-sidebar-icon{
+    width:22px!important;
+    height:22px!important;
+    min-width:22px!important;
+    margin:0!important;
+    justify-self:center!important;
+    align-self:center!important;
+  }
+  .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-links>a:not(.site-sidebar-tools-submenu>a):hover,
+  .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-links>a:not(.site-sidebar-tools-submenu>a):focus-visible{
+    border-color:var(--line)!important;
+    background:var(--panel-2)!important;
+    color:var(--text)!important;
+    outline:none!important;
+  }
+  /* Inset the whole dropdown group so its buttons sit visibly beneath Tools. */
+  .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-tools-submenu{
+    width:calc(100% - 12px)!important;
+    margin-left:12px!important;
+  }
+}
+@media(max-width:760px){
+  .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-links>a:not(.site-sidebar-tools-submenu>a){
+    box-sizing:border-box!important;
+    min-height:41px!important;
+    height:41px!important;
+    gap:11px!important;
+    padding:0 11px!important;
+    border:1px solid transparent!important;
+    border-radius:11px!important;
+    font-family:var(--sans)!important;
+    font-size:12px!important;
+    font-weight:600!important;
+    line-height:1.2!important;
+  }
+  .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-links>a:not(.site-sidebar-tools-submenu>a)>.site-sidebar-icon{
+    width:19px!important;
+    height:19px!important;
+    min-width:19px!important;
+    flex:0 0 19px!important;
+  }
+  .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-tools-submenu{
+    width:calc(100% - 10px)!important;
+    margin-left:10px!important;
+  }
+  .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-tools-submenu>a{
+    padding-left:32px!important;
+  }
+}
