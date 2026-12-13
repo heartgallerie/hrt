@@ -8469,3 +8469,20 @@ body[data-theme="dark"] .profile-mention-preview:after{
   -webkit-backdrop-filter:blur(30px) saturate(170%)!important;
   backdrop-filter:blur(30px) saturate(170%)!important;
 }
+
+
+/* Mobile Android browsers: keep the dark mention card translucent so backdrop blur is visible. */
+@media(max-width:760px) and (hover:none){
+  html[data-theme="dark"] .profile-mention-preview,
+  body[data-theme="dark"] .profile-mention-preview{
+    background:rgba(25,20,21,.28)!important;
+    -webkit-backdrop-filter:blur(32px)!important;
+    backdrop-filter:blur(32px)!important;
+    transform:translate(-50%,4px)!important;
+    animation:none!important;
+  }
+  html[data-theme="dark"] .profile-mention-preview:after,
+  body[data-theme="dark"] .profile-mention-preview:after{
+    background:rgba(25,20,21,.28)!important;
+  }
+}
