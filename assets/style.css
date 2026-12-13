@@ -7444,3 +7444,29 @@ body[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-tools-su
     color:var(--text)!important;
   }
 }
+
+
+/* Keep Tools typography aligned with the other sidebar navigation items. */
+.site-header .site-sidebar-links .site-sidebar-tools-toggle{
+  font-family:var(--sans)!important;
+  font-size:12px!important;
+  font-weight:600!important;
+  line-height:1.2!important;
+  color:var(--soft)!important;
+}
+
+/* The desktop profile sidebar should ease out at the same pace it eases in. */
+@media(min-width:761px){
+  .memento-profile-page .site-header .site-sidebar{
+    transition:width .42s cubic-bezier(.2,.75,.25,1),padding .42s cubic-bezier(.2,.75,.25,1)!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-tools-submenu{
+    transition:grid-template-rows .36s cubic-bezier(.2,.75,.25,1),opacity .3s ease!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-tools-submenu>a{
+    transition:height .36s cubic-bezier(.2,.75,.25,1),padding .36s cubic-bezier(.2,.75,.25,1),background .16s ease,color .16s ease,border-color .16s ease!important;
+  }
+  .memento-profile-page .site-header .site-sidebar-tools-submenu>a>span:not(.site-sidebar-icon){
+    transition:width .36s ease,max-width .36s ease,opacity .26s ease,transform .36s ease!important;
+  }
+}
