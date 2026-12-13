@@ -7550,3 +7550,21 @@ body[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-tools-su
 .site-header.site-sidebar-shared .site-sidebar-links>a:not(.site-sidebar-tools-submenu>a):focus-visible>.site-sidebar-icon{
   color:var(--text)!important;
 }
+
+/* Light/heart theme text colour: match the Tools button exactly. */
+html[data-theme="red"] .site-header.site-sidebar-shared .site-sidebar-links>a:not(.site-sidebar-tools-submenu>a),
+body[data-theme="red"] .site-header.site-sidebar-shared .site-sidebar-links>a:not(.site-sidebar-tools-submenu>a),
+html[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-links>a:not(.site-sidebar-tools-submenu>a),
+body[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-links>a:not(.site-sidebar-tools-submenu>a){
+  color:#70565e!important;
+}
+html[data-theme="red"] .site-header.site-sidebar-shared .site-sidebar-links>a:not(.site-sidebar-tools-submenu>a):hover,
+html[data-theme="red"] .site-header.site-sidebar-shared .site-sidebar-links>a:not(.site-sidebar-tools-submenu>a):focus-visible,
+body[data-theme="red"] .site-header.site-sidebar-shared .site-sidebar-links>a:not(.site-sidebar-tools-submenu>a):hover,
+body[data-theme="red"] .site-header.site-sidebar-shared .site-sidebar-links>a:not(.site-sidebar-tools-submenu>a):focus-visible,
+html[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-links>a:not(.site-sidebar-tools-submenu>a):hover,
+html[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-links>a:not(.site-sidebar-tools-submenu>a):focus-visible,
+body[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-links>a:not(.site-sidebar-tools-submenu>a):hover,
+body[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-links>a:not(.site-sidebar-tools-submenu>a):focus-visible{
+  color:#3b2930!important;
+}
