@@ -7971,3 +7971,43 @@ body[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-bottom-s
  .events-hero-mark{right:1%;top:45px;font-size:150px}
 }
 @media(max-width:420px){.shop-events-section-heading{align-items:start;flex-direction:column;gap:8px}.events-empty-card{grid-template-columns:1fr}.events-empty-card>.shop-events-link{grid-column:1}.events-empty-icon{width:48px;height:48px}}
+
+
+/* Give every desktop page the same full-width, evenly spaced topbar as the homepage. */
+@media(min-width:761px){
+  .site-header:not(.home-header){
+    box-sizing:border-box!important;
+    width:100%!important;
+    max-width:none!important;
+    margin:0!important;
+    padding:0 28px!important;
+    position:relative!important;
+    gap:0!important;
+  }
+  .site-header:not(.home-header)>.converter-nav-left{
+    position:relative!important;
+    z-index:2!important;
+    flex:0 0 auto!important;
+    min-width:0!important;
+    margin:0!important;
+  }
+  .site-header:not(.home-header)>.converter-nav-left>.site-sidebar-trigger{
+    margin-left:0!important;
+  }
+  .site-header:not(.home-header)>.wordmark{
+    position:absolute!important;
+    left:50%!important;
+    top:50%!important;
+    margin:0!important;
+    transform:translate(-50%,-50%)!important;
+  }
+  .site-header:not(.home-header)>.profile-header-actions{
+    position:absolute!important;
+    top:50%!important;
+    right:28px!important;
+    left:auto!important;
+    margin:0!important;
+    transform:translateY(-50%)!important;
+    justify-content:flex-end!important;
+  }
+}
