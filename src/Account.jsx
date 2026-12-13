@@ -134,7 +134,20 @@ function SidebarIcon({name}) {
  };
  return <svg className="site-sidebar-icon" viewBox="0 0 24 24" aria-hidden="true">{paths[name]||paths.home}</svg>;
 }
-export function UnifiedHeader({label,crumbs=[],home=false,note,children,headerUsername}){
+function ShopCartButton(){
+ const [open,setOpen]=useState(false);
+ useEffect(()=>{if(!open)return;function close(e){if(e.key==="Escape")setOpen(false)}window.addEventListener("keydown",close);return()=>window.removeEventListener("keydown",close)},[open]);
+ return <div className="shop-header-cart">
+  <button type="button" className="shop-header-cart-trigger" aria-label="Shopping cart" aria-expanded={open} onClick={()=>setOpen(value=>!value)}>
+   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.1 11.1a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+  </button>
+  {open&&<><button type="button" className="shop-header-cart-backdrop" aria-label="Close shopping cart" onClick={()=>setOpen(false)}/><section className="shop-header-cart-panel" aria-label="Shopping cart">
+   <div className="shop-header-cart-heading"><strong>your cart</strong><button type="button" aria-label="Close shopping cart" onClick={()=>setOpen(false)}>×</button></div>
+   <div className="shop-header-cart-empty"><span aria-hidden="true">♡</span><strong>your cart is empty.</strong><p>when the first drop arrives, your picks will show up here.</p></div>
+  </section></>}
+ </div>;
+}
+export function UnifiedHeader({label,crumbs=[],home=false,note,children,headerUsername,showCart=false}){
  const desktopProfileSidebar=()=>Boolean(headerUsername)&&window.matchMedia("(min-width: 761px)").matches;
  const [sidebarOpen,setSidebarOpen]=useState(()=>typeof window!=="undefined"&&desktopProfileSidebar()),[sidebarMounted,setSidebarMounted]=useState(()=>typeof window!=="undefined"&&desktopProfileSidebar());
  const location=useLocation();
@@ -155,9 +168,9 @@ export function UnifiedHeader({label,crumbs=[],home=false,note,children,headerUs
  useEffect(()=>{if(sidebarOpen){setSidebarMounted(true);return}if(!sidebarMounted)return;const timer=window.setTimeout(()=>setSidebarMounted(false),280);return()=>window.clearTimeout(timer)},[sidebarOpen,sidebarMounted]);
  useEffect(()=>{if(!sidebarOpen)return;function close(e){if(e.key==="Escape")setSidebarOpen(false)}window.addEventListener("keydown",close);document.body.classList.add("site-sidebar-open");return()=>{window.removeEventListener("keydown",close);document.body.classList.remove("site-sidebar-open")}},[sidebarOpen]);
  async function logoutFromSidebar(){try{await fetch(API_BASE+"/api/auth/logout",{method:"POST",credentials:"include"})}finally{localStorage.removeItem(SESSION_KEY);setSidebarOpen(false);navigate(headerUsername?"/@"+headerUsername.replace(/^@/,""):"/login/")}}
- return <header className={"site-header converter-header profile-header"+(home?" home-header":"")+(headerUsername?" profile-sidebar-unique":" site-sidebar-shared")}><div className="converter-nav-left">
+ return <header className={"site-header converter-header profile-header"+(home?" home-header":"")+(headerUsername?" profile-sidebar-unique":" site-sidebar-shared")+(showCart?" shop-header":"")}><div className="converter-nav-left">
   <button type="button" className="site-sidebar-trigger" aria-label="Open navigation" aria-expanded={sidebarOpen} onClick={()=>setSidebarOpen(true)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
- </div><Link className={"wordmark"+(headerUsername?" has-header-username":"")} to="/" aria-label="hrt home"><span className="wordmark-main"><span className="profile-brand-text">hrt</span><svg className="wordmark-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg><img className="profile-brand-image profile-brand-image-light" src="/assets/hrt-logo-light.svg" alt="hrt"/><img className="profile-brand-image profile-brand-image-dark" src="/assets/hrt-logo-dark.svg" alt="hrt"/></span>{headerUsername&&<small className="profile-header-username">@{headerUsername.replace(/^@/,"")}</small>}</Link><div className="profile-header-actions">{note&&<span className="header-note">{note}</span>}{children}<ThemeToggle/><ProfileDropdown/></div>
+ </div><Link className={"wordmark"+(headerUsername?" has-header-username":"")} to="/" aria-label="hrt home"><span className="wordmark-main"><span className="profile-brand-text">hrt</span><svg className="wordmark-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg><img className="profile-brand-image profile-brand-image-light" src="/assets/hrt-logo-light.svg" alt="hrt"/><img className="profile-brand-image profile-brand-image-dark" src="/assets/hrt-logo-dark.svg" alt="hrt"/></span>{headerUsername&&<small className="profile-header-username">@{headerUsername.replace(/^@/,"")}</small>}</Link><div className="profile-header-actions">{note&&<span className="header-note">{note}</span>}{children}<ThemeToggle/>{showCart&&<ShopCartButton/>}<ProfileDropdown/></div>
  {headerUsername&&<div className="profile-fixed-brand-controls"><Link className="site-sidebar-top-brand" to="/" aria-label="hrt home"><span className="wordmark-main"><span className="profile-brand-text">hrt</span><svg className="wordmark-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg><img className="profile-brand-image profile-brand-image-light" src="/assets/hrt-logo-light.svg" alt="hrt"/><img className="profile-brand-image profile-brand-image-dark" src="/assets/hrt-logo-dark.svg" alt="hrt"/></span></Link><ThemeToggle/></div>}
  {sidebarMounted&&<><button type="button" className={`site-sidebar-backdrop ${sidebarOpen?"is-open":""}`} aria-label="Close navigation" onClick={()=>setSidebarOpen(false)}/><aside className={`site-sidebar ${sidebarOpen?"is-open":""}`} role="dialog" aria-modal="true" aria-label="Site navigation" onMouseLeave={()=>setToolsExpanded(false)}>
   <div className="site-sidebar-brand-row"><Link className="site-sidebar-top-brand" to="/" onClick={()=>setSidebarOpen(false)} aria-label="hrt home"><span className="wordmark-main"><span className="profile-brand-text">hrt</span><svg className="wordmark-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></span></Link></div>
