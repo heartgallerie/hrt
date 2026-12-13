@@ -49,7 +49,7 @@ function ProfileBioMention({username,label}){
 }
 function renderBioMentions(value){
  const text=String(value||"");
- const pattern=/(^|[\\s([{])@([a-z0-9_]{1,24})(?![a-z0-9_])/gi;
+ const pattern=/(^|[\s([{])@([a-z0-9_]{1,24})(?![a-z0-9_])/gi;
  const parts=[];
  let last=0,match;
  while((match=pattern.exec(text))){
