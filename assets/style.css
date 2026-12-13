@@ -7642,3 +7642,117 @@ body[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-links>a:
     padding-left:32px!important;
   }
 }
+
+
+/* Custom profile sidebar: use the Tools toggle as the exact typography and button baseline for every navigation/action item. */
+.memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-links>a:not(.site-sidebar-tools-submenu>a),
+.memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-bottom>.site-sidebar-admin-link,
+.memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-bottom>.site-sidebar-bottom-settings{
+  box-sizing:border-box!important;
+  min-width:0!important;
+  font-family:var(--sans)!important;
+  font-size:12px!important;
+  font-weight:600!important;
+  line-height:1.2!important;
+  letter-spacing:normal!important;
+  text-align:left!important;
+  text-decoration:none!important;
+  color:var(--soft)!important;
+  border:1px solid transparent!important;
+  border-radius:10px!important;
+  background:transparent!important;
+  transition:background .18s ease,border-color .18s ease,color .18s ease!important;
+}
+.memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-links>a:not(.site-sidebar-tools-submenu>a)>.site-sidebar-icon,
+.memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-bottom>.site-sidebar-admin-link>.site-sidebar-icon,
+.memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-bottom>.site-sidebar-bottom-settings>.site-sidebar-icon{
+  width:22px!important;
+  height:22px!important;
+  min-width:22px!important;
+  margin:0!important;
+  color:var(--red-bright,var(--red))!important;
+  flex:0 0 22px!important;
+}
+.memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-links>a:not(.site-sidebar-tools-submenu>a):hover,
+.memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-links>a:not(.site-sidebar-tools-submenu>a):focus-visible,
+.memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-bottom>.site-sidebar-admin-link:hover,
+.memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-bottom>.site-sidebar-admin-link:focus-visible,
+.memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-bottom>.site-sidebar-bottom-settings:hover,
+.memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-bottom>.site-sidebar-bottom-settings:focus-visible{
+  color:var(--text)!important;
+  background:var(--panel-2)!important;
+  border-color:var(--line)!important;
+  outline:none!important;
+}
+.memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-links>a:not(.site-sidebar-tools-submenu>a):hover>.site-sidebar-icon,
+.memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-links>a:not(.site-sidebar-tools-submenu>a):focus-visible>.site-sidebar-icon,
+.memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-bottom>.site-sidebar-admin-link:hover>.site-sidebar-icon,
+.memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-bottom>.site-sidebar-bottom-settings:hover>.site-sidebar-icon{
+  color:var(--text)!important;
+}
+@media(min-width:761px){
+  .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-links>a:not(.site-sidebar-tools-submenu>a),
+  .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-bottom>.site-sidebar-admin-link,
+  .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-bottom>.site-sidebar-bottom-settings{
+    display:grid!important;
+    grid-template-columns:24px minmax(0,1fr)!important;
+    align-items:center!important;
+    column-gap:12px!important;
+    width:100%!important;
+    height:44px!important;
+    min-height:44px!important;
+    margin:0!important;
+    padding:0 10px!important;
+  }
+}
+@media(max-width:760px){
+  .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-links>a:not(.site-sidebar-tools-submenu>a),
+  .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-bottom>.site-sidebar-admin-link,
+  .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-bottom>.site-sidebar-bottom-settings{
+    display:flex!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    gap:11px!important;
+    width:100%!important;
+    height:41px!important;
+    min-height:41px!important;
+    margin:0!important;
+    padding:0 11px!important;
+  }
+  .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-links>a:not(.site-sidebar-tools-submenu>a)>.site-sidebar-icon,
+  .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-bottom>.site-sidebar-admin-link>.site-sidebar-icon,
+  .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-bottom>.site-sidebar-bottom-settings>.site-sidebar-icon{
+    width:19px!important;
+    height:19px!important;
+    min-width:19px!important;
+    flex:0 0 19px!important;
+  }
+}
+html[data-theme="red"] .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-links>a:not(.site-sidebar-tools-submenu>a),
+html[data-theme="red"] .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-bottom>.site-sidebar-admin-link,
+html[data-theme="red"] .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-bottom>.site-sidebar-bottom-settings,
+html[data-theme="light"] .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-links>a:not(.site-sidebar-tools-submenu>a),
+html[data-theme="light"] .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-bottom>.site-sidebar-admin-link,
+html[data-theme="light"] .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-bottom>.site-sidebar-bottom-settings,
+body[data-theme="red"] .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-links>a:not(.site-sidebar-tools-submenu>a),
+body[data-theme="red"] .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-bottom>.site-sidebar-admin-link,
+body[data-theme="red"] .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-bottom>.site-sidebar-bottom-settings,
+body[data-theme="light"] .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-links>a:not(.site-sidebar-tools-submenu>a),
+body[data-theme="light"] .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-bottom>.site-sidebar-admin-link,
+body[data-theme="light"] .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-bottom>.site-sidebar-bottom-settings{
+  color:#70565e!important;
+}
+html[data-theme="red"] .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-links>a:not(.site-sidebar-tools-submenu>a):hover,
+html[data-theme="red"] .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-bottom>.site-sidebar-admin-link:hover,
+html[data-theme="red"] .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-bottom>.site-sidebar-bottom-settings:hover,
+html[data-theme="light"] .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-links>a:not(.site-sidebar-tools-submenu>a):hover,
+html[data-theme="light"] .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-bottom>.site-sidebar-admin-link:hover,
+html[data-theme="light"] .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-bottom>.site-sidebar-bottom-settings:hover,
+body[data-theme="red"] .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-links>a:not(.site-sidebar-tools-submenu>a):hover,
+body[data-theme="red"] .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-bottom>.site-sidebar-admin-link:hover,
+body[data-theme="red"] .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-bottom>.site-sidebar-bottom-settings:hover,
+body[data-theme="light"] .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-links>a:not(.site-sidebar-tools-submenu>a):hover,
+body[data-theme="light"] .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-bottom>.site-sidebar-admin-link:hover,
+body[data-theme="light"] .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-bottom>.site-sidebar-bottom-settings:hover{
+  color:#3b2930!important;
+}
