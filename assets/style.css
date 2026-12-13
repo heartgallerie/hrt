@@ -8011,3 +8011,33 @@ body[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-bottom-s
     justify-content:flex-end!important;
   }
 }
+
+
+/* Shop-only, icon-only cart control in the topbar. */
+.shop-header-cart{position:relative;z-index:135;display:flex;align-items:center}
+.shop-header-cart-trigger{
+  width:30px;height:36px;display:grid;place-items:center;padding:0;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;color:var(--soft);cursor:pointer;
+  transition:color .18s,transform .18s;
+}
+.shop-header-cart-trigger:hover,.shop-header-cart-trigger[aria-expanded="true"]{
+  border:0!important;background:transparent!important;color:var(--red-bright);
+}
+.shop-header-cart-trigger:hover{transform:translateY(-1px)}
+.shop-header-cart-trigger svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.shop-header-cart-backdrop{position:fixed;z-index:136;inset:0;border:0;background:transparent;cursor:default}
+.shop-header-cart-panel{
+  position:absolute;z-index:137;top:calc(100% + 13px);right:-48px;
+  width:min(290px,calc(100vw - 32px));padding:15px;
+  border:1px solid var(--line);border-radius:16px;background:var(--panel);
+  color:var(--text);box-shadow:0 18px 55px rgba(0,0,0,.28);
+}
+.shop-header-cart-heading{display:flex;align-items:center;justify-content:space-between;padding-bottom:11px;border-bottom:1px solid var(--line)}
+.shop-header-cart-heading strong{font-size:13px;font-weight:700}
+.shop-header-cart-heading button{width:26px;height:26px;border:0;border-radius:8px;background:transparent;color:var(--muted);font-size:21px;cursor:pointer}
+.shop-header-cart-empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:25px 12px 17px}
+.shop-header-cart-empty>span{margin-bottom:10px;color:var(--red-bright);font-size:25px}
+.shop-header-cart-empty strong{font-size:12px}
+.shop-header-cart-empty p{max-width:210px;margin:6px 0 0;color:var(--muted);font-size:10px;line-height:1.6}
+@media(max-width:600px){.shop-header-cart-trigger{width:27px;height:35px}.shop-header-cart-trigger svg{width:19px;height:19px}.shop-header-cart-panel{right:-44px}}
