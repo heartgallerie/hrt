@@ -8278,3 +8278,43 @@ html body .site-header.profile-sidebar-unique .converter-nav-left .site-sidebar-
   background:none!important;
   box-shadow:none!important;
 }
+
+
+/* Hover cards for existing profile mentions in bios. */
+.profile-mention-wrap{position:relative;display:inline;white-space:normal}
+.profile-mention-preview{
+  position:absolute;left:50%;bottom:calc(100% + 11px);z-index:120;
+  display:flex;flex-direction:column;gap:9px;width:220px;padding:12px;
+  border:1px solid var(--line,rgba(255,255,255,.13));border-radius:14px;
+  background:color-mix(in srgb,var(--panel,#191516) 88%,transparent);
+  color:var(--text,#f5eeee);box-shadow:0 12px 38px rgba(0,0,0,.24);
+  -webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);
+  transform:translate(-50%,4px);animation:profile-mention-preview-in .16s ease-out both;
+  pointer-events:none;white-space:normal;
+}
+.profile-mention-preview:after{content:"";position:absolute;left:50%;top:100%;width:10px;height:10px;background:var(--panel,#191516);border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:translate(-50%,-5px) rotate(45deg)}
+.profile-mention-preview-identity{display:flex;align-items:center;gap:10px;min-width:0}
+.profile-mention-preview-avatar{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:var(--panel-2,#292124);color:var(--red-bright,#f04458);font-size:14px;font-weight:750}
+.profile-mention-preview-avatar img{width:100%;height:100%;object-fit:cover}
+.profile-mention-preview-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
+.profile-mention-preview-copy strong{overflow:hidden;color:var(--text,#f5eeee);font-size:12px;font-weight:750;text-overflow:ellipsis;white-space:nowrap}
+.profile-mention-preview-copy small{color:var(--muted,#a99ca1);font-size:10px}
+.profile-mention-preview-mention{
+  display:inline-block;width:max-content;max-width:100%;overflow:hidden;
+  color:var(--mention-gradient-base,#e5a0aa);font-size:11px;font-weight:800;text-overflow:ellipsis;white-space:nowrap;
+  background-image:linear-gradient(105deg,var(--mention-gradient-base,#e5a0aa) 0%,color-mix(in srgb,var(--mention-gradient-base,#e5a0aa) 48%,white) 48%,var(--mention-gradient-base,#e5a0aa) 100%);
+  background-size:220% 100%;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  animation:profile-mention-gradient 2.2s linear infinite;
+}
+.profile-bio-mention{--mention-gradient-base:#e5a0aa}
+.profile-bio-mention:hover,.profile-bio-mention:focus-visible{
+  color:transparent!important;text-decoration:underline;text-decoration-color:var(--mention-gradient-base,#e5a0aa);
+  text-underline-offset:3px;
+  background-image:linear-gradient(105deg,var(--mention-gradient-base,#e5a0aa) 0%,color-mix(in srgb,var(--mention-gradient-base,#e5a0aa) 42%,white) 48%,var(--mention-gradient-base,#e5a0aa) 100%);
+  background-size:220% 100%;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  animation:profile-mention-gradient 2.2s linear infinite;
+}
+@keyframes profile-mention-gradient{from{background-position:100% 50%}to{background-position:-120% 50%}}
+@keyframes profile-mention-preview-in{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,4px)}}
+@media(max-width:600px){.profile-mention-preview{width:205px}}
+@media(prefers-reduced-motion:reduce){.profile-mention-preview-mention,.profile-bio-mention:hover{animation:none!important}}
