@@ -8257,3 +8257,24 @@ body[data-theme="light"] .site-header.home-header .profile-menu-panel{
     background:color-mix(in srgb,var(--panel) 72%,transparent)!important;
   }
 }
+
+
+/* Profile page header: keep the sidebar trigger unboxed in both themes. */
+html body .site-header.profile-sidebar-unique .converter-nav-left .site-sidebar-trigger,
+html body .site-header.profile-sidebar-unique .converter-nav-left .site-sidebar-trigger:hover,
+html body .site-header.profile-sidebar-unique .converter-nav-left .site-sidebar-trigger:focus,
+html body .site-header.profile-sidebar-unique .converter-nav-left .site-sidebar-trigger:focus-visible,
+html body .site-header.profile-sidebar-unique .converter-nav-left .site-sidebar-trigger:active{
+  border:0!important;
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+}
+html body .site-header.profile-sidebar-unique .converter-nav-left .site-sidebar-trigger::before,
+html body .site-header.profile-sidebar-unique .converter-nav-left .site-sidebar-trigger::after{
+  content:none!important;
+  display:none!important;
+  background:none!important;
+  box-shadow:none!important;
+}
