@@ -8077,3 +8077,39 @@ body[data-theme="light"] .site-header.site-sidebar-shared .site-sidebar-bottom-s
   flex:initial!important;
 }
 .shop-header>.profile-header-actions>.profile-menu{display:none!important}
+
+
+/* Shop topbar: group the wordmark and section label beside the menu trigger. */
+.shop-header>.wordmark{
+  position:relative!important;
+  top:auto!important;
+  left:auto!important;
+  transform:none!important;
+  flex:0 0 auto!important;
+  margin:0 0 0 12px!important;
+}
+.shop-header>.converter-nav-left{flex:0 0 auto!important}
+.shop-header>.site-sidebar-trigger{
+  border:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  border-radius:8px!important;
+}
+.shop-header>.site-sidebar-trigger:hover,
+.shop-header>.site-sidebar-trigger:focus-visible{
+  border:0!important;
+  background:var(--panel-2)!important;
+}
+.shop-header-section-label{
+  display:inline-flex;
+  align-items:center;
+  margin-left:10px;
+  color:var(--soft);
+  font:700 11px/1 var(--sans);
+  letter-spacing:.12em;
+  white-space:nowrap;
+}
+@media(max-width:760px){
+  .shop-header>.wordmark{margin-left:9px!important}
+  .shop-header-section-label{margin-left:8px;font-size:10px}
+}
