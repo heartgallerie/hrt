@@ -32,7 +32,7 @@ function ProfileBioMention({username,label}){
    if(!response.ok)throw new Error("Profile not found");
    const data=await response.json(),account=data?.profile?.profile;
    if(!account)throw new Error("Profile not found");
-   if(active.current){setPreview(account);setOpen(true)}
+   setPreview(account);if(active.current)setOpen(true)
   }catch{if(active.current)setOpen(false)}
  }
  function hidePreview(){active.current=false;setOpen(false)}
