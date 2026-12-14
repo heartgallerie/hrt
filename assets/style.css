@@ -8872,3 +8872,20 @@ html[data-theme="red"] body .site-header.converter-header.profile-header.auth-lo
   html body .site-header.converter-header.profile-header.auth-login-header>.wordmark{margin-left:8px!important}
   html body .site-header.converter-header.profile-header.auth-login-header>.profile-header-actions{gap:10px!important}
 }
+
+
+/* Login page light theme: make the menu trigger blend into the page surface. */
+html[data-theme="light"] body .site-header.converter-header.profile-header.auth-login-header .site-sidebar-trigger,
+html[data-theme="light"] body .site-header.converter-header.profile-header.auth-login-header .site-sidebar-trigger:hover,
+html[data-theme="light"] body .site-header.converter-header.profile-header.auth-login-header .site-sidebar-trigger:focus,
+html[data-theme="light"] body .site-header.converter-header.profile-header.auth-login-header .site-sidebar-trigger:focus-visible,
+html[data-theme="light"] body .site-header.converter-header.profile-header.auth-login-header .site-sidebar-trigger:active,
+body[data-theme="light"] .site-header.converter-header.profile-header.auth-login-header .site-sidebar-trigger,
+body[data-theme="light"] .site-header.converter-header.profile-header.auth-login-header .site-sidebar-trigger:hover{
+  background:var(--bg)!important;
+  background-color:var(--bg)!important;
+  background-image:none!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
