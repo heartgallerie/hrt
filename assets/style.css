@@ -8752,3 +8752,31 @@ html body .profile-mention-preview:after{
   -webkit-backdrop-filter:none!important;
   backdrop-filter:none!important;
 }
+
+
+/* Dark mode mention preview: force a genuinely opaque charcoal surface. */
+html[data-theme="dark"] body .profile-mention-preview,
+body[data-theme="dark"] .profile-mention-preview,
+html[data-theme="dark"] body .profile-mention-preview:hover,
+body[data-theme="dark"] .profile-mention-preview:hover{
+  background:#191415!important;
+  background-color:#191415!important;
+  background-image:none!important;
+  opacity:1!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+html[data-theme="dark"] body .profile-mention-preview:before,
+body[data-theme="dark"] .profile-mention-preview:before{
+  display:none!important;
+  content:none!important;
+  background:transparent!important;
+}
+html[data-theme="dark"] body .profile-mention-preview:after,
+body[data-theme="dark"] .profile-mention-preview:after{
+  background:#191415!important;
+  background-color:#191415!important;
+  background-image:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
