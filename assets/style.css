@@ -8925,3 +8925,13 @@ body[data-theme="red"] .auth-login-card .auth-brand-logo .wordmark-heart{
   color:#2c2023!important;
   fill:#2c2023!important;
 }
+
+
+/* Light theme logo hearts should retain the same red accent used in dark mode. */
+html[data-theme="red"] body .site-header.auth-login-header>.wordmark .wordmark-heart,
+body[data-theme="red"] .site-header.auth-login-header>.wordmark .wordmark-heart,
+html[data-theme="red"] body .auth-login-card .auth-brand-logo .wordmark-heart,
+body[data-theme="red"] .auth-login-card .auth-brand-logo .wordmark-heart{
+  color:#f04458!important;
+  fill:#f04458!important;
+}
