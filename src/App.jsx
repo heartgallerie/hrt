@@ -192,7 +192,7 @@ function PopoEmojisPage(){
  const [copied,setCopied]=useState("");
  const filtered=POPO_EMOJIS.filter(item=>(item.name+" "+item.label).toLowerCase().includes(search.trim().toLowerCase()));
  async function copyCommand(command,name){try{await navigator.clipboard.writeText(command);setCopied(name);window.setTimeout(()=>setCopied(current=>current===name?"":current),1400)}catch{}}
- return <Layout crumbs={[{label:"explore",to:"/explore/"},{label:"emojis"},{label:"popo"}]} note="POPO emotions">
+ return <Layout crumbs={[{label:"explore",to:"/explore/"},{label:"emojis",to:"/emojis/"},{label:"popo"}]} note="POPO emotions">
   <main className="page-shell popo-page emoji-library-page">
    <section className="page-intro"><p className="eyebrow">EMOJI COLLECTION · 2000s MESSENGER ERA</p><h1>POPO <em>emotions.</em></h1><p>little expressions from the old POPO messenger days. type a command between colons to use one around hrt.</p></section>
    <section className="popo-creator-credit" aria-label="About this emoji collection">
@@ -238,7 +238,7 @@ function YolksEmojisPage(){
    <section className="page-intro"><p className="eyebrow">EMOJI COLLECTION · CLASSIC MESSENGER ERA</p><h1>Yolks <em>smileys.</em></h1><p>classic little expressions by Annassi Mehdi (bad-blood). type a command between colons to use one around hrt.</p></section>
    <section className="popo-creator-credit" aria-label="About this emoji collection">
     <div className="popo-creator-heading"><span className="eyebrow">THE ORIGINAL COLLECTION</span><h2>made by <strong>Annassi Mehdi.</strong></h2></div>
-    <p>The Yolks emoticons were created by Annassi Mehdi, also known as bad-blood. The included readme identifies this artwork as Yolks 2 and permits use on messengers, forums, blogs and personal websites.</p>
+    <p>The Yolks emoticons were created by Annassi Mehdi, also known as bad-blood. This page includes all 81 PNG images in the folder, covering the original Yolks and Yolks 2 packs. The included readme specifically identifies the Yolks 2 artwork and permits use on messengers, forums, blogs and personal websites.</p>
     <p>The original terms prohibit selling, editing, redistributing or profiting from the emoticons. The images are presented here without alteration.</p>
     <div className="popo-credit-links"><a href="https://bad-blood.deviantart.com/" target="_blank" rel="noopener noreferrer">original artist ↗</a><a href="https://doenerkinq.deviantart.com/art/Yolks-Emots-vol-2-103633143" target="_blank" rel="noopener noreferrer">Yolks 2 post ↗</a><a href="https://doenerkinq.deviantart.com/art/Yolks-Yolks-2-103637497" target="_blank" rel="noopener noreferrer">Yolks + Yolks 2 pack ↗</a></div>
    </section>
