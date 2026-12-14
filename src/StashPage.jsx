@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "@heroui/react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { UnifiedHeader } from "./Account.jsx";
+import { PopoInput } from "./PopoEmojis.jsx";
 import "./stash.css";
 
 const API = "https://hrt.anziolangeveldtiscool.workers.dev";
@@ -99,7 +100,7 @@ export function StashPage(){
   <main className="stash-shell">
    <header className="stash-heading"><div><h1>stash<span> ♡</span></h1></div></header>
    <div className="stash-library-tools">
-    <label className="stash-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><input type="search" placeholder={folderSlug?"search audio in this folder…":"search folders and audio…"} aria-label="Search stash" value={search} onChange={event=>setSearch(event.target.value)}/>{search&&<button type="button" onClick={()=>setSearch("")} aria-label="Clear search">×</button>}</label>
+    <label className="stash-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><PopoInput type="search" placeholder={folderSlug?"search audio in this folder…":"search folders and audio…"} aria-label="Search stash" value={search} onChange={event=>setSearch(event.target.value)}/>{search&&<button type="button" onClick={()=>setSearch("")} aria-label="Clear search">×</button>}</label>
     {!folderSlug&&<div className="stash-view-toggle" role="group" aria-label="Folder layout"><button type="button" className={view==="grid"?"active":""} aria-pressed={view==="grid"} onClick={()=>setView("grid")} title="Grid view"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button><button type="button" className={view==="list"?"active":""} aria-pressed={view==="list"} onClick={()=>setView("list")} title="List view"><svg viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13"/><circle cx="3.5" cy="5" r=".8"/><circle cx="3.5" cy="12" r=".8"/><circle cx="3.5" cy="19" r=".8"/></svg></button></div>}
    </div>
    {!folderSlug?<>
