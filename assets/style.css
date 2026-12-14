@@ -8347,8 +8347,8 @@ html body .site-header.profile-sidebar-unique .converter-nav-left .site-sidebar-
 }
 .profile-mention-preview{
   background:color-mix(in srgb,var(--panel,#191516) 62%,transparent)!important;
-  -webkit-backdrop-filter:blur(28px) saturate(165%)!important;
-  backdrop-filter:blur(28px) saturate(165%)!important;
+  -webkit-backdrop-filter:blur(42px) saturate(185%)!important;
+  backdrop-filter:blur(42px) saturate(185%)!important;
   isolation:isolate;
 }
 .profile-mention-preview:after{
@@ -8522,8 +8522,8 @@ body[data-theme="dark"] .profile-mention-preview:after{
   html[data-theme="dark"] .profile-mention-preview:before,
   body[data-theme="dark"] .profile-mention-preview:before{
     background:rgba(25,20,21,.3)!important;
-    -webkit-backdrop-filter:blur(30px) saturate(170%)!important;
-    backdrop-filter:blur(30px) saturate(170%)!important;
+    -webkit-backdrop-filter:blur(46px) saturate(190%)!important;
+    backdrop-filter:blur(46px) saturate(190%)!important;
   }
 }
 
