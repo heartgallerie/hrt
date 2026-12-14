@@ -8791,3 +8791,84 @@ body[data-theme="dark"] .profile-mention-preview:after{
 .site-header.converter-header.profile-header.auth-login-header .auth-back-home{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 13px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--text);font-size:11px;font-weight:650;text-decoration:none;transition:border-color .18s,background .18s}
 .site-header.converter-header.profile-header.auth-login-header .auth-back-home:hover{border-color:rgba(240,68,88,.45);background:var(--panel-2);color:var(--text)}
 @media(max-width:460px){.site-header.converter-header.profile-header.auth-login-header>.wordmark{font-size:22px;margin-left:9px}}
+
+
+/* Login header: enforce menu-to-logo alignment and keep the home link unboxed. */
+html body .site-header.converter-header.profile-header.auth-login-header{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:0!important;
+}
+html body .site-header.converter-header.profile-header.auth-login-header>.converter-nav-left{
+  position:relative!important;
+  inset:auto!important;
+  flex:0 0 auto!important;
+  order:1!important;
+  margin:0!important;
+}
+html body .site-header.converter-header.profile-header.auth-login-header>.wordmark{
+  position:relative!important;
+  inset:auto!important;
+  left:auto!important;
+  right:auto!important;
+  top:auto!important;
+  bottom:auto!important;
+  transform:none!important;
+  display:flex!important;
+  flex:0 0 auto!important;
+  order:2!important;
+  margin:0 0 0 10px!important;
+  white-space:nowrap!important;
+}
+html body .site-header.converter-header.profile-header.auth-login-header>.profile-header-actions{
+  position:relative!important;
+  inset:auto!important;
+  transform:none!important;
+  display:flex!important;
+  flex:0 0 auto!important;
+  order:3!important;
+  margin:0 0 0 auto!important;
+  width:auto!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+}
+html body .site-header.converter-header.profile-header.auth-login-header .site-sidebar-trigger,
+html body .site-header.converter-header.profile-header.auth-login-header .site-sidebar-trigger:hover,
+html body .site-header.converter-header.profile-header.auth-login-header .site-sidebar-trigger:focus,
+html body .site-header.converter-header.profile-header.auth-login-header .site-sidebar-trigger:focus-visible,
+html body .site-header.converter-header.profile-header.auth-login-header .site-sidebar-trigger:active{
+  border:0!important;
+  outline:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  color:var(--red)!important;
+}
+html body .site-header.converter-header.profile-header.auth-login-header .site-sidebar-trigger:hover{
+  color:var(--red-bright)!important;
+}
+html body .site-header.converter-header.profile-header.auth-login-header .auth-back-home,
+html body .site-header.converter-header.profile-header.auth-login-header .auth-back-home:hover,
+html body .site-header.converter-header.profile-header.auth-login-header .auth-back-home:focus,
+html body .site-header.converter-header.profile-header.auth-login-header .auth-back-home:focus-visible{
+  min-height:0!important;
+  padding:0!important;
+  border:0!important;
+  outline:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  color:var(--text)!important;
+  text-decoration:none!important;
+}
+html body .site-header.converter-header.profile-header.auth-login-header .auth-back-home:hover{
+  color:var(--red)!important;
+}
+html[data-theme="red"] body .site-header.converter-header.profile-header.auth-login-header .auth-back-home,
+html[data-theme="red"] body .site-header.converter-header.profile-header.auth-login-header .auth-back-home:hover{
+  color:#d83e55!important;
+}
+@media(max-width:460px){
+  html body .site-header.converter-header.profile-header.auth-login-header>.wordmark{margin-left:8px!important}
+  html body .site-header.converter-header.profile-header.auth-login-header>.profile-header-actions{gap:10px!important}
+}
