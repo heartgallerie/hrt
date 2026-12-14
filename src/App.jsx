@@ -188,16 +188,26 @@ function AdminDashboard(){
 }
 function PopoEmojisPage(){
  const [search,setSearch]=useState("");
+ const [copied,setCopied]=useState("");
  const filtered=POPO_EMOJIS.filter(item=>(item.name+" "+item.label).toLowerCase().includes(search.trim().toLowerCase()));
- async function copyCommand(command){try{await navigator.clipboard.writeText(command)}catch{}}
+ async function copyCommand(command,name){try{await navigator.clipboard.writeText(command);setCopied(name);window.setTimeout(()=>setCopied(current=>current===name?"":current),1400)}catch{}}
  return <Layout crumbs={[{label:"explore",to:"/explore/"},{label:"emojis"},{label:"popo"}]} note="POPO emotions">
   <main className="page-shell popo-page">
    <section className="page-intro"><p className="eyebrow">EMOJI COLLECTION · 2000s MESSENGER ERA</p><h1>POPO <em>emotions.</em></h1><p>little expressions from the old POPO messenger days. type a command between colons to use one around hrt.</p></section>
+   <section className="popo-creator-credit" aria-label="About this emoji collection">
+    <div className="popo-creator-heading"><span className="eyebrow">THE ORIGINAL COLLECTION</span><h2>made by <strong>Rokey.</strong></h2></div>
+    <p>POPO Emotions is a 2000s-era messenger icon set created by Rokey. The original collection contains 54 icons; this page features the 24 PNGs currently included on hrt.</p>
+    <p>The collection listing credits the artwork to Rokey and notes that the pictures are copyright-reserved by NetEase. Its stated permission is free for non-commercial use only, with commercial use not allowed.</p>
+    <div className="popo-credit-links"><a href="https://www.softicons.com/web-icons/popo-emoticons-by-rokey" target="_blank" rel="noopener noreferrer">collection details ↗</a><a href="https://www.iconarchive.com/show/popo-emotions-icons-by-rokey.html" target="_blank" rel="noopener noreferrer">icon pack listing ↗</a></div>
+   </section>
    <div className="popo-page-tools"><PopoInput type="search" value={search} onChange={e=>setSearch(e.target.value)} placeholder="search POPO emojis…" aria-label="Search POPO emojis"/><span>{filtered.length} of {POPO_EMOJIS.length} emojis</span></div>
    <section className="popo-emoji-grid" aria-label="POPO emoji collection">
     {filtered.map(item=><article className="popo-emoji-card" key={item.name}>
      <div className="popo-emoji-art"><img src={item.src} alt={item.label} loading="lazy"/></div>
-     <div className="popo-emoji-info"><strong>{item.label}</strong><code>:{item.name}:</code><button type="button" onClick={()=>copyCommand(":"+item.name+":")}>copy command</button></div>
+     <div className="popo-emoji-info"><strong>{item.label}</strong><code>:{item.name}:</code></div>
+     <button className={"popo-copy-button"+(copied===item.name?" copied":"")} type="button" aria-label={"Copy :"+item.name+":"} title={copied===item.name?"Copied": "Copy command"} onClick={()=>copyCommand(":"+item.name+":",item.name)}>
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>
+     </button>
     </article>)}
     {!filtered.length&&<p className="popo-emoji-empty">no POPO emojis found.</p>}
    </section>
