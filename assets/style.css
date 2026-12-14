@@ -8915,3 +8915,13 @@ body[data-theme="red"] .site-header.converter-header.profile-header.auth-login-h
 body[data-theme="red"] .site-header.converter-header.profile-header.auth-login-header .auth-back-home:hover{
   color:#fff!important;
 }
+
+
+/* Heart/light theme: keep the logo heart the same dark colour as the wordmark. */
+html[data-theme="red"] body .site-header.auth-login-header>.wordmark .wordmark-heart,
+body[data-theme="red"] .site-header.auth-login-header>.wordmark .wordmark-heart,
+html[data-theme="red"] body .auth-login-card .auth-brand-logo .wordmark-heart,
+body[data-theme="red"] .auth-login-card .auth-brand-logo .wordmark-heart{
+  color:#2c2023!important;
+  fill:#2c2023!important;
+}
