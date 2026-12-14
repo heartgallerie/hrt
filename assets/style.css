@@ -8707,3 +8707,21 @@ body[data-theme="dark"] .site-header.site-sidebar-shared .site-sidebar-account{
   border:0!important;
   border-color:transparent!important;
 }
+
+
+/* Dark theme: the Signed in as profile link must not have a card outline. */
+@media(max-width:760px){
+  html body .site-header.site-sidebar-shared .site-sidebar-account-row .site-sidebar-account,
+  html body .site-header.site-sidebar-shared .site-sidebar-account-row .site-sidebar-account:hover,
+  html body .site-header.site-sidebar-shared .site-sidebar-account-row .site-sidebar-account:active,
+  html body .site-header.site-sidebar-shared .site-sidebar-account-row .site-sidebar-account:focus,
+  html body .site-header.site-sidebar-shared .site-sidebar-account-row .site-sidebar-account:focus-visible,
+  html[data-theme="dark"] body .site-header.site-sidebar-shared .site-sidebar-account-row .site-sidebar-account,
+  body[data-theme="dark"] .site-header.site-sidebar-shared .site-sidebar-account-row .site-sidebar-account{
+    border:0!important;
+    border-color:transparent!important;
+    outline:0!important;
+    box-shadow:none!important;
+    background:transparent!important;
+  }
+}
