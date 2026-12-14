@@ -8725,3 +8725,30 @@ body[data-theme="dark"] .site-header.site-sidebar-shared .site-sidebar-account{
     background:transparent!important;
   }
 }
+
+
+/* Final override: bio mention previews are fully opaque in every theme (no glass or blur). */
+html body .profile-mention-preview,
+html body .profile-mention-preview:hover,
+html body .profile-mention-preview:focus{
+  background:var(--panel,#191415)!important;
+  background-color:var(--panel,#191415)!important;
+  background-image:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  opacity:1!important;
+}
+html body .profile-mention-preview:before{
+  display:none!important;
+  content:none!important;
+  background:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+html body .profile-mention-preview:after{
+  background:var(--panel,#191415)!important;
+  background-color:var(--panel,#191415)!important;
+  background-image:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
