@@ -12,6 +12,7 @@ export const POPO_EMOJIS = [
 
 const EMOJI_BY_NAME = new Map(POPO_EMOJIS.map(item=>[item.name,item]));
 EMOJI_BY_NAME.set("sob",EMOJI_BY_NAME.get("too_sad"));
+const POPO_COMMANDS=[...POPO_EMOJIS,{...EMOJI_BY_NAME.get("too_sad"),name:"sob",label:"Too sad (sob alias)"}];
 
 export function PopoText({value=""}) {
   const text=String(value??"");
@@ -40,7 +41,7 @@ export function PopoInput({as="input",value="",onChange,className="",placeholder
   const before=source.slice(0,cursor);
   const match=before.match(/:([a-z0-9_]*)$/i);
   const query=match?.[1]??null;
-  const suggestions=useMemo(()=>query===null?[]:POPO_EMOJIS.filter(item=>item.name.startsWith(query.toLowerCase())).slice(0,7),[query]);
+  const suggestions=useMemo(()=>query===null?[]:POPO_COMMANDS.filter(item=>item.name.startsWith(query.toLowerCase())).slice(0,7),[query]);
   const show=focused&&query!==null&&suggestions.length>0;
   function update(next){onChange?.({target:{value:next}})}
   function insert(item){
