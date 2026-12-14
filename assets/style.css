@@ -8780,3 +8780,14 @@ body[data-theme="dark"] .profile-mention-preview:after{
   -webkit-backdrop-filter:none!important;
   backdrop-filter:none!important;
 }
+
+/* Login page header: keep the brand beside the menu and use a clean icon trigger. */
+.site-header.converter-header.profile-header.auth-login-header{justify-content:flex-start;gap:0}
+.site-header.converter-header.profile-header.auth-login-header>.converter-nav-left{position:relative;z-index:2;flex:none}
+.site-header.converter-header.profile-header.auth-login-header>.wordmark{position:relative;left:auto;top:auto;transform:none;z-index:1;flex:none;margin:0 0 0 12px;white-space:nowrap}
+.site-header.converter-header.profile-header.auth-login-header>.profile-header-actions{position:relative;z-index:2;margin-left:auto;gap:14px}
+.site-header.converter-header.profile-header.auth-login-header .site-sidebar-trigger{border:0!important;background:transparent!important;box-shadow:none!important;border-radius:8px;color:var(--soft)}
+.site-header.converter-header.profile-header.auth-login-header .site-sidebar-trigger:hover,.site-header.converter-header.profile-header.auth-login-header .site-sidebar-trigger[aria-expanded="true"]{border:0!important;background:transparent!important;box-shadow:none!important;color:var(--text);transform:none}
+.site-header.converter-header.profile-header.auth-login-header .auth-back-home{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 13px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--text);font-size:11px;font-weight:650;text-decoration:none;transition:border-color .18s,background .18s}
+.site-header.converter-header.profile-header.auth-login-header .auth-back-home:hover{border-color:rgba(240,68,88,.45);background:var(--panel-2);color:var(--text)}
+@media(max-width:460px){.site-header.converter-header.profile-header.auth-login-header>.wordmark{font-size:22px;margin-left:9px}}
