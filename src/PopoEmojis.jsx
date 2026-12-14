@@ -1,4 +1,5 @@
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import { YOLKS_EMOJIS } from "./YolksEmojis.jsx";
 
 export const POPO_EMOJIS = [
   ["adore","Adore"],["after_boom","After boom"],["ah","Ah"],["bad_smelly","Bad smelly"],
@@ -10,9 +11,9 @@ export const POPO_EMOJIS = [
   ["tire","Tired"],["too_sad","Too sad"],["what","What"]
 ].map(([name,label])=>({name,label,src:"/popo-emojis/"+name+".png"}));
 
-const EMOJI_BY_NAME = new Map(POPO_EMOJIS.map(item=>[item.name,item]));
+const EMOJI_BY_NAME = new Map([...POPO_EMOJIS,...YOLKS_EMOJIS].map(item=>[item.name,item]));
 EMOJI_BY_NAME.set("sob",EMOJI_BY_NAME.get("too_sad"));
-const POPO_COMMANDS=[...POPO_EMOJIS,{...EMOJI_BY_NAME.get("too_sad"),name:"sob",label:"Too sad (sob alias)"}];
+const POPO_COMMANDS=[...POPO_EMOJIS,...YOLKS_EMOJIS,{...EMOJI_BY_NAME.get("too_sad"),name:"sob",label:"Too sad (sob alias)"}];
 
 export function PopoText({value=""}) {
   const text=String(value??"");
