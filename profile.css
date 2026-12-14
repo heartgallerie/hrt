@@ -1180,3 +1180,7 @@ html[data-theme="red"] .auth-login-card .auth-input-icon{stroke:#927c82}
 html[data-theme="red"] .auth-login-card .auth-brand-logo{color:#dc465d}
 html[data-theme="red"] .auth-login-card .auth-invite-note{border-top-color:#eee0e3}
 html[data-theme="red"] .auth-login-card .auth-invite-note span{color:#d83e55}
+.auth-login-card .auth-contact-note{display:inline-block;margin-top:8px;font-weight:400;color:inherit!important}
+.auth-login-card .auth-contact-note a{color:#f07888;font-weight:700;text-decoration:none}
+.auth-login-card .auth-contact-note a:hover{text-decoration:underline}
+html[data-theme="red"] .auth-login-card .auth-contact-note a{color:#d83e55}
