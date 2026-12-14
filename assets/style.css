@@ -8678,3 +8678,32 @@ body[data-theme="dark"] .site-header.site-sidebar-shared .site-sidebar-bottom-se
   outline:0!important;
   box-shadow:none!important;
 }
+
+
+/* Dark shared sidebar: remove the Settings fill and profile-details border. */
+html[data-theme="dark"] .site-header.site-sidebar-shared .site-sidebar-bottom-settings,
+html[data-theme="dark"] .site-header.site-sidebar-shared .site-sidebar-bottom-settings:hover,
+html[data-theme="dark"] .site-header.site-sidebar-shared .site-sidebar-bottom-settings:focus,
+html[data-theme="dark"] .site-header.site-sidebar-shared .site-sidebar-bottom-settings:focus-visible,
+body[data-theme="dark"] .site-header.site-sidebar-shared .site-sidebar-bottom-settings,
+body[data-theme="dark"] .site-header.site-sidebar-shared .site-sidebar-bottom-settings:hover,
+body[data-theme="dark"] .site-header.site-sidebar-shared .site-sidebar-bottom-settings:focus,
+body[data-theme="dark"] .site-header.site-sidebar-shared .site-sidebar-bottom-settings:focus-visible,
+html[data-theme="dark"] .site-header.site-sidebar-shared .site-sidebar-account-settings,
+html[data-theme="dark"] .site-header.site-sidebar-shared .site-sidebar-account-settings:hover,
+html[data-theme="dark"] .site-header.site-sidebar-shared .site-sidebar-account-settings:focus,
+html[data-theme="dark"] .site-header.site-sidebar-shared .site-sidebar-account-settings:focus-visible,
+body[data-theme="dark"] .site-header.site-sidebar-shared .site-sidebar-account-settings,
+body[data-theme="dark"] .site-header.site-sidebar-shared .site-sidebar-account-settings:hover,
+body[data-theme="dark"] .site-header.site-sidebar-shared .site-sidebar-account-settings:focus,
+body[data-theme="dark"] .site-header.site-sidebar-shared .site-sidebar-account-settings:focus-visible{
+  background:transparent!important;
+  background-color:transparent!important;
+}
+html[data-theme="dark"] .site-header.site-sidebar-shared .site-sidebar-account-row,
+body[data-theme="dark"] .site-header.site-sidebar-shared .site-sidebar-account-row,
+html[data-theme="dark"] .site-header.site-sidebar-shared .site-sidebar-account,
+body[data-theme="dark"] .site-header.site-sidebar-shared .site-sidebar-account{
+  border:0!important;
+  border-color:transparent!important;
+}
