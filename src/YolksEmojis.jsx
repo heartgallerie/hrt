@@ -1,0 +1,98 @@
+const YOLKS_FILES = [
+  "-_-.png",
+  "=).png",
+  "=B.png",
+  "O_O.png",
+  "TT-TT.png",
+  "X3.png",
+  "XD.png",
+  "^^.png",
+  "angry.png",
+  "are you for real .png",
+  "arr.png",
+  "beaten.png",
+  "blush.png",
+  "boo.png",
+  "bouaaaaah.png",
+  "brzzzzz.png",
+  "burnt.png",
+  "confident.png",
+  "dark mood.png",
+  "disapointed.png",
+  "dizzy.png",
+  "drunk.png",
+  "evilish.png",
+  "eyes on fire.png",
+  "faill.png",
+  "gangs.png",
+  "grin.png",
+  "hidden.png",
+  "high.png",
+  "huh.png",
+  "ignoring.png",
+  "in-love.png",
+  "indifferent .png",
+  "innocent.png",
+  "kaboom.png",
+  "kiss.png",
+  "leaking.png",
+  "mah.png",
+  "meaw.png",
+  "music.png",
+  "ninja.png",
+  "no-waigif.png",
+  "nom nom.png",
+  "nose bleed.png",
+  "nose pick.png",
+  "oh noes.png",
+  "oh u !.png",
+  "omg-.png",
+  "on fire.png",
+  "on-fire.png",
+  "ouch.png",
+  "paranoid.png",
+  "pissedoff.png",
+  "psychotic.png",
+  "relief.png",
+  "scared.png",
+  "secret laugh.png",
+  "serious-business.png",
+  "shocked...again.png",
+  "shocked.png",
+  "shout.png",
+  "shy.png",
+  "sick.png",
+  "slow.png",
+  "snooty.png",
+  "sweating.png",
+  "tagger.png",
+  "tastey.png",
+  "teeth brushing .png",
+  "want !.png",
+  "want.png",
+  "whisper.png",
+  "whistle.png",
+  "x_x.png",
+  "yo !.png",
+  "you seem to be serious.png",
+  "yum.png",
+  "yush.png",
+  "zZgif.png",
+  "zombie.png",
+  "² z  Z .png"
+];
+
+function makeEmojiEntries(files) {
+  const used = new Map();
+  return files.map(filename => {
+    const stem = filename.replace(/\.[^.]+$/, "");
+    let slug = stem.normalize("NFKD").replace(/[^a-zA-Z0-9]+/g, "_").replace(/^_+|_+$/g, "").toLowerCase() || "emoji";
+    const count = (used.get(slug) || 0) + 1;
+    used.set(slug, count);
+    if (count > 1) slug += "_" + count;
+    const label = stem.replace(/[_-]+/g, " ").replace(/\s+/g, " ").trim().replace(/\b\w/g, c => c.toUpperCase());
+    return { name: "yolks_" + slug, label, filename, src: "/emojis/" + encodeURIComponent(filename) };
+  });
+}
+
+export const YOLKS_EMOJIS = makeEmojiEntries(YOLKS_FILES);
