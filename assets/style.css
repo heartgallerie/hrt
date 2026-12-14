@@ -8889,3 +8889,29 @@ body[data-theme="light"] .site-header.converter-header.profile-header.auth-login
   outline:0!important;
   box-shadow:none!important;
 }
+
+
+/* Heart/light theme login header controls use the same red surface as the page. */
+html[data-theme="red"] body .site-header.converter-header.profile-header.auth-login-header .converter-nav-left .site-sidebar-trigger,
+html[data-theme="red"] body .site-header.converter-header.profile-header.auth-login-header .converter-nav-left .site-sidebar-trigger:hover,
+html[data-theme="red"] body .site-header.converter-header.profile-header.auth-login-header .converter-nav-left .site-sidebar-trigger:focus,
+html[data-theme="red"] body .site-header.converter-header.profile-header.auth-login-header .converter-nav-left .site-sidebar-trigger:focus-visible,
+html[data-theme="red"] body .site-header.converter-header.profile-header.auth-login-header .converter-nav-left .site-sidebar-trigger:active,
+body[data-theme="red"] .site-header.converter-header.profile-header.auth-login-header .converter-nav-left .site-sidebar-trigger,
+body[data-theme="red"] .site-header.converter-header.profile-header.auth-login-header .converter-nav-left .site-sidebar-trigger:hover{
+  background:#dc2626!important;
+  background-color:#dc2626!important;
+  background-image:none!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  color:#fff!important;
+}
+html[data-theme="red"] body .site-header.converter-header.profile-header.auth-login-header .auth-back-home,
+html[data-theme="red"] body .site-header.converter-header.profile-header.auth-login-header .auth-back-home:hover,
+html[data-theme="red"] body .site-header.converter-header.profile-header.auth-login-header .auth-back-home:focus,
+html[data-theme="red"] body .site-header.converter-header.profile-header.auth-login-header .auth-back-home:focus-visible,
+body[data-theme="red"] .site-header.converter-header.profile-header.auth-login-header .auth-back-home,
+body[data-theme="red"] .site-header.converter-header.profile-header.auth-login-header .auth-back-home:hover{
+  color:#fff!important;
+}
