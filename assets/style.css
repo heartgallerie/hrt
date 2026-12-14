@@ -8499,13 +8499,14 @@ body[data-theme="dark"] .profile-mention-preview:after{
 }
 .profile-mention-preview:before{
   content:"";
+  display:block;
   position:absolute;
   inset:0;
   z-index:0;
   border-radius:inherit;
-  background:rgba(25,20,21,.34);
-  -webkit-backdrop-filter:blur(28px) saturate(165%);
-  backdrop-filter:blur(28px) saturate(165%);
+  background:color-mix(in srgb,var(--panel,#191516) 48%,transparent)!important;
+  -webkit-backdrop-filter:blur(28px) saturate(165%)!important;
+  backdrop-filter:blur(28px) saturate(165%)!important;
   pointer-events:none;
 }
 .profile-mention-preview-identity{
@@ -8520,9 +8521,9 @@ body[data-theme="dark"] .profile-mention-preview:after{
 @media(max-width:760px) and (hover:none){
   html[data-theme="dark"] .profile-mention-preview:before,
   body[data-theme="dark"] .profile-mention-preview:before{
-    background:rgba(25,20,21,.3);
-    -webkit-backdrop-filter:blur(30px) saturate(170%);
-    backdrop-filter:blur(30px) saturate(170%);
+    background:rgba(25,20,21,.3)!important;
+    -webkit-backdrop-filter:blur(30px) saturate(170%)!important;
+    backdrop-filter:blur(30px) saturate(170%)!important;
   }
 }
 
