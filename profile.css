@@ -1392,3 +1392,71 @@ body[data-theme="red"] .auth-login-card .auth-brand-logo .wordmark-heart{
 
 .stash-search>.popo-input-wrap{flex:1;min-width:0;width:auto}
 .admin-user-search>.popo-input-wrap{flex:1;min-width:0;width:auto}
+
+
+/* Shared emoji library pages: borderless copy controls and a dedicated light palette. */
+.popo-copy-button{
+ border:0!important;
+ background:transparent!important;
+ box-shadow:none!important;
+}
+.popo-copy-button:hover,.popo-copy-button.copied{
+ border:0!important;
+ background:color-mix(in srgb,var(--red) 9%,transparent)!important;
+}
+.emoji-library-page{
+ --emoji-page-text:var(--text);
+ --emoji-page-muted:var(--muted);
+ --emoji-page-panel:var(--panel);
+ --emoji-page-line:var(--line);
+}
+.emoji-library-page .popo-creator-credit,
+.emoji-library-page .popo-emoji-card{
+ color:var(--emoji-page-text);
+ background:var(--emoji-page-panel);
+ border-color:var(--emoji-page-line);
+}
+.emoji-library-page .popo-creator-heading h2,
+.emoji-library-page .popo-emoji-info strong{color:var(--emoji-page-text)}
+.emoji-library-page .popo-creator-credit>p,
+.emoji-library-page .popo-page-note,
+.emoji-library-page .popo-page-tools>span{color:var(--emoji-page-muted)}
+.emoji-collection-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:30px}
+.emoji-collection-card{
+ display:flex;flex-direction:column;align-items:flex-start;min-height:190px;padding:22px;
+ border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--text);
+ text-decoration:none;transition:transform .18s,border-color .18s,background .18s;
+}
+.emoji-collection-card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--red) 35%,var(--line))}
+.emoji-collection-card h2{margin:12px 0 7px;font-size:22px;letter-spacing:-.04em}
+.emoji-collection-card h2 em{color:var(--red-bright,var(--red));font-style:normal}
+.emoji-collection-card p{margin:0;color:var(--muted);font-size:12px;line-height:1.65}
+.emoji-collection-link{margin-top:auto;padding-top:20px;color:var(--red-bright,var(--red));font-size:11px;font-weight:700}
+@media(max-width:600px){.emoji-collection-grid{grid-template-columns:1fr;gap:9px}.emoji-collection-card{min-height:160px;padding:18px}}
+html[data-theme="red"] .emoji-library-page,
+body[data-theme="red"] .emoji-library-page,
+html[data-theme="light"] .emoji-library-page,
+body[data-theme="light"] .emoji-library-page{
+ --text:#302327;
+ --muted:#89777d;
+ --panel:#fffafb;
+ --line:#efdee2;
+ --red:#dc2626;
+ --red-bright:#d83e55;
+ color:#302327;
+}
+html[data-theme="red"] .emoji-library-page .popo-emoji-card,
+body[data-theme="red"] .emoji-library-page .popo-emoji-card,
+html[data-theme="light"] .emoji-library-page .popo-emoji-card,
+body[data-theme="light"] .emoji-library-page .popo-emoji-card,
+html[data-theme="red"] .emoji-library-page .popo-creator-credit,
+body[data-theme="red"] .emoji-library-page .popo-creator-credit,
+html[data-theme="light"] .emoji-library-page .popo-creator-credit,
+body[data-theme="light"] .emoji-library-page .popo-creator-credit,
+html[data-theme="red"] .emoji-collection-card,
+body[data-theme="red"] .emoji-collection-card,
+html[data-theme="light"] .emoji-collection-card,
+body[data-theme="light"] .emoji-collection-card{
+ background:#fffafb;
+ border-color:#efdee2;
+}
