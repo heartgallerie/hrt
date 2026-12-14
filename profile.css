@@ -1184,3 +1184,50 @@ html[data-theme="red"] .auth-login-card .auth-invite-note span{color:#d83e55}
 .auth-login-card .auth-contact-note a{color:#f07888;font-weight:700;text-decoration:none}
 .auth-login-card .auth-contact-note a:hover{text-decoration:underline}
 html[data-theme="red"] .auth-login-card .auth-contact-note a{color:#d83e55}
+
+
+/* Login page: supporting contact information below the card. */
+.auth-shell .auth-contact-info{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  width:min(440px,100%);
+  margin:16px auto 0;
+  padding:12px 15px;
+  border:1px solid rgba(255,255,255,.075);
+  border-radius:12px;
+  background:rgba(255,255,255,.035);
+  color:#a9959a;
+  text-align:left;
+  font-size:11px;
+  line-height:1.65;
+}
+.auth-contact-info p{margin:0;min-width:0}
+.auth-contact-info-icon{
+  display:grid;
+  place-items:center;
+  flex:0 0 17px;
+  width:17px;
+  height:17px;
+  margin-top:1px;
+  border:1px solid currentColor;
+  border-radius:50%;
+  color:#f07888;
+  font-size:10px;
+  font-weight:700;
+  line-height:1;
+}
+.auth-contact-info a{color:#f07888;font-weight:700;text-decoration:none}
+.auth-contact-info a:hover{text-decoration:underline}
+html[data-theme="red"] .auth-shell .auth-contact-info,
+[data-theme="red"] .auth-shell .auth-contact-info,
+html[data-theme="light"] .auth-shell .auth-contact-info,
+[data-theme="light"] .auth-shell .auth-contact-info{
+  border-color:#eee0e3;
+  background:#fffafb;
+  color:#89767c;
+}
+html[data-theme="red"] .auth-contact-info-icon,
+[data-theme="light"] .auth-contact-info-icon{color:#d83e55}
+html[data-theme="red"] .auth-contact-info a,
+[data-theme="light"] .auth-contact-info a{color:#d83e55}
