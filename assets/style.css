@@ -8642,3 +8642,39 @@ html body .site-header.shop-header>.profile-header-actions>.theme-toggle{order:2
   -webkit-backdrop-filter:none!important;
   backdrop-filter:none!important;
 }
+
+
+/* Dark theme: keep the signed-in profile details and Settings controls unboxed in the shared sidebar. */
+html[data-theme="dark"] .site-header.site-sidebar-shared .site-sidebar-bottom,
+body[data-theme="dark"] .site-header.site-sidebar-shared .site-sidebar-bottom{
+  border-top:0!important;
+}
+html[data-theme="dark"] .site-header.site-sidebar-shared .site-sidebar-account,
+html[data-theme="dark"] .site-header.site-sidebar-shared .site-sidebar-account:hover,
+html[data-theme="dark"] .site-header.site-sidebar-shared .site-sidebar-account:focus,
+html[data-theme="dark"] .site-header.site-sidebar-shared .site-sidebar-account:focus-visible,
+body[data-theme="dark"] .site-header.site-sidebar-shared .site-sidebar-account,
+body[data-theme="dark"] .site-header.site-sidebar-shared .site-sidebar-account:hover,
+body[data-theme="dark"] .site-header.site-sidebar-shared .site-sidebar-account:focus,
+body[data-theme="dark"] .site-header.site-sidebar-shared .site-sidebar-account:focus-visible,
+html[data-theme="dark"] .site-header.site-sidebar-shared .site-sidebar-account-settings,
+html[data-theme="dark"] .site-header.site-sidebar-shared .site-sidebar-account-settings:hover,
+html[data-theme="dark"] .site-header.site-sidebar-shared .site-sidebar-account-settings:focus,
+html[data-theme="dark"] .site-header.site-sidebar-shared .site-sidebar-account-settings:focus-visible,
+body[data-theme="dark"] .site-header.site-sidebar-shared .site-sidebar-account-settings,
+body[data-theme="dark"] .site-header.site-sidebar-shared .site-sidebar-account-settings:hover,
+body[data-theme="dark"] .site-header.site-sidebar-shared .site-sidebar-account-settings:focus,
+body[data-theme="dark"] .site-header.site-sidebar-shared .site-sidebar-account-settings:focus-visible,
+html[data-theme="dark"] .site-header.site-sidebar-shared .site-sidebar-bottom-settings,
+html[data-theme="dark"] .site-header.site-sidebar-shared .site-sidebar-bottom-settings:hover,
+html[data-theme="dark"] .site-header.site-sidebar-shared .site-sidebar-bottom-settings:focus,
+html[data-theme="dark"] .site-header.site-sidebar-shared .site-sidebar-bottom-settings:focus-visible,
+body[data-theme="dark"] .site-header.site-sidebar-shared .site-sidebar-bottom-settings,
+body[data-theme="dark"] .site-header.site-sidebar-shared .site-sidebar-bottom-settings:hover,
+body[data-theme="dark"] .site-header.site-sidebar-shared .site-sidebar-bottom-settings:focus,
+body[data-theme="dark"] .site-header.site-sidebar-shared .site-sidebar-bottom-settings:focus-visible{
+  border:0!important;
+  border-color:transparent!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
