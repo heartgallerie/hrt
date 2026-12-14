@@ -54,6 +54,9 @@ export function PopoInput({as="input",value="",onChange,className="",placeholder
     setMirrorStyle({
       padding:style.padding,
       borderWidth:style.borderWidth,
+      borderStyle:"solid",
+      borderColor:"transparent",
+      borderRadius:style.borderRadius,
       fontFamily:style.fontFamily,
       fontSize:style.fontSize,
       fontWeight:style.fontWeight,
