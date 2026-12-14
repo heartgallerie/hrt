@@ -1290,3 +1290,17 @@ body[data-theme="light"] .site-header.auth-login-header .auth-back-home,
 body[data-theme="light"] .site-header.auth-login-header .auth-back-home:hover{
   color:#fff!important;
 }
+
+
+/* Heart/light theme login card: explicitly match both logo parts to the card text. */
+html[data-theme="red"] .auth-login-card .auth-brand-logo,
+body[data-theme="red"] .auth-login-card .auth-brand-logo,
+html[data-theme="red"] .auth-login-card .auth-brand-logo .profile-brand-text,
+body[data-theme="red"] .auth-login-card .auth-brand-logo .profile-brand-text{
+  color:#2c2023!important;
+}
+html[data-theme="red"] .auth-login-card .auth-brand-logo .wordmark-heart,
+body[data-theme="red"] .auth-login-card .auth-brand-logo .wordmark-heart{
+  fill:#2c2023!important;
+  color:#2c2023!important;
+}
