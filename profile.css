@@ -1361,3 +1361,6 @@ body[data-theme="red"] .auth-login-card .auth-brand-logo .wordmark-heart{
  .popo-emoji-art img{width:42px;height:42px}
  .popo-emoji-info strong{font-size:11px}
 }
+
+.stash-search>.popo-input-wrap{flex:1;min-width:0;width:auto}
+.admin-user-search>.popo-input-wrap{flex:1;min-width:0;width:auto}
