@@ -1317,23 +1317,35 @@ body[data-theme="red"] .auth-login-card .auth-brand-logo .wordmark-heart{
  margin:0 .04em;
 }
 .popo-input-wrap{position:relative;display:block;width:100%;min-width:0}
-.popo-input-wrap-control{box-sizing:border-box;width:100%;max-width:100%}
+.popo-input-wrap-control{box-sizing:border-box;width:100%;max-width:100%;position:relative;z-index:1}
+.popo-input-wrap-control.popo-input-has-emoji{
+ color:transparent!important;
+ -webkit-text-fill-color:transparent!important;
+ caret-color:var(--text,#211a1d)!important;
+ background-color:transparent!important;
+}
+.popo-input-visual{
+ position:absolute;z-index:0;inset:0;overflow:hidden;pointer-events:none;
+ color:var(--text);white-space:pre;text-overflow:clip;
+}
+.popo-input-visual.is-textarea{white-space:pre-wrap;overflow-wrap:break-word;word-break:break-word}
+.popo-input-wrap-control.popo-input-has-emoji::selection{-webkit-text-fill-color:transparent;background:rgba(220,38,38,.18)}
 .popo-autocomplete{
- position:absolute;z-index:1000;left:0;right:0;top:calc(100% + 6px);
- display:flex;flex-direction:column;gap:2px;padding:5px;
- max-height:260px;overflow-y:auto;border:1px solid var(--line,#3a3034);
- border-radius:12px;background:var(--panel,#211a1d);
- box-shadow:0 12px 32px rgba(0,0,0,.22);
+ position:absolute;z-index:1000;left:0;top:calc(100% + 4px);
+ display:flex;flex-direction:column;gap:1px;padding:3px;
+ width:min(230px,100%);max-height:180px;overflow-y:auto;
+ border:1px solid color-mix(in srgb,var(--line,#3a3034) 75%,transparent);
+ border-radius:9px;background:var(--panel,#211a1d);
+ box-shadow:0 8px 22px rgba(0,0,0,.16);
 }
 .popo-autocomplete button{
- display:flex;align-items:center;gap:10px;width:100%;min-width:0;
- padding:7px 9px;border:0;border-radius:8px;background:transparent;
+ display:flex;align-items:center;gap:8px;width:100%;min-width:0;
+ padding:5px 7px;border:0;border-radius:6px;background:transparent;
  color:var(--text);text-align:left;cursor:pointer;font:inherit;
 }
-.popo-autocomplete button:hover,.popo-autocomplete button.active{background:color-mix(in srgb,var(--red,#dc2626) 13%,var(--panel))}
-.popo-autocomplete img{width:30px;height:30px;object-fit:contain;flex:none}
-.popo-autocomplete button>span{font:600 12px var(--mono,monospace)}
-.popo-autocomplete small{margin-left:auto;color:var(--muted);font-size:11px}
+.popo-autocomplete button:hover,.popo-autocomplete button.active{background:color-mix(in srgb,var(--red,#dc2626) 11%,var(--panel))}
+.popo-autocomplete img{width:22px;height:22px;object-fit:contain;flex:none}
+.popo-autocomplete button>span{font:600 11px var(--mono,monospace)}
 .popo-page{padding-bottom:70px}
 .popo-page-tools{display:flex;align-items:center;gap:14px;margin:28px 0 18px}
 .popo-page-tools>.popo-input-wrap{max-width:440px}
