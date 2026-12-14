@@ -1135,3 +1135,48 @@ body[data-theme="light"] .auth-login-card .auth-invite-note,
 html[data-theme="light"] .auth-login-card .auth-invite-note span,
 body[data-theme="light"] .auth-login-card .auth-invite-note span,
 [data-theme="light"] .auth-login-card .auth-invite-note span{color:#d83e55}
+
+
+/* Login page: brand mark and leading field icons. */
+.auth-login-card .auth-brand-logo{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+  margin:0 auto 17px;
+  color:#fff4f5;
+  font-size:27px;
+  font-weight:850;
+  letter-spacing:-2px;
+  line-height:1;
+}
+.auth-login-card .auth-brand-logo .wordmark-heart{width:13px;height:13px;fill:currentColor;margin:1px 0 0 1px}
+.auth-login-card .auth-input-wrap{position:relative;display:flex;align-items:center;width:100%}
+.auth-login-card .auth-input-wrap>input{width:100%;padding-left:43px}
+.auth-login-card .auth-input-icon{
+  position:absolute;left:14px;top:50%;width:17px;height:17px;
+  transform:translateY(-50%);fill:none;stroke:#a99399;stroke-width:1.7;
+  stroke-linecap:round;stroke-linejoin:round;pointer-events:none;z-index:1;
+}
+.auth-login-card .password-field.auth-input-wrap>input{padding-right:50px}
+html[data-theme="red"] .auth-login-card,
+body[data-theme="red"] .auth-login-card,
+[data-theme="red"] .auth-login-card,
+html[data-theme="red"] .auth-login-card,
+body[data-theme="red"] .auth-login-card{
+  border-color:#f0dfe3;
+  background:radial-gradient(ellipse at 50% 0%,rgba(240,68,88,.09),transparent 60%),linear-gradient(155deg,#fff 0%,#fffafb 58%,#fff5f6 100%);
+  box-shadow:0 24px 70px rgba(90,39,52,.11),inset 0 1px 0 rgba(255,255,255,.95);
+  color:#2c2023;
+}
+html[data-theme="red"] .auth-login-card h1,
+[data-theme="red"] .auth-login-card h1{color:#2c2023}
+html[data-theme="red"] .auth-login-card .auth-description,
+[data-theme="red"] .auth-login-card .auth-invite-note{color:#88777c}
+html[data-theme="red"] .auth-login-card input,
+[data-theme="red"] .auth-login-card input{border-color:#eadde0;background:#fff;color:#2c2023}
+html[data-theme="red"] .auth-login-card input::placeholder{color:#aa989d}
+html[data-theme="red"] .auth-login-card .auth-input-icon{stroke:#927c82}
+html[data-theme="red"] .auth-login-card .auth-brand-logo{color:#dc465d}
+html[data-theme="red"] .auth-login-card .auth-invite-note{border-top-color:#eee0e3}
+html[data-theme="red"] .auth-login-card .auth-invite-note span{color:#d83e55}
