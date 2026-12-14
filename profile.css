@@ -1231,3 +1231,47 @@ html[data-theme="red"] .auth-contact-info-icon,
 [data-theme="light"] .auth-contact-info-icon{color:#d83e55}
 html[data-theme="red"] .auth-contact-info a,
 [data-theme="light"] .auth-contact-info a{color:#d83e55}
+
+
+/* Keep the login contact note tucked directly beneath the card. */
+.auth-page .auth-shell{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:32px 20px;
+}
+.auth-page .auth-shell>.auth-login-card{flex:0 0 auto}
+.auth-page .auth-shell>.auth-contact-info{
+  flex:0 0 auto;
+  margin:0 auto;
+  padding:10px 13px;
+}
+.auth-contact-info .auth-contact-mention{
+  color:#f07888;
+  font-weight:750;
+  text-decoration:underline;
+  text-decoration-color:rgba(240,120,136,.55);
+  text-decoration-thickness:1px;
+  text-underline-offset:3px;
+  transition:color .16s ease,text-decoration-color .16s ease;
+}
+.auth-contact-info .auth-contact-mention:hover{
+  color:#f0b4bc;
+  text-decoration-color:currentColor;
+}
+html[data-theme="red"] .auth-contact-info .auth-contact-mention,
+[data-theme="red"] .auth-contact-info .auth-contact-mention,
+html[data-theme="light"] .auth-contact-info .auth-contact-mention,
+[data-theme="light"] .auth-contact-info .auth-contact-mention{
+  color:#d83e55;
+  text-decoration-color:rgba(216,62,85,.5);
+}
+html[data-theme="red"] .auth-contact-info .auth-contact-mention:hover,
+[data-theme="light"] .auth-contact-info .auth-contact-mention:hover{
+  color:#b92d45;
+}
+@media(max-width:520px){
+  .auth-page .auth-shell{gap:7px;padding:28px 16px}
+}
