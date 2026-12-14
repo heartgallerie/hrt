@@ -1084,3 +1084,54 @@ body[data-theme="light"] .auth-login-card .form-message,
   .auth-login-card{padding:36px 24px 29px;border-radius:19px}
   .auth-login-card h1{font-size:34px}
 }
+
+
+/* Login form details: icon-only password visibility, inline validation and invite note. */
+.auth-login-card .password-field{position:relative;display:flex;align-items:center}
+.auth-login-card .password-field input{width:100%;padding-right:50px}
+.auth-login-card .password-toggle.auth-eye-toggle{
+  position:absolute;
+  right:7px;
+  top:50%;
+  transform:translateY(-50%);
+  display:grid;
+  place-items:center;
+  width:36px;
+  height:36px;
+  padding:0;
+  border:0;
+  border-radius:9px;
+  background:transparent;
+  color:#a99399;
+  cursor:pointer;
+  transition:color .16s,background .16s;
+}
+.auth-login-card .password-toggle.auth-eye-toggle:hover{color:#f07888;background:rgba(240,68,88,.1)}
+.auth-login-card .password-toggle.auth-eye-toggle svg{width:18px;height:18px;display:block}
+.auth-login-card input[aria-invalid="true"]{border-color:#e45b6d!important;box-shadow:0 0 0 3px rgba(228,91,109,.1)!important}
+.auth-login-card .auth-field-error{margin:-7px 1px 0;color:#ff7888;font-size:11px;line-height:1.4}
+.auth-login-card .auth-invite-note{
+  margin:24px 0 0;
+  padding-top:18px;
+  border-top:1px solid rgba(255,255,255,.09);
+  color:#a9959a;
+  font-size:11px;
+  line-height:1.75;
+  text-align:center;
+}
+.auth-login-card .auth-invite-note span{color:#f07888;font-weight:700}
+html[data-theme="light"] .auth-login-card .password-toggle.auth-eye-toggle,
+body[data-theme="light"] .auth-login-card .password-toggle.auth-eye-toggle,
+[data-theme="light"] .auth-login-card .password-toggle.auth-eye-toggle{color:#927c82}
+html[data-theme="light"] .auth-login-card .password-toggle.auth-eye-toggle:hover,
+body[data-theme="light"] .auth-login-card .password-toggle.auth-eye-toggle:hover,
+[data-theme="light"] .auth-login-card .password-toggle.auth-eye-toggle:hover{color:#dc465d;background:#fff0f2}
+html[data-theme="light"] .auth-login-card .auth-field-error,
+body[data-theme="light"] .auth-login-card .auth-field-error,
+[data-theme="light"] .auth-login-card .auth-field-error{color:#c9364d}
+html[data-theme="light"] .auth-login-card .auth-invite-note,
+body[data-theme="light"] .auth-login-card .auth-invite-note,
+[data-theme="light"] .auth-login-card .auth-invite-note{border-top-color:#eee0e3;color:#89767c}
+html[data-theme="light"] .auth-login-card .auth-invite-note span,
+body[data-theme="light"] .auth-login-card .auth-invite-note span,
+[data-theme="light"] .auth-login-card .auth-invite-note span{color:#d83e55}
