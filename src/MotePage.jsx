@@ -68,7 +68,7 @@ export function MotePage() {
           <div className="mote-device-copy">
             <span className="mote-overline">YOUR DEVICE</span>
             <strong>desktop-pc</strong>
-            <span className="mote-device-state"><i className={connected ? "is-connected" : ""}/>{connected ? "Connected · Local network" : "Not connected"}</span>
+            <span className="mote-device-state"><i className={connected ? "is-connected" : ""}/>{connected ? "Connected · Preview mode" : "Not connected"}</span>
           </div>
           <button className="mote-device-change" type="button" onClick={() => setShowConnect(true)}>{connected ? "Change" : "Connect"}</button>
         </section>
