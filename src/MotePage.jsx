@@ -4,6 +4,7 @@ import "./mote.css";
 const modes = [
   { id: "trackpad", label: "Trackpad", icon: "⌖" },
   { id: "keyboard", label: "Keyboard", icon: "⌨" },
+  { id: "remote", label: "Remote", icon: "▣" },
   { id: "media", label: "Media", icon: "♫" },
 ];
 
@@ -100,6 +101,48 @@ export function MotePage() {
             {["Esc","Tab","Ctrl","Alt","⌘","↑","←","↓","→","Enter","Backspace","Space"].map(key => <button key={key} type="button" onClick={() => action("Key · " + key)}>{key}</button>)}
           </div>
           <p className="mote-prototype-note">This is a visual prototype. Keyboard input will work once the desktop companion is connected.</p>
+        </section>}
+
+
+        {mode === "remote" && <section className="mote-control-panel mote-tv-remote">
+          <div className="mote-tv-remote-top">
+            <button type="button" aria-label="Power" onClick={() => action("TV remote · Power")} className="mote-tv-power"><Icon name="power" size={20}/></button>
+            <button type="button" onClick={() => action("TV remote · Input")} className="mote-tv-small-key">INPUT</button>
+            <button type="button" onClick={() => action("TV remote · Menu")} className="mote-tv-small-key">MENU</button>
+          </div>
+          <div className="mote-tv-dpad">
+            <button type="button" aria-label="Up" className="mote-tv-direction mote-tv-up" onClick={() => action("TV remote · Up")}>⌃</button>
+            <button type="button" aria-label="Left" className="mote-tv-direction mote-tv-left" onClick={() => action("TV remote · Left")}>‹</button>
+            <button type="button" aria-label="Select" className="mote-tv-ok" onClick={() => action("TV remote · OK")}>OK</button>
+            <button type="button" aria-label="Right" className="mote-tv-direction mote-tv-right" onClick={() => action("TV remote · Right")}>›</button>
+            <button type="button" aria-label="Down" className="mote-tv-direction mote-tv-down" onClick={() => action("TV remote · Down")}>⌄</button>
+          </div>
+          <div className="mote-tv-nav-row">
+            <button type="button" onClick={() => action("TV remote · Back")}>↶<span>BACK</span></button>
+            <button type="button" onClick={() => action("TV remote · Home")}>⌂<span>HOME</span></button>
+            <button type="button" onClick={() => action("TV remote · Guide")}>▤<span>GUIDE</span></button>
+          </div>
+          <div className="mote-tv-rockers">
+            <div className="mote-tv-rocker">
+              <span>VOLUME</span>
+              <button type="button" aria-label="Volume up" onClick={() => action("TV remote · Volume up")}>+</button>
+              <button type="button" aria-label="Mute" onClick={() => action("TV remote · Mute")}> <Icon name="volume" size={17}/> </button>
+              <button type="button" aria-label="Volume down" onClick={() => action("TV remote · Volume down")}>−</button>
+            </div>
+            <div className="mote-tv-rocker">
+              <span>CHANNEL</span>
+              <button type="button" aria-label="Channel up" onClick={() => action("TV remote · Channel up")}>+</button>
+              <button type="button" aria-label="Channel list" onClick={() => action("TV remote · Channel list")}>☷</button>
+              <button type="button" aria-label="Channel down" onClick={() => action("TV remote · Channel down")}>−</button>
+            </div>
+          </div>
+          <div className="mote-tv-bottom-row">
+            <button type="button" onClick={() => action("TV remote · Rewind")}>«</button>
+            <button type="button" onClick={() => action("TV remote · Play/Pause")}>▶Ⅱ</button>
+            <button type="button" onClick={() => action("TV remote · Stop")}>■</button>
+            <button type="button" onClick={() => action("TV remote · Fast forward")}>»</button>
+          </div>
+          <p className="mote-prototype-note">TV-style controls · Actions are preview-only until your desktop is paired.</p>
         </section>}
 
         {mode === "media" && <section className="mote-control-panel mote-media-panel">
