@@ -96,3 +96,26 @@
 .mote-sidebar-bottom{display:flex;flex-direction:column;gap:5px;margin-top:auto;padding:16px 4px 0;border-top:1px solid #ffffff12;color:#8290a5}
 .mote-sidebar-bottom span{font-size:9px;font-weight:800;letter-spacing:.16em}
 .mote-sidebar-bottom small{font-size:10px}
+
+/* TV-style remote control */
+.mote-tv-remote{padding:17px 16px 13px;background:linear-gradient(155deg,#202b3d,#171d29)}
+.mote-tv-remote button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mote-tv-remote button:active{transform:scale(.95);background:#315b91}
+.mote-tv-remote-top{display:flex;align-items:center;justify-content:flex-end;gap:9px;margin-bottom:21px}
+.mote-tv-power{width:42px;height:42px;display:grid;place-items:center;margin-right:auto;border:1px solid #65434a;border-radius:50%;background:#38252d;color:#ff9ca8}
+.mote-tv-small-key{height:34px;padding:0 13px;border:1px solid #3a4b64;border-radius:18px;background:#26344a;color:#a9cafa;font-size:9px;font-weight:750;letter-spacing:.08em}
+.mote-tv-dpad{width:min(100%,252px);aspect-ratio:1;margin:0 auto 20px;position:relative;display:grid;grid-template:1fr 1fr 1fr/1fr 1fr 1fr;place-items:center;border:1px solid #3a4a61;border-radius:50%;background:radial-gradient(circle,#29384d 0,#202c3e 68%,#1a2433 69%);box-shadow:inset 0 2px 10px #ffffff08,0 8px 20px #0003}
+.mote-tv-dpad button{display:grid;place-items:center;border:0;color:#dbeafe}
+.mote-tv-direction{width:100%;height:100%;background:transparent;font-size:29px;line-height:1}
+.mote-tv-up{grid-area:1/2}.mote-tv-left{grid-area:2/1}.mote-tv-right{grid-area:2/3}.mote-tv-down{grid-area:3/2}
+.mote-tv-ok{grid-area:2/2;width:72%;height:72%;border:1px solid #5274a1!important;border-radius:50%;background:linear-gradient(145deg,#3b82f6,#245da9);font-size:12px;font-weight:800;box-shadow:0 4px 12px #0004}
+.mote-tv-nav-row{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:18px}
+.mote-tv-nav-row button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:54px;border:1px solid #34465f;border-radius:12px;background:#263246;color:#d7e6fb;font-size:20px}
+.mote-tv-nav-row button span{font-size:8px;font-weight:750;letter-spacing:.1em;color:#9fb1ca}
+.mote-tv-rockers{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:0 auto 18px;max-width:330px}
+.mote-tv-rocker{display:grid;grid-template-rows:auto repeat(3,39px);justify-items:center;gap:5px;padding:10px 12px 12px;border:1px solid #34465f;border-radius:15px;background:#202b3d}
+.mote-tv-rocker>span{margin-bottom:3px;color:#9fb1ca;font-size:8px;font-weight:800;letter-spacing:.13em}
+.mote-tv-rocker button{width:100%;display:grid;place-items:center;border:0;border-radius:9px;background:#2b3b52;color:#e3efff;font-size:19px}
+.mote-tv-bottom-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mote-tv-bottom-row button{height:39px;border:1px solid #34465f;border-radius:10px;background:#263246;color:#d5e6ff;font-size:14px;font-weight:700}
+.mote-tv-remote .mote-prototype-note{text-align:center;margin-top:15px}
