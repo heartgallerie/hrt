@@ -10,6 +10,7 @@ const modes = [
 function Icon({ name, size = 20 }) {
   const common = { width: size, height: size, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true };
   const paths = {
+    menu: <><path d="M4 7h16M4 12h16M4 17h16"/></>,
     monitor: <><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></>,
     keyboard: <><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M9 10h.01M12 10h.01M15 10h.01M18 10h.01M7 14h10"/></>,
     volume: <><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="M17 9a5 5 0 0 1 0 6M19.5 6.5a9 9 0 0 1 0 11"/></>,
@@ -33,6 +34,7 @@ export function MotePage() {
   const [mode, setMode] = useState("trackpad");
   const [connected, setConnected] = useState(true);
   const [showConnect, setShowConnect] = useState(false);
+  const [showSidebar, setShowSidebar] = useState(false);
   const [playing, setPlaying] = useState(true);
   const [volume, setVolume] = useState(62);
   const [pointer, setPointer] = useState({ x: 50, y: 45 });
@@ -63,15 +65,6 @@ export function MotePage() {
           <button className="mote-icon-button" type="button" aria-label="Settings" onClick={() => action("Settings coming soon")}><Icon name="settings"/></button>
         </header>
 
-        <section className="mote-device-card">
-          <div className="mote-device-icon"><Icon name="monitor" size={23}/></div>
-          <div className="mote-device-copy">
-            <span className="mote-overline">YOUR DEVICE</span>
-            <strong>desktop-pc</strong>
-            <span className="mote-device-state"><i className={connected ? "is-connected" : ""}/>{connected ? "Connected · Preview mode" : "Not connected"}</span>
-          </div>
-          <button className="mote-device-change" type="button" onClick={() => setShowConnect(true)}>{connected ? "Change" : "Connect"}</button>
-        </section>
 
         <div className="mote-section-heading">
           <div><span className="mote-overline">REMOTE CONTROL</span><h1>At your fingertips.</h1></div>
@@ -134,6 +127,29 @@ export function MotePage() {
           <button type="button" onClick={() => action("More options")}><Icon name="more" size={19}/><span>More</span></button>
         </footer>
       </div>
+
+
+      {showSidebar && <div className="mote-sidebar-backdrop" onMouseDown={e => {if(e.target === e.currentTarget)setShowSidebar(false);}}>
+        <aside className="mote-sidebar" role="dialog" aria-modal="true" aria-label="Mote menu">
+          <div className="mote-sidebar-header">
+            <a className="mote-brand" href="/mote/" aria-label="Mote home"><span className="mote-brand-mark">m</span><span>mote</span></a>
+            <button className="mote-icon-button" type="button" aria-label="Close menu" onClick={() => setShowSidebar(false)}><Icon name="close"/></button>
+          </div>
+          <span className="mote-overline mote-sidebar-label">CONNECTED DEVICE</span>
+          <section className="mote-device-card mote-sidebar-device">
+            <div className="mote-device-icon"><Icon name="monitor" size={23}/></div>
+            <div className="mote-device-copy">
+              <strong>desktop-pc</strong>
+              <span className="mote-device-state"><i className={connected ? "is-connected" : ""}/>{connected ? "Connected · Preview mode" : "Not connected"}</span>
+            </div>
+          </section>
+          <button className="mote-sidebar-action" type="button" onClick={() => {setShowSidebar(false);setShowConnect(true);}}><Icon name="wifi" size={18}/>{connected ? "Change device" : "Connect a device"}</button>
+          <button className="mote-sidebar-action" type="button" onClick={() => {setShowSidebar(false);action("Device management coming soon");}}><Icon name="monitor" size={18}/>Manage devices</button>
+          <div className="mote-sidebar-divider"/>
+          <button className="mote-sidebar-action" type="button" onClick={() => {setShowSidebar(false);action("Settings coming soon");}}><Icon name="settings" size={18}/>Settings</button>
+          <div className="mote-sidebar-bottom"><span>MOTE</span><small>Universal remote · Preview</small></div>
+        </aside>
+      </div>}
 
       {showConnect && <div className="mote-modal-backdrop" onMouseDown={e => {if(e.target === e.currentTarget)setShowConnect(false);}}>
         <section className="mote-connect-modal" role="dialog" aria-modal="true" aria-labelledby="mote-connect-title">
