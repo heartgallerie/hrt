@@ -8969,3 +8969,38 @@ body[data-theme="red"] .auth-login-card .auth-brand-logo .wordmark-heart{
   stroke:currentColor!important;
   stroke-width:1.8!important;
 }
+
+
+/* Profile sidebar: collapsed Tools submenu must take up no vertical space. */
+.memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-tools-submenu:not(.is-expanded){
+  grid-template-rows:0fr!important;
+  height:0!important;
+  min-height:0!important;
+  margin-top:0!important;
+  margin-bottom:0!important;
+  padding-top:0!important;
+  padding-bottom:0!important;
+}
+.memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-tools-submenu:not(.is-expanded)>a{
+  height:0!important;
+  min-height:0!important;
+  max-height:0!important;
+  padding-top:0!important;
+  padding-bottom:0!important;
+  margin-top:0!important;
+  margin-bottom:0!important;
+  border-width:0!important;
+  overflow:hidden!important;
+}
+
+/* Keep the profile sidebar settings cog completely unboxed, including hover/focus. */
+.site-header.profile-sidebar-unique .site-sidebar-account-settings,
+.site-header.profile-sidebar-unique .site-sidebar-account-settings:hover,
+.site-header.profile-sidebar-unique .site-sidebar-account-settings:active,
+.site-header.profile-sidebar-unique .site-sidebar-account-settings:focus,
+.site-header.profile-sidebar-unique .site-sidebar-account-settings:focus-visible{
+  border:0!important;
+  background:transparent!important;
+  background-color:transparent!important;
+  box-shadow:none!important;
+}
