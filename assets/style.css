@@ -9047,3 +9047,23 @@ html body .site-header.profile-sidebar-unique .site-sidebar-account-settings:foc
   border:0!important;
   box-shadow:none!important;
 }
+
+
+/* Profile sidebar — mobile light theme: remove the Settings cog's white tile. */
+@media (max-width:760px){
+  html[data-theme="red"] body .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-account-row .site-sidebar-account-settings,
+  html[data-theme="red"] body .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-account-row .site-sidebar-account-settings:hover,
+  html[data-theme="red"] body .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-account-row .site-sidebar-account-settings:active,
+  html[data-theme="red"] body .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-account-row .site-sidebar-account-settings:focus,
+  html[data-theme="red"] body .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-account-row .site-sidebar-account-settings:focus-visible,
+  body[data-theme="red"] .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-account-row .site-sidebar-account-settings,
+  body[data-theme="red"] .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-account-row .site-sidebar-account-settings:hover,
+  body[data-theme="red"] .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-account-row .site-sidebar-account-settings:focus-visible{
+    background:transparent!important;
+    background-color:transparent!important;
+    background-image:none!important;
+    border:0!important;
+    outline:0!important;
+    box-shadow:none!important;
+  }
+}
