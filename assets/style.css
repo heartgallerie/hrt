@@ -9004,3 +9004,46 @@ body[data-theme="red"] .auth-login-card .auth-brand-logo .wordmark-heart{
   background-color:transparent!important;
   box-shadow:none!important;
 }
+
+
+/* Profile sidebar mobile: let the expanded Tools list show every item without clipping. */
+@media(max-width:760px){
+  html body .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-links{
+    min-height:0!important;
+    max-height:calc(100dvh - 150px)!important;
+    overflow-y:auto!important;
+    overflow-x:visible!important;
+    overscroll-behavior:contain;
+    scrollbar-width:thin;
+  }
+  html body .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-tools-submenu.is-expanded{
+    display:grid!important;
+    grid-template-rows:1fr!important;
+    height:auto!important;
+    max-height:none!important;
+    overflow:visible!important;
+  }
+  html body .memento-profile-page .site-header.profile-sidebar-unique .site-sidebar-tools-submenu.is-expanded>a{
+    display:flex!important;
+    flex:0 0 42px!important;
+    height:42px!important;
+    min-height:42px!important;
+    max-height:none!important;
+    overflow:visible!important;
+    padding-top:0!important;
+    padding-bottom:0!important;
+  }
+}
+
+/* The profile Settings cog should use the sidebar surface in every theme. */
+html body .site-header.profile-sidebar-unique .site-sidebar-account-settings,
+html body .site-header.profile-sidebar-unique .site-sidebar-account-settings:hover,
+html body .site-header.profile-sidebar-unique .site-sidebar-account-settings:active,
+html body .site-header.profile-sidebar-unique .site-sidebar-account-settings:focus,
+html body .site-header.profile-sidebar-unique .site-sidebar-account-settings:focus-visible{
+  background:var(--bg)!important;
+  background-color:var(--bg)!important;
+  background-image:none!important;
+  border:0!important;
+  box-shadow:none!important;
+}
