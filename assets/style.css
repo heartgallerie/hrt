@@ -8935,3 +8935,37 @@ body[data-theme="red"] .auth-login-card .auth-brand-logo .wordmark-heart{
   color:#f04458!important;
   fill:#f04458!important;
 }
+
+
+/* Profile sidebar: keep settings as a bare icon beside account details. */
+.site-header.profile-sidebar-unique .site-sidebar-account-row{
+  grid-template-columns:minmax(0,1fr) 36px!important;
+  gap:4px!important;
+}
+.site-header.profile-sidebar-unique .site-sidebar-account-settings{
+  display:grid!important;
+  place-items:center!important;
+  width:36px!important;
+  height:40px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:9px!important;
+  background:transparent!important;
+  color:var(--muted)!important;
+  box-shadow:none!important;
+}
+.site-header.profile-sidebar-unique .site-sidebar-account-settings:hover,
+.site-header.profile-sidebar-unique .site-sidebar-account-settings:focus-visible{
+  border:0!important;
+  background:transparent!important;
+  color:var(--text)!important;
+  outline:none!important;
+}
+.site-header.profile-sidebar-unique .site-sidebar-account-settings .site-sidebar-icon{
+  display:block!important;
+  width:19px!important;
+  height:19px!important;
+  fill:none!important;
+  stroke:currentColor!important;
+  stroke-width:1.8!important;
+}
