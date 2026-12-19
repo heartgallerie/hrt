@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="glow"><stop stop-color="#dc2626" stop-opacity=".34"/><stop offset="1" stop-color="#080607" stop-opacity="0"/></radialGradient>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#1b090b"/><stop offset=".55" stop-color="#080607"/><stop offset="1" stop-color="#210709"/></linearGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="32"/></filter>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <ellipse cx="600" cy="315" rx="440" ry="230" fill="url(#glow)" filter="url(#blur)"/>
+  <g fill="none" stroke="#dc2626" stroke-width="2" opacity=".75">
+    <path d="M-40 170 Q250 140 420 -30"/><path d="M1240 470 Q940 510 780 680"/>
+  </g>
+  <g fill="#ef3038">
+    <path d="M145 105 C145 86 170 86 170 105 C170 86 195 86 195 105 C195 130 170 146 170 146 C170 146 145 130 145 105Z" transform="translate(-30 15) scale(.7)"/>
+    <path d="M1020 130 C1020 111 1045 111 1045 130 C1045 111 1070 111 1070 130 C1070 155 1045 171 1045 171 C1045 171 1020 155 1020 130Z" transform="scale(.8)"/>
+    <circle cx="240" cy="460" r="3"/><circle cx="950" cy="205" r="3"/><circle cx="1050" cy="410" r="3"/><circle cx="155" cy="290" r="2.5"/>
+  </g>
+  <g fill="#ef3038" opacity=".9">
+    <path d="M310 95 l7 25 25 7 -25 7 -7 25 -7 -25 -25 -7 25 -7z"/>
+    <path d="M925 465 l7 25 25 7 -25 7 -7 25 -7 -25 -25 -7 25 -7z"/>
+  </g>
+  <text x="600" y="305" text-anchor="middle" fill="#fff" font-family="Inter,Arial,sans-serif" font-size="174" font-weight="750" letter-spacing="-10">hrt<tspan fill="#ef3038"> ♥</tspan></text>
+  <text x="600" y="382" text-anchor="middle" fill="#f4e9ea" font-family="Inter,Arial,sans-serif" font-size="31" letter-spacing="5">a little corner of the internet</text>
+  <text x="600" y="555" text-anchor="middle" fill="#ef3038" font-family="Inter,Arial,sans-serif" font-size="18" letter-spacing="3">HRT.US.MW</text>
+</svg>
