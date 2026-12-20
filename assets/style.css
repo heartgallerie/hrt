@@ -9203,3 +9203,16 @@ html body .site-sidebar-trigger[aria-expanded="true"]{
  .settings-hub-header{padding:14px 17px}
  .settings-hub-tabs{top:62px;padding:10px 17px}
 }
+
+/* Override header variants too: the sidebar trigger stays unboxed site-wide. */
+html[data-theme] body .site-header .converter-nav-left .site-sidebar-trigger,
+html[data-theme] body .site-header .converter-nav-left .site-sidebar-trigger:hover,
+html[data-theme] body .site-header .converter-nav-left .site-sidebar-trigger:active,
+html[data-theme] body .site-header .converter-nav-left .site-sidebar-trigger:focus,
+html[data-theme] body .site-header .converter-nav-left .site-sidebar-trigger:focus-visible,
+html[data-theme] body .site-header .converter-nav-left .site-sidebar-trigger[aria-expanded="true"],
+html[data-theme] body .site-header.converter-header.profile-header.auth-login-header .converter-nav-left .site-sidebar-trigger,
+html[data-theme] body .site-header.converter-header.profile-header.auth-login-header .converter-nav-left .site-sidebar-trigger:hover,
+html[data-theme] body .site-header.converter-header.profile-header.auth-login-header .converter-nav-left .site-sidebar-trigger:focus-visible{
+ border:0!important;outline:0!important;background:transparent!important;background-color:transparent!important;background-image:none!important;box-shadow:none!important;border-radius:0!important;
+}
