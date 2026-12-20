@@ -475,7 +475,7 @@ function ImageCropDialog({file,field,onCancel,onApply}){
  </div>
 }
 export function AccountSettingsPage(){
- const navigate=useNavigate();
+ const navigate=useNavigate(),[section,setSection]=useState("account");
  const [account,setAccount]=useState(null),[loading,setLoading]=useState(true),[savedAccounts,setSavedAccounts]=useState([]),[accountMessage,setAccountMessage]=useState(""),[busy,setBusy]=useState(false);
  const storageKey="hrt_saved_accounts_v1";
  useEffect(()=>{
@@ -516,9 +516,12 @@ export function AccountSettingsPage(){
   await authenticateAndSwitch(username,password);
  }
  async function logout(){try{await fetch(API_BASE+"/api/auth/logout",{method:"POST",credentials:"include"})}finally{localStorage.removeItem(SESSION_KEY);navigate("/@"+(account?.username||"heartgallerie"))}}
- return <div className="profile-page account-settings-page">
-  <AccountHeader label="settings"/>
-  <main className="account-settings-shell account-settings-redesign">
+ return <div className="settings-overlay-page account-settings-page">
+  <div className="settings-profile-backdrop" aria-hidden="true"><PublicProfilePage/></div>
+  <section className="settings-hub-modal" role="dialog" aria-modal="true" aria-label="Settings">
+   <header className="settings-hub-header"><div><span>hrt ♡</span><strong>settings</strong></div><button type="button" onClick={()=>navigate(-1)} aria-label="Close settings">×</button></header>
+   <nav className="settings-hub-tabs" aria-label="Settings sections"><button type="button" className={section==="account"?"active":""} onClick={()=>setSection("account")}>account</button><button type="button" className={section==="profile"?"active":""} onClick={()=>setSection("profile")}>profile</button></nav>
+   {section==="account"&&<main className="account-settings-shell account-settings-redesign">
    <div className="account-settings-heading"><p>YOUR ACCOUNT</p><h1>settings<span>♡</span></h1><span>Manage sign-in, security and your hrt profile.</span></div>
    <section className="account-settings-card account-settings-identity">
     <div className="account-settings-avatar"><MenuIcon name="profile"/></div>
@@ -552,12 +555,13 @@ export function AccountSettingsPage(){
     <div className="account-settings-item account-settings-static"><span className="account-settings-item-icon"><MenuIcon name="logout"/></span><span><strong>Delete account</strong><small>Permanent account deletion is not available yet.</small></span><b className="account-settings-soon">UNAVAILABLE</b></div>
    </section>
    <div className="account-settings-footer"><button type="button" onClick={logout}>Log out <MenuIcon name="logout"/></button></div>
-  </main>
-  <AccountFooter/>
+  </main>}
+  {section==="profile"&&<SettingsPage embedded/>}
+  </section>
  </div>
 }
 
-export function SettingsPage(){
+export function SettingsPage({embedded=false}){
  const navigate=useNavigate(),[profile,setProfile]=useState(defaults),[accountUsername,setAccountUsername]=useState(""),[files,setFiles]=useState({}),[previews,setPreviews]=useState({}),[message,setMessage]=useState(""),[busy,setBusy]=useState(false),[frameSearch,setFrameSearch]=useState(""),[cropRequest,setCropRequest]=useState(null);
  const savedAvatar=useImage(profile.avatar),savedBanner=useImage(profile.banner),savedFrame=useImage(profile.avatar_frame),savedNoteMedia=useImage(profile.note_media);
  useEffect(()=>{let active=true;if(!isLoggedIn()){navigate("/login/?next=/settings/profile/",{replace:true});return}fetch(API_BASE + "/api/auth/me",{credentials:"include",cache:"no-store"}).then(async response=>{const data=await response.json();if(!response.ok||!data.account)throw new Error("Please log in again.");if(active){setProfile({...data.account.profile,layout:"wide"});setAccountUsername(data.account.username)}}).catch(()=>{localStorage.removeItem(SESSION_KEY);if(active)navigate("/login/?next=/settings/profile/",{replace:true})});return()=>{active=false}},[navigate]);
@@ -568,16 +572,16 @@ export function SettingsPage(){
   function removeNoteImage(){setFiles(p=>{const next={...p};delete next.note_media;return next});setPreviews(p=>{if(p.note_media)URL.revokeObjectURL(p.note_media);const next={...p};delete next.note_media;return next});change("note_media","");setMessage("")}
  function selectFrame(value){setFiles(p=>{const next={...p};delete next.avatar_frame;return next});setPreviews(p=>{if(p.avatar_frame)URL.revokeObjectURL(p.avatar_frame);const next={...p};delete next.avatar_frame;return next});change("avatar_frame",value)}
  const previewAvatar=previews.avatar||savedAvatar,previewBanner=previews.banner||savedBanner,previewFrame=previews.avatar_frame||savedFrame,previewNoteMedia=previews.note_media||savedNoteMedia;
- async function submit(e){e.preventDefault();setBusy(true);setMessage("saving your profile…");try{const next={...profile,layout:"wide"};for(const [field,file] of Object.entries(files)){const form=new FormData();form.append("file",file);form.append("kind",field);const upload=await fetch(API_BASE + "/api/media",{method:"POST",body:form,credentials:"include"});const uploaded=await upload.json();if(!upload.ok)throw new Error(uploaded.error||"Couldn't upload image.");next[field]=uploaded.url}const response=await fetch(API_BASE + "/api/profile",{method:"PATCH",headers:{"content-type":"application/json"},credentials:"include",body:JSON.stringify({profile:next})});const data=await response.json();if(!response.ok)throw new Error(data.error||"Couldn't save profile.");setProfile(data.account.profile);setFiles({});setMessage("saved!");navigate("/@"+accountUsername)}catch(err){setMessage(err.message||"Couldn't save your profile.")}finally{setBusy(false)}}
+ async function submit(e){e.preventDefault();setBusy(true);setMessage("saving your profile…");try{const next={...profile,layout:"wide"};for(const [field,file] of Object.entries(files)){const form=new FormData();form.append("file",file);form.append("kind",field);const upload=await fetch(API_BASE + "/api/media",{method:"POST",body:form,credentials:"include"});const uploaded=await upload.json();if(!upload.ok)throw new Error(uploaded.error||"Couldn't upload image.");next[field]=uploaded.url}const response=await fetch(API_BASE + "/api/profile",{method:"PATCH",headers:{"content-type":"application/json"},credentials:"include",body:JSON.stringify({profile:next})});const data=await response.json();if(!response.ok)throw new Error(data.error||"Couldn't save profile.");setProfile(data.account.profile);setFiles({});setMessage("saved!");if(!embedded)navigate("/@"+accountUsername)}catch(err){setMessage(err.message||"Couldn't save your profile.")}finally{setBusy(false)}}
  async function logout(){try{await fetch(API_BASE + "/api/auth/logout",{method:"POST",credentials:"include"})}finally{localStorage.removeItem(SESSION_KEY);navigate("/@"+accountUsername)}}
  return (
-  <div className="settings-overlay-page">
-    <div className="settings-profile-backdrop" aria-hidden="true"><PublicProfilePage/></div>
-    <div className="profile-page settings-page settings-modal-layer">
-      <AccountHeader label="profile settings">
+  <div className={embedded?"settings-profile-embedded":"settings-overlay-page"}>
+    {!embedded&&<div className="settings-profile-backdrop" aria-hidden="true"><PublicProfilePage/></div>}
+    <div className={"profile-page settings-page settings-modal-layer"+(embedded?" is-embedded":"")}>
+      {!embedded&&<AccountHeader label="profile settings">
         <Link className="profile-header-link" to={"/@"+accountUsername}>view profile ↗</Link>
         <button className="profile-header-link profile-logout" type="button" onClick={logout}>log out</button>
-      </AccountHeader>
+      </AccountHeader>}
       <main className="settings-shell">
         <div className="settings-heading">
           <h1>edit profile</h1>
@@ -678,7 +682,7 @@ export function SettingsPage(){
           <div className="editor-save-row"><p className="form-message" role="status">{message}</p><button className="profile-primary-button" type="submit" disabled={busy}>save changes</button></div>
         </form>
       </main>
-      <AccountFooter/>
+      {!embedded&&<AccountFooter/>}
       {cropRequest&&<ImageCropDialog file={cropRequest.file} field={cropRequest.field} onCancel={()=>setCropRequest(null)} onApply={file=>applyImage(cropRequest.field,file)}/>}
     </div>
   </div>
