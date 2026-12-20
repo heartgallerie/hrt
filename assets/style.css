@@ -9068,6 +9068,28 @@ html body .site-header.profile-sidebar-unique .site-sidebar-account-settings:foc
   }
 }
 
+/* Mobile performance: avoid expensive full-screen snapshot/clip-path transitions. */
+@media (max-width: 700px), (pointer: coarse) {
+  html { view-transition-name: none!important; }
+  ::view-transition-group(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation:none!important; }
+  /* Keep the sidebar motion on the compositor; don't animate its corner geometry. */
+  .site-sidebar {
+    animation:hrt-sidebar-mobile-in 240ms cubic-bezier(.2,.75,.25,1) both!important;
+    transform-origin:30px 30px;
+    will-change:transform,opacity;
+  }
+  @keyframes hrt-sidebar-mobile-in {
+    from { opacity:0; transform:translate3d(-12px,0,0) scale(.96); }
+    to { opacity:1; transform:translate3d(0,0,0) scale(1); }
+  }
+  .site-sidebar-backdrop { animation:none!important; }
+  /* Decorative looping effects that repaint large areas are static on mobile. */
+  .profile-mention-preview-mention,
+  .profile-bio-mention:hover { animation:none!important; }
+}
+
 /* Circular theme reveal from the theme toggle */
 @supports (view-transition-name: root) {
   html { view-transition-name: root; }
@@ -9092,15 +9114,15 @@ html body .site-header.profile-sidebar-unique .site-sidebar-account-settings:foc
 .site-sidebar{
   transform-origin:30px 30px;
   animation:hrt-sidebar-morph-in 420ms cubic-bezier(.2,.85,.2,1) both!important;
-  will-change:transform,opacity,border-radius;
+  will-change:transform,opacity;
 }
 .site-sidebar-backdrop{
   animation:hrt-sidebar-backdrop-in 320ms ease-out both;
 }
 @keyframes hrt-sidebar-morph-in{
-  0%{transform:translate(-8px,-8px) scale(.08);opacity:0;border-radius:50%}
-  58%{transform:translate(0,0) scale(1.025);opacity:1;border-radius:22px}
-  100%{transform:translate(0,0) scale(1);opacity:1;border-radius:20px}
+  0%{transform:translate3d(-8px,-8px,0) scale(.08);opacity:0}
+  58%{transform:translate3d(0,0,0) scale(1.025);opacity:1}
+  100%{transform:translate3d(0,0,0) scale(1);opacity:1}
 }
 @keyframes hrt-sidebar-backdrop-in{
   from{opacity:0}
