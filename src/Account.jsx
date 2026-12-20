@@ -474,8 +474,8 @@ function ImageCropDialog({file,field,onCancel,onApply}){
   </section>
  </div>
 }
-export function AccountSettingsPage(){
- const navigate=useNavigate(),[section,setSection]=useState("account");
+export function AccountSettingsPage({initialSection="account"}){
+ const navigate=useNavigate(),[section,setSection]=useState(initialSection);
  const [account,setAccount]=useState(null),[loading,setLoading]=useState(true),[savedAccounts,setSavedAccounts]=useState([]),[accountMessage,setAccountMessage]=useState(""),[busy,setBusy]=useState(false);
  const storageKey="hrt_saved_accounts_v1";
  useEffect(()=>{
