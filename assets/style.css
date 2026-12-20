@@ -9087,3 +9087,25 @@ html body .site-header.profile-sidebar-unique .site-sidebar-account-settings:foc
   ::view-transition-old(root),
   ::view-transition-new(root) { animation: none!important; }
 }
+
+/* Sidebar unfolds from the menu trigger instead of simply sliding in. */
+.site-sidebar{
+  transform-origin:30px 30px;
+  animation:hrt-sidebar-morph-in 420ms cubic-bezier(.2,.85,.2,1) both!important;
+  will-change:transform,opacity,border-radius;
+}
+.site-sidebar-backdrop{
+  animation:hrt-sidebar-backdrop-in 320ms ease-out both;
+}
+@keyframes hrt-sidebar-morph-in{
+  0%{transform:translate(-8px,-8px) scale(.08);opacity:0;border-radius:50%}
+  58%{transform:translate(0,0) scale(1.025);opacity:1;border-radius:22px}
+  100%{transform:translate(0,0) scale(1);opacity:1;border-radius:20px}
+}
+@keyframes hrt-sidebar-backdrop-in{
+  from{opacity:0}
+  to{opacity:1}
+}
+@media(prefers-reduced-motion:reduce){
+  .site-sidebar,.site-sidebar-backdrop{animation:none!important;will-change:auto}
+}
