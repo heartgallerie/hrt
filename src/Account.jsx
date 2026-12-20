@@ -124,7 +124,10 @@ function ThemeToggle(){
   root.style.setProperty("--theme-wipe-x",x+"px");
   root.style.setProperty("--theme-wipe-y",y+"px");
   root.style.setProperty("--theme-wipe-radius",radius+"px");
-  if(!document.startViewTransition||window.matchMedia("(prefers-reduced-motion: reduce)").matches){setTheme(nextTheme);return}
+  const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const mobileOrTouch=window.matchMedia("(max-width: 700px), (pointer: coarse)").matches;
+  // View-transition clip-path snapshots are costly on mobile GPUs; switch instantly there.
+  if(!document.startViewTransition||reduceMotion||mobileOrTouch){setTheme(nextTheme);return}
   document.startViewTransition(()=>setTheme(nextTheme));
  }
  return <div className="header-theme-control sidebar-theme-control" role="group" aria-label="Colour theme">
