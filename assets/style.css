@@ -9067,3 +9067,23 @@ html body .site-header.profile-sidebar-unique .site-sidebar-account-settings:foc
     box-shadow:none!important;
   }
 }
+
+/* Circular theme reveal from the theme toggle */
+@supports (view-transition-name: root) {
+  html { view-transition-name: root; }
+  ::view-transition-group(root) { animation-duration: 680ms; }
+  ::view-transition-old(root) { animation: none; z-index: 1; }
+  ::view-transition-new(root) {
+    animation: hrt-theme-wipe 680ms cubic-bezier(.2,.75,.2,1) both;
+    z-index: 2;
+  }
+  @keyframes hrt-theme-wipe {
+    from { clip-path: circle(0 at var(--theme-wipe-x, 50%) var(--theme-wipe-y, 50%)); }
+    to { clip-path: circle(var(--theme-wipe-radius, 150vmax) at var(--theme-wipe-x, 50%) var(--theme-wipe-y, 50%)); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation: none!important; }
+}
