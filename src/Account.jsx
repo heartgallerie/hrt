@@ -243,7 +243,7 @@ export function UnifiedHeader({label,crumbs=[],home=false,note,children,headerUs
   window.addEventListener("resize",syncSidebar);
   return()=>window.removeEventListener("resize",syncSidebar);
  },[location.pathname,headerUsername]);
- useEffect(()=>{if(sidebarOpen){setSidebarMounted(true);return}if(!sidebarMounted)return;const duration=window.matchMedia("(max-width:700px), (pointer:coarse)").matches?220:390;const timer=window.setTimeout(()=>setSidebarMounted(false),duration);return()=>window.clearTimeout(timer)},[sidebarOpen,sidebarMounted]);
+ useEffect(()=>{if(sidebarOpen){setSidebarMounted(true);return}if(!sidebarMounted)return;const duration=390;const timer=window.setTimeout(()=>setSidebarMounted(false),duration);return()=>window.clearTimeout(timer)},[sidebarOpen,sidebarMounted]);
  useEffect(()=>{if(!sidebarOpen)return;function close(e){if(e.key==="Escape")setSidebarOpen(false)}window.addEventListener("keydown",close);document.body.classList.add("site-sidebar-open");return()=>{window.removeEventListener("keydown",close);document.body.classList.remove("site-sidebar-open")}},[sidebarOpen]);
  async function logoutFromSidebar(){try{await fetch(API_BASE+"/api/auth/logout",{method:"POST",credentials:"include"})}finally{localStorage.removeItem(SESSION_KEY);setSidebarOpen(false);navigate(headerUsername?"/@"+headerUsername.replace(/^@/,""):"/login/")}}
  return <header className={"site-header converter-header profile-header"+(home?" home-header":"")+(headerUsername?" profile-sidebar-unique":" site-sidebar-shared")+(showCart?" shop-header":"")+(loginPage?" auth-login-header":"")}><div className="converter-nav-left">
