@@ -9131,3 +9131,14 @@ html body .site-header.profile-sidebar-unique .site-sidebar-account-settings:foc
 @media(prefers-reduced-motion:reduce){
   .site-sidebar,.site-sidebar-backdrop{animation:none!important;will-change:auto}
 }
+
+
+/* Closing mirrors the opening morph, at the same duration. */
+.site-sidebar.is-closing{
+  animation:hrt-sidebar-morph-in 420ms cubic-bezier(.2,.85,.2,1) reverse both!important;
+}
+@media (max-width:700px), (pointer:coarse){
+  .site-sidebar.is-closing{
+    animation:hrt-sidebar-mobile-in 240ms cubic-bezier(.2,.75,.25,1) reverse both!important;
+  }
+}
