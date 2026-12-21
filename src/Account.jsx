@@ -520,7 +520,14 @@ export function AccountSettingsPage({initialSection="account"}){
   <div className="settings-profile-backdrop" aria-hidden="true"><PublicProfilePage/></div>
   <section className="settings-hub-modal" role="dialog" aria-modal="true" aria-label="Settings">
    <header className="settings-hub-header"><div><span>hrt ♡</span><strong>settings</strong></div><button type="button" onClick={()=>navigate(-1)} aria-label="Close settings">×</button></header>
-   <nav className="settings-hub-tabs" aria-label="Settings sections"><button type="button" className={section==="account"?"active":""} onClick={()=>setSection("account")}>account</button><button type="button" className={section==="profile"?"active":""} onClick={()=>setSection("profile")}>profile</button></nav>
+   <div className="settings-hub-layout">
+    <nav className="settings-hub-tabs" aria-label="Settings sections">
+     <span className="settings-hub-nav-label">PREFERENCES</span>
+     <button type="button" className={section==="account"?"active":""} onClick={()=>setSection("account")}><MenuIcon name="settings"/><span><strong>account</strong><small>Sign-in & security</small></span></button>
+     <button type="button" className={section==="profile"?"active":""} onClick={()=>setSection("profile")}><MenuIcon name="profile"/><span><strong>profile</strong><small>Personalise your page</small></span></button>
+     <div className="settings-hub-nav-footer"><span className="settings-hub-nav-heart">♡</span><span>hrt settings</span></div>
+    </nav>
+    <div className="settings-hub-content">
    {section==="account"&&<main className="account-settings-shell account-settings-redesign">
    <div className="account-settings-heading"><p>YOUR ACCOUNT</p><h1>settings<span>♡</span></h1><span>Manage sign-in, security and your hrt profile.</span></div>
    <section className="account-settings-card account-settings-identity">
@@ -557,6 +564,8 @@ export function AccountSettingsPage({initialSection="account"}){
    <div className="account-settings-footer"><button type="button" onClick={logout}>Log out <MenuIcon name="logout"/></button></div>
   </main>}
   {section==="profile"&&<SettingsPage embedded/>}
+    </div>
+   </div>
   </section>
  </div>
 }
