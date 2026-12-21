@@ -9216,3 +9216,49 @@ html[data-theme] body .site-header.converter-header.profile-header.auth-login-he
 html[data-theme] body .site-header.converter-header.profile-header.auth-login-header .converter-nav-left .site-sidebar-trigger:focus-visible{
  border:0!important;outline:0!important;background:transparent!important;background-color:transparent!important;background-image:none!important;box-shadow:none!important;border-radius:0!important;
 }
+
+
+/* Settings hub: compact header, persistent side navigation, independently scrolling content. */
+.settings-hub-modal{display:flex;flex-direction:column;overflow:hidden}
+.settings-hub-header{flex:0 0 auto;min-height:68px;padding:16px 22px}
+.settings-hub-header>div{gap:13px}
+.settings-hub-header>div span{display:inline-flex;align-items:center;justify-content:center;width:31px;height:31px;border-radius:10px;background:rgba(220,38,38,.11);font-size:15px}
+.settings-hub-header>div strong{font-size:17px;letter-spacing:-.025em}
+.settings-hub-header>button{display:grid;place-items:center;border-radius:10px;transition:background .18s,color .18s}
+.settings-hub-header>button:hover{background:var(--panel-2);color:var(--text)}
+.settings-hub-layout{display:grid;grid-template-columns:190px minmax(0,1fr);flex:1;min-height:0}
+.settings-hub-tabs{position:relative;top:auto;z-index:1;display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:22px 13px;border:0;border-right:1px solid var(--line);background:var(--panel);min-height:0}
+.settings-hub-nav-label{padding:0 10px 9px;color:var(--muted);font-size:9px;font-weight:800;letter-spacing:.13em}
+.settings-hub-tabs button{display:flex;align-items:center;gap:11px;width:100%;min-height:54px;padding:9px 11px;text-align:left;border:1px solid transparent;border-radius:11px;color:var(--muted);transition:background .18s,border-color .18s,color .18s}
+.settings-hub-tabs button>svg{width:18px;height:18px;flex:0 0 auto;opacity:.8}
+.settings-hub-tabs button>span{display:flex;flex-direction:column;gap:3px;min-width:0}
+.settings-hub-tabs button strong{font-size:12px;font-weight:700;color:inherit}
+.settings-hub-tabs button small{font-size:10px;color:var(--muted);font-weight:450}
+.settings-hub-tabs button:hover{background:var(--panel-2);color:var(--text)}
+.settings-hub-tabs button.active{background:rgba(220,38,38,.09);border-color:rgba(220,38,38,.18);color:var(--red-bright)}
+.settings-hub-tabs button.active>svg{opacity:1}
+.settings-hub-tabs button.active small{color:var(--red-bright);opacity:.8}
+.settings-hub-nav-footer{display:flex;align-items:center;gap:8px;margin-top:auto;padding:16px 10px 2px;border-top:1px solid var(--line);color:var(--muted);font-size:10px;font-weight:650}
+.settings-hub-nav-heart{color:var(--red);font-size:17px}
+.settings-hub-content{min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+.settings-hub-content>.account-settings-shell{min-height:100%;padding:26px 30px 34px}
+.settings-hub-content>.settings-profile-embedded{min-height:100%}
+.settings-hub-modal .account-settings-heading h1{font-size:27px;letter-spacing:-.045em}
+.settings-hub-modal .account-settings-heading>p{font-size:9px;letter-spacing:.14em}
+.settings-hub-modal .account-settings-heading>span{font-size:12px;color:var(--muted)}
+.settings-hub-modal .settings-profile-embedded .settings-shell{padding:24px 30px 34px}
+@media(max-width:620px){
+ .account-settings-page.settings-overlay-page{padding:0}
+ .settings-hub-modal{width:100%;height:100dvh;max-height:100dvh;border-radius:0;border:0}
+ .settings-hub-header{min-height:62px;padding:13px 16px}
+ .settings-hub-layout{grid-template-columns:76px minmax(0,1fr)}
+ .settings-hub-tabs{gap:9px;padding:17px 8px}
+ .settings-hub-nav-label{padding:0 0 5px;text-align:center;font-size:7px;letter-spacing:.08em}
+ .settings-hub-tabs button{justify-content:center;min-height:52px;padding:8px 4px}
+ .settings-hub-tabs button>svg{width:20px;height:20px}
+ .settings-hub-tabs button>span{display:none}
+ .settings-hub-nav-footer{justify-content:center;padding:12px 0 0;font-size:0}
+ .settings-hub-nav-heart{font-size:20px}
+ .settings-hub-content>.account-settings-shell{padding:19px 15px 28px}
+ .settings-hub-modal .settings-profile-embedded .settings-shell{padding:18px 15px 28px}
+}
