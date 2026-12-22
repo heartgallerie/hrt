@@ -9262,3 +9262,37 @@ html[data-theme] body .site-header.converter-header.profile-header.auth-login-he
  .settings-hub-content>.account-settings-shell{padding:19px 15px 28px}
  .settings-hub-modal .settings-profile-embedded .settings-shell{padding:18px 15px 28px}
 }
+
+/* Profile social cards use the same branded tiles as /socials. */
+.profile-social-cards{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px!important;max-width:900px}
+.profile-social-card{position:relative;min-width:0;min-height:170px;padding:21px 22px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;overflow:hidden;border:1px solid transparent;border-radius:19px;color:#fff!important;text-decoration:none!important;box-shadow:0 10px 30px #0002;transition:transform .22s,filter .22s,box-shadow .22s}
+.profile-social-card:hover{transform:translateY(-4px);filter:brightness(1.08);box-shadow:0 18px 38px #0003}
+.profile-social-brand-row{display:flex;align-items:flex-start;justify-content:space-between;width:100%}
+.profile-social-logo{display:block;width:50px;height:50px;object-fit:contain}
+.profile-social-card-arrow{font-size:23px;color:#ffffffd9}
+.profile-social-card-copy{display:flex;flex-direction:column;gap:6px;min-width:0}
+.profile-social-card-copy strong{font-size:20px;font-weight:700;letter-spacing:-.04em;overflow-wrap:anywhere}
+.profile-social-card-copy b{font-size:15px;color:#ffffffd9;overflow-wrap:anywhere}
+.profile-social-card.instagram-card{background:linear-gradient(135deg,#833ab4 0%,#c13584 35%,#e1306c 62%,#f77737 100%)}
+.profile-social-card.spotify-card{background:#079f46}
+.profile-social-card.soundcloud-card{background:#ff5500}
+.profile-social-card.apple-card{background:linear-gradient(135deg,#fa233b,#fb5c74 52%,#a72de3)}
+.profile-social-card.youtube-card{background:#ff0033}
+.profile-social-card.tiktok-card{background:#080808;border-color:#333}
+.profile-social-card.x-card{background:#000;border-color:#292929}
+.profile-social-card.discord-card{background:#5865f2}
+.profile-social-card.website-card{background:linear-gradient(135deg,#34343b,#17171b);border-color:#ffffff22}
+.profile-social-editor{display:flex;flex-direction:column;gap:13px}
+.profile-social-editor-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.profile-social-editor-heading>div{display:flex;flex-direction:column;gap:4px}
+.profile-social-editor-heading strong{font-size:14px}
+.profile-social-editor-heading small,.profile-social-editor-row label span{font-size:11px;color:var(--muted)}
+.profile-social-editor-heading button,.profile-social-remove{border:1px solid var(--line);border-radius:9px;background:var(--panel-2);color:var(--text);padding:8px 11px;font-size:12px;cursor:pointer}
+.profile-social-editor-heading button:hover,.profile-social-remove:hover{border-color:var(--red);color:var(--red-bright)}
+.profile-social-editor-row{display:flex;align-items:flex-end;gap:10px;padding:13px;border:1px solid var(--line);border-radius:13px;background:var(--panel)}
+.profile-social-editor-fields{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:10px;flex:1;min-width:0}
+.profile-social-editor-fields label{display:flex;flex-direction:column;gap:6px;min-width:0;font-size:11px;font-weight:600}
+.profile-social-editor-fields input,.profile-social-editor-fields select{width:100%;min-width:0;min-height:39px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel-2);color:var(--text);font:12px var(--sans)}
+.profile-social-editor-fields .profile-social-editor-url{grid-column:1/-1}
+.profile-social-editor-empty{margin:0;padding:18px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);font-size:12px;text-align:center}
+@media(max-width:650px){.profile-social-cards{grid-template-columns:1fr;gap:11px!important}.profile-social-card{min-height:155px;padding:20px}.profile-social-logo{width:46px;height:46px}.profile-social-card-copy strong{font-size:19px}.profile-social-editor-row{align-items:stretch;flex-direction:column}.profile-social-editor-fields{grid-template-columns:1fr 1fr}.profile-social-editor-fields .profile-social-editor-url{grid-column:1/-1}.profile-social-remove{align-self:flex-end}}
