@@ -20,30 +20,31 @@ function useImage(key){const [url,setUrl]=useState("");useEffect(()=>{let active
 function parseLines(value){return String(value||"").split("\n").map(x=>x.trim()).filter(Boolean).map(line=>{const i=line.indexOf("|");return i<0?null:[line.slice(0,i).trim(),line.slice(i+1).trim()]}).filter(x=>x&&x[0]&&x[1])}
 function safeUrl(value){try{const raw=String(value||"").trim();if(!raw)return "";const u=new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(raw)?raw:"https://"+raw);return ["http:","https:"].includes(u.protocol)?u.href:""}catch{return ""}}
 const SOCIAL_NETWORKS=[
- ["instagram","Instagram","#E1306C"],["spotify","Spotify","#1DB954"],["soundcloud","SoundCloud","#FF5500"],["apple","Apple Music","#FC3C44"],["youtube","YouTube","#FF0033"],["tiktok","TikTok","#111111"],["x","X","#111111"],["discord","Discord","#5865F2"],["website","Website","#64748b"]
+ ["instagram","Instagram","#E1306C"],["spotify","Spotify","#1DB954"],["soundcloud","SoundCloud","#FF5500"],["apple","Apple Music","#FC3C44"],["youtube","YouTube","#FF0033"],["tiktok","TikTok","#111111"],["x","X","#111111"],["discord","Discord","#5865F2"],["roblox","Roblox","#E2231A"],["bandlab","BandLab","#F5C400"],["website","Website","#64748b"]
 ];
 function socialUrlFromHandle(network,handle){
  const value=String(handle||"").trim().replace(/^@/,"");
  if(!value)return "";
  const path=encodeURIComponent(value);
- const bases={instagram:"https://www.instagram.com/",spotify:"https://open.spotify.com/user/",soundcloud:"https://soundcloud.com/",youtube:"https://www.youtube.com/@",tiktok:"https://www.tiktok.com/@",x:"https://x.com/"};
+ const bases={instagram:"https://www.instagram.com/",spotify:"https://open.spotify.com/user/",soundcloud:"https://soundcloud.com/",youtube:"https://www.youtube.com/@",tiktok:"https://www.tiktok.com/@",x:"https://x.com/",bandlab:"https://www.bandlab.com/"};
+ if(network==="roblox")return "https://www.roblox.com/search/users?keyword="+path;
  return bases[network]?bases[network]+path:"";
 }
 function SocialPlatformSelect({value,onChange}){
  const [open,setOpen]=useState(false);
  const selected=SOCIAL_NETWORKS.find(([key])=>key===value)||SOCIAL_NETWORKS[SOCIAL_NETWORKS.length-1];
  return <div className="profile-social-platform-select">
-  <button type="button" className="profile-social-platform-trigger" aria-expanded={open} onClick={()=>setOpen(v=>!v)}>
+  <button type="button" className={"profile-social-platform-trigger platform-"+selected[0]} aria-expanded={open} onClick={()=>setOpen(v=>!v)}>
    <span className={"profile-social-platform-icon "+selected[0]}><img src={"https://cdn.simpleicons.org/"+socialLogoName(selected[0])+"/FFFFFF"} alt="" onError={event=>{event.currentTarget.style.display="none"}}/></span><span>{selected[1]}</span><span className="profile-social-platform-chevron">⌄</span>
   </button>
   {open&&<><button type="button" className="profile-social-platform-dismiss" aria-label="Close platform menu" onClick={()=>setOpen(false)}/><div className="profile-social-platform-menu" role="listbox" aria-label="Choose social platform">
-   {SOCIAL_NETWORKS.map(([key,label])=><button type="button" role="option" aria-selected={key===value} className={key===value?"selected":""} key={key} onClick={()=>{onChange(key);setOpen(false)}}>
+   {SOCIAL_NETWORKS.map(([key,label])=><button type="button" role="option" aria-selected={key===value} className={"platform-"+key+(key===value?" selected":"")} key={key} onClick={()=>{onChange(key);setOpen(false)}}>
     <span className={"profile-social-platform-icon "+key}><img src={"https://cdn.simpleicons.org/"+socialLogoName(key)+"/FFFFFF"} alt="" onError={event=>{event.currentTarget.style.display="none"}}/></span><span>{label}</span>{key===value&&<span className="profile-social-platform-check">✓</span>}
    </button>)}
   </div></>}
  </div>;
 }
-function inferSocialNetwork(value){try{const host=new URL(value).hostname.replace(/^www\\./,"");if(host.includes("instagram."))return "instagram";if(host.includes("spotify."))return "spotify";if(host.includes("soundcloud."))return "soundcloud";if(host.includes("music.apple."))return "apple";if(host.includes("youtube.")||host==="youtu.be")return "youtube";if(host.includes("tiktok."))return "tiktok";if(host==="x.com"||host.includes("twitter."))return "x";if(host.includes("discord."))return "discord"}catch{}return "website"}
+function inferSocialNetwork(value){try{const host=new URL(value).hostname.replace(/^www\\./,"");if(host.includes("instagram."))return "instagram";if(host.includes("spotify."))return "spotify";if(host.includes("soundcloud."))return "soundcloud";if(host.includes("music.apple."))return "apple";if(host.includes("youtube.")||host==="youtu.be")return "youtube";if(host.includes("tiktok."))return "tiktok";if(host==="x.com"||host.includes("twitter."))return "x";if(host.includes("discord."))return "discord";if(host.includes("roblox.com"))return "roblox";if(host.includes("bandlab.com"))return "bandlab"}catch{}return "website"}
 function parseSocialEntries(value){return String(value||"").split("\n").map(line=>line.trim()).filter(Boolean).map(line=>{const parts=line.split("|").map(part=>part.trim());if(parts.length>=4)return {network:SOCIAL_NETWORKS.some(([key])=>key===parts[0])?parts[0]:"website",title:parts[1],handle:parts[2],url:parts.slice(3).join("|")};if(parts.length>=2)return {network:inferSocialNetwork(parts.slice(1).join("|")),title:parts[0],handle:"",url:parts.slice(1).join("|")};return null}).filter(item=>item&&item.title)}
 function serializeSocialEntries(entries){return entries.filter(item=>item.title.trim()).map(item=>[item.network,item.title.trim(),item.handle.trim(),item.url.trim()].join(" | ")).join("\n")}
 function socialLogoName(network){return network==="apple"?"applemusic":network}
