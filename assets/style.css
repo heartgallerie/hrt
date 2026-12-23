@@ -9525,3 +9525,21 @@ html[data-theme="red"] .settings-page .editor-profile-preview .profile-handle-di
   .profile-social-card-copy strong{font-size:15px;letter-spacing:-.025em}
   .profile-social-card-copy b{font-size:11px}
 }
+
+
+/* Gaming and streaming platform cards. */
+.profile-social-card.playstation-card,.profile-social-manage-card.playstation-card{background:#003791!important}
+.profile-social-card.steam-card,.profile-social-manage-card.steam-card{background:linear-gradient(135deg,#1b2838,#171a21)!important}
+.profile-social-card.xbox-card,.profile-social-manage-card.xbox-card{background:#107c10!important}
+.profile-social-card.epicgames-card,.profile-social-manage-card.epicgames-card{background:#2f2d2e!important}
+.profile-social-card.twitch-card,.profile-social-manage-card.twitch-card{background:#9146ff!important}
+.profile-social-card.nintendo-card,.profile-social-manage-card.nintendo-card{background:#e60012!important}
+.profile-social-card.riotgames-card,.profile-social-manage-card.riotgames-card{background:#d13639!important}
+
+.profile-social-platform-trigger.platform-playstation,.profile-social-platform-menu>button.platform-playstation:hover,.profile-social-platform-menu>button.platform-playstation.selected{background:#003791!important;color:#fff!important}
+.profile-social-platform-trigger.platform-steam,.profile-social-platform-menu>button.platform-steam:hover,.profile-social-platform-menu>button.platform-steam.selected{background:#1b2838!important;color:#fff!important}
+.profile-social-platform-trigger.platform-xbox,.profile-social-platform-menu>button.platform-xbox:hover,.profile-social-platform-menu>button.platform-xbox.selected{background:#107c10!important;color:#fff!important}
+.profile-social-platform-trigger.platform-epicgames,.profile-social-platform-menu>button.platform-epicgames:hover,.profile-social-platform-menu>button.platform-epicgames.selected{background:#2f2d2e!important;color:#fff!important}
+.profile-social-platform-trigger.platform-twitch,.profile-social-platform-menu>button.platform-twitch:hover,.profile-social-platform-menu>button.platform-twitch.selected{background:#9146ff!important;color:#fff!important}
+.profile-social-platform-trigger.platform-nintendo,.profile-social-platform-menu>button.platform-nintendo:hover,.profile-social-platform-menu>button.platform-nintendo.selected{background:#e60012!important;color:#fff!important}
+.profile-social-platform-trigger.platform-riotgames,.profile-social-platform-menu>button.platform-riotgames:hover,.profile-social-platform-menu>button.platform-riotgames.selected{background:#d13639!important;color:#fff!important}
