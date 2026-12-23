@@ -9604,3 +9604,11 @@ html[data-theme="dark"] .settings-hub-modal{--red:#f04458;--red-bright:#ff6678}
 }
 .profile-social-card.kick-card{color:#101810!important}
 .profile-social-card.kick-card .profile-social-card-copy b{color:#101810!important}
+
+/* Use the hrt wordmark rather than a standalone decorative heart. */
+.settings-hub-brand{display:flex;align-items:center;justify-content:flex-start;gap:3px;width:auto;height:auto;margin:0 0 17px 10px;padding:0;border-radius:0;background:transparent;color:var(--text);font-size:20px;font-weight:850;letter-spacing:-.075em;box-shadow:none}
+.settings-hub-brand b{color:var(--red);font-size:19px;font-weight:700}
+@media(max-width:620px){
+ .settings-hub-brand{justify-content:center;margin:0 auto 10px;font-size:16px}
+ .settings-hub-brand b{font-size:15px}
+}
