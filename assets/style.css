@@ -9349,3 +9349,27 @@ html[data-theme] body .site-header.converter-header.profile-header.auth-login-he
 .profile-social-platform-menu>button .profile-social-platform-icon{background:rgba(0,0,0,.2)}
 .profile-social-platform-menu>button.platform-bandlab .profile-social-platform-icon{background:rgba(0,0,0,.12)}
 .profile-social-platform-menu>button .profile-social-platform-check{color:inherit}
+
+
+/* Social profile layout and cleaner platform dropdown options. */
+.profile-social-cards:has(.profile-social-card:only-child) {
+  display: flex !important;
+  justify-content: center;
+}
+.profile-social-cards:has(.profile-social-card:only-child) .profile-social-card {
+  width: min(100%, 430px);
+}
+.profile-social-platform-menu > button {
+  gap: 13px;
+  min-height: 43px;
+  padding: 7px 10px;
+  color: #fff !important;
+  font-weight: 700 !important;
+}
+.profile-social-platform-menu > button .profile-social-platform-icon,
+.profile-social-platform-menu > button.platform-bandlab .profile-social-platform-icon {
+  background: transparent !important;
+}
+.profile-social-platform-menu > button > span:nth-child(2) {
+  font-weight: 700;
+}
