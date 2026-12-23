@@ -9684,3 +9684,12 @@ html[data-theme="light"] body .site-header .converter-nav-left .site-sidebar-tri
   color:#21191b!important;
   box-shadow:0 2px 8px rgba(55,20,28,.06)!important;
 }
+
+
+/* Light theme: the navigation drawer should use the exact page surface, not the raised panel surface. */
+html[data-theme="light"] body .site-header .site-sidebar,
+body[data-theme="light"] .site-header .site-sidebar,
+html[data-theme="light"] .site-header .site-sidebar{
+  background:var(--bg)!important;
+  background-color:var(--bg)!important;
+}
