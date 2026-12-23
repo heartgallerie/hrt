@@ -601,7 +601,7 @@ export function AccountSettingsPage({initialSection="account"}){
 }
 
 export function SettingsPage({embedded=false}){
- const navigate=useNavigate(),[profile,setProfile]=useState(defaults),[accountUsername,setAccountUsername]=useState(""),[files,setFiles]=useState({}),[previews,setPreviews]=useState({}),[message,setMessage]=useState(""),[busy,setBusy]=useState(false),[frameSearch,setFrameSearch]=useState(""),[cropRequest,setCropRequest]=useState(null);
+ const navigate=useNavigate(),[profile,setProfile]=useState(defaults),[accountUsername,setAccountUsername]=useState(""),[files,setFiles]=useState({}),[previews,setPreviews]=useState({}),[message,setMessage]=useState(""),[busy,setBusy]=useState(false),[frameSearch,setFrameSearch]=useState(""),[cropRequest,setCropRequest]=useState(null),[socialModal,setSocialModal]=useState(null);
  const savedAvatar=useImage(profile.avatar),savedBanner=useImage(profile.banner),savedFrame=useImage(profile.avatar_frame),savedNoteMedia=useImage(profile.note_media);
  useEffect(()=>{let active=true;if(!isLoggedIn()){navigate("/login/?next=/settings/profile/",{replace:true});return}fetch(API_BASE + "/api/auth/me",{credentials:"include",cache:"no-store"}).then(async response=>{const data=await response.json();if(!response.ok||!data.account)throw new Error("Please log in again.");if(active){setProfile({...data.account.profile,layout:"wide"});setAccountUsername(data.account.username)}}).catch(()=>{localStorage.removeItem(SESSION_KEY);if(active)navigate("/login/?next=/settings/profile/",{replace:true})});return()=>{active=false}},[navigate]);
  useEffect(()=>()=>Object.values(previews).forEach(URL.revokeObjectURL),[previews]);
@@ -718,16 +718,13 @@ export function SettingsPage({embedded=false}){
             <div className="editor-section-heading"><span>04</span><div><h2>elsewhere & extras</h2><p>Links and little facts for visitors to discover.</p></div></div>
             {textFields.slice(5).filter(([field])=>field!=="socials").map(([field,label,type,placeholder])=><label key={field}>{label}<small>One per line: label | answer</small><textarea rows="4" value={profile[field]||""} placeholder={placeholder} onChange={e=>change(field,e.target.value)}/></label>)}
             <div className="profile-social-editor">
-              <div className="profile-social-editor-heading"><div><strong>social links</strong><small>Add, edit or remove the links shown as branded cards on your profile.</small></div><button type="button" onClick={()=>change("socials",serializeSocialEntries([...parseSocialEntries(profile.socials),{network:"instagram",title:"Instagram",handle:"",url:""}]))}>＋ add link</button></div>
-              {parseSocialEntries(profile.socials).map((social,index)=><div className="profile-social-editor-row" key={index}>
-                <div className="profile-social-editor-fields">
-                  <label>platform<SocialPlatformSelect value={social.network} onChange={network=>{const next=parseSocialEntries(profile.socials);next[index]={...next[index],network,url:socialUrlFromHandle(network,next[index].handle)||next[index].url};change("socials",serializeSocialEntries(next))}}/></label>
-                  <label>display name<input value={social.title} maxLength={60} placeholder="e.g. heartgallerie" onChange={event=>{const next=parseSocialEntries(profile.socials);next[index]={...next[index],title:event.target.value};change("socials",serializeSocialEntries(next))}}/></label>
-                  <label>handle <span>(optional)</span><input value={social.handle} maxLength={80} placeholder="@username" onChange={event=>{const next=parseSocialEntries(profile.socials);const handle=event.target.value;next[index]={...next[index],handle,url:socialUrlFromHandle(next[index].network,handle)||next[index].url};change("socials",serializeSocialEntries(next))}}/></label>
-                  <label className="profile-social-editor-url">URL<input type="url" value={social.url} placeholder="https://…" onChange={event=>{const next=parseSocialEntries(profile.socials);next[index]={...next[index],url:event.target.value};change("socials",serializeSocialEntries(next))}}/></label>
-                </div>
-                <button className="profile-social-remove" type="button" aria-label={"Remove "+social.title+" link"} onClick={()=>change("socials",serializeSocialEntries(parseSocialEntries(profile.socials).filter((_,itemIndex)=>itemIndex!==index)))}>remove</button>
-              </div>)}
+              <div className="profile-social-editor-heading"><div><strong>social links</strong><small>Add, edit or remove the links shown as branded cards on your profile.</small></div><button type="button" onClick={()=>setSocialModal({mode:"add",index:-1,draft:{network:"instagram",title:"",handle:"",url:""},autoTitle:true})}>＋ add link</button></div>
+              <div className="profile-social-manage-grid">
+                {parseSocialEntries(profile.socials).map((social,index)=><div className={"profile-social-manage-card "+social.network+"-card"} key={index}>
+                  <span className="profile-social-brand-row"><img className="profile-social-logo" src={"https://cdn.simpleicons.org/"+socialLogoName(social.network)+"/FFFFFF"} alt="" onError={event=>{event.currentTarget.style.display="none"}}/><button type="button" className="profile-social-edit-pencil" aria-label={"Edit "+social.title} title={"Edit "+social.title} onClick={()=>setSocialModal({mode:"edit",index,draft:{...social},autoTitle:false})}><ProfileGlyph type="edit"/></button></span>
+                  <span className="profile-social-card-copy"><strong>{social.title}</strong>{social.handle&&<b>{social.handle}</b>}</span>
+                </div>)}
+              </div>
               {!parseSocialEntries(profile.socials).length&&<p className="profile-social-editor-empty">No social links yet. Add one to show a branded card on your profile.</p>}
             </div>
           </section>
@@ -735,6 +732,22 @@ export function SettingsPage({embedded=false}){
         </form>
       </main>
       {!embedded&&<AccountFooter/>}
+      {socialModal&&<div className="profile-social-modal-backdrop" role="presentation" onMouseDown={event=>{if(event.target===event.currentTarget)setSocialModal(null)}}><section className="profile-social-modal" role="dialog" aria-modal="true" aria-labelledby="profile-social-modal-title">
+        <button type="button" className="profile-social-modal-close" aria-label="Close" onClick={()=>setSocialModal(null)}>×</button>
+        <p className="profile-social-modal-eyebrow">{socialModal.mode==="add"?"NEW SOCIAL LINK":"EDIT SOCIAL LINK"}</p><h2 id="profile-social-modal-title">{socialModal.mode==="add"?"add a social link":"edit social link"}</h2>
+        <div className="profile-social-editor-fields">
+          <label>platform<SocialPlatformSelect value={socialModal.draft.network} onChange={network=>setSocialModal(current=>{const previous=SOCIAL_NETWORKS.find(([key])=>key===current.draft.network)?.[1]||"";const nextLabel=SOCIAL_NETWORKS.find(([key])=>key===network)?.[1]||"";return {...current,draft:{...current.draft,network,title:(!current.draft.title||current.draft.title===previous)?nextLabel:current.draft.title,url:socialUrlFromHandle(network,current.draft.handle)||current.draft.url}}})}/></label>
+          <label>display name<input value={socialModal.draft.title} maxLength={60} placeholder="e.g. heartgallerie" onChange={event=>setSocialModal(current=>({...current,draft:{...current.draft,title:event.target.value}}))}/></label>
+          <label>handle <span>(optional)</span><input value={socialModal.draft.handle} maxLength={80} placeholder="@username" onChange={event=>setSocialModal(current=>({...current,draft:{...current.draft,handle:event.target.value,url:socialUrlFromHandle(current.draft.network,event.target.value)||current.draft.url}}))}/></label>
+          <label className="profile-social-editor-url">URL<input type="url" value={socialModal.draft.url} placeholder="https://…" onChange={event=>setSocialModal(current=>({...current,draft:{...current.draft,url:event.target.value}}))}/></label>
+        </div>
+        <div className="profile-social-modal-actions">
+          {socialModal.mode==="edit"&&<button type="button" className="profile-social-remove" onClick={()=>{change("socials",serializeSocialEntries(parseSocialEntries(profile.socials).filter((_,index)=>index!==socialModal.index)));setSocialModal(null)}}>remove link</button>}
+          <span/>
+          <button type="button" className="profile-social-modal-cancel" onClick={()=>setSocialModal(null)}>cancel</button>
+          <button type="button" className="profile-primary-button" onClick={()=>{const entries=parseSocialEntries(profile.socials);if(socialModal.mode==="add")entries.push(socialModal.draft);else entries[socialModal.index]=socialModal.draft;change("socials",serializeSocialEntries(entries));setSocialModal(null)}}>save link</button>
+        </div>
+      </section></div>}
       {cropRequest&&<ImageCropDialog file={cropRequest.file} field={cropRequest.field} onCancel={()=>setCropRequest(null)} onApply={file=>applyImage(cropRequest.field,file)}/>}
     </div>
   </div>
