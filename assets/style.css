@@ -9412,3 +9412,14 @@ html[data-theme="red"] .settings-page .editor-profile-preview .profile-handle-di
 .settings-page .editor-profile-preview .profile-view{height:auto!important;min-height:0!important}
 .settings-page .editor-profile-preview .profile-main{padding-bottom:24px}
 @media(max-width:650px){.profile-social-manage-grid{grid-template-columns:1fr}.profile-social-modal{padding:24px 19px}.profile-social-modal .profile-social-editor-fields{grid-template-columns:1fr}.profile-social-modal .profile-social-editor-fields label:first-child,.profile-social-modal .profile-social-editor-fields .profile-social-editor-url{grid-column:auto}}
+
+
+/* Requested platform brand colours: Roblox dodger red, BandLab red. */
+.profile-social-platform-trigger.platform-roblox,
+.profile-social-platform-menu>button.platform-roblox{background:#e03a3e!important;color:#fff!important}
+.profile-social-platform-trigger.platform-bandlab,
+.profile-social-platform-menu>button.platform-bandlab{background:#e2231a!important;color:#fff!important}
+.profile-social-platform-trigger.platform-bandlab .profile-social-platform-icon,
+.profile-social-platform-menu>button.platform-bandlab .profile-social-platform-icon{background:transparent!important}
+.profile-social-card.roblox-card{background:#e03a3e}
+.profile-social-card.bandlab-card{background:#e2231a}
