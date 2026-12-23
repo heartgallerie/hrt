@@ -26,7 +26,7 @@ function socialUrlFromHandle(network,handle){
  const value=String(handle||"").trim().replace(/^@/,"");
  if(!value)return "";
  const path=encodeURIComponent(value);
- const bases={instagram:"https://www.instagram.com/",spotify:"https://open.spotify.com/user/",soundcloud:"https://soundcloud.com/",youtube:"https://www.youtube.com/@",tiktok:"https://www.tiktok.com/@",x:"https://x.com/",bandlab:"https://www.bandlab.com/",steam:"https://steamcommunity.com/id/",xbox:"https://www.xbox.com/play/user/",playstation:"https://psnprofiles.com/",epicgames:"https://fortnitetracker.com/profile/all/",twitch:"https://www.twitch.tv/",nintendo:"https://www.nintendo.com/us/switch/online/"}; 
+ const bases={instagram:"https://www.instagram.com/",spotify:"https://open.spotify.com/user/",soundcloud:"https://soundcloud.com/",youtube:"https://www.youtube.com/@",tiktok:"https://www.tiktok.com/@",x:"https://x.com/",bandlab:"https://www.bandlab.com/",steam:"https://steamcommunity.com/id/",xbox:"https://www.xbox.com/play/user/",playstation:"https://psnprofiles.com/",epicgames:"https://fortnitetracker.com/profile/all/",twitch:"https://www.twitch.tv/"}; 
  if(network==="roblox")return "https://www.roblox.com/search/users?keyword="+path;
  return bases[network]?bases[network]+path:"";
 }
