@@ -509,7 +509,7 @@ function ImageCropDialog({file,field,onCancel,onApply}){
 }
 export function AccountSettingsPage({initialSection="account",onClose}){
  const navigate=useNavigate(),[section,setSection]=useState(initialSection);
- const [account,setAccount]=useState(null),[loading,setLoading]=useState(true),[savedAccounts,setSavedAccounts]=useState([]),[accountMessage,setAccountMessage]=useState(""),[busy,setBusy]=useState(false);
+ const [account,setAccount]=useState(null),[loading,setLoading]=useState(true),[savedAccounts,setSavedAccounts]=useState([]),[accountMessage,setAccountMessage]=useState(""),[busy,setBusy]=useState(false),[settingsChanged,setSettingsChanged]=useState(false);
  const storageKey="hrt_saved_accounts_v1";
  useEffect(()=>{
   let active=true;
@@ -549,7 +549,7 @@ export function AccountSettingsPage({initialSection="account",onClose}){
   await authenticateAndSwitch(username,password);
  }
  async function logout(){try{await fetch(API_BASE+"/api/auth/logout",{method:"POST",credentials:"include"})}finally{localStorage.removeItem(SESSION_KEY);navigate("/@"+(account?.username||"heartgallerie"))}}
- function closeSettings(){if(onClose)onClose();else navigate(-1)}
+ function closeSettings(){if(settingsChanged&&onClose){window.location.reload();return}if(onClose)onClose();else navigate(-1)}
   useEffect(()=>{function closeOnEscape(event){if(event.key==="Escape")closeSettings()}window.addEventListener("keydown",closeOnEscape);return()=>window.removeEventListener("keydown",closeOnEscape)},[onClose,navigate]);
   return <div className="settings-overlay-page account-settings-page" onMouseDown={event=>{if(event.target===event.currentTarget)closeSettings()}}>
    <section className="settings-hub-modal" role="dialog" aria-modal="true" aria-label="Settings">
@@ -597,7 +597,7 @@ export function AccountSettingsPage({initialSection="account",onClose}){
     </section>
     <div className="account-settings-footer"><button type="button" onClick={logout}>Log out <MenuIcon name="logout"/></button></div>
    </main>}
-   {section==="profile"&&<SettingsPage embedded/>}
+   {section==="profile"&&<SettingsPage embedded onSaved={()=>setSettingsChanged(true)}/>}
      </div>
     </div>
    </section>
@@ -605,7 +605,7 @@ export function AccountSettingsPage({initialSection="account",onClose}){
 
 }
 
-export function SettingsPage({embedded=false}){
+export function SettingsPage({embedded=false,onSaved}){
  const navigate=useNavigate(),[profile,setProfile]=useState(defaults),[accountUsername,setAccountUsername]=useState(""),[files,setFiles]=useState({}),[previews,setPreviews]=useState({}),[message,setMessage]=useState(""),[busy,setBusy]=useState(false),[frameSearch,setFrameSearch]=useState(""),[cropRequest,setCropRequest]=useState(null),[socialModal,setSocialModal]=useState(null);
  const savedAvatar=useImage(profile.avatar),savedBanner=useImage(profile.banner),savedFrame=useImage(profile.avatar_frame),savedNoteMedia=useImage(profile.note_media);
  useEffect(()=>{let active=true;if(!isLoggedIn()){navigate("/login/?next=/settings/profile/",{replace:true});return}fetch(API_BASE + "/api/auth/me",{credentials:"include",cache:"no-store"}).then(async response=>{const data=await response.json();if(!response.ok||!data.account)throw new Error("Please log in again.");if(active){setProfile({...data.account.profile,layout:"wide"});setAccountUsername(data.account.username)}}).catch(()=>{localStorage.removeItem(SESSION_KEY);if(active)navigate("/login/?next=/settings/profile/",{replace:true})});return()=>{active=false}},[navigate]);
@@ -616,7 +616,7 @@ export function SettingsPage({embedded=false}){
   function removeNoteImage(){setFiles(p=>{const next={...p};delete next.note_media;return next});setPreviews(p=>{if(p.note_media)URL.revokeObjectURL(p.note_media);const next={...p};delete next.note_media;return next});change("note_media","");setMessage("")}
  function selectFrame(value){setFiles(p=>{const next={...p};delete next.avatar_frame;return next});setPreviews(p=>{if(p.avatar_frame)URL.revokeObjectURL(p.avatar_frame);const next={...p};delete next.avatar_frame;return next});change("avatar_frame",value)}
  const previewAvatar=previews.avatar||savedAvatar,previewBanner=previews.banner||savedBanner,previewFrame=previews.avatar_frame||savedFrame,previewNoteMedia=previews.note_media||savedNoteMedia;
- async function submit(e){e.preventDefault();setBusy(true);setMessage("saving your profile…");try{const next={...profile,layout:"wide"};for(const [field,file] of Object.entries(files)){const form=new FormData();form.append("file",file);form.append("kind",field);const upload=await fetch(API_BASE + "/api/media",{method:"POST",body:form,credentials:"include"});const uploaded=await upload.json();if(!upload.ok)throw new Error(uploaded.error||"Couldn't upload image.");next[field]=uploaded.url}const response=await fetch(API_BASE + "/api/profile",{method:"PATCH",headers:{"content-type":"application/json"},credentials:"include",body:JSON.stringify({profile:next})});const data=await response.json();if(!response.ok)throw new Error(data.error||"Couldn't save profile.");setProfile(data.account.profile);setFiles({});setMessage("saved!");if(!embedded)navigate("/@"+accountUsername)}catch(err){setMessage(err.message||"Couldn't save your profile.")}finally{setBusy(false)}}
+ async function submit(e){e.preventDefault();setBusy(true);setMessage("saving your profile…");try{const next={...profile,layout:"wide"};for(const [field,file] of Object.entries(files)){const form=new FormData();form.append("file",file);form.append("kind",field);const upload=await fetch(API_BASE + "/api/media",{method:"POST",body:form,credentials:"include"});const uploaded=await upload.json();if(!upload.ok)throw new Error(uploaded.error||"Couldn't upload image.");next[field]=uploaded.url}const response=await fetch(API_BASE + "/api/profile",{method:"PATCH",headers:{"content-type":"application/json"},credentials:"include",body:JSON.stringify({profile:next})});const data=await response.json();if(!response.ok)throw new Error(data.error||"Couldn't save profile.");setProfile(data.account.profile);setFiles({});setMessage("saved!");if(embedded)onSaved?.();else navigate("/@"+accountUsername)}catch(err){setMessage(err.message||"Couldn't save your profile.")}finally{setBusy(false)}}
  async function logout(){try{await fetch(API_BASE + "/api/auth/logout",{method:"POST",credentials:"include"})}finally{localStorage.removeItem(SESSION_KEY);navigate("/@"+accountUsername)}}
  return (
   <div className={embedded?"settings-profile-embedded":"settings-overlay-page"}>
