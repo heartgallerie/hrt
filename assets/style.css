@@ -9499,3 +9499,29 @@ html[data-theme="red"] .settings-page .editor-profile-preview .profile-handle-di
   width:16px;
   height:16px;
 }
+
+
+/* Refine Instagram's gradient edge and keep profile socials compact on phones. */
+.profile-social-card.instagram-card{
+  border:1px solid #ffffff55!important;
+  background-clip:padding-box;
+  box-shadow:0 10px 30px #0002,inset 0 0 0 1px #ffffff18;
+}
+@media(max-width:650px){
+  .profile-social-cards{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:9px!important;
+    width:100%;
+  }
+  .profile-social-card{
+    min-height:126px;
+    padding:13px 12px;
+    gap:9px;
+    border-radius:15px;
+  }
+  .profile-social-logo{width:34px;height:34px}
+  .profile-social-card-arrow svg{width:18px;height:18px}
+  .profile-social-card-copy{gap:4px}
+  .profile-social-card-copy strong{font-size:15px;letter-spacing:-.025em}
+  .profile-social-card-copy b{font-size:11px}
+}
