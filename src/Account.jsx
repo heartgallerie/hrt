@@ -20,7 +20,7 @@ function useImage(key){const [url,setUrl]=useState("");useEffect(()=>{let active
 function parseLines(value){return String(value||"").split("\n").map(x=>x.trim()).filter(Boolean).map(line=>{const i=line.indexOf("|");return i<0?null:[line.slice(0,i).trim(),line.slice(i+1).trim()]}).filter(x=>x&&x[0]&&x[1])}
 function safeUrl(value){try{const raw=String(value||"").trim();if(!raw)return "";const u=new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(raw)?raw:"https://"+raw);return ["http:","https:"].includes(u.protocol)?u.href:""}catch{return ""}}
 const SOCIAL_NETWORKS=[
- ["instagram","Instagram","#E1306C"],["spotify","Spotify","#1DB954"],["soundcloud","SoundCloud","#FF5500"],["apple","Apple Music","#FC3C44"],["youtube","YouTube","#FF0033"],["tiktok","TikTok","#111111"],["x","X","#111111"],["discord","Discord","#5865F2"],["roblox","Roblox","#E2231A"],["bandlab","BandLab","#F5C400"],["website","Website","#64748b"]
+ ["instagram","Instagram","#E1306C"],["spotify","Spotify","#1DB954"],["soundcloud","SoundCloud","#FF5500"],["apple","Apple Music","#FC3C44"],["youtube","YouTube","#FF0033"],["tiktok","TikTok","#111111"],["x","X","#111111"],["discord","Discord","#5865F2"],["roblox","Roblox","#335FFF"],["bandlab","BandLab","#E2231A"],["website","Website","#64748b"]
 ];
 function socialUrlFromHandle(network,handle){
  const value=String(handle||"").trim().replace(/^@/,"");
@@ -35,11 +35,11 @@ function SocialPlatformSelect({value,onChange}){
  const selected=SOCIAL_NETWORKS.find(([key])=>key===value)||SOCIAL_NETWORKS[SOCIAL_NETWORKS.length-1];
  return <div className="profile-social-platform-select">
   <button type="button" className={"profile-social-platform-trigger platform-"+selected[0]} aria-expanded={open} onClick={()=>setOpen(v=>!v)}>
-   <span className={"profile-social-platform-icon "+selected[0]}><img src={"https://cdn.simpleicons.org/"+socialLogoName(selected[0])+"/FFFFFF"} alt="" onError={event=>{event.currentTarget.style.display="none"}}/></span><span>{selected[1]}</span><span className="profile-social-platform-chevron">⌄</span>
+   <span className={"profile-social-platform-icon "+selected[0]}><img src={"https://cdn.simpleicons.org/"+socialLogoName(selected[0])+"/FFFFFF"} alt="" onError={event=>{event.currentTarget.style.display="none"}}/></span><span>{selected[1]}</span><span className="profile-social-platform-chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg></span>
   </button>
   {open&&<><button type="button" className="profile-social-platform-dismiss" aria-label="Close platform menu" onClick={()=>setOpen(false)}/><div className="profile-social-platform-menu" role="listbox" aria-label="Choose social platform">
    {SOCIAL_NETWORKS.map(([key,label])=><button type="button" role="option" aria-selected={key===value} className={"platform-"+key+(key===value?" selected":"")} key={key} onClick={()=>{onChange(key);setOpen(false)}}>
-    <span className={"profile-social-platform-icon "+key}><img src={"https://cdn.simpleicons.org/"+socialLogoName(key)+"/FFFFFF"} alt="" onError={event=>{event.currentTarget.style.display="none"}}/></span><span>{label}</span>{key===value&&<span className="profile-social-platform-check">✓</span>}
+    <span className={"profile-social-platform-icon "+key}><img src={"https://cdn.simpleicons.org/"+socialLogoName(key)+"/FFFFFF"} alt="" onError={event=>{event.currentTarget.style.display="none"}}/></span><span>{label}</span>{key===value&&<span className="profile-social-platform-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"/></svg></span>}
    </button>)}
   </div></>}
  </div>;
