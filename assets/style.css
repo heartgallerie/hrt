@@ -9318,3 +9318,34 @@ html[data-theme] body .site-header.converter-header.profile-header.auth-login-he
 .profile-social-platform-menu>button:hover,.profile-social-platform-menu>button.selected{background:var(--panel-2)}
 .profile-social-platform-menu>button>span:nth-child(2){flex:1}
 .profile-social-platform-check{color:var(--red);font-weight:800}
+
+/* Give the entire platform control its brand treatment, not just its logo. */
+.profile-social-platform-trigger[class*="platform-"],
+.profile-social-platform-menu>button[class*="platform-"]{color:#fff;border-color:transparent}
+.profile-social-platform-trigger.platform-instagram,
+.profile-social-platform-menu>button.platform-instagram{background:linear-gradient(110deg,#833ab4 0%,#c13584 34%,#e1306c 67%,#f77737 100%)}
+.profile-social-platform-trigger.platform-apple,
+.profile-social-platform-menu>button.platform-apple{background:linear-gradient(110deg,#fa233b 0%,#fb5c74 48%,#a72de3 100%)}
+.profile-social-platform-trigger.platform-spotify,
+.profile-social-platform-menu>button.platform-spotify{background:#1db954}
+.profile-social-platform-trigger.platform-soundcloud,
+.profile-social-platform-menu>button.platform-soundcloud{background:#ff5500}
+.profile-social-platform-trigger.platform-youtube,
+.profile-social-platform-menu>button.platform-youtube{background:#ff0033}
+.profile-social-platform-trigger.platform-tiktok,
+.profile-social-platform-menu>button.platform-tiktok,
+.profile-social-platform-trigger.platform-x,
+.profile-social-platform-menu>button.platform-x{background:#111}
+.profile-social-platform-trigger.platform-discord,
+.profile-social-platform-menu>button.platform-discord{background:#5865f2}
+.profile-social-platform-trigger.platform-roblox,
+.profile-social-platform-menu>button.platform-roblox{background:#e2231a}
+.profile-social-platform-trigger.platform-bandlab,
+.profile-social-platform-menu>button.platform-bandlab{background:#f5c400;color:#171717}
+.profile-social-platform-trigger.platform-website,
+.profile-social-platform-menu>button.platform-website{background:#64748b}
+.profile-social-platform-trigger[class*="platform-"] .profile-social-platform-chevron{color:currentColor;opacity:.8}
+.profile-social-platform-menu>button:hover,.profile-social-platform-menu>button.selected{filter:brightness(1.12);background-color:transparent}
+.profile-social-platform-menu>button .profile-social-platform-icon{background:rgba(0,0,0,.2)}
+.profile-social-platform-menu>button.platform-bandlab .profile-social-platform-icon{background:rgba(0,0,0,.12)}
+.profile-social-platform-menu>button .profile-social-platform-check{color:inherit}
