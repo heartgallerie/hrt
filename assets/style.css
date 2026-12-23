@@ -9373,3 +9373,42 @@ html[data-theme] body .site-header.converter-header.profile-header.auth-login-he
 .profile-social-platform-menu > button > span:nth-child(2) {
   font-weight: 700;
 }
+
+
+/* Social link management uses compact cards; editing happens in a focused modal. */
+.profile-social-manage-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.profile-social-manage-card{position:relative;min-width:0;min-height:112px;padding:15px 17px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;overflow:hidden;border-radius:15px;color:#fff}
+.profile-social-manage-card.instagram-card{background:linear-gradient(135deg,#833ab4,#c13584 35%,#e1306c 65%,#f77737)}
+.profile-social-manage-card.spotify-card{background:#079f46}.profile-social-manage-card.soundcloud-card{background:#ff5500}
+.profile-social-manage-card.apple-card{background:linear-gradient(135deg,#fa233b,#fb5c74 52%,#a72de3)}.profile-social-manage-card.youtube-card{background:#ff0033}
+.profile-social-manage-card.tiktok-card{background:#080808}.profile-social-manage-card.x-card{background:#000}.profile-social-manage-card.discord-card{background:#5865f2}
+.profile-social-manage-card.roblox-card{background:#e03a3e}.profile-social-manage-card.bandlab-card{background:#e2231a}.profile-social-manage-card.website-card{background:linear-gradient(135deg,#34343b,#17171b)}
+.profile-social-manage-card .profile-social-logo{width:34px;height:34px}
+.profile-social-edit-pencil{display:grid;place-items:center;width:32px;height:32px;border:1px solid #ffffff55;border-radius:9px;background:#0002;color:#fff;cursor:pointer;transition:background .18s,transform .18s}
+.profile-social-edit-pencil:hover{background:#0005;transform:translateY(-1px)}
+.profile-social-edit-pencil svg{width:15px;height:15px}
+.profile-social-modal-backdrop{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;padding:18px;background:#080608a8;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+.profile-social-modal{position:relative;width:min(520px,100%);padding:27px;border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--text);box-shadow:0 24px 80px #0005}
+.profile-social-modal-close{position:absolute;top:13px;right:14px;width:34px;height:34px;border:0;border-radius:9px;background:transparent;color:var(--muted);font-size:25px;cursor:pointer}
+.profile-social-modal-eyebrow{margin:0 0 6px;color:var(--red);font-size:9px;font-weight:800;letter-spacing:.14em}
+.profile-social-modal h2{margin:0 0 22px;font-size:23px;letter-spacing:-.04em}
+.profile-social-modal .profile-social-editor-fields{grid-template-columns:1fr 1fr}
+.profile-social-modal .profile-social-editor-fields label:first-child{grid-column:1/-1}
+.profile-social-modal .profile-social-editor-fields .profile-social-editor-url{grid-column:1/-1}
+.profile-social-modal-actions{display:flex;align-items:center;gap:9px;margin-top:23px}
+.profile-social-modal-actions>span{flex:1}
+.profile-social-modal-cancel{padding:9px 13px;border:1px solid var(--line);border-radius:9px;background:var(--panel-2);color:var(--text);font-size:12px;cursor:pointer}
+html[data-theme="red"] .settings-page{--bg:#fff;--panel:#fff7f8;--panel-2:#fff0f2;--text:#21191b;--muted:#817276;--line:#eadde0;--red:#dc2626;--red-bright:#c81e1e;color:var(--text);background:var(--bg)}
+html[data-theme="red"] .settings-page .settings-shell{background:var(--bg);color:var(--text)}
+html[data-theme="red"] .settings-page .editor-section{background:transparent;color:var(--text)}
+html[data-theme="red"] .settings-page .editor-section label{color:var(--text)}
+html[data-theme="red"] .settings-page .editor-section input:not([type="file"]),html[data-theme="red"] .settings-page .editor-section textarea,html[data-theme="red"] .settings-page .editor-section select{background:var(--panel-2);color:var(--text);border-color:var(--line)}
+html[data-theme="red"] .settings-page .editor-profile-preview{background:#fff7f8!important}
+html[data-theme="red"] .settings-page .editor-profile-preview .profile-view{background:#fff7f8!important;color:#21191b!important}
+html[data-theme="red"] .settings-page .editor-profile-preview .profile-main{background:#fff7f8!important}
+html[data-theme="red"] .settings-page .editor-profile-preview .profile-name-display,html[data-theme="red"] .settings-page .editor-profile-preview .profile-bio{color:#21191b!important}
+html[data-theme="red"] .settings-page .editor-profile-preview .profile-handle-display,html[data-theme="red"] .settings-page .editor-profile-preview .profile-meta{color:#817276!important}
+.settings-page .editor-profile-preview{height:auto!important;min-height:0!important;align-self:start;overflow:hidden}
+.settings-page .editor-profile-preview .profile-view{height:auto!important;min-height:0!important}
+.settings-page .editor-profile-preview .profile-main{padding-bottom:24px}
+@media(max-width:650px){.profile-social-manage-grid{grid-template-columns:1fr}.profile-social-modal{padding:24px 19px}.profile-social-modal .profile-social-editor-fields{grid-template-columns:1fr}.profile-social-modal .profile-social-editor-fields label:first-child,.profile-social-modal .profile-social-editor-fields .profile-social-editor-url{grid-column:auto}}
