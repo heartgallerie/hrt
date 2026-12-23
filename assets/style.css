@@ -9468,3 +9468,34 @@ html[data-theme="red"] .settings-page .editor-profile-preview .profile-handle-di
 .profile-social-card.roblox-card{background:#335fff!important}
 .profile-social-manage-card.bandlab-card,
 .profile-social-card.bandlab-card{background:#e2231a!important}
+
+
+/* Instagram's refreshed five-colour gradient palette. */
+.profile-social-card.instagram-card,
+.profile-social-manage-card.instagram-card,
+.profile-social-platform-trigger.platform-instagram,
+.profile-social-platform-menu>button.platform-instagram:hover,
+.profile-social-platform-menu>button.platform-instagram.selected{
+  background:linear-gradient(135deg,#FFD600 0%,#FF7A00 25%,#FF0069 50%,#D300C5 75%,#7638FA 100%)!important;
+}
+.profile-social-card-arrow{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  color:#ffffffd9;
+}
+.profile-social-card-arrow svg{
+  width:22px;
+  height:22px;
+}
+.profile-contact-link-icon{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 auto;
+  color:currentColor;
+}
+.profile-contact-link-icon svg{
+  width:16px;
+  height:16px;
+}
