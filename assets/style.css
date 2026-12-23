@@ -9594,3 +9594,13 @@ html[data-theme="dark"] .settings-hub-modal{--red:#f04458;--red-bright:#ff6678}
 .profile-social-platform-trigger.platform-twitch,.profile-social-platform-menu>button.platform-twitch{background:#9146ff!important;color:#fff!important}
 .profile-social-card.riotgames-card,.profile-social-manage-card.riotgames-card{background:#d13639}
 .profile-social-platform-trigger.platform-riotgames,.profile-social-platform-menu>button.platform-riotgames{background:#d13639!important;color:#fff!important}
+
+/* Keep the close control outside the panel without clipping it. */
+.settings-hub-modal{overflow:visible}
+.settings-hub-layout{min-height:0;max-height:min(900px,calc(100dvh - 48px));overflow:hidden;border-radius:inherit}
+.settings-hub-content{min-height:0;overflow:auto}
+@media(max-width:620px){
+ .settings-hub-layout{max-height:calc(100dvh - 40px)}
+}
+.profile-social-card.kick-card{color:#101810!important}
+.profile-social-card.kick-card .profile-social-card-copy b{color:#101810!important}
