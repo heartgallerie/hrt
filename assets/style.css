@@ -9152,11 +9152,7 @@ html body .site-header.profile-sidebar-unique .site-sidebar-account-settings:foc
   .site-sidebar.is-closing{
     animation:hrt-sidebar-morph-in 390ms cubic-bezier(.2,.85,.2,1) reverse both!important;
   }
-  .site-sidebar-trigger .site-sidebar-trigger-hamburger{display:none!important}
-  .site-sidebar-trigger .site-sidebar-trigger-panel{display:block!important}
 }
-.site-sidebar-trigger .site-sidebar-trigger-panel{display:none}
-.site-sidebar-trigger .site-sidebar-trigger-hamburger{display:block}
 
 
 /* Global sidebar trigger: icon-only, with no tile or outline in any state. */
@@ -9671,4 +9667,20 @@ html[data-theme="dark"] .settings-hub-modal{--red:#f04458;--red-bright:#ff6678}
 @media(max-width:620px){
   .settings-hub-modal .settings-profile-embedded .settings-shell{padding:16px 12px 26px}
   .settings-hub-modal .settings-profile-embedded .editor-profile-preview{border-radius:13px}
+}
+
+
+/* Topbar sidebar control: consistent panel icon and correct light-theme surface. */
+.site-header .converter-nav-left .site-sidebar-trigger .site-sidebar-trigger-panel{display:block!important}
+.site-header .converter-nav-left .site-sidebar-trigger .site-sidebar-trigger-hamburger{display:none!important}
+html[data-theme="light"] body .site-header .converter-nav-left .site-sidebar-trigger,
+html[data-theme="light"] body .site-header .converter-nav-left .site-sidebar-trigger:hover,
+html[data-theme="light"] body .site-header .converter-nav-left .site-sidebar-trigger:focus-visible,
+html[data-theme="light"] body .site-header .converter-nav-left .site-sidebar-trigger:active{
+  background:#fff!important;
+  background-color:#fff!important;
+  background-image:none!important;
+  border:1px solid #eadfe2!important;
+  color:#21191b!important;
+  box-shadow:0 2px 8px rgba(55,20,28,.06)!important;
 }
