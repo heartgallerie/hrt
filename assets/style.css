@@ -9423,3 +9423,48 @@ html[data-theme="red"] .settings-page .editor-profile-preview .profile-handle-di
 .profile-social-platform-menu>button.platform-bandlab .profile-social-platform-icon{background:transparent!important}
 .profile-social-card.roblox-card{background:#e03a3e}
 .profile-social-card.bandlab-card{background:#e2231a}
+
+
+/* Platform menu stays neutral until an option is hovered or selected. */
+.profile-social-platform-menu>button[class*="platform-"]{
+  background:transparent!important;
+  color:#fff!important;
+  border:1px solid transparent;
+  filter:none!important;
+}
+.profile-social-platform-menu>button[class*="platform-"]:hover,
+.profile-social-platform-menu>button[class*="platform-"].selected{
+  color:#fff!important;
+}
+.profile-social-platform-menu>button.platform-instagram:hover,
+.profile-social-platform-menu>button.platform-instagram.selected{background:linear-gradient(110deg,#833ab4 0%,#c13584 34%,#e1306c 67%,#f77737 100%)!important}
+.profile-social-platform-menu>button.platform-apple:hover,
+.profile-social-platform-menu>button.platform-apple.selected{background:linear-gradient(110deg,#fa233b 0%,#fb5c74 48%,#a72de3 100%)!important}
+.profile-social-platform-menu>button.platform-spotify:hover,
+.profile-social-platform-menu>button.platform-spotify.selected{background:#1db954!important}
+.profile-social-platform-menu>button.platform-soundcloud:hover,
+.profile-social-platform-menu>button.platform-soundcloud.selected{background:#ff5500!important}
+.profile-social-platform-menu>button.platform-youtube:hover,
+.profile-social-platform-menu>button.platform-youtube.selected{background:#ff0033!important}
+.profile-social-platform-menu>button.platform-tiktok:hover,
+.profile-social-platform-menu>button.platform-tiktok.selected,
+.profile-social-platform-menu>button.platform-x:hover,
+.profile-social-platform-menu>button.platform-x.selected{background:#111!important}
+.profile-social-platform-menu>button.platform-discord:hover,
+.profile-social-platform-menu>button.platform-discord.selected{background:#5865f2!important}
+.profile-social-platform-menu>button.platform-roblox:hover,
+.profile-social-platform-menu>button.platform-roblox.selected{background:#335fff!important}
+.profile-social-platform-menu>button.platform-bandlab:hover,
+.profile-social-platform-menu>button.platform-bandlab.selected{background:#e2231a!important}
+.profile-social-platform-menu>button.platform-website:hover,
+.profile-social-platform-menu>button.platform-website.selected{background:#64748b!important}
+.profile-social-platform-chevron{display:inline-flex;align-items:center;justify-content:center}
+.profile-social-platform-chevron svg{width:16px;height:16px}
+.profile-social-platform-check{display:inline-flex;align-items:center;justify-content:center;color:#fff!important}
+.profile-social-platform-check svg{width:16px;height:16px}
+.profile-social-platform-trigger.platform-roblox{background:#335fff!important}
+.profile-social-platform-trigger.platform-bandlab{background:#e2231a!important}
+.profile-social-manage-card.roblox-card{background:#335fff!important}
+.profile-social-card.roblox-card{background:#335fff!important}
+.profile-social-manage-card.bandlab-card,
+.profile-social-card.bandlab-card{background:#e2231a!important}
