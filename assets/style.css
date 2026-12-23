@@ -9476,7 +9476,7 @@ html[data-theme="red"] .settings-page .editor-profile-preview .profile-handle-di
 .profile-social-platform-trigger.platform-instagram,
 .profile-social-platform-menu>button.platform-instagram:hover,
 .profile-social-platform-menu>button.platform-instagram.selected{
-  background:linear-gradient(135deg,#FFD600 0%,#FF7A00 25%,#FF0069 50%,#D300C5 75%,#7638FA 100%)!important;
+  background:linear-gradient(45deg,#FFD600 0%,#FF7A00 25%,#FF0069 50%,#D300C5 75%,#7638FA 100%)!important;
 }
 .profile-social-card-arrow{
   display:inline-flex;
