@@ -209,6 +209,8 @@ function ProfileDropdown(){
    {loggedIn&&<><div className="profile-menu-account-switcher">{savedAccounts.filter(name=>name!==currentUsername).map(name=><button type="button" key={name} disabled={switchingAccount} onClick={()=>switchSavedAccount(name)}><span className="profile-menu-switcher-avatar"><MenuIcon name="profile"/></span><span>@{name}</span><small>switch</small></button>)}{switchMessage&&<small className="profile-menu-switcher-message">{switchMessage}</small>}</div><div className="profile-menu-divider"/></>}
    {loggedIn?<button type="button" className="profile-menu-logout" onClick={logout}><MenuIcon name="logout"/><span>Log out</span></button>:<Link to="/login/" onClick={()=>setOpen(false)}><MenuIcon name="login"/><span>Sign in</span></Link>}
   </nav></>}
+   {settingsOpen&&<AccountSettingsPage initialSection={settingsSection} onClose={()=>setSettingsOpen(false)}/>}
+
  </div>
 }
 function ProfileSkeleton(){
@@ -547,58 +549,60 @@ export function AccountSettingsPage({initialSection="account",onClose}){
   await authenticateAndSwitch(username,password);
  }
  async function logout(){try{await fetch(API_BASE+"/api/auth/logout",{method:"POST",credentials:"include"})}finally{localStorage.removeItem(SESSION_KEY);navigate("/@"+(account?.username||"heartgallerie"))}}
- return <div className="settings-overlay-page account-settings-page">
-  <div className="settings-profile-backdrop" aria-hidden="true"><PublicProfilePage/></div>
-  <section className="settings-hub-modal" role="dialog" aria-modal="true" aria-label="Settings">
-   <header className="settings-hub-header"><div><span>hrt ♡</span><strong>settings</strong></div><button type="button" onClick={()=>navigate(-1)} aria-label="Close settings">×</button></header>
-   <div className="settings-hub-layout">
-    <nav className="settings-hub-tabs" aria-label="Settings sections">
-     <span className="settings-hub-nav-label">PREFERENCES</span>
-     <button type="button" className={section==="account"?"active":""} onClick={()=>setSection("account")}><MenuIcon name="settings"/><span><strong>account</strong><small>Sign-in & security</small></span></button>
-     <button type="button" className={section==="profile"?"active":""} onClick={()=>setSection("profile")}><MenuIcon name="profile"/><span><strong>profile</strong><small>Personalise your page</small></span></button>
-     <div className="settings-hub-nav-footer"><span className="settings-hub-nav-heart">♡</span><span>hrt settings</span></div>
-    </nav>
-    <div className="settings-hub-content">
-   {section==="account"&&<main className="account-settings-shell account-settings-redesign">
-   <div className="account-settings-heading"><p>YOUR ACCOUNT</p><h1>Account</h1><span>Manage sign-in, security and your hrt profile.</span></div>
-   <section className="account-settings-card account-settings-identity">
-    <div className="account-settings-avatar"><MenuIcon name="profile"/></div>
-    <div className="account-settings-identity-copy"><small>ACTIVE ACCOUNT</small><strong>{loading?"loading…":"@"+(account?.username||"")}</strong><span>{account?.role==="owner"?"Owner account":"Member account"}</span></div>
-    <Link to={"/@"+(account?.username||"heartgallerie")}>View profile <span>↗</span></Link>
-   </section>
-   <section className="account-settings-group">
-    <p className="account-settings-eyebrow">PROFILE</p>
-    <button type="button" className="account-settings-item" onClick={()=>setSection("profile")}><span className="account-settings-item-icon"><MenuIcon name="edit"/></span><span><strong>Edit profile</strong><small>Avatar, banner, bio, socials and profile appearance.</small></span><b>›</b></button>
-   </section>
-   <section className="account-settings-group">
-    <p className="account-settings-eyebrow">ACCOUNT DETAILS</p>
-    <div className="account-settings-item account-settings-static"><span className="account-settings-item-icon"><MenuIcon name="profile"/></span><span><strong>Email address</strong><small>Email linking and verification are not available yet.</small></span><b className="account-settings-soon">SOON</b></div>
-    <div className="account-settings-item account-settings-static"><span className="account-settings-item-icon"><MenuIcon name="edit"/></span><span><strong>Username</strong><small>@{account?.username||"username"} · Username changes are currently disabled.</small></span><b className="account-settings-soon">LOCKED</b></div>
-   </section>
-   <section className="account-settings-group">
-    <p className="account-settings-eyebrow">PASSWORD & SECURITY</p>
-    <Link className="account-settings-item" to="/password/change/"><span className="account-settings-item-icon"><MenuIcon name="settings"/></span><span><strong>Change password</strong><small>Update the password you use to sign in.</small></span><b>›</b></Link>
-   </section>
-   <section className="account-settings-group account-switcher-group">
-    <p className="account-settings-eyebrow">ACCOUNT SWITCHER</p>
-    <div className="account-switcher-list">
-     {savedAccounts.map(username=><div className={"account-switcher-row"+(username===account?.username?" is-current":"")} key={username}><span className="account-switcher-avatar"><MenuIcon name="profile"/></span><span className="account-switcher-name"><strong>@{username}</strong><small>{username===account?.username?"Currently signed in":"Saved on this device"}</small></span>{username===account?.username?<b className="account-switcher-current">CURRENT</b>:<button type="button" disabled={busy} onClick={()=>switchAccount(username)}>Switch</button>}</div>)}
+ function closeSettings(){if(onClose)onClose();else navigate(-1)}
+  useEffect(()=>{function closeOnEscape(event){if(event.key==="Escape")closeSettings()}window.addEventListener("keydown",closeOnEscape);return()=>window.removeEventListener("keydown",closeOnEscape)},[onClose,navigate]);
+  return <div className="settings-overlay-page account-settings-page" onMouseDown={event=>{if(event.target===event.currentTarget)closeSettings()}}>
+   <section className="settings-hub-modal" role="dialog" aria-modal="true" aria-label="Settings">
+    <button type="button" className="settings-hub-floating-close" onClick={closeSettings} aria-label="Close settings">×</button>
+    <div className="settings-hub-layout">
+     <nav className="settings-hub-tabs" aria-label="Settings sections">
+      <div className="settings-hub-brand" aria-label="hrt"><span>♡</span></div>
+      <span className="settings-hub-nav-label">Settings</span>
+      <button type="button" className={section==="account"?"active":""} onClick={()=>setSection("account")}><MenuIcon name="settings"/><span><strong>Account</strong></span></button>
+      <button type="button" className={section==="profile"?"active":""} onClick={()=>setSection("profile")}><MenuIcon name="profile"/><span><strong>Profile</strong></span></button>
+     </nav>
+     <div className="settings-hub-content">
+    {section==="account"&&<main className="account-settings-shell account-settings-redesign">
+    <div className="account-settings-heading"><p>YOUR ACCOUNT</p><h1>Account</h1><span>Manage sign-in, security and your hrt profile.</span></div>
+    <section className="account-settings-card account-settings-identity">
+     <div className="account-settings-avatar"><MenuIcon name="profile"/></div>
+     <div className="account-settings-identity-copy"><small>ACTIVE ACCOUNT</small><strong>{loading?"loading…":"@"+(account?.username||"")}</strong><span>{account?.role==="owner"?"Owner account":"Member account"}</span></div>
+     <Link to={"/@"+(account?.username||"heartgallerie")}>View profile <span>↗</span></Link>
+    </section>
+    <section className="account-settings-group">
+     <p className="account-settings-eyebrow">PROFILE</p>
+     <button type="button" className="account-settings-item" onClick={()=>setSection("profile")}><span className="account-settings-item-icon"><MenuIcon name="edit"/></span><span><strong>Edit profile</strong><small>Avatar, banner, bio, socials and profile appearance.</small></span><b>›</b></button>
+    </section>
+    <section className="account-settings-group">
+     <p className="account-settings-eyebrow">ACCOUNT DETAILS</p>
+     <div className="account-settings-item account-settings-static"><span className="account-settings-item-icon"><MenuIcon name="profile"/></span><span><strong>Email address</strong><small>Email linking and verification are not available yet.</small></span><b className="account-settings-soon">SOON</b></div>
+     <div className="account-settings-item account-settings-static"><span className="account-settings-item-icon"><MenuIcon name="edit"/></span><span><strong>Username</strong><small>@{account?.username||"username"} · Username changes are currently disabled.</small></span><b className="account-settings-soon">LOCKED</b></div>
+    </section>
+    <section className="account-settings-group">
+     <p className="account-settings-eyebrow">PASSWORD & SECURITY</p>
+     <Link className="account-settings-item" to="/password/change/"><span className="account-settings-item-icon"><MenuIcon name="settings"/></span><span><strong>Change password</strong><small>Update the password you use to sign in.</small></span><b>›</b></Link>
+    </section>
+    <section className="account-settings-group account-switcher-group">
+     <p className="account-settings-eyebrow">ACCOUNT SWITCHER</p>
+     <div className="account-switcher-list">
+      {savedAccounts.map(username=><div className={"account-switcher-row"+(username===account?.username?" is-current":"")} key={username}><span className="account-switcher-avatar"><MenuIcon name="profile"/></span><span className="account-switcher-name"><strong>@{username}</strong><small>{username===account?.username?"Currently signed in":"Saved on this device"}</small></span>{username===account?.username?<b className="account-switcher-current">CURRENT</b>:<button type="button" disabled={busy} onClick={()=>switchAccount(username)}>Switch</button>}</div>)}
+     </div>
+     <button className="account-switcher-add" type="button" disabled={busy} onClick={addAccount}><span>＋</span> Add an account</button>
+     <p className="account-switcher-note">Only usernames are saved here. Passwords are never stored; you’ll enter the password whenever you switch accounts. This list is local to this browser.</p>
+     {accountMessage&&<p className="account-settings-feedback" role="status">{accountMessage}</p>}
+    </section>
+    <section className="account-settings-group account-danger-group">
+     <p className="account-settings-eyebrow">DANGER ZONE</p>
+     <div className="account-settings-item account-settings-static"><span className="account-settings-item-icon"><MenuIcon name="logout"/></span><span><strong>Delete account</strong><small>Permanent account deletion is not available yet.</small></span><b className="account-settings-soon">UNAVAILABLE</b></div>
+    </section>
+    <div className="account-settings-footer"><button type="button" onClick={logout}>Log out <MenuIcon name="logout"/></button></div>
+   </main>}
+   {section==="profile"&&<SettingsPage embedded/>}
+     </div>
     </div>
-    <button className="account-switcher-add" type="button" disabled={busy} onClick={addAccount}><span>＋</span> Add an account</button>
-    <p className="account-switcher-note">Only usernames are saved here. Passwords are never stored; you’ll enter the password whenever you switch accounts. This list is local to this browser.</p>
-    {accountMessage&&<p className="account-settings-feedback" role="status">{accountMessage}</p>}
    </section>
-   <section className="account-settings-group account-danger-group">
-    <p className="account-settings-eyebrow">DANGER ZONE</p>
-    <div className="account-settings-item account-settings-static"><span className="account-settings-item-icon"><MenuIcon name="logout"/></span><span><strong>Delete account</strong><small>Permanent account deletion is not available yet.</small></span><b className="account-settings-soon">UNAVAILABLE</b></div>
-   </section>
-   <div className="account-settings-footer"><button type="button" onClick={logout}>Log out <MenuIcon name="logout"/></button></div>
-  </main>}
-  {section==="profile"&&<SettingsPage embedded/>}
-    </div>
-   </div>
-  </section>
- </div>
+  </div>
+
 }
 
 export function SettingsPage({embedded=false}){
