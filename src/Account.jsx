@@ -556,7 +556,7 @@ export function AccountSettingsPage({initialSection="account",onClose}){
     <button type="button" className="settings-hub-floating-close" onClick={closeSettings} aria-label="Close settings">×</button>
     <div className="settings-hub-layout">
      <nav className="settings-hub-tabs" aria-label="Settings sections">
-      <div className="settings-hub-brand" aria-label="hrt"><span>♡</span></div>
+      <div className="settings-hub-brand" aria-label="hrt"><span>hrt</span><b>♡</b></div>
       <span className="settings-hub-nav-label">Settings</span>
       <button type="button" className={section==="account"?"active":""} onClick={()=>setSection("account")}><MenuIcon name="settings"/><span><strong>Account</strong></span></button>
       <button type="button" className={section==="profile"?"active":""} onClick={()=>setSection("profile")}><MenuIcon name="profile"/><span><strong>Profile</strong></span></button>
