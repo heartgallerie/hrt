@@ -9612,3 +9612,63 @@ html[data-theme="dark"] .settings-hub-modal{--red:#f04458;--red-bright:#ff6678}
  .settings-hub-brand{justify-content:center;margin:0 auto 10px;font-size:16px}
  .settings-hub-brand b{font-size:15px}
 }
+
+
+/* Keep the live profile preview correctly constrained inside the settings panel. */
+.settings-hub-modal .settings-profile-embedded,
+.settings-hub-modal .settings-profile-embedded .settings-modal-layer,
+.settings-hub-modal .settings-profile-embedded .settings-shell,
+.settings-hub-modal .settings-profile-embedded .profile-editor,
+.settings-hub-modal .settings-profile-embedded .editor-preview-section{
+  min-width:0!important;
+  width:100%;
+  max-width:100%!important;
+  box-sizing:border-box;
+}
+.settings-hub-modal .settings-profile-embedded .editor-preview-section{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  overflow:visible;
+}
+.settings-hub-modal .settings-profile-embedded .editor-profile-preview{
+  display:block;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  height:auto!important;
+  box-sizing:border-box;
+  overflow:hidden;
+}
+.settings-hub-modal .settings-profile-embedded .editor-profile-preview>.profile-view{
+  display:block!important;
+  position:relative;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  box-sizing:border-box;
+  overflow:hidden;
+}
+.settings-hub-modal .settings-profile-embedded .editor-profile-preview .preview-banner-wrap,
+.settings-hub-modal .settings-profile-embedded .editor-profile-preview .profile-main,
+.settings-hub-modal .settings-profile-embedded .editor-profile-preview .profile-fields{
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  box-sizing:border-box;
+}
+.settings-hub-modal .settings-profile-embedded .editor-profile-preview .profile-name-row,
+.settings-hub-modal .settings-profile-embedded .editor-profile-preview .profile-name-display{
+  min-width:0;
+  max-width:100%;
+  overflow-wrap:anywhere;
+}
+.settings-hub-modal .settings-profile-embedded .editor-profile-preview .profile-bio{
+  overflow-wrap:anywhere;
+}
+@media(max-width:620px){
+  .settings-hub-modal .settings-profile-embedded .settings-shell{padding:16px 12px 26px}
+  .settings-hub-modal .settings-profile-embedded .editor-profile-preview{border-radius:13px}
+}
