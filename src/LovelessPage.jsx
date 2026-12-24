@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import "./loveless.css";
 
@@ -61,6 +61,8 @@ function Studio({ onBack }) {
   const [playing, setPlaying] = useState(false);
   const [playheadMoving, setPlayheadMoving] = useState(false);
   const [position, setPosition] = useState(18);
+  const [isDraggingPlayhead, setIsDraggingPlayhead] = useState(false);
+  const arrangementRef = useRef(null);
   const [selected, setSelected] = useState("keys");
   const [muted, setMuted] = useState([]);
   const [solo, setSolo] = useState([]);
@@ -82,6 +84,27 @@ function Studio({ onBack }) {
   }, [position]);
 
   function toggleList(list, setList, id) { setList(current => current.includes(id) ? current.filter(item => item !== id) : [...current, id]); }
+  function seekAtClientX(clientX) {
+    const arrangement = arrangementRef.current;
+    if (!arrangement) return;
+    const bounds = arrangement.getBoundingClientRect();
+    const timelineX = clientX - bounds.left + arrangement.scrollLeft - 220;
+    setPosition(Math.max(0, Math.min(100, timelineX / 780 * 100)));
+  }
+  function startPlayheadDrag(event) {
+    event.preventDefault();
+    event.stopPropagation();
+    setIsDraggingPlayhead(true);
+    event.currentTarget.setPointerCapture(event.pointerId);
+    seekAtClientX(event.clientX);
+  }
+  function movePlayheadDrag(event) {
+    if (isDraggingPlayhead) seekAtClientX(event.clientX);
+  }
+  function endPlayheadDrag(event) {
+    setIsDraggingPlayhead(false);
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
+  }
 
   return <main className="loveless-studio">
     <header className="loveless-studio-topbar">
@@ -107,13 +130,31 @@ function Studio({ onBack }) {
           <div className="loveless-time-display"><strong>00:{String(Math.floor(position*0.72)).padStart(2,"0")}</strong><span>/ 02:24</span></div>
           <div className="loveless-transport-meta"><span><i/> 4/4</span><span>F MINOR</span><span>120 TICKS</span></div>
         </div>
-        {panel==="arrangement" ? <div className="loveless-arrangement">
+        {panel==="arrangement" ? <div
+          className={"loveless-arrangement" + (isDraggingPlayhead ? " is-dragging-playhead" : "")}
+          ref={arrangementRef}
+          onClick={event => {
+            if (event.target.closest(".loveless-track-info, .loveless-add-track, .loveless-playhead")) return;
+            seekAtClientX(event.clientX);
+          }}
+        >
           <div className="loveless-timeline-ruler"><div className="loveless-ruler-label">TRACKS</div><div className="loveless-ruler-bars">{Array.from({length:13},(_,i)=><span key={i}>{String(i+1).padStart(2,"0")}</span>)}</div></div>
           {tracks.map(track=><div className={"loveless-track-row "+(selected===track.id?"is-selected":"")} key={track.id} onClick={() => setSelected(track.id)}>
             <div className="loveless-track-info"><i style={{background:track.color}}/><div><strong>{track.name}</strong><small>{track.type}</small></div><button className={muted.includes(track.id)?"active":""} onClick={e=>{e.stopPropagation();toggleList(muted,setMuted,track.id)}}>M</button><button className={solo.includes(track.id)?"active":""} onClick={e=>{e.stopPropagation();toggleList(solo,setSolo,track.id)}}>S</button></div>
             <div className="loveless-track-lane">{Array.from({length:12},(_,i)=><i className="loveless-grid-line" key={i}/>)}{track.clips.map((clip,i)=><button key={i} className={"loveless-clip "+(muted.includes(track.id)?"is-muted":"")} style={{left:(clip.start/12*100)+"%",width:(clip.width/12*100)+"%", "--clip-color":track.color}} onClick={e=>{e.stopPropagation();setSelected(track.id)}}><span>{clip.label}</span><div className="loveless-clip-wave">{Array.from({length:34},(_,j)=><i key={j} style={{height:(15+Math.abs(Math.sin(j*.8+i)*72))+"%"}}/>)}</div></button>)}</div>
           </div>)}
-          <div className={"loveless-playhead "+(playheadMoving ? "is-moving" : "")} style={{left:(220 + position * 7.8) + "px"}}/>
+          <div
+            className={"loveless-playhead " + (playheadMoving && !isDraggingPlayhead ? "is-moving " : "") + (isDraggingPlayhead ? "is-dragging" : "")}
+            style={{left:(220 + position * 7.8) + "px"}}
+            role="slider" aria-label="Timeline playhead" aria-valuemin={0} aria-valuemax={100}
+            aria-valuenow={Math.round(position)} tabIndex={0}
+            onPointerDown={startPlayheadDrag} onPointerMove={movePlayheadDrag}
+            onPointerUp={endPlayheadDrag} onPointerCancel={endPlayheadDrag}
+            onKeyDown={event => {
+              if (event.key === "ArrowLeft") { event.preventDefault(); setPosition(p => Math.max(0, p - 1)); }
+              if (event.key === "ArrowRight") { event.preventDefault(); setPosition(p => Math.min(100, p + 1)); }
+            }}
+          ><i className="loveless-playhead-line"/></div>
           <div className="loveless-add-track"><button onClick={() => alert("Track creation is part of the full Loveless concept.")}><Mark name="plus" size={15}/> ADD TRACK</button></div>
         </div> : <div className="loveless-mixer">{tracks.map((track,i)=><div className="loveless-mixer-channel" key={track.id}><span className="loveless-mixer-color" style={{background:track.color}}/><strong>{track.name}</strong><div className="loveless-meter"><i style={{height:(38+i*12)+"%"}}/></div><input type="range" min="0" max="100" defaultValue={82-i*8} aria-label={track.name+" volume"}/><span className="loveless-mixer-db">-{i*1.8+2}.0 dB</span></div>)}</div>}
         <div className="loveless-bottom-panel"><div><span>SELECTED TRACK</span><strong>{tracks.find(t=>t.id===selected)?.name||"—"}</strong></div><div><span>OUTPUT</span><strong>MASTER <Mark name="volume" size={13}/></strong></div><label>MASTER <input type="range" min="0" max="100" value={volume} onChange={e=>setVolume(Number(e.target.value))}/><b>{volume}%</b></label></div>
