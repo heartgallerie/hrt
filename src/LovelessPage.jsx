@@ -4,7 +4,7 @@ import "./loveless.css";
 
 const tracks = [
   { id: "drums", name: "DRUMS", type: "DRUM MACHINE", color: "#f5a36b", clips: [{ start: 0, width: 4, label: "drum loop" }, { start: 4, width: 4, label: "drum loop" }, { start: 8, width: 4, label: "drum loop" }] },
-  { id: "bass", name: "SUB / 808", type: "BASS", color: "#c4a5ff", clips: [{ start: 0, width: 4, label: "808 pattern" }, { start: 4, width: 4, label: "808 pattern" }, { start: 8, width: 4, label: "808 pattern" }] },
+  { id: "bass", name: "SUB / 808", type: "BASS", color: "#F28CB8", clips: [{ start: 0, width: 4, label: "808 pattern" }, { start: 4, width: 4, label: "808 pattern" }, { start: 8, width: 4, label: "808 pattern" }] },
   { id: "keys", name: "SOFT KEYS", type: "INSTRUMENT", color: "#8fd5c2", clips: [{ start: 0, width: 8, label: "chords · Fm" }] },
   { id: "vocal", name: "VOCAL CHOP", type: "AUDIO", color: "#f18cae", clips: [{ start: 4, width: 4, label: "vocal texture" }] },
 ];
@@ -29,7 +29,7 @@ function Mark({ name, size = 18 }) {
 function Landing({ onDemo }) {
   return <main className="loveless-landing">
     <nav className="loveless-nav">
-      <Link to="/loveless/" className="loveless-wordmark"><span className="loveless-mark">l.</span> loveless</Link>
+      <Link to="/loveless/" className="loveless-wordmark"><span className="loveless-mark">ᥫ᭡</span> loveless</Link>
       <span className="loveless-nav-note">A CREATIVE AUDIO ENVIRONMENT</span>
       <button className="loveless-nav-demo" onClick={onDemo}>OPEN DEMO <Mark name="arrow" size={15}/></button>
     </nav>
@@ -78,7 +78,7 @@ function Studio({ onBack }) {
 
   return <main className="loveless-studio">
     <header className="loveless-studio-topbar">
-      <div className="loveless-studio-brand"><button onClick={onBack} aria-label="Back to Loveless"><span className="loveless-mark">l.</span></button><span>loveless</span><i>/</i><small>studio</small></div>
+      <div className="loveless-studio-brand"><button onClick={onBack} aria-label="Back to Loveless"><span className="loveless-mark">ᥫ᭡</span></button><span>loveless</span><i>/</i><small>studio</small></div>
       <div className="loveless-project-name"><strong>blue hour</strong><span>DEMO PROJECT <i/> SAVED LOCALLY</span></div>
       <div className="loveless-top-actions"><button className="loveless-demo-tag">DEMO MODE</button><button className="loveless-export" onClick={() => alert("Export is part of the full Loveless concept.")}>EXPORT <Mark name="arrow" size={14}/></button></div>
     </header>
